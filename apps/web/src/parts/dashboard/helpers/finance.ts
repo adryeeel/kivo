@@ -1,0 +1,144 @@
+import type { Debt, DebtPlan } from './debt';
+import type { Income, TaxNotice, HouseholdContribution } from './income';
+
+export interface Member {
+    id: string;
+    name: string;
+    avatar: string;
+}
+
+export const categories = [
+    'Home',
+    'Groceries',
+    'Utilities',
+    'Dining',
+    'Transport',
+    'Other',
+] as const;
+export type Category = (typeof categories)[number];
+
+export interface Expense {
+    id: string;
+    description: string;
+    amountMinor: number;
+    date: string;
+    category: Category;
+    payerId: string;
+    shares: { memberId: string; amountMinor: number }[];
+}
+
+export interface Goal {
+    id: string;
+    name: string;
+    description: string;
+    targetMinor: number;
+    savedMinor: number;
+}
+
+export interface DashboardData {
+    workspace: {
+        id: string;
+        name: string;
+        kind: 'household' | 'personal';
+        currency: string;
+        locale: string;
+        timezone: string;
+    };
+    currentMemberId: string;
+    asOf: string;
+    income: Income[];
+    taxNotices: TaxNotice[];
+    contributions: HouseholdContribution[];
+    debts: Debt[];
+    debtPlan: DebtPlan;
+    months: { value: string; budgetMinor: number }[];
+    members: Member[];
+    expenses: Expense[];
+    goals: Goal[];
+    settlements: {
+        senderId: string;
+        recipientId: string;
+        amountMinor: number;
+        status: 'confirmed' | 'pending';
+    }[];
+}
+
+export type Hub = 'family' | 'personal';
+export type DashboardSnapshot = Record<Hub, DashboardData>;
+
+export function formatMoney(amountMinor: number, workspace: DashboardData['workspace']) {
+    return new Intl.NumberFormat(workspace.locale, {
+        style: 'currency',
+        maximumFractionDigits: 2,
+        currency: workspace.currency,
+        minimumFractionDigits: amountMinor % 100 === 0 ? 0 : 2,
+    }).format(amountMinor / 100);
+}
+
+export function formatMonth(month: string, locale: string) {
+    return new Intl.DateTimeFormat(locale, {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(new Date(`${month}-01T12:00:00Z`));
+}
+
+export function cumulativeSpending(expenses: Expense[], month: string) {
+    const start = new Date(`${month}-01T12:00:00Z`);
+    const days = new Date(
+        Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0),
+    ).getUTCDate();
+    const daily = Array<number>(days + 1).fill(0);
+
+    for (const expense of expenses) {
+        if (expense.date.startsWith(`${month}-`))
+            daily[Number(expense.date.slice(8))] += expense.amountMinor;
+    }
+    for (let day = 1; day <= days; day++) daily[day] += daily[day - 1];
+
+    return daily;
+}
+
+export function parseAmount(value: unknown) {
+    if (typeof value !== 'string' || !/^\d{1,8}(\.\d{1,2})?$/.test(value)) return null;
+
+    const [whole, fraction = ''] = value.split('.');
+    const amount = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+
+    return amount > 0 && amount <= 1_000_000_000 ? amount : null;
+}
+
+export function equalShares(amountMinor: number, memberIds: string[]) {
+    if (
+        !Number.isSafeInteger(amountMinor) ||
+        amountMinor <= 0 ||
+        memberIds.length === 0 ||
+        new Set(memberIds).size !== memberIds.length
+    ) {
+        throw new Error('A positive amount and unique participants are required.');
+    }
+
+    return memberIds.map((memberId, index) => ({
+        memberId,
+        amountMinor:
+            Math.floor(amountMinor / memberIds.length) +
+            (index < amountMinor % memberIds.length ? 1 : 0),
+    }));
+}
+
+export function getBalances(data: DashboardData) {
+    const balances = Object.fromEntries(data.members.map((member) => [member.id, 0]));
+
+    for (const expense of data.expenses) {
+        balances[expense.payerId] += expense.amountMinor;
+        for (const share of expense.shares) balances[share.memberId] -= share.amountMinor;
+    }
+
+    for (const settlement of data.settlements) {
+        if (settlement.status !== 'confirmed') continue;
+        balances[settlement.senderId] += settlement.amountMinor;
+        balances[settlement.recipientId] -= settlement.amountMinor;
+    }
+
+    return balances;
+}

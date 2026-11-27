@@ -1,6 +1,6 @@
 # Kivo
 
-A mobile-first family finance app in a pnpm/Turbo workspace. The home page explains what is being built and links to an interactive login preview. Authentication and financial features are not implemented; preview credentials are never sent. See [Product](docs/product/README.md) for the planning structure.
+A mobile-first family finance app in a pnpm/Turbo workspace. The home page links to login and [dashboard previews](docs/product/dashboard.md), including separate Family and Personal sample workspaces with interactive expenses, balances and goals. Authentication, API access and persistence are not implemented; preview credentials are never sent. See [Product](docs/product/README.md) for the planning structure.
 
 ## Run locally
 

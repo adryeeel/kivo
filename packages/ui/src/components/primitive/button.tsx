@@ -13,12 +13,12 @@ const buttonVariants = cva(
         variants: {
             size: {
                 icon: 'size-11',
-                'icon-sm': 'size-8',
                 'icon-lg': 'size-11',
+                'icon-sm': 'size-8 [@media(pointer:coarse)]:size-11',
                 'icon-xs': "size-6 [&_svg:not([class*='size-'])]:size-3",
-                sm: 'h-8 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
                 lg: 'h-11 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
                 xs: "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
+                sm: 'min-h-8 gap-1.5 px-3 py-1.5 [@media(pointer:coarse)]:min-h-11 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
                 default:
                     'h-11 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5',
             },

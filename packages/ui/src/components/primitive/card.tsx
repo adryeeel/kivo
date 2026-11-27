@@ -4,14 +4,16 @@ import type * as React from 'react';
 function Card({
     className,
     size = 'default',
+    variant = 'default',
     ...props
-}: React.ComponentProps<'div'> & { size?: 'default' | 'sm' }) {
+}: React.ComponentProps<'div'> & { size?: 'default' | 'sm'; variant?: 'default' | 'outline' }) {
     return (
         <div
             data-slot='card'
             data-size={size}
+            data-variant={variant}
             className={cn(
-                'group/card bg-card text-card-foreground ring-foreground/5 dark:ring-foreground/10 flex flex-col gap-(--card-spacing) overflow-hidden rounded-4xl py-(--card-spacing) text-sm shadow-md ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-4xl *:[img:last-child]:rounded-b-4xl',
+                'group/card bg-card text-card-foreground ring-foreground/5 dark:ring-foreground/10 data-[variant=outline]:ring-border flex flex-col gap-(--card-spacing) overflow-hidden rounded-4xl py-(--card-spacing) text-sm shadow-md ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] data-[variant=outline]:rounded-xl data-[variant=outline]:shadow-none *:[img:first-child]:rounded-t-4xl *:[img:last-child]:rounded-b-4xl',
                 className,
             )}
             {...props}

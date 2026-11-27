@@ -24,7 +24,11 @@ function subscribe() {
     return () => {};
 }
 
-export function ThemeSwitch() {
+interface Props {
+    compact?: boolean;
+}
+
+export function ThemeSwitch({ compact = false }: Props) {
     const mounted = useSyncExternalStore(
         subscribe,
         () => true,
@@ -37,14 +41,23 @@ export function ThemeSwitch() {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger
-                render={<Button variant='outline' />}
+                render={
+                    <Button
+                        variant={compact ? 'ghost' : 'outline'}
+                        size={compact ? 'icon-sm' : 'default'}
+                    />
+                }
                 className='max-w-full gap-2'
                 aria-label={`Appearance: ${current.label}`}
                 disabled={!mounted}
             >
                 <Icon aria-hidden='true' data-icon='inline-start' />
-                <span className='truncate'>{current.label}</span>
-                <ChevronDownIcon aria-hidden='true' data-icon='inline-end' />
+                {!compact && (
+                    <>
+                        <span className='truncate'>{current.label}</span>
+                        <ChevronDownIcon aria-hidden='true' data-icon='inline-end' />
+                    </>
+                )}
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end' sideOffset={8}>
                 <DropdownMenuGroup>

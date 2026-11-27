@@ -22,14 +22,27 @@ export function HomePage() {
                             Track shared expenses, split costs, and reach your goals together. Keep
                             your personal finances private.
                         </p>
-                        <Link
-                            href='/login'
-                            className={buttonVariants({
-                                className: 'max-w-full whitespace-normal',
-                            })}
-                        >
-                            Get started <ArrowRightIcon aria-hidden='true' data-icon='inline-end' />
-                        </Link>
+                        <div className='flex max-w-full flex-wrap items-center gap-3'>
+                            <Link
+                                href='/login'
+                                className={buttonVariants({
+                                    className: 'max-w-full whitespace-normal',
+                                })}
+                            >
+                                Get started{' '}
+                                <ArrowRightIcon aria-hidden='true' data-icon='inline-end' />
+                            </Link>
+                            <Link
+                                href='/dashboard'
+                                className={buttonVariants({
+                                    variant: 'outline',
+                                    className:
+                                        'h-auto min-h-11 max-w-full py-2.5 text-center whitespace-normal wrap-anywhere',
+                                })}
+                            >
+                                Explore the dashboard
+                            </Link>
+                        </div>
                     </div>
                     <FamilyPreview />
                 </div>

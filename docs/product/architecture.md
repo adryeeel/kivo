@@ -1,6 +1,6 @@
 # Product architecture
 
-This is the planned financial and privacy contract, migrated from [PR 1](https://github.com/adryeeel/kivo/pull/1). The current frontend has a home hero and a login preview; authentication, API, persistence and financial behavior are not implemented. The routes, models, algorithms and operational controls below are proposals for implementation, not descriptions of existing behavior.
+This is the planned financial and privacy contract, migrated from [PR 1](https://github.com/adryeeel/kivo/pull/1). The current frontend has home, login and [dashboard previews](dashboard.md); authentication, API access, persistence and authoritative financial behavior are not implemented. The routes, models, algorithms and operational controls below are proposals for implementation, not descriptions of existing behavior.
 
 The proposed backend is a separate Fastify API using PostgreSQL and Drizzle, with Better Auth for identity and sessions. The web application must not own authoritative financial decisions or access database credentials. Shared contracts and finance code should be introduced only when their callers exist. Reconcile any proposed package layout with the current [workspace architecture](../architecture/README.md).
 
@@ -65,6 +65,14 @@ Only the named sender can record a payment. Sender and recipient must be distinc
 All household financial and membership writes use the same household row lock before rechecking access, checking balances, or committing changes. Acquire any goal lock after the household lock. This deliberately serializes a small family's writes; use PostgreSQL transactions, fixed lock ordering, and bounded retries for deadlocks. Mutable records also use a version check; stale edits return 409. Do not silently overwrite another member's work.
 
 Mutation requests carry an idempotency key. Store the receipt atomically with the financial write; repeating the same key/payload returns the same outcome, while a different payload returns conflict. A client retains the key across an uncertain network retry. The key cannot bypass fresh access checks.
+
+## Lender debts and repayment planning
+
+[Debts and repayment plans](debts.md) defines the personal lender-debt contract, planned ledger entities/API boundaries, interest-rule support and forecast/actual separation. These liabilities are separate from the household net balances above. Principal repayments do not create spending; any actual interest/fees link once to a financing-cost expense. Snapshot reconciliation and hypothetical plans must not post financial events. Production interest and plan writes belong to the authenticated API, with the same transaction, version, idempotency and audit guarantees as other financial data. The current dashboard implements only typed samples and the documented fixed-rate calculator.
+
+## Income, taxes and shared contribution agreements
+
+[Private income, SS/IRS and household contributions](income-and-taxes.md) owns the salary/self-employment tracking contract and planned calculation boundary. Income, payslips/receipts, withholding, notices and tax-payment history are personal-owner data. Family receives only explicitly agreed contribution amounts for each member/month, never an income basis or percentage. Agreements do not change expense shares or create debts; existing paid expenses and member balances remain authoritative for settling up. The current preview records entered amounts and notices; statutory estimates, persisted events and server authorization remain planned.
 
 ## Salary and deductions
 

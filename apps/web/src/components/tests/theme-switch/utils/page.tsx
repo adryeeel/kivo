@@ -4,14 +4,14 @@ import { ThemeProvider } from '@kivo/ui/providers/theme';
 
 import { ThemeSwitch } from '@/components/theme-switch';
 
-function Page() {
+function Page({ compact }: { compact: boolean }) {
     return (
         <ThemeProvider defaultTheme='light'>
-            <ThemeSwitch />
+            <ThemeSwitch compact={compact} />
         </ThemeProvider>
     );
 }
 
-export function renderThemeSwitch() {
-    return render(<Page />);
+export function renderThemeSwitch(compact = false) {
+    return render(<Page compact={compact} />);
 }

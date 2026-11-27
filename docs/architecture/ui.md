@@ -15,3 +15,7 @@ Follow [Design](../design/README.md) for accessibility and visual decisions, inc
 ## shadcn CLI
 
 The UI package owns the `components.json` configuration for the Base Luma preset, with Lucide icons. From the repository root, run `pnpm dlx shadcn@latest add <component> -c packages/ui` to install shared primitives in `packages/ui/src/components/primitive`; import them through paths such as `@kivo/ui/primitive/button`. Package-only CLI use also places app-specific blocks in the UI package, so add application-specific composition in `apps/web` instead. The preset uses emerald theme tokens in the shared stylesheet; the app uses `next/font/google` for Public Sans and Manrope. Reapplying a preset may overwrite the font setup or icon library, so check the UI configuration and app layout afterward.
+
+## Charts
+
+The UI package owns the Recharts dependency and the shadcn Chart container and tooltip in `primitive/chart`. That module also exposes the Recharts primitives used by the app through the existing UI package export. Feature components build typed chart data and format currency or dates; financial calculations remain in dashboard helpers. Use Recharts for geometry, resizing and interaction rather than a second gesture or SVG plotting implementation. The shared tooltip uses readable type, viewport-bounded wrapping and a live output, and chart surfaces retain a visible keyboard focus outline.
