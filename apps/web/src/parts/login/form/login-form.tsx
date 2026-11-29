@@ -46,7 +46,11 @@ export function LoginForm() {
                 <FieldGroup className='gap-6'>
                     <EmailField control={form.control} clearErrors={form.clearErrors} />
                     <PasswordField control={form.control} clearErrors={form.clearErrors} />
-                    <Button type='submit' className='w-full' disabled={form.formState.isSubmitting}>
+                    <Button
+                        type='submit'
+                        className='h-11 w-full'
+                        disabled={form.formState.isSubmitting}
+                    >
                         Sign in
                     </Button>
                     {notice && (

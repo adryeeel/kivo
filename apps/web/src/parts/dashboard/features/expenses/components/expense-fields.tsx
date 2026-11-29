@@ -1,4 +1,5 @@
 import { Input } from '@kivo/ui/primitive/input';
+import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldDescription } from '@kivo/ui/primitive/field';
 import {
     Select,
@@ -91,12 +92,10 @@ export function ExpenseFields({ data, month, error, amount, onAmountChange }: Pr
             <div className='grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2'>
                 <Field>
                     <FieldLabel htmlFor='expense-date'>Date</FieldLabel>
-                    <Input
-                        className='min-w-0'
+                    <DatePicker
                         id='expense-date'
                         name='date'
-                        type='date'
-                        required
+                        label='expense date'
                         defaultValue={month === data.asOf.slice(0, 7) ? data.asOf : `${month}-01`}
                         max={data.asOf}
                         min={`${data.months.at(-1)?.value}-01`}

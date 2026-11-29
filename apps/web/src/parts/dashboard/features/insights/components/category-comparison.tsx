@@ -1,10 +1,11 @@
-import { cn } from '@kivo/ui/lib/utils';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
 import { formatMoney } from '../../../helpers/finance';
 import { categoryIcons } from '../../../const/navigation';
 import type { Category, DashboardData } from '../../../helpers/finance';
 import type { getSpendingInsights } from '../helpers/get-spending-insights';
+
+import { SpendingChangeBadge } from './spending-change-badge';
 
 interface Props {
     data: DashboardData;
@@ -25,12 +26,12 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                 </CardTitle>
                 <CardDescription>
                     {hasPrevious
-                        ? `${monthLabel} vs ${previousLabel}. Choose a category.`
-                        : `${monthLabel}. No earlier month available.`}
-                    {month === data.asOf.slice(0, 7) && ' Month in progress.'}
+                        ? 'Choose a category to see its expenses.'
+                        : 'No earlier month available.'}
+                    {hasPrevious && month === data.asOf.slice(0, 7) && ' Month in progress.'}
                 </CardDescription>
             </CardHeader>
-            <CardContent className='flex min-w-0 flex-col gap-4'>
+            <CardContent className='flex min-w-0 flex-col gap-6'>
                 <div className='text-muted-foreground flex flex-wrap gap-x-5 gap-y-2 text-sm'>
                     <span className='flex items-center gap-2'>
                         <span className='bg-primary h-2 w-4 rounded-full' aria-hidden='true' />
@@ -47,7 +48,7 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                     )}
                 </div>
                 <ul className='divide-y'>
-                    {comparison.map(({ name, amount, change, previous }) => {
+                    {comparison.map(({ name, amount, previous }) => {
                         const Icon = categoryIcons[name];
                         const selectCategory = () => onCategorySelect(name);
 
@@ -67,20 +68,14 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                                             />
                                             {name}
                                         </span>
-                                        <span
-                                            className={cn(
-                                                'tabular-nums',
-                                                hasPrevious && change < 0
-                                                    ? 'text-primary'
-                                                    : 'text-muted-foreground',
-                                            )}
-                                        >
-                                            {hasPrevious
-                                                ? change === 0
-                                                    ? 'No change'
-                                                    : `${money(Math.abs(change))} ${change < 0 ? 'less' : 'more'}`
-                                                : money(amount)}
-                                        </span>
+                                        {hasPrevious && (
+                                            <SpendingChangeBadge
+                                                current={amount}
+                                                previous={previous}
+                                                comparisonPeriod={previousLabel}
+                                                formatDifference={money}
+                                            />
+                                        )}
                                     </span>
                                     <span className='grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2'>
                                         <span

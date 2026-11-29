@@ -1,5 +1,6 @@
 import { Button } from '@kivo/ui/primitive/button';
 import { SearchIcon } from '@kivo/ui/icons/symbols';
+import { Table, TableRow, TableBody, TableHead, TableHeader } from '@kivo/ui/primitive/table';
 import {
     Empty,
     EmptyMedia,
@@ -48,7 +49,7 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
 
     return (
         <>
-            <Card size='sm' variant='outline'>
+            <Card size='sm' variant='outline' className={visible.length > 0 ? 'pb-0' : undefined}>
                 <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
                     <div className='flex min-w-0 flex-col gap-1'>
                         <CardTitle>
@@ -81,14 +82,16 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
                         </CardAction>
                     )}
                 </CardHeader>
-                <CardContent className='@container flex min-w-0 flex-col gap-3'>
+                <CardContent className='@container flex min-w-0 flex-col gap-4 px-0'>
                     {expanded && (
-                        <ExpenseFilters
-                            query={query}
-                            category={category}
-                            onQueryChange={setQuery}
-                            onCategoryChange={onCategoryChange}
-                        />
+                        <div className='px-4'>
+                            <ExpenseFilters
+                                query={query}
+                                category={category}
+                                onQueryChange={setQuery}
+                                onCategoryChange={onCategoryChange}
+                            />
+                        </div>
                     )}
                     {visible.length === 0 ? (
                         <Empty>
@@ -106,17 +109,42 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
                             </Button>
                         </Empty>
                     ) : (
-                        <>
-                            <div
-                                aria-hidden='true'
-                                className='text-muted-foreground hidden grid-cols-[2rem_minmax(0,1fr)_6rem_5rem] gap-3 border-b pb-2 text-xs @min-[28rem]:grid'
-                            >
-                                <span />
-                                <span>Expense</span>
-                                <span>Category</span>
-                                <span className='text-right'>Amount</span>
-                            </div>
-                            <ul className='divide-y'>
+                        <Table
+                            aria-label={expanded ? 'Expenses' : 'Recent expenses'}
+                            className='min-w-72 table-fixed'
+                        >
+                            <TableHeader className='[&_th]:h-auto [&_th]:py-3.5'>
+                                <TableRow>
+                                    <TableHead scope='col' className='px-2.5 @min-[32rem]:pl-15'>
+                                        Expense
+                                    </TableHead>
+                                    <TableHead
+                                        scope='col'
+                                        className='w-21 px-1 @min-[36rem]:w-1/5 @min-[36rem]:px-4'
+                                    >
+                                        Category
+                                    </TableHead>
+                                    <TableHead
+                                        scope='col'
+                                        className='hidden px-4 @min-[36rem]:table-cell @min-[36rem]:w-[16%]'
+                                    >
+                                        Paid by
+                                    </TableHead>
+                                    <TableHead
+                                        scope='col'
+                                        className='w-17 px-1 text-center @min-[36rem]:w-[17%] @min-[36rem]:px-4'
+                                    >
+                                        Amount
+                                    </TableHead>
+                                    <TableHead
+                                        scope='col'
+                                        className='w-13 px-1 text-center @min-[36rem]:w-14 @min-[56rem]:w-16'
+                                    >
+                                        More
+                                    </TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
                                 {visible.map((expense) => (
                                     <ExpenseRow
                                         key={expense.id}
@@ -125,8 +153,8 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
                                         onSelect={setSelected}
                                     />
                                 ))}
-                            </ul>
-                        </>
+                            </TableBody>
+                        </Table>
                     )}
                 </CardContent>
             </Card>

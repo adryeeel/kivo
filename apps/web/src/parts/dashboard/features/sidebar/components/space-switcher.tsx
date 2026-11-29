@@ -1,4 +1,4 @@
-import { Button } from '@kivo/ui/primitive/button';
+import { SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
 import { UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
 import {
     DropdownMenu,
@@ -31,22 +31,25 @@ export function SpaceSwitcher({ hub, spaces, onChange }: Props) {
             <DropdownMenuTrigger
                 aria-label={`Switch space: ${name}`}
                 render={
-                    <Button
-                        variant='ghost'
-                        className='h-auto w-full justify-start gap-3 px-2 py-2 text-left whitespace-normal'
+                    <SidebarMenuButton
+                        tooltip={`Switch space: ${name}`}
+                        className='h-auto min-h-10 border border-transparent p-2 transition-none group-data-[collapsible=icon]:w-full! md:min-h-14'
                     />
                 }
             >
-                <span className='bg-sidebar-accent flex size-9 shrink-0 items-center justify-center rounded-lg'>
+                <span className='bg-sidebar-accent flex size-7 shrink-0 items-center justify-center rounded-lg'>
                     <Icon aria-hidden='true' />
                 </span>
-                <span className='flex min-w-0 flex-1 flex-col gap-0.5'>
+                <span className='flex min-w-0 flex-1 flex-col gap-0.5 group-data-[collapsible=icon]:opacity-0 motion-safe:transition-opacity md:[&>span]:truncate'>
                     <span className='text-sm font-medium'>{name}</span>
                     <span className='text-muted-foreground text-xs font-normal'>
                         {isPersonal ? 'Only you' : spaces.family.workspace.name}
                     </span>
                 </span>
-                <ChevronsUpDownIcon aria-hidden='true' />
+                <ChevronsUpDownIcon
+                    aria-hidden='true'
+                    className='group-data-[collapsible=icon]:opacity-0 motion-safe:transition-opacity'
+                />
             </DropdownMenuTrigger>
             <DropdownMenuContent className='w-64' sideOffset={8}>
                 <DropdownMenuGroup>

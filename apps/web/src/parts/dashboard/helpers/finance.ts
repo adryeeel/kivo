@@ -33,6 +33,7 @@ export interface Goal {
     description: string;
     targetMinor: number;
     savedMinor: number;
+    history?: { month: string; savedMinor: number }[];
 }
 
 export interface DashboardData {

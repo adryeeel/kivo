@@ -4,6 +4,8 @@ import { formatMoney } from '../../../helpers/finance';
 import type { DashboardData } from '../../../helpers/finance';
 import type { getSpendingInsights } from '../helpers/get-spending-insights';
 
+import { SpendingChangeBadge } from './spending-change-badge';
+
 interface Props {
     data: DashboardData;
     insights: ReturnType<typeof getSpendingInsights>;
@@ -30,15 +32,18 @@ export function SpendingSummary({ data, insights }: Props) {
                 <dl className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-6 sm:grid-cols-3'>
                     <div className='col-span-full flex flex-col gap-1.5 sm:col-span-1'>
                         <dt className='text-muted-foreground text-sm'>Spent</dt>
-                        <dd className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
-                            {money(total)}
-                        </dd>
-                        <dd className='text-muted-foreground text-sm'>
-                            {hasPrevious
-                                ? total === previousTotal
-                                    ? `Same as ${previousLabel}`
-                                    : `${money(Math.abs(total - previousTotal))} ${total < previousTotal ? 'less' : 'more'} than ${previousLabel}`
-                                : 'No earlier month available'}
+                        <dd className='flex flex-wrap items-center gap-x-3 gap-y-2'>
+                            <span className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
+                                {money(total)}
+                            </span>
+                            {hasPrevious && (
+                                <SpendingChangeBadge
+                                    current={total}
+                                    previous={previousTotal}
+                                    comparisonPeriod={previousLabel}
+                                    formatDifference={money}
+                                />
+                            )}
                         </dd>
                     </div>
                     <div className='flex flex-col gap-1.5'>

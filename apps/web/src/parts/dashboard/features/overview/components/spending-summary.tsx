@@ -12,6 +12,7 @@ import {
 import { formatMoney } from '../../../helpers/finance';
 import type { DashboardData } from '../../../helpers/finance';
 import type { getMonthlySpending } from '../../../helpers/monthly-spending';
+import { SpendingChangeBadge } from '../../insights/components/spending-change-badge';
 
 interface Props {
     data: DashboardData;
@@ -25,8 +26,8 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
     const { total, budget, yourShare, remaining, budgetSpent, previousTotal } = spending;
 
     return (
-        <section aria-label='Monthly spending' className='h-full min-w-0'>
-            <Card variant='outline' className='h-full'>
+        <section aria-label='Monthly spending' className='min-w-0'>
+            <Card variant='outline'>
                 <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
                     <div className='flex min-w-0 flex-1 basis-48 flex-col gap-1'>
                         <CardTitle>
@@ -47,21 +48,22 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                         </Button>
                     </CardAction>
                 </CardHeader>
-                <CardContent className='flex flex-col gap-6'>
+                <CardContent className='flex flex-col gap-7'>
                     <dl className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] items-start gap-4'>
                         <div className='flex min-w-0 flex-col gap-2'>
                             <dt className='sr-only'>Spent</dt>
-                            <dd className='font-heading text-[clamp(1.75rem,7vw,2.75rem)] font-medium tracking-tight tabular-nums'>
-                                {money(budgetSpent)}
+                            <dd className='flex flex-wrap items-center gap-x-3 gap-y-2'>
+                                <span className='font-heading text-[clamp(1.75rem,7vw,2.75rem)] font-semibold tracking-tight tabular-nums'>
+                                    {money(budgetSpent)}
+                                </span>
+                                {!isPersonal && (
+                                    <SpendingChangeBadge
+                                        current={total}
+                                        previous={previousTotal}
+                                        comparisonPeriod='last month'
+                                    />
+                                )}
                             </dd>
-                            {!isPersonal && previousTotal > 0 && (
-                                <dd className='text-muted-foreground text-sm'>
-                                    {Math.abs(
-                                        ((total - previousTotal) / previousTotal) * 100,
-                                    ).toFixed(1)}
-                                    %{total <= previousTotal ? ' less' : ' more'} than last month
-                                </dd>
-                            )}
                         </div>
                         <div className='flex min-w-0 flex-col gap-2 min-[480px]:text-right'>
                             <dt className='text-muted-foreground text-sm'>

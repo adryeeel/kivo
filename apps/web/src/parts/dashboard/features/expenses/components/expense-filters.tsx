@@ -26,8 +26,8 @@ export function ExpenseFilters({ query, category, onQueryChange, onCategoryChang
         onCategoryChange(value as Category | 'all');
 
     return (
-        <div className='flex flex-wrap gap-3'>
-            <InputGroup className='min-w-0 flex-1 basis-40'>
+        <div className='flex flex-wrap items-center gap-3'>
+            <InputGroup className='min-w-0 flex-1 basis-56'>
                 <InputGroupAddon>
                     <SearchIcon aria-hidden='true' />
                 </InputGroupAddon>
@@ -46,7 +46,7 @@ export function ExpenseFilters({ query, category, onQueryChange, onCategoryChang
                     ...categories.map((value) => ({ value, label: value })),
                 ]}
             >
-                <SelectTrigger size='sm' aria-label='Filter by category'>
+                <SelectTrigger aria-label='Filter by category' className='w-full sm:w-48'>
                     <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

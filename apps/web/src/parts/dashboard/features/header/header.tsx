@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 
-import { Button } from '@kivo/ui/primitive/button';
 import { Separator } from '@kivo/ui/primitive/separator';
-import { PanelLeftIcon, LockKeyholeIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
+import { useSidebar, SidebarTrigger } from '@kivo/ui/primitive/sidebar';
+import { LockKeyholeIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
 
 import type { View } from '../../const/navigation';
@@ -14,48 +14,27 @@ interface Props {
     view: View;
     data: DashboardData;
     sidebarTrigger: RefObject<HTMLButtonElement | null>;
-    onOpenSidebar: () => void;
-    expanded: boolean;
-    onToggleSidebar: () => void;
 }
 
-export function DashboardHeader({
-    hub,
-    data,
-    view,
-    expanded,
-    onOpenSidebar,
-    sidebarTrigger,
-    onToggleSidebar,
-}: Props) {
+export function DashboardHeader({ hub, data, view, sidebarTrigger }: Props) {
     const isPersonal = hub === 'personal';
+    const { open, isMobile, openMobile } = useSidebar();
 
     return (
-        <header className='bg-background flex min-h-14 min-w-0 flex-wrap items-center justify-between gap-3 border-b px-4 py-2 [@media(pointer:coarse)]:min-h-16'>
+        <header
+            role='banner'
+            className='bg-background flex min-h-14 min-w-0 flex-wrap items-center justify-between gap-3 border-b px-4 py-2 [@media(pointer:coarse)]:min-h-16'
+        >
             <div className='flex min-w-0 items-center gap-2'>
-                <Button
-                    size='icon-sm'
-                    variant='ghost'
-                    aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
-                    aria-controls='desktop-sidebar'
-                    aria-expanded={expanded}
-                    onClick={onToggleSidebar}
-                    className='-ml-1 hidden lg:inline-flex'
-                >
-                    <PanelLeftIcon aria-hidden='true' />
-                </Button>
-                <Button
-                    size='icon-sm'
-                    variant='ghost'
-                    aria-label='Open sidebar'
-                    aria-haspopup='dialog'
-                    aria-controls='mobile-sidebar'
-                    onClick={onOpenSidebar}
+                <SidebarTrigger
                     ref={sidebarTrigger}
-                    className='-ml-1 lg:hidden'
-                >
-                    <PanelLeftIcon aria-hidden='true' />
-                </Button>
+                    className='-ml-1'
+                    aria-label={
+                        isMobile ? 'Open sidebar' : open ? 'Collapse sidebar' : 'Expand sidebar'
+                    }
+                    aria-haspopup={isMobile ? 'dialog' : undefined}
+                    aria-expanded={isMobile ? openMobile : open}
+                />
                 <Separator orientation='vertical' className='mx-1 h-4 data-vertical:self-center' />
                 <div className='flex min-w-0 flex-wrap items-center gap-2.5'>
                     <span className='text-muted-foreground text-sm'>

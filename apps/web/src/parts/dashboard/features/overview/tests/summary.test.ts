@@ -24,6 +24,7 @@ it('shows the full overspend while keeping the budget progress within its range'
 
     await expect.element(summary.getByText('Over budget', { exact: true })).toBeVisible();
     await expect.element(summary.getByText('€280', { exact: true })).toBeVisible();
+    await expect.element(summary.getByText('5.5% lower compared with last month')).toBeVisible();
     await expect
         .element(summary.getByRole('progressbar'))
         .toHaveAttribute('aria-valuenow', '100000');

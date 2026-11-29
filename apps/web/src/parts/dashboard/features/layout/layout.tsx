@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, CSSProperties } from 'react';
 
-import { cn } from '@kivo/ui/lib/utils';
+import { SidebarInset, SidebarProvider } from '@kivo/ui/primitive/sidebar';
 
 import { PreviewBanner } from '@/components/preview-banner';
 
@@ -24,75 +24,86 @@ interface Props {
 }
 
 export function DashboardLayout({ hub, view, spaces, onReset, children, onNavigate }: Props) {
+    return (
+        <>
+            <PreviewBanner subtle />
+            <SidebarProvider
+                className='min-h-[calc(100svh-2rem)] wrap-anywhere'
+                style={
+                    {
+                        '--sidebar-width': '15rem',
+                        '--sidebar-width-icon': '3.75rem',
+                    } as CSSProperties
+                }
+            >
+                <DashboardFrame
+                    hub={hub}
+                    view={view}
+                    spaces={spaces}
+                    onReset={onReset}
+                    onNavigate={onNavigate}
+                >
+                    {children}
+                </DashboardFrame>
+            </SidebarProvider>
+        </>
+    );
+}
+
+function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Props) {
     const layout = useDashboardLayout();
 
     return (
         <>
-            <PreviewBanner subtle />
-            <div
-                className={cn(
-                    'bg-sidebar min-h-[calc(100svh-2rem)] wrap-anywhere lg:grid lg:gap-2 lg:p-2',
-                    layout.desktopExpanded
-                        ? 'lg:grid-cols-[15rem_minmax(0,1fr)]'
-                        : 'lg:grid-cols-[minmax(0,1fr)]',
-                )}
+            <a
+                href='#dashboard-main'
+                className='bg-background focus-visible:outline-ring sr-only fixed top-2 left-2 z-50 rounded-xl p-4 focus:not-sr-only'
             >
-                <a
-                    href='#dashboard-main'
-                    className='bg-background focus-visible:outline-ring sr-only fixed top-2 left-2 z-50 rounded-xl p-4 focus:not-sr-only'
-                >
-                    Skip to content
-                </a>
-                <DashboardSidebar
+                Skip to content
+            </a>
+            <DashboardSidebar
+                hub={hub}
+                view={view}
+                spaces={spaces}
+                onNavigate={onNavigate}
+                onSettings={layout.openSettings}
+                onAccount={layout.openAccount}
+                onHelp={layout.openHelp}
+            />
+            <SidebarInset
+                id='dashboard-main'
+                className='min-w-0 overflow-hidden md:rounded-xl md:border md:shadow-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0'
+            >
+                <DashboardHeader
+                    data={spaces[hub]}
                     hub={hub}
                     view={view}
-                    spaces={spaces}
-                    open={layout.sidebarOpen}
-                    onOpenChange={layout.setSidebarOpen}
-                    expanded={layout.desktopExpanded}
-                    finalFocus={layout.sidebarTrigger}
-                    onClose={layout.closeSidebar}
-                    onNavigate={onNavigate}
-                    onSettings={layout.openSettings}
-                    onAccount={layout.openAccount}
-                    onHelp={layout.openHelp}
+                    sidebarTrigger={layout.sidebarTrigger}
                 />
-                <div className='bg-background min-w-0 lg:flex lg:flex-col lg:overflow-clip lg:rounded-xl lg:border'>
-                    <DashboardHeader
-                        data={spaces[hub]}
-                        hub={hub}
-                        view={view}
-                        sidebarTrigger={layout.sidebarTrigger}
-                        onOpenSidebar={layout.openSidebar}
-                        expanded={layout.desktopExpanded}
-                        onToggleSidebar={layout.toggleDesktop}
-                    />
-                    <main
-                        key={hub}
-                        id='dashboard-main'
-                        className='bg-background min-h-[calc(100svh-5.5rem)] px-4 pt-8 pb-28 sm:px-6 lg:min-h-0 lg:flex-1 lg:pb-8 xl:px-8'
-                    >
-                        <div className='flex min-w-0 flex-col gap-6'>{children}</div>
-                    </main>
+                <div
+                    key={hub}
+                    className='bg-background min-h-[calc(100svh-5.5rem)] px-4 pt-8 pb-28 sm:px-6 md:min-h-0 md:flex-1 md:pb-8 xl:px-8'
+                >
+                    <div className='flex min-w-0 flex-col gap-6'>{children}</div>
                 </div>
-                <DashboardSettings
-                    data={spaces[hub]}
-                    open={layout.panelOpen && layout.panel === 'settings'}
-                    onOpenChange={layout.setPanelOpen}
-                    finalFocus={layout.finalFocus}
-                />
-                <DashboardSignIn
-                    open={layout.panelOpen && layout.panel === 'sign-in'}
-                    onOpenChange={layout.setPanelOpen}
-                    finalFocus={layout.finalFocus}
-                />
-                <PreviewHelp
-                    open={layout.panelOpen && layout.panel === 'help'}
-                    onOpenChange={layout.setPanelOpen}
-                    onReset={onReset}
-                    finalFocus={layout.finalFocus}
-                />
-            </div>
+            </SidebarInset>
+            <DashboardSettings
+                data={spaces[hub]}
+                open={layout.panelOpen && layout.panel === 'settings'}
+                onOpenChange={layout.setPanelOpen}
+                finalFocus={layout.finalFocus}
+            />
+            <DashboardSignIn
+                open={layout.panelOpen && layout.panel === 'sign-in'}
+                onOpenChange={layout.setPanelOpen}
+                finalFocus={layout.finalFocus}
+            />
+            <PreviewHelp
+                open={layout.panelOpen && layout.panel === 'help'}
+                onOpenChange={layout.setPanelOpen}
+                onReset={onReset}
+                finalFocus={layout.finalFocus}
+            />
         </>
     );
 }

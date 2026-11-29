@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldGroup, FieldError } from '@kivo/ui/primitive/field';
 import {
     Dialog,
@@ -86,13 +87,12 @@ export function TaxPaymentDialog({
                         </Field>
                         <Field>
                             <FieldLabel htmlFor='tax-payment-date'>Payment date</FieldLabel>
-                            <Input
+                            <DatePicker
                                 id='tax-payment-date'
                                 name='date'
-                                type='date'
+                                label='payment date'
                                 defaultValue={data.asOf}
                                 max={data.asOf}
-                                required
                             />
                         </Field>
                         {error && <FieldError>{error}</FieldError>}

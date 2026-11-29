@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import {
     Field,
     FieldLabel,
@@ -144,7 +145,12 @@ export function AddTaxNotice({
                         </Field>
                         <Field>
                             <FieldLabel htmlFor='notice-due'>Due date</FieldLabel>
-                            <Input id='notice-due' type='date' name='due' required />
+                            <DatePicker
+                                id='notice-due'
+                                name='due'
+                                label='due date'
+                                initialMonth={data.asOf}
+                            />
                             <FieldDescription>
                                 Copy the date from the notice; no statutory deadline is assumed.
                             </FieldDescription>

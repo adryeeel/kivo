@@ -18,18 +18,15 @@ import {
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
-import { formatMonth } from '../../../helpers/finance';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
-import type { DashboardData } from '../../../helpers/finance';
 
 interface Props {
-    data: DashboardData;
     planState: ReturnType<typeof useDebtPlan>;
     onSchedule: () => void;
     onAssumptions: () => void;
 }
 
-export function PayoffChart({ data, planState, onSchedule, onAssumptions }: Props) {
+export function PayoffChart({ planState, onSchedule, onAssumptions }: Props) {
     const {
         plan,
         total,
@@ -60,11 +57,10 @@ export function PayoffChart({ data, planState, onSchedule, onAssumptions }: Prop
                     <h2>Your path to zero</h2>
                 </CardTitle>
                 <CardDescription>
-                    Fixed rates from {formatMonth(data.asOf.slice(0, 7), data.workspace.locale)}.
-                    First payment: {monthLabel(1)}.
+                    Projected balance after each payment, starting in {monthLabel(1)}.
                 </CardDescription>
             </CardHeader>
-            <CardContent className='flex flex-col gap-5'>
+            <CardContent className='flex flex-col gap-7'>
                 {ready ? (
                     <>
                         <figure aria-label='Estimated debt balance after each payment'>
@@ -122,10 +118,10 @@ export function PayoffChart({ data, planState, onSchedule, onAssumptions }: Prop
                             </div>
                             <figcaption className='text-muted-foreground mt-3 text-sm'>
                                 <span className='hidden [@media(hover:none)]:inline'>
-                                    Swipe across to explore.
+                                    Swipe to explore.
                                 </span>
                                 <span className='[@media(hover:none)]:hidden'>
-                                    Hover to explore. Use arrow keys when focused.
+                                    Hover or use arrow keys to explore.
                                 </span>
                             </figcaption>
                         </figure>

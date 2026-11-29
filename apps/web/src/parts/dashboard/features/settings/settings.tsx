@@ -23,7 +23,7 @@ export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Prop
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent finalFocus={finalFocus}>
                 <DialogHeader>
-                    <DialogTitle>Dashboard settings</DialogTitle>
+                    <DialogTitle>Settings</DialogTitle>
                     <DialogDescription>
                         Appearance and details for your current space.
                     </DialogDescription>

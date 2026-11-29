@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
-import { Button } from '@kivo/ui/primitive/button';
 import { Separator } from '@kivo/ui/primitive/separator';
+import { SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
 import { UserRoundIcon, EllipsisVerticalIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarFallback } from '@kivo/ui/primitive/avatar';
 import {
@@ -38,25 +38,28 @@ export function AccountMenu({ member, onOpen }: Props) {
                 ref={trigger}
                 aria-label={`Account menu for ${member.name}`}
                 render={
-                    <Button
-                        variant='ghost'
-                        className='h-auto w-full justify-start gap-3 px-2 py-2 text-left whitespace-normal'
+                    <SidebarMenuButton
+                        tooltip={`Account menu for ${member.name}`}
+                        className='h-auto min-h-10 border border-transparent p-2 transition-none group-data-[collapsible=icon]:w-full! md:min-h-14'
                     />
                 }
             >
-                <span className='flex size-9 shrink-0 items-center justify-center'>
+                <span className='flex size-7 shrink-0 items-center justify-center'>
                     <Avatar>
                         <AvatarImage src={member.avatar} alt='' />
                         <AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback>
                     </Avatar>
                 </span>
-                <span className='flex min-w-0 flex-1 flex-col gap-0.5'>
+                <span className='flex min-w-0 flex-1 flex-col gap-0.5 group-data-[collapsible=icon]:opacity-0 motion-safe:transition-opacity md:[&>span]:truncate'>
                     <span className='text-sm font-medium'>{member.name}</span>
                     <span className='text-muted-foreground text-xs font-normal'>
                         Sample account
                     </span>
                 </span>
-                <EllipsisVerticalIcon aria-hidden='true' />
+                <EllipsisVerticalIcon
+                    aria-hidden='true'
+                    className='group-data-[collapsible=icon]:opacity-0 motion-safe:transition-opacity'
+                />
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 side='right'
@@ -73,7 +76,7 @@ export function AccountMenu({ member, onOpen }: Props) {
                     </Avatar>
                     <div className='flex min-w-0 flex-col'>
                         <p className='font-medium'>{member.name}</p>
-                        <p className='text-muted-foreground text-sm'>Sample account</p>
+                        <p className='text-muted-foreground text-xs'>Sample account</p>
                     </div>
                 </div>
                 <Separator className='my-1' />

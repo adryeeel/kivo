@@ -12,7 +12,7 @@ export function DebtSummary({ planState }: Props) {
         <dl className='bg-card grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-6 gap-y-5 rounded-xl border p-5 lg:grid-cols-3'>
             <div className='flex flex-col gap-2'>
                 <dt className='text-muted-foreground text-sm'>Total outstanding</dt>
-                <dd className='font-heading text-2xl font-semibold tracking-tight tabular-nums'>
+                <dd className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
                     {money(total)}
                 </dd>
                 <dd className='text-muted-foreground text-sm'>{active.length} active debts</dd>

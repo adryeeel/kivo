@@ -3,11 +3,13 @@ import { Balances } from '../balances';
 import type { View } from '../../const/navigation';
 import { GoalCard } from '../goals/components/goal-card';
 import { HouseholdContributions } from '../contributions';
+import { GoalHistory } from '../goals/components/goal-history';
 import { getMonthlySpending } from '../../helpers/monthly-spending';
 import type { Hub, Category, DashboardData } from '../../helpers/finance';
 
 import { DebtOverview } from './components/debt-overview';
 import { IncomeOverview } from './components/income-overview';
+import { MonthlyActivity } from './components/monthly-activity';
 import { SpendingSummary } from './components/spending-summary';
 import { CategoryBreakdown } from './components/category-breakdown';
 
@@ -48,8 +50,9 @@ export function Overview({
 
     return (
         <div className='grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)]'>
-            <SpendingSummary data={data} spending={spending} onBudget={viewBudget} />
-            <div className='min-w-0 xl:col-start-1 xl:row-start-2'>
+            <div className='flex min-w-0 flex-col gap-5'>
+                <SpendingSummary data={data} spending={spending} onBudget={viewBudget} />
+                <MonthlyActivity data={data} family={family} month={month} />
                 <Expenses
                     data={data}
                     month={month}
@@ -59,42 +62,46 @@ export function Overview({
                     onViewAll={viewExpenses}
                 />
             </div>
-            <div className='min-w-0 xl:col-start-2 xl:row-start-1'>
+            <div className='flex min-w-0 flex-col gap-5'>
+                {!isPersonal && data.goals[0] && (
+                    <section aria-label='Shared goals'>
+                        <GoalCard
+                            goal={data.goals[0]}
+                            workspace={data.workspace}
+                            onContribute={onContribute}
+                            onViewAll={viewGoals}
+                        >
+                            <GoalHistory goal={data.goals[0]} workspace={data.workspace} />
+                        </GoalCard>
+                    </section>
+                )}
                 <CategoryBreakdown
                     data={data}
                     breakdown={spending.breakdown}
                     total={spending.total}
                     onSelect={onCategorySelect}
                 />
-            </div>
-            <div className='flex min-w-0 flex-col gap-5 xl:col-start-2 xl:row-start-2'>
-                {isPersonal && <DebtOverview data={data} onView={viewDebts} />}
                 {isPersonal ? (
-                    <IncomeOverview
-                        data={data}
-                        month={month}
-                        onView={viewIncome}
-                        onFamily={viewFamilyExpenses}
-                    />
+                    <>
+                        <DebtOverview data={data} onView={viewDebts} />
+                        <IncomeOverview
+                            data={data}
+                            month={month}
+                            onView={viewIncome}
+                            onFamily={viewFamilyExpenses}
+                        />
+                    </>
                 ) : (
-                    <Balances data={data} onViewAll={viewBalances} />
+                    <>
+                        <Balances data={data} onViewAll={viewBalances} />
+                        <HouseholdContributions
+                            data={data}
+                            month={month}
+                            onChange={onContribution}
+                        />
+                    </>
                 )}
             </div>
-            {!isPersonal && (
-                <div className='grid grid-cols-1 gap-5 md:grid-cols-2 xl:col-span-2'>
-                    <HouseholdContributions data={data} month={month} onChange={onContribution} />
-                    {data.goals[0] && (
-                        <section aria-label='Shared goals' className='h-full'>
-                            <GoalCard
-                                goal={data.goals[0]}
-                                workspace={data.workspace}
-                                onContribute={onContribute}
-                                onViewAll={viewGoals}
-                            />
-                        </section>
-                    )}
-                </div>
-            )}
         </div>
     );
 }

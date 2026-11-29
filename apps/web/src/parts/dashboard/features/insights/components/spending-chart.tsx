@@ -48,6 +48,9 @@ export function SpendingChart({ data, month, expenses, previous }: Props) {
             label: formatMonth(previousMonth, data.workspace.locale),
         },
     };
+    const chartLabel = `Cumulative ${data.workspace.kind === 'personal' ? 'personal' : 'household'} spending. ${config.current.label}: ${money(currentSeries[lastDay])}.`;
+    const previousLabel =
+        previous.length > 0 ? ` Previous month: ${money(previousSeries.at(-1) ?? 0)}.` : '';
     const formatTooltip = (value: unknown, name: unknown) => (
         <>
             <span className='text-muted-foreground'>
@@ -60,10 +63,8 @@ export function SpendingChart({ data, month, expenses, previous }: Props) {
     );
 
     return (
-        <figure
-            aria-label={`Cumulative ${data.workspace.kind === 'personal' ? 'personal' : 'household'} spending. ${config.current.label}: ${money(currentSeries[lastDay])}. Previous month: ${money(previousSeries.at(-1) ?? 0)}.`}
-        >
-            <div className='text-muted-foreground mb-3 flex flex-wrap gap-x-5 gap-y-2 text-sm'>
+        <figure aria-label={`${chartLabel}${previousLabel}`}>
+            <div className='text-muted-foreground mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm'>
                 <span className='inline-flex items-center gap-2'>
                     <span className='bg-primary h-0.5 w-3' aria-hidden='true' />
                     {config.current.label}
@@ -125,9 +126,9 @@ export function SpendingChart({ data, month, expenses, previous }: Props) {
                 <span>{dayCount}</span>
             </div>
             <figcaption className='text-muted-foreground mt-3 text-sm'>
-                <span className='hidden [@media(hover:none)]:inline'>Swipe across to explore.</span>
+                <span className='hidden [@media(hover:none)]:inline'>Swipe to explore.</span>
                 <span className='[@media(hover:none)]:hidden'>
-                    Hover to explore. Use arrow keys when focused.
+                    Hover or use arrow keys to explore.
                 </span>
             </figcaption>
         </figure>

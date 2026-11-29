@@ -4,6 +4,7 @@ import { Manrope, Public_Sans } from 'next/font/google';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 import { MotionProvider } from '@kivo/ui/providers/motion';
+import { TooltipProvider } from '@kivo/ui/primitive/tooltip';
 import '@kivo/ui/styles.css';
 
 import { SITE } from '@/const/site';
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
             <body>
                 <ThemeProvider>
-                    <MotionProvider>{children}</MotionProvider>
+                    <TooltipProvider>
+                        <MotionProvider>{children}</MotionProvider>
+                    </TooltipProvider>
                 </ThemeProvider>
             </body>
         </html>

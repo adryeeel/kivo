@@ -14,7 +14,7 @@ it.for([false, true])(
 
         await trigger.click();
         await page
-            .getByRole('dialog', { name: 'Dashboard navigation' })
+            .getByRole('dialog', { name: 'Sidebar' })
             .getByRole('button', { name: 'Help & preview' })
             .click();
         const dialog = page.getByRole('dialog', { name: 'About this preview' });

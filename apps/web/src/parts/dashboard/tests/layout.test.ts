@@ -42,9 +42,8 @@ it.for([390, 768, 1440])(
     async (width) => {
         await setViewport(width, 900);
         const screen = await renderDashboard();
-        if (width < 1024) await screen.getByRole('button', { name: 'Open sidebar' }).click();
-        const scope =
-            width < 1024 ? page.getByRole('dialog', { name: 'Dashboard navigation' }) : screen;
+        if (width < 768) await screen.getByRole('button', { name: 'Open sidebar' }).click();
+        const scope = width < 768 ? page.getByRole('dialog', { name: 'Sidebar' }) : screen;
         const brand = scope.getByRole('link', { name: 'Kivo home' });
         const space = scope.getByRole('button', { name: 'Switch space: Family' });
         const overview = scope
@@ -52,13 +51,13 @@ it.for([390, 768, 1440])(
             .getByRole('button', { exact: true, name: 'Overview' });
 
         await expect.element(space).toBeVisible();
-        const settings = scope.getByRole('button', { exact: true, name: 'Dashboard settings' });
+        const settings = scope.getByRole('button', { exact: true, name: 'Settings' });
         const help = scope.getByRole('button', { exact: true, name: 'Help & preview' });
         const labels = [
             brand.getByText('kivo'),
             space.getByText('Family', { exact: true }),
             overview.getByText('Overview', { exact: true }),
-            settings.getByText('Dashboard settings'),
+            settings.getByText('Settings'),
             help.getByText('Help & preview'),
         ];
         const lefts = labels.map((label) => label.element().getBoundingClientRect().left);
@@ -79,7 +78,7 @@ it.for([390, 768, 1440])(
             (row) => row.element().getBoundingClientRect().height,
         );
         expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
-        const brandRow = width < 1024 ? brand.element().parentElement! : brand.element();
+        const brandRow = width < 768 ? brand.element().parentElement! : brand.element();
         const firstGap =
             space.element().getBoundingClientRect().top - brandRow.getBoundingClientRect().bottom;
         const secondGap =

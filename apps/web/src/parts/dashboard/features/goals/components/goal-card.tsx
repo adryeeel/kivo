@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 
+import { Badge } from '@kivo/ui/primitive/badge';
 import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
 import { Dialog, DialogTrigger } from '@kivo/ui/primitive/dialog';
@@ -24,9 +26,10 @@ interface Props {
     workspace: DashboardData['workspace'];
     onContribute: (goalId: string, amountMinor: number) => void;
     onViewAll?: () => void;
+    children?: ReactNode;
 }
 
-export function GoalCard({ goal, workspace, onViewAll, onContribute }: Props) {
+export function GoalCard({ goal, children, workspace, onViewAll, onContribute }: Props) {
     const [open, setOpen] = useState(false);
     const closeContribution = () => setOpen(false);
 
@@ -38,7 +41,7 @@ export function GoalCard({ goal, workspace, onViewAll, onContribute }: Props) {
                         <CardTitle>
                             <h3>{goal.name}</h3>
                         </CardTitle>
-                        <CardDescription>{goal.description}</CardDescription>
+                        {goal.description && <CardDescription>{goal.description}</CardDescription>}
                     </div>
                     {onViewAll && (
                         <CardAction className='-mt-1.5 -mr-3 max-w-full'>
@@ -54,9 +57,11 @@ export function GoalCard({ goal, workspace, onViewAll, onContribute }: Props) {
                     )}
                 </CardHeader>
                 <CardContent className='flex flex-col gap-3'>
-                    <p className='font-heading text-2xl font-semibold tracking-tight tabular-nums'>
-                        {formatMoney(goal.savedMinor, workspace)}{' '}
-                        <span className='text-muted-foreground font-sans text-sm font-normal'>
+                    <p className='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
+                        <span className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
+                            {formatMoney(goal.savedMinor, workspace)}
+                        </span>
+                        <span className='text-muted-foreground text-sm tabular-nums'>
                             of {formatMoney(goal.targetMinor, workspace)}
                         </span>
                     </p>
@@ -67,9 +72,14 @@ export function GoalCard({ goal, workspace, onViewAll, onContribute }: Props) {
                     >
                         <ProgressLabel>Marked saved</ProgressLabel>
                         <ProgressValue>
-                            {() => `${Math.floor((goal.savedMinor / goal.targetMinor) * 100)}%`}
+                            {() => (
+                                <Badge variant='secondary' className='tabular-nums'>
+                                    {Math.floor((goal.savedMinor / goal.targetMinor) * 100)}%
+                                </Badge>
+                            )}
                         </ProgressValue>
                     </Progress>
+                    {children}
                 </CardContent>
                 <CardFooter className='mt-auto flex-wrap justify-between gap-3'>
                     <p className='text-muted-foreground text-sm'>

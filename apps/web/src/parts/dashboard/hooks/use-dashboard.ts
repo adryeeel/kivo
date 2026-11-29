@@ -4,8 +4,9 @@ import type { View } from '../const/navigation';
 import { formatMoney } from '../helpers/finance';
 import { recordTaxPayment } from '../features/income/helpers/income';
 import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
-import type { Hub, Expense, Category, DashboardSnapshot } from '../helpers/finance';
+import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
 import type { Income, TaxNotice, TaxPayment } from '../features/income/helpers/income';
+import type { Hub, Goal, Expense, Category, DashboardSnapshot } from '../helpers/finance';
 
 export function useDashboard(initialData: DashboardSnapshot) {
     // shortcut: preview changes live in memory; replace local writes with API mutations before production.
@@ -114,6 +115,13 @@ export function useDashboard(initialData: DashboardSnapshot) {
             'Your agreed contribution is shared with the family. Income and taxes stay private.',
         );
     };
+    const saveGoal = (goal: Goal) => {
+        setSpaces((current) => ({
+            ...current,
+            family: { ...current.family, goals: [...current.family.goals, goal] },
+        }));
+        setNotice(`Added “${goal.name}”. Sample changes reset on reload.`);
+    };
     const contribute = (goalId: string, amountMinor: number) => {
         setSpaces((current) => ({
             ...current,
@@ -121,7 +129,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
                 ...current[hub],
                 goals: current[hub].goals.map((goal) =>
                     goal.id === goalId
-                        ? { ...goal, savedMinor: goal.savedMinor + amountMinor }
+                        ? recordGoalSaving(goal, amountMinor, current[hub].asOf.slice(0, 7))
                         : goal,
                 ),
             },
@@ -156,6 +164,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         category,
         navigate,
         saveDebt,
+        saveGoal,
         isPersonal,
         saveIncome,
         contribute,

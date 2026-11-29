@@ -26,7 +26,12 @@ it('limits the recent-expenses block to four rows', async () => {
     const screen = await renderExpenses({ expanded: false });
 
     await expect.element(screen.getByRole('heading', { name: 'Recent expenses' })).toBeVisible();
-    expect(screen.getByRole('listitem').elements()).toHaveLength(4);
+    expect(
+        screen
+            .getByRole('table', { name: 'Recent expenses' })
+            .getByRole('button', { name: /^View / })
+            .elements(),
+    ).toHaveLength(4);
     await expect
         .element(screen.getByRole('textbox', { name: 'Search expenses' }))
         .not.toBeInTheDocument();

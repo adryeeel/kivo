@@ -37,7 +37,6 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                         <div className='grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]'>
                             <PlanControls planState={planState} />
                             <PayoffChart
-                                data={data}
                                 planState={planState}
                                 onSchedule={openSchedule}
                                 onAssumptions={openAssumptions}

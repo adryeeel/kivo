@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { DialogFooter } from '@kivo/ui/primitive/dialog';
+import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import {
     Field,
     FieldLabel,
@@ -135,16 +136,15 @@ export function IncomeForm({ open, asOf, month, income, months, onSave, onOpenCh
                 </Field>
                 <Field>
                     <FieldLabel htmlFor={`${fieldPrefix}-income-date`}>Received on</FieldLabel>
-                    <Input
+                    <DatePicker
                         id={`${fieldPrefix}-income-date`}
-                        type='date'
                         name='date'
+                        label='income date'
                         max={asOf}
                         min={`${months.at(-1)}-01`}
                         defaultValue={
                             income?.date ?? (month === asOf.slice(0, 7) ? asOf : `${month}-01`)
                         }
-                        required
                     />
                 </Field>
                 <Field>

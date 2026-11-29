@@ -29,16 +29,14 @@ it('switches spaces with the keyboard and marks the current space in the menu', 
     await userEvent.keyboard('{Escape}');
 });
 
-it('opens the existing sign-in form from Account without repeating dashboard settings', async () => {
+it('opens the existing sign-in form from Account without repeating Settings', async () => {
     const screen = await renderDashboard();
     const account = screen.getByRole('button', { name: 'Account menu for Alex' });
     await account.click();
     const menu = page.getByRole('menu', { name: 'Account menu for Alex' });
 
     await expect.element(menu.getByText('Alex', { exact: true })).toBeVisible();
-    await expect
-        .element(menu.getByRole('menuitem', { name: 'Dashboard settings' }))
-        .not.toBeInTheDocument();
+    await expect.element(menu.getByRole('menuitem', { name: 'Settings' })).not.toBeInTheDocument();
     await menu.getByRole('menuitem', { exact: true, name: 'Account' }).click();
     const dialog = page.getByRole('dialog', { exact: true, name: 'Sign in' });
 
@@ -66,25 +64,48 @@ it('keeps password recovery inside the sign-in dialog and restores its trigger',
 });
 
 it('collapses and expands the desktop sidebar from the breadcrumb toolbar without changing the view', async () => {
+    await setViewport(1440, 900);
     const screen = await renderDashboard();
     const navigation = screen.getByRole('navigation', { exact: true, name: 'Family dashboard' });
-    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
-    const previousLeft = screen.getByRole('banner').element().getBoundingClientRect().left;
+    const expenses = navigation.getByRole('button', { exact: true, name: 'Expenses' });
+    const brand = screen.getByRole('link', { name: 'Kivo home' });
+    const wordmark = brand.getByText('kivo');
+    const inset = screen.getByRole('main').element();
+    await expenses.click();
+    const previousLeft = inset.getBoundingClientRect().left;
+    const previousRowTop = expenses.element().getBoundingClientRect().top;
     await screen.getByRole('button', { name: 'Collapse sidebar' }).click();
 
-    await expect.element(navigation).not.toBeInTheDocument();
-    await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
-    expect(screen.getByRole('banner').element().getBoundingClientRect().left).toBeLessThan(
-        previousLeft,
-    );
-    await screen.getByRole('button', { name: 'Expand sidebar' }).click();
     await expect.element(navigation).toBeVisible();
+    await expect.poll(() => getComputedStyle(wordmark.element()).opacity).toBe('0');
+    await expect.element(brand.element().querySelector('img')!).toBeVisible();
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
+    expect(inset.getBoundingClientRect().left).toBeLessThan(previousLeft);
+    expect(expenses.element().getBoundingClientRect().top).toBe(previousRowTop);
+    await userEvent.hover(expenses);
     await expect
-        .element(navigation.getByRole('button', { exact: true, name: 'Expenses' }))
+        .poll(() => {
+            const tooltip = document.querySelector('[data-slot="tooltip-content"]');
+            return tooltip?.checkVisibility() ? tooltip.textContent : null;
+        })
+        .toBe('Expenses');
+    await userEvent.hover(brand);
+    await expect.element(page.getByText('Kivo home', { exact: true })).toBeVisible();
+    await screen.getByRole('button', { name: 'Switch space: Family' }).click();
+    await expect
+        .element(page.getByRole('menuitemradio', { exact: true, name: 'Family' }))
+        .toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await navigation.getByRole('button', { exact: true, name: 'Goals' }).click();
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Goals' })).toBeVisible();
+    await screen.getByRole('button', { name: 'Expand sidebar' }).click();
+    await expect.poll(() => getComputedStyle(wordmark.element()).opacity).toBe('1');
+    await expect
+        .element(navigation.getByRole('button', { exact: true, name: 'Goals' }))
         .toHaveAttribute('aria-current', 'page');
 });
 
-it('keeps appearance changes available through dashboard settings', async () => {
+it('keeps appearance changes available through Settings', async () => {
     const previousTheme = localStorage.getItem('theme');
     const previousClass = document.documentElement.className;
 
@@ -95,9 +116,9 @@ it('keeps appearance changes available through dashboard settings', async () => 
     });
 
     const screen = await renderDashboard();
-    const trigger = screen.getByRole('button', { exact: true, name: 'Dashboard settings' });
+    const trigger = screen.getByRole('button', { exact: true, name: 'Settings' });
     await trigger.click();
-    const settings = page.getByRole('dialog', { name: 'Dashboard settings' });
+    const settings = page.getByRole('dialog', { name: 'Settings' });
 
     await expect.element(settings.getByText('EUR', { exact: true })).toBeVisible();
     await settings.getByRole('button', { name: /^Appearance:/ }).click();
@@ -111,7 +132,7 @@ it('keeps appearance changes available through dashboard settings', async () => 
     await expect
         .element(
             page
-                .getByRole('dialog', { name: 'Dashboard settings' })
+                .getByRole('dialog', { name: 'Settings' })
                 .getByRole('button', { name: 'Appearance: Dark' }),
         )
         .toBeVisible();
@@ -125,16 +146,16 @@ it.for(['settings', 'account'] as const)(
         const screen = await renderDashboard();
         const trigger = screen.getByRole('button', { name: 'Open sidebar' });
         await trigger.click();
-        const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+        const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
 
         if (panel === 'settings') {
-            await sidebar.getByRole('button', { exact: true, name: 'Dashboard settings' }).click();
+            await sidebar.getByRole('button', { exact: true, name: 'Settings' }).click();
         } else {
             await sidebar.getByRole('button', { name: 'Account menu for Alex' }).click();
             await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
         }
         const dialog = page.getByRole('dialog', {
-            name: panel === 'settings' ? 'Dashboard settings' : 'Sign in',
+            name: panel === 'settings' ? 'Settings' : 'Sign in',
         });
         await expect.element(dialog).toBeVisible();
         await expect.element(sidebar).not.toBeInTheDocument();
@@ -152,7 +173,7 @@ it.for([false, true])(
         if (enlarged) enlargeText();
         const screen = await renderDashboard();
         await screen.getByRole('button', { name: 'Open sidebar' }).click();
-        const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+        const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
         await sidebar.getByRole('button', { name: 'Account menu for Alex' }).click();
         const menu = page.getByRole('menu', { name: 'Account menu for Alex' });
 

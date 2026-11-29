@@ -1,19 +1,17 @@
 import { useRef, useState } from 'react';
 
+import { useSidebar } from '@kivo/ui/primitive/sidebar';
+
 export function useDashboardLayout() {
-    const [desktopExpanded, setDesktopExpanded] = useState(true);
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { setOpenMobile } = useSidebar();
     const [panel, setPanel] = useState<'settings' | 'sign-in' | 'help'>('settings');
     const [panelOpen, setPanelOpen] = useState(false);
     const sidebarTrigger = useRef<HTMLButtonElement>(null);
     const panelTrigger = useRef<HTMLButtonElement | null>(null);
 
-    const toggleDesktop = () => setDesktopExpanded((expanded) => !expanded);
-    const openSidebar = () => setSidebarOpen(true);
-    const closeSidebar = () => setSidebarOpen(false);
     const openPanel = (next: typeof panel, trigger: HTMLButtonElement) => {
         panelTrigger.current = trigger;
-        setSidebarOpen(false);
+        setOpenMobile(false);
         setPanel(next);
         setPanelOpen(true);
     };
@@ -28,15 +26,9 @@ export function useDashboardLayout() {
         openHelp,
         panelOpen,
         finalFocus,
-        sidebarOpen,
-        openSidebar,
         openAccount,
-        closeSidebar,
         openSettings,
         setPanelOpen,
-        toggleDesktop,
         sidebarTrigger,
-        setSidebarOpen,
-        desktopExpanded,
     };
 }

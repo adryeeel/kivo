@@ -47,22 +47,6 @@ export const mockDashboard: DashboardData = {
         { id: 'ana', name: 'Ana', avatar: '/avatars/ana.webp' },
         { id: 'leo', name: 'Leo', avatar: '/avatars/leo.webp' },
     ],
-    goals: [
-        {
-            id: 'summer',
-            savedMinor: 74000,
-            targetMinor: 240000,
-            name: 'A summer together',
-            description: 'A little set aside for our next adventure.',
-        },
-        {
-            id: 'rainy-day',
-            savedMinor: 135000,
-            targetMinor: 300000,
-            name: 'A little peace of mind',
-            description: 'Our family’s rainy-day fund.',
-        },
-    ],
     contributions: [
         ...['alex', 'ana', 'leo'].map((memberId) => ({
             memberId,
@@ -85,6 +69,32 @@ export const mockDashboard: DashboardData = {
         { senderId: 'leo', amountMinor: 29666, recipientId: 'alex', status: 'confirmed' },
         { senderId: 'ana', amountMinor: 18000, recipientId: 'alex', status: 'confirmed' },
         { senderId: 'leo', amountMinor: 30000, recipientId: 'alex', status: 'confirmed' },
+    ],
+    goals: [
+        {
+            id: 'summer',
+            savedMinor: 74000,
+            targetMinor: 240000,
+            name: 'A summer together',
+            description: 'A little set aside for our next adventure.',
+            history: [
+                { month: '2026-09', savedMinor: 26000 },
+                { month: '2026-10', savedMinor: 52000 },
+                { month: '2026-11', savedMinor: 74000 },
+            ],
+        },
+        {
+            id: 'rainy-day',
+            savedMinor: 135000,
+            targetMinor: 300000,
+            name: 'A little peace of mind',
+            description: 'Our family’s rainy-day fund.',
+            history: [
+                { month: '2026-09', savedMinor: 90000 },
+                { month: '2026-10', savedMinor: 115000 },
+                { month: '2026-11', savedMinor: 135000 },
+            ],
+        },
     ],
     expenses: [
         expense('nov-7', 'The weekly shop', 9000, '2026-11-25', 'Groceries', 'ana'),

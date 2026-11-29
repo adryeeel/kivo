@@ -11,10 +11,10 @@ it('explains category changes and drills into the selected month and category', 
     await navigation.getByRole('button', { exact: true, name: 'Insights' }).click();
     await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
     await expect.element(screen.getByText('€182.86', { exact: true })).toBeVisible();
-    await expect.element(screen.getByText('€75 less than October 2026')).toBeVisible();
+    await expect.element(screen.getByText('€75 lower compared with October 2026')).toBeVisible();
     await expect
         .element(screen.getByRole('button', { name: 'Explore Groceries expenses' }))
-        .toMatchTextContent('€26 less');
+        .toMatchTextContent('€26 lower compared with October 2026');
     await expect.element(screen.getByText('November rent', { exact: true })).toBeVisible();
     await screen.getByRole('button', { name: 'Explore Groceries expenses' }).click();
     await expect
@@ -25,10 +25,10 @@ it('explains category changes and drills into the selected month and category', 
     await navigation.getByRole('button', { exact: true, name: 'Insights' }).click();
     await screen.getByRole('combobox', { name: 'Select month' }).click();
     await page.getByRole('option', { name: 'September 2026' }).click();
-    await expect.element(screen.getByText('No earlier month available')).toBeVisible();
+    await expect.element(screen.getByText('No earlier month available.')).toBeVisible();
     await expect
         .element(screen.getByRole('button', { name: 'Explore Home expenses' }))
-        .not.toMatchTextContent('less');
+        .not.toMatchTextContent('compared with');
 });
 
 it('provides private insights from the mobile dock without mixing family payments', async () => {
@@ -36,7 +36,7 @@ it('provides private insights from the mobile dock without mixing family payment
     enlargeText();
     const screen = await renderDashboard();
     await screen.getByRole('banner').getByRole('button', { name: 'Open sidebar' }).click();
-    const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+    const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
     await sidebar.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await sidebar.getByRole('button', { exact: true, name: 'Overview' }).click();

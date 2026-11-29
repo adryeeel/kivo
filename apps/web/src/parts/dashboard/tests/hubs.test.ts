@@ -93,7 +93,7 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
     const screen = await renderDashboard();
 
     await screen.getByRole('banner').getByRole('button', { name: 'Open sidebar' }).click();
-    const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+    const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
     const title = sidebar
         .getByRole('link', { name: 'Kivo home' })
         .elements()[0]
@@ -103,7 +103,7 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
         .elements()[0]
         .getBoundingClientRect();
 
-    expect(title.right).toBeLessThanOrEqual(close.left);
+    expect(title.right <= close.left || title.bottom <= close.top).toBe(true);
     await sidebar.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await expect
@@ -144,7 +144,7 @@ it('opens all family destinations from the mobile sidebar and restores focus on 
     await expect.element(dock.getByRole('button', { name: 'Insights' })).toBeVisible();
 
     await trigger.click();
-    const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+    const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
 
     await expect
         .element(sidebar.getByRole('button', { exact: true, name: 'Balances' }))

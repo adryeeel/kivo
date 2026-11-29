@@ -19,7 +19,7 @@ export function MobileNavigation({ hub, view, onNavigate }: Props) {
     return (
         <nav
             aria-label='Mobile dashboard'
-            className='bg-sidebar/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:hidden'
+            className='bg-sidebar/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden'
         >
             {navigation
                 .filter((item) => primary.includes(item.id))

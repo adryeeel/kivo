@@ -14,9 +14,10 @@ import { navigation } from '../../const/navigation';
 import { formatMonth } from '../../helpers/finance';
 import type { Income } from '../income/helpers/income';
 import { AddDebt } from '../debts/components/add-debt';
+import { AddGoal } from '../goals/components/add-goal';
 import { AddIncome } from '../income/components/add-income';
 import { AddExpense } from '../expenses/components/add-expense';
-import type { Expense, DashboardData } from '../../helpers/finance';
+import type { Goal, Expense, DashboardData } from '../../helpers/finance';
 
 interface Props {
     data: DashboardData;
@@ -25,6 +26,7 @@ interface Props {
     onMonthChange: (month: string) => void;
     onSaveExpense: (expense: Expense) => void;
     onSaveDebt: (debt: Debt) => void;
+    onSaveGoal: (goal: Goal) => void;
     onSaveIncome: (income: Income) => void;
 }
 
@@ -33,6 +35,7 @@ export function ViewHeader({
     view,
     month,
     onSaveDebt,
+    onSaveGoal,
     onSaveIncome,
     onMonthChange,
     onSaveExpense,
@@ -117,7 +120,10 @@ export function ViewHeader({
                 {isPersonal && view === 'debts' && (
                     <AddDebt onSave={onSaveDebt} disabled={data.debts.length >= 50} />
                 )}
-                {view !== 'debts' && view !== 'income' && (
+                {!isPersonal && view === 'goals' && (
+                    <AddGoal currency={data.workspace.currency} onSave={onSaveGoal} />
+                )}
+                {(view === 'overview' || view === 'expenses') && (
                     <AddExpense data={data} month={month} onSave={onSaveExpense} />
                 )}
             </div>

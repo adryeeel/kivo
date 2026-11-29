@@ -2,6 +2,24 @@ import { it, expect } from 'vitest';
 import { page } from 'vitest/browser';
 
 import { renderDashboard } from './utils/page';
+
+it('offers Add expense only in Overview and Expenses', async () => {
+    const screen = await renderDashboard();
+    const navigation = screen.getByRole('navigation', { name: 'Family dashboard' });
+    const addExpense = screen.getByRole('button', { exact: true, name: 'Add expense' });
+
+    await expect.element(addExpense).toBeVisible();
+
+    for (const view of ['Balances', 'Goals', 'Budget', 'Insights']) {
+        await navigation.getByRole('button', { name: view, exact: true }).click();
+        await expect.element(screen.getByRole('heading', { level: 1, name: view })).toBeVisible();
+        await expect.element(addExpense).not.toBeInTheDocument();
+    }
+
+    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await expect.element(addExpense).toBeVisible();
+});
+
 it('changes monthly spending without changing all-time balances', async () => {
     const screen = await renderDashboard();
 
@@ -75,4 +93,29 @@ it('marks a contribution as saved without turning it into an expense', async () 
 
     await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
     await expect.element(screen.getByText('€60', { exact: true }).first()).toBeVisible();
+});
+
+it('creates a family goal from the Goals toolbar after validating the target', async () => {
+    const screen = await renderDashboard();
+    const navigation = screen.getByRole('navigation', { name: 'Family dashboard' });
+    const addGoal = screen.getByRole('button', { exact: true, name: 'Add goal' });
+    await expect.element(addGoal).not.toBeInTheDocument();
+    await navigation.getByRole('button', { exact: true, name: 'Goals' }).click();
+    await addGoal.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Add goal' });
+    const target = dialog.getByLabelText('Target amount (EUR)');
+    const create = dialog.getByRole('button', { name: 'Create goal' });
+    await expect.element(dialog.getByLabelText('Goal name')).toHaveFocus();
+    await dialog.getByLabelText('Goal name').fill('Weekend away');
+    await target.fill('0');
+    await create.click();
+    await expect.element(dialog.getByRole('alert')).toMatchTextContent('Enter an amount');
+
+    await target.fill('150.50');
+    await create.click();
+    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(addGoal).toHaveFocus();
+    await expect.element(screen.getByRole('heading', { name: 'Weekend away' })).toBeVisible();
+    await expect.element(screen.getByText('€150.50 to go', { exact: true })).toBeVisible();
 });
