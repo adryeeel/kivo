@@ -19,9 +19,13 @@ function DropdownMenuContent({
     align = 'start',
     alignOffset = 0,
     side = 'bottom',
+    collisionAvoidance,
     ...props
 }: MenuPrimitive.Popup.Props &
-    Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>) {
+    Pick<
+        MenuPrimitive.Positioner.Props,
+        'align' | 'alignOffset' | 'side' | 'sideOffset' | 'collisionAvoidance'
+    >) {
     return (
         <MenuPrimitive.Portal>
             <MenuPrimitive.Positioner
@@ -29,6 +33,7 @@ function DropdownMenuContent({
                 align={align}
                 alignOffset={alignOffset}
                 side={side}
+                collisionAvoidance={collisionAvoidance}
                 sideOffset={sideOffset}
             >
                 <MenuPrimitive.Popup
@@ -46,6 +51,21 @@ function DropdownMenuContent({
 
 function DropdownMenuGroup(props: MenuPrimitive.Group.Props) {
     return <MenuPrimitive.Group {...props} />;
+}
+
+function DropdownMenuItem({ children, className, ...props }: MenuPrimitive.Item.Props) {
+    return (
+        <MenuPrimitive.Item
+            data-slot='dropdown-menu-item'
+            className={cn(
+                'data-highlighted:bg-accent data-highlighted:text-accent-foreground flex min-h-11 cursor-default items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+                className,
+            )}
+            {...props}
+        >
+            {children}
+        </MenuPrimitive.Item>
+    );
 }
 
 function DropdownMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
@@ -72,6 +92,7 @@ function DropdownMenuRadioItem({ children, className, ...props }: MenuPrimitive.
 
 export {
     DropdownMenu,
+    DropdownMenuItem,
     DropdownMenuGroup,
     DropdownMenuTrigger,
     DropdownMenuContent,

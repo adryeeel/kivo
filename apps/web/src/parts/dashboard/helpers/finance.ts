@@ -1,5 +1,5 @@
-import type { Debt, DebtPlan } from './debt';
-import type { Income, TaxNotice, HouseholdContribution } from './income';
+import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
+import type { Income, TaxNotice, HouseholdContribution } from '../features/income/helpers/income';
 
 export interface Member {
     id: string;

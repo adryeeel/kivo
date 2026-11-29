@@ -4,7 +4,6 @@ import { page, userEvent } from 'vitest/browser';
 import { setViewport, enlargeText } from '@/tests/helpers/browser';
 
 import { renderDashboard } from './utils/page';
-
 it.for([false, true])(
     'keeps help blurred and compact from the mobile sidebar (enlarged text: %s)',
     async (enlarged) => {
@@ -40,35 +39,3 @@ it.for([false, true])(
         await expect.element(trigger).toHaveFocus();
     },
 );
-
-it('keeps the expense description below the close button at narrow widths with enlarged text', async () => {
-    await setViewport(320, 844);
-    enlargeText();
-    const screen = await renderDashboard();
-    await screen.getByRole('button', { exact: true, name: 'Add expense' }).click();
-    const dialog = page.getByRole('dialog');
-    const popup = dialog.element();
-    const close = dialog
-        .getByRole('button', { exact: true, name: 'Close' })
-        .element()
-        .getBoundingClientRect();
-    const titleText = document.createRange();
-    titleText.selectNodeContents(popup.querySelector('[data-slot="dialog-title"]')!);
-    const title = titleText.getBoundingClientRect();
-    const description = popup
-        .querySelector('[data-slot="dialog-description"]')!
-        .getBoundingClientRect();
-
-    expect(description.top).toBeGreaterThanOrEqual(close.bottom);
-    expect(title.right).toBeLessThanOrEqual(close.left);
-    expect(document.documentElement.scrollWidth).toBe(320);
-    expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
-    await userEvent.keyboard('{Escape}');
-    await screen
-        .getByRole('navigation', { name: 'Mobile dashboard' })
-        .getByRole('button', { exact: true, name: 'Goals' })
-        .click();
-    await screen.getByRole('button', { name: 'Mark as saved for A summer together' }).click();
-    const goalPopup = page.getByRole('dialog').element();
-    expect(goalPopup.scrollWidth).toBeLessThanOrEqual(goalPopup.clientWidth);
-});

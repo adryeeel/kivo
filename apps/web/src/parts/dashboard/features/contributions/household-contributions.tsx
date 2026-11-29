@@ -1,0 +1,132 @@
+import { useState } from 'react';
+
+import { InfoIcon } from '@kivo/ui/icons/symbols';
+import { Button } from '@kivo/ui/primitive/button';
+import {
+    Popover,
+    PopoverTitle,
+    PopoverContent,
+    PopoverTrigger,
+    PopoverDescription,
+} from '@kivo/ui/primitive/popover';
+import {
+    Card,
+    CardTitle,
+    CardHeader,
+    CardAction,
+    CardFooter,
+    CardContent,
+    CardDescription,
+} from '@kivo/ui/primitive/card';
+
+import type { DashboardData } from '../../helpers/finance';
+import { formatMoney, formatMonth } from '../../helpers/finance';
+
+import { ContributionDialog } from './components/contribution-dialog';
+
+interface Props {
+    data: DashboardData;
+    month: string;
+    onChange: (amountMinor: number) => void;
+}
+
+export function HouseholdContributions({ data, month, onChange }: Props) {
+    const [open, setOpen] = useState(false);
+    const contributions = data.contributions.filter((item) => item.month === month);
+    const agreed = contributions.reduce((sum, item) => sum + item.amountMinor, 0);
+    const target = data.months.find((item) => item.value === month)?.budgetMinor ?? 0;
+    const yours = contributions.find((item) => item.memberId === data.currentMemberId)?.amountMinor;
+    const money = (amount: number) => formatMoney(amount, data.workspace);
+    const openContribution = () => setOpen(true);
+
+    return (
+        <>
+            <Card size='sm' variant='outline'>
+                <CardHeader>
+                    <CardTitle>
+                        <h2>Home contributions</h2>
+                    </CardTitle>
+                    <CardDescription>{formatMonth(month, data.workspace.locale)}</CardDescription>
+                    <CardAction className='-mt-1.5 -mr-2'>
+                        <Popover>
+                            <PopoverTrigger
+                                openOnHover
+                                render={
+                                    <Button
+                                        size='icon-sm'
+                                        variant='ghost'
+                                        aria-label='About home contributions'
+                                    />
+                                }
+                            >
+                                <InfoIcon aria-hidden='true' />
+                            </PopoverTrigger>
+                            <PopoverContent align='end'>
+                                <PopoverTitle>About home contributions</PopoverTitle>
+                                <PopoverDescription>
+                                    Agreed amounts, not payments. Expenses you pay still count
+                                    toward balances.
+                                </PopoverDescription>
+                                <p>
+                                    {agreed < target
+                                        ? `${money(target - agreed)} below`
+                                        : agreed > target
+                                          ? `${money(agreed - target)} above`
+                                          : 'Matches'}{' '}
+                                    the {money(target)} household budget.
+                                </p>
+                            </PopoverContent>
+                        </Popover>
+                    </CardAction>
+                </CardHeader>
+                <CardContent className='flex flex-col gap-4'>
+                    <dl className='flex flex-col gap-3'>
+                        {data.members.map((member) => {
+                            const contribution = contributions.find(
+                                (item) => item.memberId === member.id,
+                            );
+                            return (
+                                <div
+                                    key={member.id}
+                                    className='flex flex-wrap items-baseline justify-between gap-2 text-sm'
+                                >
+                                    <dt>
+                                        {member.name}
+                                        {member.id === data.currentMemberId ? ' (you)' : ''}
+                                    </dt>
+                                    <dd className='font-medium tabular-nums'>
+                                        {contribution ? money(contribution.amountMinor) : 'Not set'}
+                                    </dd>
+                                </div>
+                            );
+                        })}
+                    </dl>
+                    <div className='flex flex-col gap-2 border-t pt-3'>
+                        <p className='flex flex-wrap justify-between gap-2 text-sm'>
+                            <span className='text-muted-foreground'>Total agreed</span>
+                            <span className='font-medium tabular-nums'>{money(agreed)}</span>
+                        </p>
+                    </div>
+                </CardContent>
+                <CardFooter>
+                    <Button
+                        size='sm'
+                        variant='outline'
+                        className='max-w-full whitespace-normal'
+                        onClick={openContribution}
+                    >
+                        Change your contribution
+                    </Button>
+                </CardFooter>
+            </Card>
+            <ContributionDialog
+                data={data}
+                month={month}
+                yours={yours}
+                open={open}
+                onOpenChange={setOpen}
+                onChange={onChange}
+            />
+        </>
+    );
+}

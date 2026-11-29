@@ -13,6 +13,7 @@ export {
 export {
     XIcon,
     ZapIcon,
+    InfoIcon,
     MenuIcon,
     PlusIcon,
     HouseIcon,
@@ -20,9 +21,11 @@ export {
     SearchIcon,
     TargetIcon,
     WalletIcon,
+    SettingsIcon,
     BanknoteIcon,
     LandmarkIcon,
     UtensilsIcon,
+    UserRoundIcon,
     PanelLeftIcon,
     PiggyBankIcon,
     CreditCardIcon,
@@ -34,5 +37,6 @@ export {
     ChevronRightIcon,
     ChevronsUpDownIcon,
     LayoutDashboardIcon,
+    EllipsisVerticalIcon,
     ChartNoAxesCombinedIcon,
 } from 'lucide-react';

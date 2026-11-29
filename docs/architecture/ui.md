@@ -14,7 +14,7 @@ Follow [Design](../design/README.md) for accessibility and visual decisions, inc
 
 ## shadcn CLI
 
-The UI package owns the `components.json` configuration for the Base Luma preset, with Lucide icons. From the repository root, run `pnpm dlx shadcn@latest add <component> -c packages/ui` to install shared primitives in `packages/ui/src/components/primitive`; import them through paths such as `@kivo/ui/primitive/button`. Package-only CLI use also places app-specific blocks in the UI package, so add application-specific composition in `apps/web` instead. The preset uses emerald theme tokens in the shared stylesheet; the app uses `next/font/google` for Public Sans and Manrope. Reapplying a preset may overwrite the font setup or icon library, so check the UI configuration and app layout afterward.
+The UI package owns the `components.json` configuration for the Base Luma preset, with Lucide icons. From the repository root, run `pnpm dlx shadcn@latest add <component> -c packages/ui` to install shared primitives in `packages/ui/src/components/primitive`; import them through paths such as `@kivo/ui/primitive/button`. Package-only CLI use also places app-specific blocks in the UI package, so add application-specific composition in `apps/web` instead. The preset’s generated mist/emerald defaults are customized in the shared stylesheet to Kivo’s neutral surfaces and restrained emerald actions; the app uses `next/font/google` for Public Sans and Manrope. Reapplying a preset may overwrite the font setup or icon library, so check the UI configuration and app layout afterward.
 
 ## Charts
 

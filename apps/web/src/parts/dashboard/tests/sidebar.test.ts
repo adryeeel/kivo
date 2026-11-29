@@ -1,0 +1,170 @@
+import { page, userEvent } from 'vitest/browser';
+import { it, expect, onTestFinished } from 'vitest';
+
+import { setViewport, enlargeText } from '@/tests/helpers/browser';
+
+import { renderDashboard } from './utils/page';
+
+it('switches spaces with the keyboard and marks the current space in the menu', async () => {
+    const screen = await renderDashboard();
+    const trigger = screen.getByRole('button', { name: 'Switch space: Family' });
+    trigger.element().focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    await expect
+        .element(page.getByRole('menuitemradio', { exact: true, name: 'Family' }))
+        .toHaveAttribute('aria-checked', 'true');
+    await expect
+        .element(page.getByRole('menuitemradio', { exact: true, name: 'Family' }))
+        .toHaveFocus();
+    await userEvent.keyboard('{End}{Enter}');
+
+    const personal = screen.getByRole('button', { name: 'Switch space: Personal' });
+    await expect.element(personal).toHaveFocus();
+    await expect.element(screen.getByRole('heading', { name: 'Personal overview' })).toBeVisible();
+    await personal.click();
+    await expect
+        .element(page.getByRole('menuitemradio', { exact: true, name: 'Personal' }))
+        .toHaveAttribute('aria-checked', 'true');
+    await userEvent.keyboard('{Escape}');
+});
+
+it('opens the existing sign-in form from Account without repeating dashboard settings', async () => {
+    const screen = await renderDashboard();
+    const account = screen.getByRole('button', { name: 'Account menu for Alex' });
+    await account.click();
+    const menu = page.getByRole('menu', { name: 'Account menu for Alex' });
+
+    await expect.element(menu.getByText('Alex', { exact: true })).toBeVisible();
+    await expect
+        .element(menu.getByRole('menuitem', { name: 'Dashboard settings' }))
+        .not.toBeInTheDocument();
+    await menu.getByRole('menuitem', { exact: true, name: 'Account' }).click();
+    const dialog = page.getByRole('dialog', { exact: true, name: 'Sign in' });
+
+    await expect.element(dialog.getByRole('form', { name: 'Sign in' })).toBeVisible();
+    await expect.element(dialog.getByLabelText('Email address')).toHaveFocus();
+    await expect.element(dialog.getByLabelText('Password', { exact: true })).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(account).toHaveFocus();
+});
+
+it('keeps password recovery inside the sign-in dialog and restores its trigger', async () => {
+    const screen = await renderDashboard();
+    await screen.getByRole('button', { name: 'Account menu for Alex' }).click();
+    await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
+    const signIn = page.getByRole('dialog', { exact: true, name: 'Sign in' });
+    const recovery = signIn.getByRole('button', { name: 'Forgot password?' });
+    await recovery.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Password recovery' });
+    await expect.element(dialog).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(recovery).toHaveFocus();
+});
+
+it('collapses and expands the desktop sidebar from the breadcrumb toolbar without changing the view', async () => {
+    const screen = await renderDashboard();
+    const navigation = screen.getByRole('navigation', { exact: true, name: 'Family dashboard' });
+    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    const previousLeft = screen.getByRole('banner').element().getBoundingClientRect().left;
+    await screen.getByRole('button', { name: 'Collapse sidebar' }).click();
+
+    await expect.element(navigation).not.toBeInTheDocument();
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
+    expect(screen.getByRole('banner').element().getBoundingClientRect().left).toBeLessThan(
+        previousLeft,
+    );
+    await screen.getByRole('button', { name: 'Expand sidebar' }).click();
+    await expect.element(navigation).toBeVisible();
+    await expect
+        .element(navigation.getByRole('button', { exact: true, name: 'Expenses' }))
+        .toHaveAttribute('aria-current', 'page');
+});
+
+it('keeps appearance changes available through dashboard settings', async () => {
+    const previousTheme = localStorage.getItem('theme');
+    const previousClass = document.documentElement.className;
+
+    onTestFinished(() => {
+        if (previousTheme === null) localStorage.removeItem('theme');
+        else localStorage.setItem('theme', previousTheme);
+        document.documentElement.className = previousClass;
+    });
+
+    const screen = await renderDashboard();
+    const trigger = screen.getByRole('button', { exact: true, name: 'Dashboard settings' });
+    await trigger.click();
+    const settings = page.getByRole('dialog', { name: 'Dashboard settings' });
+
+    await expect.element(settings.getByText('EUR', { exact: true })).toBeVisible();
+    await settings.getByRole('button', { name: /^Appearance:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Dark' }).click();
+    await expect.element(settings.getByRole('button', { name: 'Appearance: Dark' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(settings).not.toBeInTheDocument();
+    await expect.element(trigger).toHaveFocus();
+
+    await trigger.click();
+    await expect
+        .element(
+            page
+                .getByRole('dialog', { name: 'Dashboard settings' })
+                .getByRole('button', { name: 'Appearance: Dark' }),
+        )
+        .toBeVisible();
+});
+
+it.for(['settings', 'account'] as const)(
+    'opens %s from the mobile drawer without leaving focus in a hidden sidebar',
+    async (panel) => {
+        await setViewport(320, 844);
+        enlargeText();
+        const screen = await renderDashboard();
+        const trigger = screen.getByRole('button', { name: 'Open sidebar' });
+        await trigger.click();
+        const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+
+        if (panel === 'settings') {
+            await sidebar.getByRole('button', { exact: true, name: 'Dashboard settings' }).click();
+        } else {
+            await sidebar.getByRole('button', { name: 'Account menu for Alex' }).click();
+            await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
+        }
+        const dialog = page.getByRole('dialog', {
+            name: panel === 'settings' ? 'Dashboard settings' : 'Sign in',
+        });
+        await expect.element(dialog).toBeVisible();
+        await expect.element(sidebar).not.toBeInTheDocument();
+        expect(dialog.element().scrollWidth).toBeLessThanOrEqual(dialog.element().clientWidth);
+        await userEvent.keyboard('{Escape}');
+        await expect.element(dialog).not.toBeInTheDocument();
+        await expect.element(trigger).toHaveFocus();
+    },
+);
+
+it.for([false, true])(
+    'keeps the account menu inside a phone viewport (enlarged text: %s)',
+    async (enlarged) => {
+        await setViewport(320, 844);
+        if (enlarged) enlargeText();
+        const screen = await renderDashboard();
+        await screen.getByRole('button', { name: 'Open sidebar' }).click();
+        const sidebar = page.getByRole('dialog', { name: 'Dashboard navigation' });
+        await sidebar.getByRole('button', { name: 'Account menu for Alex' }).click();
+        const menu = page.getByRole('menu', { name: 'Account menu for Alex' });
+
+        await expect.element(menu).toBeVisible();
+        await expect
+            .poll(() => menu.element().getBoundingClientRect().right)
+            .toBeLessThanOrEqual(320);
+        await expect
+            .poll(() => menu.element().getBoundingClientRect().left)
+            .toBeGreaterThanOrEqual(0);
+        await expect
+            .element(menu.getByRole('menuitem', { exact: true, name: 'Account' }))
+            .toBeVisible();
+    },
+);

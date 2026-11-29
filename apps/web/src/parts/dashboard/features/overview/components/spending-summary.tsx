@@ -1,0 +1,110 @@
+import { Button } from '@kivo/ui/primitive/button';
+import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
+import {
+    Card,
+    CardTitle,
+    CardHeader,
+    CardAction,
+    CardContent,
+    CardDescription,
+} from '@kivo/ui/primitive/card';
+
+import { formatMoney } from '../../../helpers/finance';
+import type { DashboardData } from '../../../helpers/finance';
+import type { getMonthlySpending } from '../../../helpers/monthly-spending';
+
+interface Props {
+    data: DashboardData;
+    spending: ReturnType<typeof getMonthlySpending>;
+    onBudget: () => void;
+}
+
+export function SpendingSummary({ data, spending, onBudget }: Props) {
+    const isPersonal = data.workspace.kind === 'personal';
+    const money = (amount: number) => formatMoney(amount, data.workspace);
+    const { total, budget, yourShare, remaining, budgetSpent, previousTotal } = spending;
+
+    return (
+        <section aria-label='Monthly spending' className='h-full min-w-0'>
+            <Card variant='outline' className='h-full'>
+                <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
+                    <div className='flex min-w-0 flex-1 basis-48 flex-col gap-1'>
+                        <CardTitle>
+                            <h2>{isPersonal ? 'Total spending this month' : 'Spent this month'}</h2>
+                        </CardTitle>
+                        {isPersonal && (
+                            <CardDescription>Private expenses + your family share</CardDescription>
+                        )}
+                    </div>
+                    <CardAction className='-mt-1.5 -mr-3 max-w-full'>
+                        <Button
+                            size='sm'
+                            variant='ghost'
+                            className='max-w-full whitespace-normal'
+                            onClick={onBudget}
+                        >
+                            View budget
+                        </Button>
+                    </CardAction>
+                </CardHeader>
+                <CardContent className='flex flex-col gap-6'>
+                    <dl className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] items-start gap-4'>
+                        <div className='flex min-w-0 flex-col gap-2'>
+                            <dt className='sr-only'>Spent</dt>
+                            <dd className='font-heading text-[clamp(1.75rem,7vw,2.75rem)] font-medium tracking-tight tabular-nums'>
+                                {money(budgetSpent)}
+                            </dd>
+                            {!isPersonal && previousTotal > 0 && (
+                                <dd className='text-muted-foreground text-sm'>
+                                    {Math.abs(
+                                        ((total - previousTotal) / previousTotal) * 100,
+                                    ).toFixed(1)}
+                                    %{total <= previousTotal ? ' less' : ' more'} than last month
+                                </dd>
+                            )}
+                        </div>
+                        <div className='flex min-w-0 flex-col gap-2 min-[480px]:text-right'>
+                            <dt className='text-muted-foreground text-sm'>
+                                {budget > 0
+                                    ? remaining < 0
+                                        ? 'Over budget'
+                                        : 'Budget remaining'
+                                    : 'Monthly budget'}
+                            </dt>
+                            <dd className='font-heading text-2xl font-medium tracking-tight tabular-nums'>
+                                {budget > 0 ? money(Math.abs(remaining)) : 'Not set'}
+                            </dd>
+                            {budget > 0 && (
+                                <dd className='text-muted-foreground text-sm'>
+                                    of {money(budget)} planned
+                                </dd>
+                            )}
+                        </div>
+                    </dl>
+                    {budget > 0 && (
+                        <Progress value={Math.min(budgetSpent, budget)} max={budget}>
+                            <ProgressLabel>Monthly budget</ProgressLabel>
+                            <ProgressValue>
+                                {() => `${Math.round((budgetSpent / budget) * 100)}% used`}
+                            </ProgressValue>
+                        </Progress>
+                    )}
+                    <dl className='flex flex-col gap-3 border-t pt-4 text-sm'>
+                        {isPersonal && (
+                            <div className='flex flex-wrap justify-between gap-2'>
+                                <dt className='text-muted-foreground'>Private spending</dt>
+                                <dd className='font-medium tabular-nums'>{money(total)}</dd>
+                            </div>
+                        )}
+                        <div className='flex flex-wrap justify-between gap-2'>
+                            <dt className='text-muted-foreground'>
+                                {isPersonal ? 'Your family share' : 'Your share this month'}
+                            </dt>
+                            <dd className='font-medium tabular-nums'>{money(yourShare)}</dd>
+                        </div>
+                    </dl>
+                </CardContent>
+            </Card>
+        </section>
+    );
+}

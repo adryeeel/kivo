@@ -8,8 +8,8 @@ import { renderDashboard } from './utils/page';
 it('separates personal spending from family expenses and counts only your family share', async () => {
     const screen = await renderDashboard();
 
-    await screen.getByRole('combobox', { name: 'Select workspace' }).click();
-    await page.getByRole('option', { exact: true, name: 'Personal' }).click();
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
 
     await expect
         .element(screen.getByRole('navigation', { name: 'Family dashboard' }))
@@ -43,8 +43,8 @@ it('adds a personal expense without a family payer or split and preserves it acr
     const personal = screen.getByRole('navigation', { name: 'Personal dashboard' });
     const family = screen.getByRole('navigation', { name: 'Family dashboard' });
 
-    await screen.getByRole('combobox', { name: 'Select workspace' }).click();
-    await page.getByRole('option', { exact: true, name: 'Personal' }).click();
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await personal.getByRole('button', { exact: true, name: 'Expenses' }).click();
     await screen.getByRole('button', { exact: true, name: 'Add expense' }).click();
     const dialog = page.getByRole('dialog');
@@ -63,8 +63,8 @@ it('adds a personal expense without a family payer or split and preserves it acr
 
     await expect.element(screen.getByRole('button', { name: /A private lunch/ })).toBeVisible();
 
-    await screen.getByRole('combobox', { name: 'Select workspace' }).click();
-    await page.getByRole('option', { exact: true, name: 'Family' }).click();
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Family' }).click();
     await family.getByRole('button', { exact: true, name: 'Expenses' }).click();
 
     await expect
@@ -76,8 +76,8 @@ it('adds a personal expense without a family payer or split and preserves it acr
 
     await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
 
-    await screen.getByRole('combobox', { name: 'Select workspace' }).click();
-    await page.getByRole('option', { exact: true, name: 'Personal' }).click();
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await personal.getByRole('button', { exact: true, name: 'Expenses' }).click();
 
     await expect.element(screen.getByRole('button', { name: /A private lunch/ })).toBeVisible();
@@ -104,8 +104,8 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
         .getBoundingClientRect();
 
     expect(title.right).toBeLessThanOrEqual(close.left);
-    await sidebar.getByRole('combobox', { name: 'Select workspace' }).click();
-    await page.getByRole('option', { exact: true, name: 'Personal' }).click();
+    await sidebar.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await expect
         .element(sidebar.getByRole('button', { exact: true, name: 'Balances' }))
         .not.toBeInTheDocument();

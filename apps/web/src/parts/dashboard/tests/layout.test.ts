@@ -10,6 +10,7 @@ const cases = [
     { width: 390, theme: 'dark' },
     { width: 768, theme: 'light' },
     { width: 1440, theme: 'dark' },
+    { width: 2195, theme: 'dark' },
 ];
 
 it.for(cases)('fits a $width px viewport in $theme mode', async ({ width, theme }) => {
@@ -36,45 +37,54 @@ it('keeps navigation usable with enlarged text on a narrow screen', async () => 
     expect(document.documentElement.scrollWidth).toBe(320);
 });
 
-it.for([390, 768, 1440])('aligns the logo and workspace breadcrumb at %s px', async (width) => {
-    await setViewport(width, 900);
-    const screen = await renderDashboard();
-    const header = screen.getByRole('banner').element();
-    const row = header.getBoundingClientRect();
-    const contentLeft = screen
-        .getByRole('heading', { level: 1 })
-        .element()
-        .getBoundingClientRect().left;
-    const label = screen
-        .getByRole('banner')
-        .getByText('Family', { exact: true })
-        .element()
-        .getBoundingClientRect();
+it.for([390, 768, 1440])(
+    'aligns sidebar icon and label columns with even group spacing at %s px',
+    async (width) => {
+        await setViewport(width, 900);
+        const screen = await renderDashboard();
+        if (width < 1024) await screen.getByRole('button', { name: 'Open sidebar' }).click();
+        const scope =
+            width < 1024 ? page.getByRole('dialog', { name: 'Dashboard navigation' }) : screen;
+        const brand = scope.getByRole('link', { name: 'Kivo home' });
+        const space = scope.getByRole('button', { name: 'Switch space: Family' });
+        const overview = scope
+            .getByRole('navigation', { name: 'Family dashboard' })
+            .getByRole('button', { exact: true, name: 'Overview' });
 
-    if (width < 1024) await screen.getByRole('button', { name: 'Open sidebar' }).click();
-    const brand = (
-        width < 1024 ? page.getByRole('dialog', { name: 'Dashboard navigation' }) : screen
-    )
-        .getByRole('link', { name: 'Kivo home' })
-        .element();
-    await expect
-        .poll(() =>
-            width < 1024
-                ? brand.querySelector('span > span')!.getBoundingClientRect().left
-                : contentLeft,
-        )
-        .toBe(label.left);
-    const wordmark = brand.querySelector('span > span')!.getBoundingClientRect();
-    const brandRow = brand.parentElement!.getBoundingClientRect();
-
-    expect(brandRow.height).toBe(row.height);
-    expect(
-        Math.abs(
-            label.top +
-                label.height / 2 -
-                row.top -
-                (wordmark.top + wordmark.height / 2 - brandRow.top),
-        ),
-    ).toBeLessThan(1);
-    expect(label.left).toBe(width < 1024 ? wordmark.left : contentLeft);
-});
+        await expect.element(space).toBeVisible();
+        const settings = scope.getByRole('button', { exact: true, name: 'Dashboard settings' });
+        const help = scope.getByRole('button', { exact: true, name: 'Help & preview' });
+        const labels = [
+            brand.getByText('kivo'),
+            space.getByText('Family', { exact: true }),
+            overview.getByText('Overview', { exact: true }),
+            settings.getByText('Dashboard settings'),
+            help.getByText('Help & preview'),
+        ];
+        const lefts = labels.map((label) => label.element().getBoundingClientRect().left);
+        expect(Math.max(...lefts) - Math.min(...lefts)).toBeLessThan(1);
+        const icons = [
+            brand.element().querySelector('img')!,
+            space.element().querySelector('svg')!,
+            overview.element().querySelector('svg')!,
+            settings.element().querySelector('svg')!,
+            help.element().querySelector('svg')!,
+        ];
+        const centers = icons.map((icon) => {
+            const bounds = icon.getBoundingClientRect();
+            return bounds.left + bounds.width / 2;
+        });
+        expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(1);
+        const heights = [overview, settings, help].map(
+            (row) => row.element().getBoundingClientRect().height,
+        );
+        expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
+        const brandRow = width < 1024 ? brand.element().parentElement! : brand.element();
+        const firstGap =
+            space.element().getBoundingClientRect().top - brandRow.getBoundingClientRect().bottom;
+        const secondGap =
+            overview.element().getBoundingClientRect().top -
+            space.element().getBoundingClientRect().bottom;
+        expect(Math.abs(firstGap - secondGap)).toBeLessThan(1);
+    },
+);
