@@ -28,8 +28,8 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
     const ready = projection?.status === 'paid-off';
     const required = total > 0 ? paymentForTerm(data.debts, targetMonths, plan.strategy) : 0;
     const money = (amount: number) => formatMoney(amount, data.workspace);
-    const monthLabel = (number: number) =>
-        formatMonth(debtMonth(data.asOf, number), data.workspace.locale);
+    const monthLabel = (number: number, monthStyle?: 'short' | 'long') =>
+        formatMonth(debtMonth(data.asOf, number), data.workspace.locale, monthStyle);
     const payoff = ready ? monthLabel(projection.months.length) : 'Review your plan';
     const firstMonth = projection?.months[0];
     const planMessage =

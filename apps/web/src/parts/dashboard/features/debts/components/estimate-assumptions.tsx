@@ -1,44 +1,54 @@
+import { ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import {
-    Dialog,
-    DialogTitle,
-    DialogHeader,
-    DialogContent,
-    DialogDescription,
-} from '@kivo/ui/primitive/dialog';
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@kivo/ui/primitive/collapsible';
 
-interface Props {
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
-}
+export function EstimateAssumptions({ compact = false }: { compact?: boolean }) {
+    const explanation = (
+        <div className='text-muted-foreground flex flex-col gap-3 text-sm leading-6'>
+            <p>
+                Each month, Kivo applies the annual rate ÷ 12 to the opening balance, rounds the
+                interest to cents, and applies payments at month-end.
+            </p>
+            <p>
+                Every active debt gets its minimum payment. Extra money follows your selected order
+                and rolls into the next debt when one is paid off.
+            </p>
+            <p>
+                The estimate uses fixed rates and minimums. Fees, new spending, insurance, taxes,
+                rate changes, and early-repayment charges are excluded. Lenders may calculate
+                interest and minimums differently.
+            </p>
+            <p>Updating a balance replaces the sample snapshot without creating a ledger entry.</p>
+        </div>
+    );
 
-export function EstimateAssumptions({ open, onOpenChange }: Props) {
-    return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>How estimates work</DialogTitle>
-                    <DialogDescription>
-                        For each simulated month, interest is the opening balance × nominal annual
-                        rate ÷ 12, rounded to cents. Payments happen at month-end.
-                    </DialogDescription>
-                </DialogHeader>
-                <div className='text-muted-foreground flex flex-col gap-3 text-sm leading-6'>
-                    <p>
-                        Minimums are paid on every active debt. Extra money follows your selected
-                        order, rolling into the next debt as soon as one is cleared.
-                    </p>
-                    <p>
-                        Rates and minimum amounts stay fixed. The estimate excludes new spending,
-                        fees, insurance, taxes, promotional-rate expiry, and early-repayment
-                        charges.
-                    </p>
-                    <p>
-                        Credit cards often use daily balances and lender-specific minimums. Actual
-                        statements can differ. Updating a balance replaces the sample snapshot; it
-                        does not record a payment or interest charge in your expense ledger.
-                    </p>
-                </div>
-            </DialogContent>
-        </Dialog>
+    return compact ? (
+        <Collapsible className='bg-card rounded-xl border px-4 xl:hidden'>
+            <CollapsibleTrigger className='group flex min-h-11 w-full items-center justify-between gap-2 py-3 text-left text-sm font-medium'>
+                How estimates work
+                <ChevronDownIcon
+                    aria-hidden='true'
+                    className='text-muted-foreground size-4 shrink-0 group-aria-expanded:rotate-180'
+                />
+            </CollapsibleTrigger>
+            <CollapsibleContent
+                render={<section />}
+                aria-label='Debt estimate assumptions'
+                className='border-t py-3'
+            >
+                {explanation}
+            </CollapsibleContent>
+        </Collapsible>
+    ) : (
+        <aside
+            aria-label='Debt estimate assumptions'
+            className='bg-card hidden rounded-xl border p-4 xl:block'
+        >
+            <h2 className='font-heading mb-3 font-semibold'>How estimates work</h2>
+            {explanation}
+        </aside>
     );
 }

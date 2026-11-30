@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Card, CardContent } from '@kivo/ui/primitive/card';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
@@ -22,11 +22,14 @@ interface Props {
 
 export function Debts({ data, onSave, onPlanChange }: Props) {
     const [scheduleOpen, setScheduleOpen] = useState(false);
-    const [assumptionsOpen, setAssumptionsOpen] = useState(false);
+    const scheduleTrigger = useRef<HTMLButtonElement>(null);
     const planState = useDebtPlan(data, onPlanChange);
-    const { total } = planState;
-    const openSchedule = () => setScheduleOpen(true);
-    const openAssumptions = () => setAssumptionsOpen(true);
+    const { total, ready } = planState;
+    const openSchedule = (event: React.MouseEvent<HTMLButtonElement>) => {
+        scheduleTrigger.current = event.currentTarget;
+        planState.setSchedulePage(0);
+        setScheduleOpen(true);
+    };
 
     return (
         <>
@@ -35,12 +38,12 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                     <>
                         <DebtSummary planState={planState} />
                         <div className='grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]'>
-                            <PlanControls planState={planState} />
-                            <PayoffChart
-                                planState={planState}
-                                onSchedule={openSchedule}
-                                onAssumptions={openAssumptions}
-                            />
+                            <div className='flex min-w-0 flex-col gap-5 xl:col-start-2 xl:row-start-1'>
+                                <PlanControls planState={planState} />
+                                <EstimateAssumptions />
+                            </div>
+                            <PayoffChart planState={planState} onSchedule={openSchedule} />
+                            <EstimateAssumptions compact />
                         </div>
                     </>
                 ) : (
@@ -65,23 +68,18 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                 <DebtList data={data} planState={planState} onSave={onSave} />
                 <p className='text-muted-foreground text-sm leading-6'>
                     Planning estimates, not lender statements. Your monthly commitment is separate
-                    from expense budgets; Kivo has not checked it against your income.{' '}
-                    <button
-                        type='button'
-                        className='text-foreground focus-visible:outline-ring underline underline-offset-4'
-                        onClick={openAssumptions}
-                    >
-                        Review assumptions
-                    </button>
-                    .
+                    from expense budgets. Kivo has not checked it against your income.
                 </p>
             </div>
-            <EstimateAssumptions open={assumptionsOpen} onOpenChange={setAssumptionsOpen} />
-            <RepaymentSchedule
-                open={scheduleOpen}
-                onOpenChange={setScheduleOpen}
-                planState={planState}
-            />
+            {ready && (
+                <RepaymentSchedule
+                    open={scheduleOpen}
+                    debts={data.debts}
+                    onOpenChange={setScheduleOpen}
+                    returnFocus={scheduleTrigger}
+                    planState={planState}
+                />
+            )}
         </>
     );
 }

@@ -22,27 +22,12 @@ import type { useDebtPlan } from '../hooks/use-debt-plan';
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;
-    onSchedule: () => void;
-    onAssumptions: () => void;
+    onSchedule: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-export function PayoffChart({ planState, onSchedule, onAssumptions }: Props) {
-    const {
-        plan,
-        total,
-        money,
-        budget,
-        payoff,
-        projection,
-        monthLabel,
-        firstMonth,
-        setSchedulePage,
-    } = planState;
+export function PayoffChart({ planState, onSchedule }: Props) {
+    const { plan, total, money, budget, payoff, projection, monthLabel } = planState;
     const ready = projection?.status === 'paid-off';
-    const openSchedule = () => {
-        setSchedulePage(0);
-        onSchedule();
-    };
     const formatTooltip = (value: unknown) => (
         <>
             <span className='text-muted-foreground'>Remaining debt</span>
@@ -125,28 +110,6 @@ export function PayoffChart({ planState, onSchedule, onAssumptions }: Props) {
                                 </span>
                             </figcaption>
                         </figure>
-                        <dl className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-4 border-t pt-4'>
-                            <div className='flex flex-col gap-1.5'>
-                                <dt className='text-muted-foreground text-sm'>Next principal</dt>
-                                <dd className='font-medium tabular-nums'>
-                                    {money(firstMonth!.paymentMinor - firstMonth!.interestMinor)}
-                                </dd>
-                            </div>
-                            <div className='flex flex-col gap-1.5'>
-                                <dt className='text-muted-foreground text-sm'>Next interest</dt>
-                                <dd className='font-medium tabular-nums'>
-                                    {money(firstMonth!.interestMinor)}
-                                </dd>
-                            </div>
-                            <div className='flex flex-col gap-1.5'>
-                                <dt className='text-muted-foreground text-sm'>
-                                    Estimated total paid
-                                </dt>
-                                <dd className='font-medium tabular-nums'>
-                                    {money(projection.totalPaidMinor)}
-                                </dd>
-                            </div>
-                        </dl>
                     </>
                 ) : (
                     <Empty>
@@ -161,11 +124,15 @@ export function PayoffChart({ planState, onSchedule, onAssumptions }: Props) {
                 )}
             </CardContent>
             <CardFooter className='flex flex-wrap gap-2'>
-                <Button size='sm' variant='outline' disabled={!ready} onClick={openSchedule}>
+                <Button
+                    size='sm'
+                    variant='outline'
+                    className='pointer-coarse:min-h-11'
+                    disabled={!ready}
+                    aria-haspopup='dialog'
+                    onClick={onSchedule}
+                >
                     View monthly schedule
-                </Button>
-                <Button size='sm' variant='ghost' onClick={onAssumptions}>
-                    How estimates work
                 </Button>
             </CardFooter>
         </Card>

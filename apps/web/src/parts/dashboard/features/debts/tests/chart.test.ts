@@ -1,7 +1,33 @@
 import { it, expect } from 'vitest';
 import { userEvent } from 'vitest/browser';
 
+import { setViewport } from '@/tests/helpers/browser';
+
 import { renderDebts } from './utils/page';
+
+it('shows estimate assumptions beside the chart on wide screens and inline on phones', async () => {
+    await setViewport(1280, 900);
+    const screen = await renderDebts();
+    const aside = screen.getByRole('complementary', { name: 'Debt estimate assumptions' });
+    const figure = screen.getByRole('figure', {
+        name: 'Estimated debt balance after each payment',
+    });
+    await expect.element(aside).toBeVisible();
+    expect(aside.element().getBoundingClientRect().left).toBeGreaterThan(
+        figure.element().getBoundingClientRect().right,
+    );
+
+    await setViewport(390, 844);
+    const trigger = screen.getByRole('button', { name: 'How estimates work' });
+    await expect.element(aside).not.toBeInTheDocument();
+    await expect.element(trigger).toHaveAttribute('aria-expanded', 'false');
+    await trigger.click();
+    await expect.element(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect
+        .element(screen.getByRole('region', { name: 'Debt estimate assumptions' }))
+        .toMatchTextContent('Each month, Kivo applies');
+    await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument();
+});
 it('reads the library debt chart through payoff and resets when the monthly plan changes', async () => {
     const screen = await renderDebts();
     const figure = screen.getByRole('figure', {

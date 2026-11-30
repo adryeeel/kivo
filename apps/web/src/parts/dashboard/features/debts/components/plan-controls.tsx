@@ -1,6 +1,12 @@
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
+import {
+    Collapsible,
+    CollapsibleTrigger,
+    CollapsibleContent,
+} from '@kivo/ui/primitive/collapsible';
 import {
     Field,
     FieldLabel,
@@ -52,7 +58,7 @@ export function PlanControls({ planState }: Props) {
                 </CardTitle>
                 <CardDescription>Choose a monthly commitment you can sustain.</CardDescription>
             </CardHeader>
-            <CardContent className='flex flex-col gap-5'>
+            <CardContent className='flex flex-col gap-4'>
                 <FieldGroup className='gap-4'>
                     <Field data-invalid={!!planMessage || undefined}>
                         <FieldLabel htmlFor='debt-budget'>Monthly debt budget (EUR)</FieldLabel>
@@ -109,57 +115,66 @@ export function PlanControls({ planState }: Props) {
                         </FieldDescription>
                     </Field>
                 </FieldGroup>
-                <div className='flex flex-col gap-3 border-t pt-4'>
-                    <Field>
-                        <FieldLabel htmlFor='debt-target'>Want a target instead?</FieldLabel>
-                        <Select
-                            value={String(targetMonths)}
-                            onValueChange={handleTargetChange}
-                            items={[6, 12, 18, 24, 36, 60].map((value) => ({
-                                value: String(value),
-                                label: `Debt-free within ${value} months`,
-                            }))}
-                        >
-                            <SelectTrigger
-                                id='debt-target'
-                                size='sm'
-                                className='w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal'
+                <Collapsible className='border-t'>
+                    <CollapsibleTrigger className='group flex min-h-11 w-full items-center justify-between gap-2 text-left text-sm font-medium'>
+                        Plan by payoff date
+                        <ChevronDownIcon
+                            aria-hidden='true'
+                            className='text-muted-foreground size-4 shrink-0 group-aria-expanded:rotate-180'
+                        />
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className='flex flex-col gap-3 pb-1'>
+                        <Field>
+                            <FieldLabel htmlFor='debt-target'>Target payoff term</FieldLabel>
+                            <Select
+                                value={String(targetMonths)}
+                                onValueChange={handleTargetChange}
+                                items={[6, 12, 18, 24, 36, 60].map((value) => ({
+                                    value: String(value),
+                                    label: `Debt-free within ${value} months`,
+                                }))}
                             >
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectGroup>
-                                    {[6, 12, 18, 24, 36, 60].map((value) => (
-                                        <SelectItem key={value} value={String(value)}>
-                                            Debt-free within {value} months
-                                        </SelectItem>
-                                    ))}
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
-                    </Field>
-                    <p className='text-muted-foreground text-sm leading-6'>
-                        Estimated monthly amount:{' '}
-                        <span className='text-foreground font-medium tabular-nums'>
-                            {money(required)}
-                        </span>
-                        , including today’s minimums.
-                    </p>
-                    <Button
-                        size='sm'
-                        variant='outline'
-                        className='w-full whitespace-normal'
-                        disabled={required > 1000000000}
-                        onClick={applyTargetBudget}
-                    >
-                        Use this monthly amount
-                    </Button>
-                    {required > 1000000000 && (
-                        <p className='text-muted-foreground text-sm'>
-                            Choose a longer term; this amount exceeds the preview input limit.
+                                <SelectTrigger
+                                    id='debt-target'
+                                    size='sm'
+                                    className='w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal'
+                                >
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        {[6, 12, 18, 24, 36, 60].map((value) => (
+                                            <SelectItem key={value} value={String(value)}>
+                                                Debt-free within {value} months
+                                            </SelectItem>
+                                        ))}
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </Field>
+                        <p className='text-muted-foreground text-sm leading-6'>
+                            Estimated monthly amount:{' '}
+                            <span className='text-foreground font-medium tabular-nums'>
+                                {money(required)}
+                            </span>
+                            , including today’s minimums.
                         </p>
-                    )}
-                </div>
+                        <Button
+                            size='sm'
+                            variant='outline'
+                            className='w-full whitespace-normal'
+                            disabled={required > 1000000000}
+                            onClick={applyTargetBudget}
+                        >
+                            Use this monthly amount
+                        </Button>
+                        {required > 1000000000 && (
+                            <p className='text-muted-foreground text-sm'>
+                                Choose a longer term; this amount exceeds the preview input limit.
+                            </p>
+                        )}
+                    </CollapsibleContent>
+                </Collapsible>
             </CardContent>
         </Card>
     );

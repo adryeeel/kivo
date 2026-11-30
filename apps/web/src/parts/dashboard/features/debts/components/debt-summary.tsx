@@ -5,34 +5,53 @@ interface Props {
 }
 
 export function DebtSummary({ planState }: Props) {
-    const { total, money, active, payoff, projection } = planState;
+    const { total, money, active, payoff, projection, firstMonth, monthLabel } = planState;
     const ready = projection?.status === 'paid-off';
 
     return (
-        <dl className='bg-card grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-6 gap-y-5 rounded-xl border p-5 lg:grid-cols-3'>
-            <div className='flex flex-col gap-2'>
+        <section
+            aria-label='Debt summary'
+            className='bg-card grid min-w-0 gap-4 rounded-xl border p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-6'
+        >
+            <dl className='flex min-w-0 flex-col gap-1'>
                 <dt className='text-muted-foreground text-sm'>Total outstanding</dt>
-                <dd className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
+                <dd className='font-heading text-3xl font-semibold tracking-tight wrap-anywhere tabular-nums'>
                     {money(total)}
                 </dd>
-                <dd className='text-muted-foreground text-sm'>{active.length} active debts</dd>
-            </div>
-            <div className='flex flex-col gap-2'>
-                <dt className='text-muted-foreground text-sm'>Estimated debt-free</dt>
-                <dd className='font-heading text-2xl font-semibold tracking-tight'>{payoff}</dd>
                 <dd className='text-muted-foreground text-sm'>
-                    {ready
-                        ? `${projection.months.length} monthly payments`
-                        : 'A payoff date needs a workable plan'}
+                    {active.length} active {active.length === 1 ? 'debt' : 'debts'}
                 </dd>
-            </div>
-            <div className='col-span-full flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t pt-4 sm:col-span-1 sm:flex-col sm:items-start sm:justify-start sm:gap-2 sm:border-0 sm:pt-0'>
-                <dt className='text-muted-foreground text-sm'>Interest ahead</dt>
-                <dd className='font-heading text-2xl font-semibold tracking-tight tabular-nums'>
-                    {ready ? money(projection.totalInterestMinor) : '—'}
-                </dd>
-                <dd className='text-muted-foreground text-sm'>Fees excluded</dd>
-            </div>
-        </dl>
+            </dl>
+            <dl className='grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 border-t pt-4 sm:grid-cols-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5'>
+                <div className='flex min-w-0 flex-col gap-1'>
+                    <dt className='text-muted-foreground text-sm'>Estimated payoff</dt>
+                    <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere'>
+                        {payoff}
+                    </dd>
+                    {ready && (
+                        <dd className='text-muted-foreground text-xs'>
+                            {projection.months.length} monthly payments
+                        </dd>
+                    )}
+                </div>
+                <div className='flex min-w-0 flex-col gap-1'>
+                    <dt className='text-muted-foreground text-sm'>Next planned payment</dt>
+                    <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere tabular-nums'>
+                        {ready && firstMonth ? money(firstMonth.paymentMinor) : '—'}
+                    </dd>
+                    {ready && firstMonth && (
+                        <dd className='text-muted-foreground text-xs'>
+                            {monthLabel(firstMonth.month)}
+                        </dd>
+                    )}
+                </div>
+                <div className='flex min-w-0 flex-col gap-1'>
+                    <dt className='text-muted-foreground text-sm'>Estimated interest</dt>
+                    <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere tabular-nums'>
+                        {ready ? money(projection.totalInterestMinor) : '—'}
+                    </dd>
+                </div>
+            </dl>
+        </section>
     );
 }
