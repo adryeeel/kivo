@@ -39,6 +39,7 @@
         "@kivo/oxlint": "workspace:*",
         "@kivo/typescript": "workspace:*",
         "@kivo/vitest": "workspace:*",
+        "@types/node": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
         "@vitest/browser-playwright": "catalog:",
