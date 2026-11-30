@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { DialogFooter } from '@kivo/ui/primitive/dialog';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import {
@@ -11,17 +12,10 @@ import {
     FieldError,
     FieldDescription,
 } from '@kivo/ui/primitive/field';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 
 import type { Income } from '../helpers/income';
 import { parseAmount } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 import {
     validBusinessDate,
     parseNonnegativeAmount,
@@ -33,12 +27,22 @@ interface Props {
     open: boolean;
     month: string;
     asOf: string;
+    currency: string;
     months: string[];
     onOpenChange: (open: boolean) => void;
     onSave: (income: Income) => void;
 }
 
-export function IncomeForm({ open, asOf, month, income, months, onSave, onOpenChange }: Props) {
+export function IncomeForm({
+    open,
+    asOf,
+    month,
+    income,
+    months,
+    onSave,
+    currency,
+    onOpenChange,
+}: Props) {
     // Draft state ends with the popup, so canceling cannot affect the next edit.
     const [kind, setKind] = useState<Income['kind']>(income?.kind ?? 'salary');
     const [error, setError] = useState('');
@@ -96,28 +100,19 @@ export function IncomeForm({ open, asOf, month, income, months, onSave, onOpenCh
             <FieldGroup className='gap-4'>
                 <Field>
                     <FieldLabel htmlFor={`${fieldPrefix}-income-kind`}>Income type</FieldLabel>
-                    <Select
+                    <SelectMenu
                         value={kind}
                         onValueChange={handleKindChange}
                         items={[
                             { value: 'salary', label: 'Salary' },
                             { value: 'self-employed', label: 'Self-employed' },
                         ]}
-                    >
-                        <SelectTrigger
-                            id={`${fieldPrefix}-income-kind`}
-                            size='sm'
-                            className='w-full *:data-[slot=select-value]:whitespace-normal'
-                        >
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
-                                <SelectItem value='salary'>Salary</SelectItem>
-                                <SelectItem value='self-employed'>Self-employed</SelectItem>
-                            </SelectGroup>
-                        </SelectContent>
-                    </Select>
+                        trigger={{
+                            size: 'sm',
+                            id: `${fieldPrefix}-income-kind`,
+                            className: 'w-full *:data-[slot=select-value]:whitespace-normal',
+                        }}
+                    />
                 </Field>
                 <Field>
                     <FieldLabel htmlFor={`${fieldPrefix}-income-description`}>
@@ -147,58 +142,47 @@ export function IncomeForm({ open, asOf, month, income, months, onSave, onOpenCh
                         }
                     />
                 </Field>
-                <Field>
-                    <FieldLabel htmlFor={`${fieldPrefix}-income-gross`}>
-                        Gross income (EUR)
-                    </FieldLabel>
-                    <Input
-                        id={`${fieldPrefix}-income-gross`}
-                        name='gross'
-                        inputMode='decimal'
-                        defaultValue={income ? (income.grossMinor / 100).toFixed(2) : ''}
-                        placeholder='0.00'
-                        required
-                    />
+                <AmountField
+                    id={`${fieldPrefix}-income-gross`}
+                    label='Gross income'
+                    currency={currency}
+                    name='gross'
+                    defaultValue={income ? (income.grossMinor / 100).toFixed(2) : ''}
+                    placeholder='0.00'
+                    required
+                >
                     <FieldDescription>
                         {kind === 'salary'
                             ? 'Gross pay before the SS and IRS recorded below.'
                             : 'Received income excluding VAT, before IRS withholding.'}
                     </FieldDescription>
-                </Field>
+                </AmountField>
                 {kind === 'salary' && (
-                    <Field>
-                        <FieldLabel htmlFor={`${fieldPrefix}-income-ss`}>
-                            SS withheld (EUR)
-                        </FieldLabel>
-                        <Input
-                            id={`${fieldPrefix}-income-ss`}
-                            name='ss'
-                            inputMode='decimal'
-                            defaultValue={
-                                income ? (income.ssWithheldMinor / 100).toFixed(2) : '0.00'
-                            }
-                            required
-                        />
+                    <AmountField
+                        id={`${fieldPrefix}-income-ss`}
+                        label='SS withheld'
+                        currency={currency}
+                        name='ss'
+                        defaultValue={income ? (income.ssWithheldMinor / 100).toFixed(2) : '0.00'}
+                        required
+                    >
                         <FieldDescription>
                             Already deducted on your payslip, not another bill to pay.
                         </FieldDescription>
-                    </Field>
+                    </AmountField>
                 )}
-                <Field>
-                    <FieldLabel htmlFor={`${fieldPrefix}-income-irs`}>
-                        IRS withheld (EUR)
-                    </FieldLabel>
-                    <Input
-                        id={`${fieldPrefix}-income-irs`}
-                        name='irs'
-                        inputMode='decimal'
-                        defaultValue={income ? (income.irsWithheldMinor / 100).toFixed(2) : '0.00'}
-                        required
-                    />
+                <AmountField
+                    id={`${fieldPrefix}-income-irs`}
+                    label='IRS withheld'
+                    currency={currency}
+                    name='irs'
+                    defaultValue={income ? (income.irsWithheldMinor / 100).toFixed(2) : '0.00'}
+                    required
+                >
                     <FieldDescription>
                         Enter 0 if nothing was withheld. Final IRS assessment is separate.
                     </FieldDescription>
-                </Field>
+                </AmountField>
                 {kind === 'self-employed' && (
                     <p className='text-muted-foreground text-sm leading-6'>
                         Track your assessed SS contributions separately under tax notices; they are

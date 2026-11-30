@@ -11,6 +11,7 @@ import {
 
 import { formatMoney, formatMonth } from '../../../helpers/finance';
 import type { Goal, DashboardData } from '../../../helpers/finance';
+import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
 
 interface Props {
     goal: Goal;
@@ -25,12 +26,10 @@ export function GoalHistory({ goal, workspace }: Props) {
             new Date(`${value}-01T12:00:00Z`),
         );
     const formatTooltip = (value: unknown) => (
-        <>
-            <span className='text-muted-foreground'>Marked saved</span>
-            <span className='ml-auto font-medium tabular-nums'>
-                {typeof value === 'number' ? formatMoney(value, workspace) : 'Not recorded'}
-            </span>
-        </>
+        <ChartTooltipRow
+            label='Marked saved'
+            value={typeof value === 'number' ? formatMoney(value, workspace) : 'Not recorded'}
+        />
     );
     const formatLabel = (value: unknown) =>
         typeof value === 'string' ? formatMonth(value, workspace.locale) : '';

@@ -18,9 +18,7 @@ export function SpendingTrend({ data, month }: Props) {
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Spending trend</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Spending trend</CardTitle>
                 <CardDescription>
                     {isPersonal
                         ? 'Private expenses through each day.'

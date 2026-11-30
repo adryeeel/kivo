@@ -5,9 +5,23 @@ import type { RecurringBill } from '../helpers/finance';
 import { equalShares, formatMoney } from '../helpers/finance';
 import { recordTaxPayment } from '../features/income/helpers/income';
 import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
+import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
 import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
 import type { Income, TaxNotice, TaxPayment } from '../features/income/helpers/income';
-import type { Hub, Goal, Expense, Category, DashboardSnapshot } from '../helpers/finance';
+import type {
+    Hub,
+    Goal,
+    Expense,
+    Category,
+    DashboardData,
+    DashboardSnapshot,
+} from '../helpers/finance';
+
+function upsert<T extends { id: string }>(items: T[], item: T, addAtEnd = false) {
+    const index = items.findIndex(({ id }) => id === item.id);
+    if (index !== -1) return items.with(index, item);
+    return addAtEnd ? [...items, item] : [item, ...items];
+}
 
 export function useDashboard(initialData: DashboardSnapshot) {
     // shortcut: preview changes live in memory; replace local writes with API mutations before production.
@@ -20,6 +34,12 @@ export function useDashboard(initialData: DashboardSnapshot) {
     const [category, setCategory] = useState<Category | 'all'>('all');
     const [notice, setNotice] = useState('');
 
+    const updateSpace = (key: Hub, update: (space: DashboardData) => DashboardData) => {
+        setSpaces((current) => {
+            const next = update(current[key]);
+            return next === current[key] ? current : { ...current, [key]: next };
+        });
+    };
     const navigateHub = (nextHub: Hub, nextView: View) => {
         setHub(nextHub);
         setView(nextHub === 'family' && nextView === 'budget' ? 'expenses' : nextView);
@@ -30,159 +50,120 @@ export function useDashboard(initialData: DashboardSnapshot) {
         }
         window.scrollTo({ top: 0 });
     };
-    const navigate = (next: View) => {
-        setView(hub === 'family' && next === 'budget' ? 'expenses' : next);
-        setCategory('all');
-        window.scrollTo({ top: 0 });
-    };
+    const navigate = (next: View) => navigateHub(hub, next);
     const saveExpense = (expense: Expense) => {
-        setSpaces((current) => ({
-            ...current,
-            [hub]: { ...current[hub], expenses: [expense, ...current[hub].expenses] },
-        }));
+        updateSpace(hub, (space) => ({ ...space, expenses: [expense, ...space.expenses] }));
         setMonth(expense.date.slice(0, 7));
         setView('expenses');
         setCategory('all');
         setNotice(`Added “${expense.description}”. Sample changes reset on reload.`);
     };
     const saveBill = (bill: RecurringBill) => {
-        setSpaces((current) => ({
-            ...current,
-            family: {
-                ...current.family,
-                recurringBills: [...(current.family.recurringBills ?? []), bill],
-            },
+        updateSpace('family', (space) => ({
+            ...space,
+            recurringBills: [...(space.recurringBills ?? []), bill],
         }));
+    };
+    const changeBill = (id: string, month: string, replacement?: RecurringBill) => {
+        updateSpace('family', (space) => changeRecurringBill(space, id, month, replacement));
     };
     const recordBillPayment = (expense: Expense) => {
         const bill = expense.bill;
         if (!bill) return;
-        setSpaces((current) => {
+
+        updateSpace('family', (space) => {
             if (
-                current.family.expenses.some(
+                bill.month > space.asOf.slice(0, 7) ||
+                !space.recurringBills?.some(
+                    (item) => item.id === bill.id && isBillActive(item, bill.month),
+                ) ||
+                space.expenses.some(
                     (item) => item.bill?.id === bill.id && item.bill.month === bill.month,
                 )
             ) {
-                return current;
+                return space;
             }
-            return {
-                ...current,
-                family: { ...current.family, expenses: [expense, ...current.family.expenses] },
-            };
+            return { ...space, expenses: [expense, ...space.expenses] };
         });
     };
     const splitExpense = (id: string, participants: string[]) => {
-        setSpaces((current) => {
-            const family = current.family;
-            const memberIds = family.members
+        updateSpace('family', (space) => {
+            const memberIds = space.members
                 .map(({ id }) => id)
                 .filter((id) => participants.includes(id));
-            if (!memberIds.length) return current;
+            if (!memberIds.length) return space;
+
             return {
-                ...current,
-                family: {
-                    ...family,
-                    expenses: family.expenses.map((expense) => {
-                        if (expense.id !== id || !expense.splitPending) return expense;
-                        return {
-                            ...expense,
-                            splitPending: undefined,
-                            shares: equalShares(expense.amountMinor, memberIds),
-                        };
-                    }),
-                },
+                ...space,
+                expenses: space.expenses.map((expense) =>
+                    expense.id === id && expense.splitPending
+                        ? {
+                              ...expense,
+                              splitPending: undefined,
+                              shares: equalShares(expense.amountMinor, memberIds),
+                          }
+                        : expense,
+                ),
             };
         });
     };
     const saveDebt = (debt: Debt) => {
-        setSpaces((current) => ({
-            ...current,
-            personal: {
-                ...current.personal,
-                debts: current.personal.debts.some((item) => item.id === debt.id)
-                    ? current.personal.debts.map((item) => (item.id === debt.id ? debt : item))
-                    : [...current.personal.debts, debt],
-            },
+        updateSpace('personal', (space) => ({
+            ...space,
+            debts: upsert(space.debts, debt, true),
         }));
         setNotice(`Saved “${debt.name}”. Sample changes reset on reload.`);
     };
-    const saveDebtPlan = (plan: DebtPlan) => {
-        setSpaces((current) => ({ ...current, personal: { ...current.personal, debtPlan: plan } }));
+    const saveDebtPlan = (debtPlan: DebtPlan) => {
+        updateSpace('personal', (space) => ({ ...space, debtPlan }));
     };
     const saveIncome = (income: Income) => {
-        setSpaces((current) => ({
-            ...current,
-            personal: {
-                ...current.personal,
-                income: current.personal.income.some((item) => item.id === income.id)
-                    ? current.personal.income.map((item) => (item.id === income.id ? income : item))
-                    : [income, ...current.personal.income],
-            },
-        }));
+        updateSpace('personal', (space) => ({ ...space, income: upsert(space.income, income) }));
         setMonth(income.date.slice(0, 7));
         setNotice('Private income saved. Sample changes reset on reload.');
     };
     const saveTaxNotice = (taxNotice: TaxNotice) => {
-        setSpaces((current) => ({
-            ...current,
-            personal: {
-                ...current.personal,
-                taxNotices: [...current.personal.taxNotices, taxNotice],
-            },
+        updateSpace('personal', (space) => ({
+            ...space,
+            taxNotices: [...space.taxNotices, taxNotice],
         }));
         setNotice('Private tax notice saved. Sample changes reset on reload.');
     };
     const saveTaxPayment = (noticeId: string, payment: TaxPayment) => {
-        setSpaces((current) => ({
-            ...current,
-            personal: {
-                ...current.personal,
-                taxNotices: current.personal.taxNotices.map((item) =>
-                    item.id === noticeId
-                        ? recordTaxPayment(item, payment, current.personal.asOf)
-                        : item,
-                ),
-            },
+        updateSpace('personal', (space) => ({
+            ...space,
+            taxNotices: space.taxNotices.map((item) =>
+                item.id === noticeId ? recordTaxPayment(item, payment, space.asOf) : item,
+            ),
         }));
         setNotice('Tax payment recorded in the sample tracker. No money was moved.');
     };
     const saveContribution = (amountMinor: number) => {
-        setSpaces((current) => ({
-            ...current,
-            family: {
-                ...current.family,
-                contributions: [
-                    ...current.family.contributions.filter(
-                        (item) =>
-                            item.month !== month ||
-                            item.memberId !== current.family.currentMemberId,
-                    ),
-                    { month, amountMinor, memberId: current.family.currentMemberId },
-                ],
-            },
+        updateSpace('family', (space) => ({
+            ...space,
+            contributions: [
+                ...space.contributions.filter(
+                    (item) => item.month !== month || item.memberId !== space.currentMemberId,
+                ),
+                { month, amountMinor, memberId: space.currentMemberId },
+            ],
         }));
         setNotice(
             'Your agreed contribution is shared with the family. Income and taxes stay private.',
         );
     };
     const saveGoal = (goal: Goal) => {
-        setSpaces((current) => ({
-            ...current,
-            family: { ...current.family, goals: [...current.family.goals, goal] },
-        }));
+        updateSpace('family', (space) => ({ ...space, goals: [...space.goals, goal] }));
         setNotice(`Added “${goal.name}”. Sample changes reset on reload.`);
     };
     const contribute = (goalId: string, amountMinor: number) => {
-        setSpaces((current) => ({
-            ...current,
-            [hub]: {
-                ...current[hub],
-                goals: current[hub].goals.map((goal) =>
-                    goal.id === goalId
-                        ? recordGoalSaving(goal, amountMinor, current[hub].asOf.slice(0, 7))
-                        : goal,
-                ),
-            },
+        updateSpace(hub, (space) => ({
+            ...space,
+            goals: space.goals.map((goal) =>
+                goal.id === goalId
+                    ? recordGoalSaving(goal, amountMinor, space.asOf.slice(0, 7))
+                    : goal,
+            ),
         }));
         setNotice(
             `${formatMoney(amountMinor, data.workspace)} marked saved. Sample changes reset on reload.`,
@@ -216,6 +197,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         saveDebt,
         saveGoal,
         saveBill,
+        changeBill,
         isPersonal,
         saveIncome,
         contribute,

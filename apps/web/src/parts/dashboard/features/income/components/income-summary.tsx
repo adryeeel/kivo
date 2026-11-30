@@ -8,13 +8,10 @@ interface Props {
 }
 
 export function IncomeSummary({ data, month }: Props) {
-    const income = data.income
-        .filter((item) => item.date.startsWith(`${month}-`))
-        .toSorted((a, b) => b.date.localeCompare(a.date));
-    const notices = data.taxNotices.toSorted((a, b) => a.dueDate.localeCompare(b.dueDate));
+    const income = data.income.filter((item) => item.date.startsWith(`${month}-`));
     const gross = income.reduce((sum, item) => sum + item.grossMinor, 0);
     const after = income.reduce((sum, item) => sum + incomeAfterWithholding(item), 0);
-    const due = notices.reduce((sum, notice) => sum + outstandingTax(notice), 0);
+    const due = data.taxNotices.reduce((sum, notice) => sum + outstandingTax(notice), 0);
     const money = (amount: number) => formatMoney(amount, data.workspace);
 
     return (
@@ -28,24 +25,23 @@ export function IncomeSummary({ data, month }: Props) {
                     {money(gross - after)} withheld this month
                 </dd>
             </div>
-            <div className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:items-start sm:justify-start sm:gap-2'>
-                <dt className='text-muted-foreground text-sm'>Gross income</dt>
-                <dd className='font-heading text-lg font-semibold tabular-nums sm:text-2xl'>
-                    {money(gross)}
-                </dd>
-                <dd className='text-muted-foreground hidden text-sm sm:block'>
-                    {formatMonth(month, data.workspace.locale)}
-                </dd>
-            </div>
-            <div className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:items-start sm:justify-start sm:gap-2'>
-                <dt className='text-muted-foreground text-sm'>Unpaid taxes · All dates</dt>
-                <dd className='font-heading text-lg font-semibold tabular-nums sm:text-2xl'>
-                    {money(due)}
-                </dd>
-                <dd className='text-muted-foreground hidden text-sm sm:block'>
-                    Notices only, excluding withholding
-                </dd>
-            </div>
+            {(
+                [
+                    ['Gross income', gross, formatMonth(month, data.workspace.locale)],
+                    ['Unpaid taxes · All dates', due, 'Notices only, excluding withholding'],
+                ] as const
+            ).map(([label, amount, note]) => (
+                <div
+                    key={label}
+                    className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:items-start sm:justify-start sm:gap-2'
+                >
+                    <dt className='text-muted-foreground text-sm'>{label}</dt>
+                    <dd className='font-heading text-lg font-semibold tabular-nums sm:text-2xl'>
+                        {money(amount)}
+                    </dd>
+                    <dd className='text-muted-foreground hidden text-sm sm:block'>{note}</dd>
+                </div>
+            ))}
         </dl>
     );
 }

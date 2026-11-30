@@ -19,6 +19,7 @@ import {
 } from '@kivo/ui/primitive/chart';
 
 import type { useDebtPlan } from '../hooks/use-debt-plan';
+import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;
@@ -29,18 +30,13 @@ export function PayoffChart({ planState, onSchedule }: Props) {
     const { plan, total, money, budget, payoff, projection, monthLabel } = planState;
     const ready = projection?.status === 'paid-off';
     const formatTooltip = (value: unknown) => (
-        <>
-            <span className='text-muted-foreground'>Remaining debt</span>
-            <span className='ml-auto font-medium tabular-nums'>{money(Number(value))}</span>
-        </>
+        <ChartTooltipRow label='Remaining debt' value={money(Number(value))} />
     );
 
     return (
         <Card size='sm' variant='outline' className='xl:col-start-1 xl:row-start-1'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Your path to zero</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Your path to zero</CardTitle>
                 <CardDescription>
                     Projected balance after each payment, starting in {monthLabel(1)}.
                 </CardDescription>

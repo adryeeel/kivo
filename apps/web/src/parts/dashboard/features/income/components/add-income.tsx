@@ -10,6 +10,7 @@ import { IncomeEditor } from './income-editor';
 interface Props {
     month: string;
     asOf: string;
+    currency: string;
     months: string[];
     onSave: (income: Income) => void;
 }

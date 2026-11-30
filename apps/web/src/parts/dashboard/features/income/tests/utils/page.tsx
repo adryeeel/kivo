@@ -23,6 +23,7 @@ function IncomeSubject() {
                 month='2026-11'
                 months={data.months.map((item) => item.value)}
                 asOf={data.asOf}
+                currency={data.workspace.currency}
                 onSave={save}
             />
             <IncomeAndTaxes

@@ -38,9 +38,7 @@ export function GoalCard({ goal, children, workspace, onViewAll, onContribute }:
             <Card size='sm' variant='outline' className='h-full'>
                 <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
                     <div className='flex min-w-0 flex-1 basis-48 flex-col gap-1'>
-                        <CardTitle>
-                            <h3>{goal.name}</h3>
-                        </CardTitle>
+                        <CardTitle as='h3'>{goal.name}</CardTitle>
                         {goal.description && <CardDescription>{goal.description}</CardDescription>}
                     </div>
                     {onViewAll && (
@@ -102,6 +100,7 @@ export function GoalCard({ goal, children, workspace, onViewAll, onContribute }:
             </Card>
             <GoalContribution
                 goal={goal}
+                currency={workspace.currency}
                 open={open}
                 onSaved={closeContribution}
                 onContribute={onContribute}

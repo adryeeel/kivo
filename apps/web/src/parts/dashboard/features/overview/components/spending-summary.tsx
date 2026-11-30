@@ -31,8 +31,8 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
             <Card variant='outline'>
                 <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
                     <div className='flex min-w-0 flex-1 basis-48 flex-col gap-1'>
-                        <CardTitle>
-                            <h2>{isPersonal ? 'Total spending this month' : 'Spent this month'}</h2>
+                        <CardTitle as='h2'>
+                            {isPersonal ? 'Total spending this month' : 'Spent this month'}
                         </CardTitle>
                         {isPersonal && (
                             <CardDescription>Private expenses + your family share</CardDescription>

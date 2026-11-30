@@ -1,21 +1,22 @@
 import { useState } from 'react';
 
-import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { DialogFooter } from '@kivo/ui/primitive/dialog';
-import { Field, FieldLabel, FieldError, FieldGroup } from '@kivo/ui/primitive/field';
+import { FieldError, FieldGroup } from '@kivo/ui/primitive/field';
 
 import type { Goal } from '../../../helpers/finance';
 import { parseAmount } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     goal: Goal;
     open: boolean;
+    currency: string;
     onSaved: () => void;
     onContribute: (goalId: string, amountMinor: number) => void;
 }
 
-export function GoalContributionForm({ goal, open, onSaved, onContribute }: Props) {
+export function GoalContributionForm({ goal, open, onSaved, currency, onContribute }: Props) {
     const [error, setError] = useState(false);
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -35,23 +36,22 @@ export function GoalContributionForm({ goal, open, onSaved, onContribute }: Prop
     return (
         <form onSubmit={handleSubmit}>
             <FieldGroup className='gap-5'>
-                <Field data-invalid={error || undefined}>
-                    <FieldLabel htmlFor={`goal-${goal.id}`}>Amount (EUR)</FieldLabel>
-                    <Input
-                        id={`goal-${goal.id}`}
-                        name='amount'
-                        inputMode='decimal'
-                        placeholder='0.00'
-                        required
-                        aria-invalid={error || undefined}
-                        onChange={clearError}
-                    />
+                <AmountField
+                    id={`goal-${goal.id}`}
+                    label='Amount'
+                    currency={currency}
+                    name='amount'
+                    placeholder='0.00'
+                    required
+                    aria-invalid={error || undefined}
+                    onChange={clearError}
+                >
                     {error && (
                         <FieldError>
                             Enter an amount from 0.01 to 10,000,000 using a decimal point.
                         </FieldError>
                     )}
-                </Field>
+                </AmountField>
                 <DialogFooter>
                     <Button size='sm' type='submit'>
                         Mark sample amount as saved

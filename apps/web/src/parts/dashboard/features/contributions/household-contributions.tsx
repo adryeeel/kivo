@@ -59,9 +59,7 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
         <>
             <Card size='sm' variant='outline'>
                 <CardHeader>
-                    <CardTitle>
-                        <h2>Home contributions</h2>
-                    </CardTitle>
+                    <CardTitle as='h2'>Home contributions</CardTitle>
                     <CardDescription>{formatMonth(month, data.workspace.locale)}</CardDescription>
                     <CardAction className='-mt-1.5 -mr-2'>
                         <Popover>

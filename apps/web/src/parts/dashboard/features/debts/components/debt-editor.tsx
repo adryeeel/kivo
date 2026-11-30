@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import {
     Field,
     FieldLabel,
@@ -9,14 +10,6 @@ import {
     FieldGroup,
     FieldDescription,
 } from '@kivo/ui/primitive/field';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 import {
     Dialog,
     DialogTitle,
@@ -29,15 +22,17 @@ import {
 import type { Debt } from '../helpers/debt';
 import { parseInterestRate } from '../helpers/debt';
 import { parseAmount } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     debt?: Debt;
     open: boolean;
+    currency: string;
     onOpenChange: (open: boolean) => void;
     onSave: (debt: Debt) => void;
 }
 
-export function DebtEditor({ debt, open, onSave, onOpenChange }: Props) {
+export function DebtEditor({ debt, open, onSave, currency, onOpenChange }: Props) {
     const [error, setError] = useState('');
     const handleOpenChange = (next: boolean) => {
         setError('');
@@ -109,7 +104,7 @@ export function DebtEditor({ debt, open, onSave, onOpenChange }: Props) {
                         </Field>
                         <Field>
                             <FieldLabel htmlFor='debt-kind'>Debt type</FieldLabel>
-                            <Select
+                            <SelectMenu
                                 name='kind'
                                 defaultValue={debt?.kind ?? 'credit-card'}
                                 items={[
@@ -117,39 +112,27 @@ export function DebtEditor({ debt, open, onSave, onOpenChange }: Props) {
                                     { value: 'loan', label: 'Personal loan' },
                                     { value: 'instalment', label: 'Instalment plan' },
                                 ]}
-                            >
-                                <SelectTrigger
-                                    id='debt-kind'
-                                    size='sm'
-                                    className='w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal'
-                                >
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        <SelectItem value='credit-card'>Credit card</SelectItem>
-                                        <SelectItem value='loan'>Personal loan</SelectItem>
-                                        <SelectItem value='instalment'>Instalment plan</SelectItem>
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
-                        </Field>
-                        <Field>
-                            <FieldLabel htmlFor='debt-balance'>
-                                Outstanding balance (EUR)
-                            </FieldLabel>
-                            <Input
-                                id='debt-balance'
-                                name='balance'
-                                inputMode='decimal'
-                                defaultValue={debt ? (debt.balanceMinor / 100).toFixed(2) : ''}
-                                placeholder='0.00'
-                                required
+                                trigger={{
+                                    size: 'sm',
+                                    id: 'debt-kind',
+                                    className:
+                                        'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
+                                }}
                             />
+                        </Field>
+                        <AmountField
+                            id='debt-balance'
+                            label='Outstanding balance'
+                            currency={currency}
+                            name='balance'
+                            defaultValue={debt ? (debt.balanceMinor / 100).toFixed(2) : ''}
+                            placeholder='0.00'
+                            required
+                        >
                             <FieldDescription>
                                 Enter 0 when the debt is fully repaid.
                             </FieldDescription>
-                        </Field>
+                        </AmountField>
                         <Field>
                             <FieldLabel htmlFor='debt-rate'>Fixed annual interest (%)</FieldLabel>
                             <Input
@@ -165,25 +148,20 @@ export function DebtEditor({ debt, open, onSave, onOpenChange }: Props) {
                                 cost-inclusive APR.
                             </FieldDescription>
                         </Field>
-                        <Field>
-                            <FieldLabel htmlFor='debt-minimum'>
-                                Minimum monthly payment (EUR)
-                            </FieldLabel>
-                            <Input
-                                id='debt-minimum'
-                                name='minimum'
-                                inputMode='decimal'
-                                defaultValue={
-                                    debt ? (debt.minimumPaymentMinor / 100).toFixed(2) : ''
-                                }
-                                placeholder='e.g. 75.00'
-                                required
-                            />
+                        <AmountField
+                            id='debt-minimum'
+                            label='Minimum monthly payment'
+                            currency={currency}
+                            name='minimum'
+                            defaultValue={debt ? (debt.minimumPaymentMinor / 100).toFixed(2) : ''}
+                            placeholder='e.g. 75.00'
+                            required
+                        >
                             <FieldDescription>
                                 Your current contractual payment. The preview keeps this amount
                                 fixed.
                             </FieldDescription>
-                        </Field>
+                        </AmountField>
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
                             <Button size='sm' type='submit'>

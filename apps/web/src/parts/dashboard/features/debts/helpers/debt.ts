@@ -1,3 +1,8 @@
+import { shiftMonth } from '../../../helpers/finance';
+
+export const maxTrackedDebts = 50;
+export const maxProjectionMonths = 600;
+
 export interface Debt {
     id: string;
     name: string;
@@ -46,9 +51,13 @@ export function monthlyInterest(balanceMinor: number, annualRateBps: number) {
     return Math.round((balanceMinor * annualRateBps) / 120000);
 }
 
-export function projectDebt(debts: Debt[], plan: DebtPlan, horizon = 600): DebtProjection {
+export function projectDebt(
+    debts: Debt[],
+    plan: DebtPlan,
+    horizon = maxProjectionMonths,
+): DebtProjection {
     if (
-        debts.length > 50 ||
+        debts.length > maxTrackedDebts ||
         new Set(debts.map((debt) => debt.id)).size !== debts.length ||
         debts.some(
             (debt) =>
@@ -67,7 +76,7 @@ export function projectDebt(debts: Debt[], plan: DebtPlan, horizon = 600): DebtP
         !['avalanche', 'snowball'].includes(plan.strategy) ||
         !Number.isInteger(horizon) ||
         horizon < 1 ||
-        horizon > 600
+        horizon > maxProjectionMonths
     )
         throw new Error(
             'Valid balances, rates, minimum payments, and a nonnegative monthly budget are required.',
@@ -142,8 +151,8 @@ export function projectDebt(debts: Debt[], plan: DebtPlan, horizon = 600): DebtP
 }
 
 export function paymentForTerm(debts: Debt[], months: number, strategy: DebtPlan['strategy']) {
-    if (!Number.isInteger(months) || months < 1 || months > 600)
-        throw new Error('Choose a term between 1 and 600 months.');
+    if (!Number.isInteger(months) || months < 1 || months > maxProjectionMonths)
+        throw new Error(`Choose a term between 1 and ${maxProjectionMonths} months.`);
     let lower = 1;
     let upper = Math.max(
         1,
@@ -170,8 +179,5 @@ export function paymentForTerm(debts: Debt[], months: number, strategy: DebtPlan
 }
 
 export function debtMonth(asOf: string, number: number) {
-    const date = new Date(`${asOf.slice(0, 7)}-01T12:00:00Z`);
-    date.setUTCMonth(date.getUTCMonth() + number);
-
-    return date.toISOString().slice(0, 7);
+    return shiftMonth(asOf.slice(0, 7), number);
 }

@@ -24,6 +24,7 @@ export function DashboardView({ dashboard }: Props) {
         navigate,
         saveDebt,
         saveBill,
+        changeBill,
         isPersonal,
         saveIncome,
         contribute,
@@ -66,6 +67,7 @@ export function DashboardView({ dashboard }: Props) {
                             data={data}
                             month={month}
                             onSave={saveBill}
+                            onChange={changeBill}
                             onPayment={recordBillPayment}
                         />
                     )}

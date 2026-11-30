@@ -1,12 +1,5 @@
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 
 import type { Debt } from '../debts/helpers/debt';
 import type { View } from '../../const/navigation';
@@ -14,6 +7,7 @@ import { formatMonth } from '../../helpers/finance';
 import type { Income } from '../income/helpers/income';
 import { AddDebt } from '../debts/components/add-debt';
 import { AddGoal } from '../goals/components/add-goal';
+import { maxTrackedDebts } from '../debts/helpers/debt';
 import { navigationByHub } from '../../const/navigation';
 import { AddIncome } from '../income/components/add-income';
 import { AddExpense } from '../expenses/components/add-expense';
@@ -88,39 +82,36 @@ export function ViewHeader({
             </div>
             <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2 pointer-coarse:[&>button[aria-haspopup=dialog]]:min-h-11'>
                 {view !== 'goals' && view !== 'balances' && view !== 'debts' && (
-                    <Select
+                    <SelectMenu
                         value={month}
                         onValueChange={changeMonth}
                         items={data.months.map((item) => ({
                             value: item.value,
                             label: formatMonth(item.value, data.workspace.locale),
                         }))}
-                    >
-                        <SelectTrigger size='sm' aria-label='Select month' className='max-w-full'>
-                            <CalendarDaysIcon aria-hidden='true' />
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
-                                {data.months.map((item) => (
-                                    <SelectItem key={item.value} value={item.value}>
-                                        {formatMonth(item.value, data.workspace.locale)}
-                                    </SelectItem>
-                                ))}
-                            </SelectGroup>
-                        </SelectContent>
-                    </Select>
+                        trigger={{
+                            size: 'sm',
+                            className: 'max-w-full',
+                            'aria-label': 'Select month',
+                        }}
+                        icon={<CalendarDaysIcon aria-hidden='true' />}
+                    />
                 )}
                 {isPersonal && view === 'income' && (
                     <AddIncome
                         month={month}
                         months={data.months.map((item) => item.value)}
                         asOf={data.asOf}
+                        currency={data.workspace.currency}
                         onSave={onSaveIncome}
                     />
                 )}
                 {isPersonal && view === 'debts' && (
-                    <AddDebt onSave={onSaveDebt} disabled={data.debts.length >= 50} />
+                    <AddDebt
+                        currency={data.workspace.currency}
+                        onSave={onSaveDebt}
+                        disabled={data.debts.length >= maxTrackedDebts}
+                    />
                 )}
                 {!isPersonal && view === 'goals' && (
                     <AddGoal currency={data.workspace.currency} onSave={onSaveGoal} />

@@ -5,8 +5,24 @@ interface Props {
 }
 
 export function DebtSummary({ planState }: Props) {
-    const { total, money, active, payoff, projection, firstMonth, monthLabel } = planState;
-    const ready = projection?.status === 'paid-off';
+    const { total, money, ready, active, payoff, projection, firstMonth, monthLabel } = planState;
+    const nextPayment = ready && firstMonth;
+    const details = [
+        {
+            value: payoff,
+            label: 'Estimated payoff',
+            note: ready && projection && `${projection.months.length} monthly payments`,
+        },
+        {
+            label: 'Next planned payment',
+            note: nextPayment && monthLabel(nextPayment.month),
+            value: nextPayment ? money(nextPayment.paymentMinor) : '—',
+        },
+        {
+            label: 'Estimated interest',
+            value: ready && projection ? money(projection.totalInterestMinor) : '—',
+        },
+    ];
 
     return (
         <section
@@ -23,34 +39,15 @@ export function DebtSummary({ planState }: Props) {
                 </dd>
             </dl>
             <dl className='grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 border-t pt-4 sm:grid-cols-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5'>
-                <div className='flex min-w-0 flex-col gap-1'>
-                    <dt className='text-muted-foreground text-sm'>Estimated payoff</dt>
-                    <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere'>
-                        {payoff}
-                    </dd>
-                    {ready && (
-                        <dd className='text-muted-foreground text-xs'>
-                            {projection.months.length} monthly payments
+                {details.map(({ note, label, value }) => (
+                    <div key={label} className='flex min-w-0 flex-col gap-1'>
+                        <dt className='text-muted-foreground text-sm'>{label}</dt>
+                        <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere tabular-nums'>
+                            {value}
                         </dd>
-                    )}
-                </div>
-                <div className='flex min-w-0 flex-col gap-1'>
-                    <dt className='text-muted-foreground text-sm'>Next planned payment</dt>
-                    <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere tabular-nums'>
-                        {ready && firstMonth ? money(firstMonth.paymentMinor) : '—'}
-                    </dd>
-                    {ready && firstMonth && (
-                        <dd className='text-muted-foreground text-xs'>
-                            {monthLabel(firstMonth.month)}
-                        </dd>
-                    )}
-                </div>
-                <div className='flex min-w-0 flex-col gap-1'>
-                    <dt className='text-muted-foreground text-sm'>Estimated interest</dt>
-                    <dd className='font-heading text-lg leading-tight font-semibold wrap-anywhere tabular-nums'>
-                        {ready ? money(projection.totalInterestMinor) : '—'}
-                    </dd>
-                </div>
+                        {note && <dd className='text-muted-foreground text-xs'>{note}</dd>}
+                    </div>
+                ))}
             </dl>
         </section>
     );

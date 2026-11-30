@@ -1,5 +1,5 @@
-import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
@@ -14,22 +14,16 @@ import {
     FieldError,
     FieldDescription,
 } from '@kivo/ui/primitive/field';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 
 import type { useDebtPlan } from '../hooks/use-debt-plan';
+import { AmountField } from '../../../components/amount-field';
 
 interface Props {
+    currency: string;
     planState: ReturnType<typeof useDebtPlan>;
 }
 
-export function PlanControls({ planState }: Props) {
+export function PlanControls({ currency, planState }: Props) {
     const {
         plan,
         money,
@@ -53,31 +47,28 @@ export function PlanControls({ planState }: Props) {
     return (
         <Card size='sm' variant='outline' className='xl:col-start-2 xl:row-start-1'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Build your payoff plan</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Build your payoff plan</CardTitle>
                 <CardDescription>Choose a monthly commitment you can sustain.</CardDescription>
             </CardHeader>
             <CardContent className='flex flex-col gap-4'>
                 <FieldGroup className='gap-4'>
-                    <Field data-invalid={!!planMessage || undefined}>
-                        <FieldLabel htmlFor='debt-budget'>Monthly debt budget (EUR)</FieldLabel>
-                        <Input
-                            id='debt-budget'
-                            inputMode='decimal'
-                            value={budgetInput}
-                            aria-describedby='debt-budget-help'
-                            aria-invalid={!!planMessage || undefined}
-                            onChange={handleBudgetChange}
-                        />
+                    <AmountField
+                        id='debt-budget'
+                        label='Monthly debt budget'
+                        currency={currency}
+                        value={budgetInput}
+                        aria-describedby='debt-budget-help'
+                        aria-invalid={!!planMessage || undefined}
+                        onChange={handleBudgetChange}
+                    >
                         <FieldDescription id='debt-budget-help'>
                             Today’s minimums: {money(minimum)} / month.
                         </FieldDescription>
                         {planMessage && <FieldError>{planMessage}</FieldError>}
-                    </Field>
+                    </AmountField>
                     <Field>
                         <FieldLabel htmlFor='debt-strategy'>Repayment order</FieldLabel>
-                        <Select
+                        <SelectMenu
                             value={plan.strategy}
                             onValueChange={changeStrategy}
                             items={[
@@ -90,23 +81,13 @@ export function PlanControls({ planState }: Props) {
                                     label: 'Smallest balance first',
                                 },
                             ]}
-                        >
-                            <SelectTrigger
-                                id='debt-strategy'
-                                size='sm'
-                                className='w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal'
-                            >
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectGroup>
-                                    <SelectItem value='avalanche'>
-                                        Highest interest first
-                                    </SelectItem>
-                                    <SelectItem value='snowball'>Smallest balance first</SelectItem>
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
+                            trigger={{
+                                size: 'sm',
+                                id: 'debt-strategy',
+                                className:
+                                    'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
+                            }}
+                        />
                         <FieldDescription>
                             {plan.strategy === 'avalanche'
                                 ? 'Avalanche: minimums first, then extra toward the highest rate.'
@@ -126,31 +107,20 @@ export function PlanControls({ planState }: Props) {
                     <CollapsibleContent className='flex flex-col gap-3 pb-1'>
                         <Field>
                             <FieldLabel htmlFor='debt-target'>Target payoff term</FieldLabel>
-                            <Select
+                            <SelectMenu
                                 value={String(targetMonths)}
                                 onValueChange={handleTargetChange}
                                 items={[6, 12, 18, 24, 36, 60].map((value) => ({
                                     value: String(value),
                                     label: `Debt-free within ${value} months`,
                                 }))}
-                            >
-                                <SelectTrigger
-                                    id='debt-target'
-                                    size='sm'
-                                    className='w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal'
-                                >
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        {[6, 12, 18, 24, 36, 60].map((value) => (
-                                            <SelectItem key={value} value={String(value)}>
-                                                Debt-free within {value} months
-                                            </SelectItem>
-                                        ))}
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
+                                trigger={{
+                                    size: 'sm',
+                                    id: 'debt-target',
+                                    className:
+                                        'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
+                                }}
+                            />
                         </Field>
                         <p className='text-muted-foreground text-sm leading-6'>
                             Estimated monthly amount:{' '}

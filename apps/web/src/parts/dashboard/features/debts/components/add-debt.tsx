@@ -9,10 +9,11 @@ import { DebtEditor } from './debt-editor';
 
 interface Props {
     disabled: boolean;
+    currency: string;
     onSave: (debt: Debt) => void;
 }
 
-export function AddDebt({ onSave, disabled }: Props) {
+export function AddDebt({ onSave, disabled, currency }: Props) {
     const [open, setOpen] = useState(false);
     const openEditor = () => setOpen(true);
 
@@ -22,7 +23,7 @@ export function AddDebt({ onSave, disabled }: Props) {
                 <PlusIcon data-icon='inline-start' aria-hidden='true' />
                 Add debt
             </Button>
-            <DebtEditor open={open} onOpenChange={setOpen} onSave={onSave} />
+            <DebtEditor currency={currency} open={open} onOpenChange={setOpen} onSave={onSave} />
         </>
     );
 }

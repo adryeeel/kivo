@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import {
     Field,
@@ -10,14 +11,6 @@ import {
     FieldError,
     FieldDescription,
 } from '@kivo/ui/primitive/field';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 import {
     Dialog,
     DialogTitle,
@@ -31,6 +24,7 @@ import type { TaxNotice } from '../helpers/income';
 import { validBusinessDate } from '../helpers/income';
 import { parseAmount } from '../../../helpers/finance';
 import type { DashboardData } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 
 export function AddTaxNotice({
     data,
@@ -98,28 +92,20 @@ export function AddTaxNotice({
                     <FieldGroup className='gap-4'>
                         <Field>
                             <FieldLabel htmlFor='notice-kind'>Tax</FieldLabel>
-                            <Select
+                            <SelectMenu
                                 name='kind'
                                 defaultValue='ss'
                                 items={[
                                     { value: 'ss', label: 'SS · Segurança Social' },
                                     { value: 'irs', label: 'IRS · Income tax' },
                                 ]}
-                            >
-                                <SelectTrigger
-                                    id='notice-kind'
-                                    size='sm'
-                                    className='w-full *:data-[slot=select-value]:whitespace-normal'
-                                >
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        <SelectItem value='ss'>SS · Segurança Social</SelectItem>
-                                        <SelectItem value='irs'>IRS · Income tax</SelectItem>
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
+                                trigger={{
+                                    size: 'sm',
+                                    id: 'notice-kind',
+                                    className:
+                                        'w-full *:data-[slot=select-value]:whitespace-normal',
+                                }}
+                            />
                         </Field>
                         <Field>
                             <FieldLabel htmlFor='notice-description'>Notice description</FieldLabel>
@@ -131,18 +117,14 @@ export function AddTaxNotice({
                                 required
                             />
                         </Field>
-                        <Field>
-                            <FieldLabel htmlFor='notice-amount'>
-                                Amount still due on notice (EUR)
-                            </FieldLabel>
-                            <Input
-                                id='notice-amount'
-                                name='amount'
-                                inputMode='decimal'
-                                placeholder='0.00'
-                                required
-                            />
-                        </Field>
+                        <AmountField
+                            id='notice-amount'
+                            label='Amount still due on notice'
+                            currency={data.workspace.currency}
+                            name='amount'
+                            placeholder='0.00'
+                            required
+                        />
                         <Field>
                             <FieldLabel htmlFor='notice-due'>Due date</FieldLabel>
                             <DatePicker
@@ -157,7 +139,7 @@ export function AddTaxNotice({
                         </Field>
                         <Field>
                             <FieldLabel htmlFor='notice-income'>Related income</FieldLabel>
-                            <Select
+                            <SelectMenu
                                 name='income'
                                 defaultValue='none'
                                 items={[
@@ -167,27 +149,13 @@ export function AddTaxNotice({
                                         label: income.description,
                                     })),
                                 ]}
-                            >
-                                <SelectTrigger
-                                    id='notice-income'
-                                    size='sm'
-                                    className='w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal'
-                                >
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        <SelectItem value='none'>
-                                            General or annual assessment
-                                        </SelectItem>
-                                        {data.income.map((income) => (
-                                            <SelectItem key={income.id} value={income.id}>
-                                                {income.description}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
+                                trigger={{
+                                    size: 'sm',
+                                    id: 'notice-income',
+                                    className:
+                                        'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
+                                }}
+                            />
                         </Field>
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>

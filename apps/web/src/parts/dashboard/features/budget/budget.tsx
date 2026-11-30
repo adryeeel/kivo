@@ -31,9 +31,7 @@ export function Budget({ data, month, family }: Props) {
                 />
                 <Card size='sm' variant='outline'>
                     <CardHeader>
-                        <CardTitle>
-                            <h2>Spending by category</h2>
-                        </CardTitle>
+                        <CardTitle as='h2'>Spending by category</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {budgetBreakdown.length ? (

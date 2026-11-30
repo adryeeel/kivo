@@ -34,9 +34,7 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
         <Card size='sm' variant='outline'>
             <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-2'>
                 <div className='flex min-w-0 flex-col gap-1'>
-                    <CardTitle>
-                        <h2>Family balances</h2>
-                    </CardTitle>
+                    <CardTitle as='h2'>Family balances</CardTitle>
                     <CardDescription>All time</CardDescription>
                 </div>
                 {expanded ? (

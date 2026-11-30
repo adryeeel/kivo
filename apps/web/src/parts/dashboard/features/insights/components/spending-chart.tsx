@@ -10,7 +10,8 @@ import {
 } from '@kivo/ui/primitive/chart';
 
 import type { Expense, DashboardData } from '../../../helpers/finance';
-import { formatMoney, formatMonth, cumulativeSpending } from '../../../helpers/finance';
+import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
+import { shiftMonth, formatMoney, formatMonth, cumulativeSpending } from '../../../helpers/finance';
 
 interface Props {
     expenses: Expense[];
@@ -20,9 +21,7 @@ interface Props {
 }
 
 export function SpendingChart({ data, month, expenses, previous }: Props) {
-    const previousDate = new Date(`${month}-01T12:00:00Z`);
-    previousDate.setUTCMonth(previousDate.getUTCMonth() - 1);
-    const previousMonth = previousDate.toISOString().slice(0, 7);
+    const previousMonth = shiftMonth(month, -1);
     const currentSeries = cumulativeSpending(expenses, month);
     const previousSeries = cumulativeSpending(previous, previousMonth);
     const dayCount = currentSeries.length - 1;
@@ -52,14 +51,10 @@ export function SpendingChart({ data, month, expenses, previous }: Props) {
     const previousLabel =
         previous.length > 0 ? ` Previous month: ${money(previousSeries.at(-1) ?? 0)}.` : '';
     const formatTooltip = (value: unknown, name: unknown) => (
-        <>
-            <span className='text-muted-foreground'>
-                {name === 'current' ? config.current.label : config.previous.label}
-            </span>
-            <span className='ml-auto font-medium tabular-nums'>
-                {typeof value === 'number' ? money(value) : 'Not yet recorded'}
-            </span>
-        </>
+        <ChartTooltipRow
+            label={name === 'current' ? config.current.label : config.previous.label}
+            value={typeof value === 'number' ? money(value) : 'Not yet recorded'}
+        />
     );
 
     return (

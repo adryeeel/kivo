@@ -17,6 +17,7 @@ import {
 
 import type { Goal } from '../../../helpers/finance';
 import { parseAmount } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     currency: string;
@@ -82,24 +83,21 @@ export function AddGoal({ onSave, currency }: Props) {
                             />
                             {error === 'name' && <FieldError>Enter a goal name.</FieldError>}
                         </Field>
-                        <Field data-invalid={error === 'target' || undefined}>
-                            <FieldLabel htmlFor='goal-target'>
-                                Target amount ({currency})
-                            </FieldLabel>
-                            <Input
-                                id='goal-target'
-                                name='target'
-                                inputMode='decimal'
-                                placeholder='0.00'
-                                required
-                                aria-invalid={error === 'target' || undefined}
-                            />
+                        <AmountField
+                            id='goal-target'
+                            label='Target amount'
+                            currency={currency}
+                            name='target'
+                            placeholder='0.00'
+                            required
+                            aria-invalid={error === 'target' || undefined}
+                        >
                             {error === 'target' && (
                                 <FieldError>
                                     Enter an amount from 0.01 to 10,000,000 using a decimal point.
                                 </FieldError>
                             )}
-                        </Field>
+                        </AmountField>
                         <Field>
                             <FieldLabel htmlFor='goal-description'>
                                 Description (optional)

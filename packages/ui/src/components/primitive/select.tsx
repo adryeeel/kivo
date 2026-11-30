@@ -95,6 +95,38 @@ function SelectContent({
     );
 }
 
+function SelectMenu({
+    icon,
+    items,
+    trigger,
+    ...props
+}: Omit<SelectPrimitive.Root.Props<string>, 'items' | 'children' | 'multiple'> & {
+    items: { value: string; label: string }[];
+    trigger: Pick<
+        React.ComponentProps<typeof SelectTrigger>,
+        'id' | 'size' | 'className' | 'aria-label'
+    >;
+    icon?: React.ReactNode;
+}) {
+    return (
+        <Select items={items} {...props}>
+            <SelectTrigger className='w-full' {...trigger}>
+                {icon}
+                <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectGroup>
+                    {items.map(({ value, label }) => (
+                        <SelectItem key={value} value={value}>
+                            {label}
+                        </SelectItem>
+                    ))}
+                </SelectGroup>
+            </SelectContent>
+        </Select>
+    );
+}
+
 function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {
     return (
         <SelectPrimitive.GroupLabel
@@ -177,6 +209,7 @@ function SelectScrollDownButton({
 
 export {
     Select,
+    SelectMenu,
     SelectItem,
     SelectGroup,
     SelectLabel,

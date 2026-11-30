@@ -3,16 +3,9 @@ import { useId, useRef, useState } from 'react';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 import { Button } from '@kivo/ui/primitive/button';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { XIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
-import {
-    Select,
-    SelectItem,
-    SelectGroup,
-    SelectValue,
-    SelectContent,
-    SelectTrigger,
-} from '@kivo/ui/primitive/select';
 import {
     Dialog,
     DialogClose,
@@ -129,23 +122,16 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                     </div>
                     <div className='mt-5 flex flex-col gap-3'>
                         {pageCount > 1 && (
-                            <Select value={String(page)} onValueChange={changePage} items={ranges}>
-                                <SelectTrigger
-                                    aria-label='Schedule period'
-                                    className='w-full *:data-[slot=select-value]:whitespace-normal'
-                                >
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        {ranges.map(({ value, label }) => (
-                                            <SelectItem key={value} value={value}>
-                                                {label}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
+                            <SelectMenu
+                                value={String(page)}
+                                onValueChange={changePage}
+                                items={ranges}
+                                trigger={{
+                                    'aria-label': 'Schedule period',
+                                    className:
+                                        'w-full *:data-[slot=select-value]:whitespace-normal',
+                                }}
+                            />
                         )}
                         <Progress value={repaidPercent} max={100} className='gap-1.5'>
                             <ProgressLabel>
@@ -208,22 +194,24 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                                                 id={`${detailId}-summary-${month.month}`}
                                                 className='flex flex-wrap gap-x-4 gap-y-1 sm:justify-between'
                                             >
-                                                <span className='flex flex-wrap items-baseline gap-x-1.5 text-sm'>
-                                                    <span className='text-muted-foreground'>
-                                                        Payment
+                                                {(
+                                                    [
+                                                        ['Payment', month.paymentMinor],
+                                                        ['Remaining', month.balanceMinor],
+                                                    ] as const
+                                                ).map(([label, amount]) => (
+                                                    <span
+                                                        key={label}
+                                                        className='flex flex-wrap items-baseline gap-x-1.5 text-sm'
+                                                    >
+                                                        <span className='text-muted-foreground'>
+                                                            {label}
+                                                        </span>
+                                                        <span className='font-semibold whitespace-nowrap tabular-nums'>
+                                                            {money(amount)}
+                                                        </span>
                                                     </span>
-                                                    <span className='font-semibold whitespace-nowrap tabular-nums'>
-                                                        {money(month.paymentMinor)}
-                                                    </span>
-                                                </span>
-                                                <span className='flex flex-wrap items-baseline gap-x-1.5 text-sm'>
-                                                    <span className='text-muted-foreground'>
-                                                        Remaining
-                                                    </span>
-                                                    <span className='font-semibold whitespace-nowrap tabular-nums'>
-                                                        {money(month.balanceMinor)}
-                                                    </span>
-                                                </span>
+                                                ))}
                                             </span>
                                         </span>
                                         <ChevronDownIcon
@@ -237,25 +225,25 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                                             className='bg-muted/45 mx-2 mb-3 rounded-md p-3'
                                         >
                                             <dl className='flex flex-wrap gap-x-6 gap-y-2 border-b pb-3'>
-                                                <div>
-                                                    <dt className='text-muted-foreground'>
-                                                        Principal
-                                                    </dt>
-                                                    <dd className='font-medium whitespace-nowrap tabular-nums'>
-                                                        {money(
+                                                {(
+                                                    [
+                                                        [
+                                                            'Principal',
                                                             month.paymentMinor -
                                                                 month.interestMinor,
-                                                        )}
-                                                    </dd>
-                                                </div>
-                                                <div>
-                                                    <dt className='text-muted-foreground'>
-                                                        Interest
-                                                    </dt>
-                                                    <dd className='font-medium whitespace-nowrap tabular-nums'>
-                                                        {money(month.interestMinor)}
-                                                    </dd>
-                                                </div>
+                                                        ],
+                                                        ['Interest', month.interestMinor],
+                                                    ] as const
+                                                ).map(([label, amount]) => (
+                                                    <div key={label}>
+                                                        <dt className='text-muted-foreground'>
+                                                            {label}
+                                                        </dt>
+                                                        <dd className='font-medium whitespace-nowrap tabular-nums'>
+                                                            {money(amount)}
+                                                        </dd>
+                                                    </div>
+                                                ))}
                                             </dl>
                                             <h4 className='mt-3 mb-2 font-medium'>
                                                 Payment by debt

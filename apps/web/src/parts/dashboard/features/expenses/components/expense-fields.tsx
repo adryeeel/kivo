@@ -1,17 +1,11 @@
 import { Input } from '@kivo/ui/primitive/input';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldDescription } from '@kivo/ui/primitive/field';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 
 import { categories } from '../../../helpers/finance';
 import type { DashboardData } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     data: DashboardData;
@@ -39,30 +33,29 @@ export function ExpenseFields({ data, month, error, amount, onAmountChange }: Pr
                     maxLength={100}
                 />
             </Field>
-            <Field data-invalid={!!error || undefined}>
-                <FieldLabel htmlFor='expense-amount'>Amount (EUR)</FieldLabel>
-                <Input
-                    id='expense-amount'
-                    name='amount'
-                    inputMode='decimal'
-                    placeholder='0.00'
-                    value={amount}
-                    onChange={handleAmountChange}
-                    required
-                    pattern='[0-9]+(\.[0-9]{1,2})?'
-                    aria-describedby='expense-amount-help'
-                    aria-invalid={!!error || undefined}
-                />
+            <AmountField
+                id='expense-amount'
+                label='Amount'
+                currency={data.workspace.currency}
+                name='amount'
+                placeholder='0.00'
+                value={amount}
+                onChange={handleAmountChange}
+                required
+                pattern='[0-9]+(\.[0-9]{1,2})?'
+                aria-describedby='expense-amount-help'
+                aria-invalid={!!error || undefined}
+            >
                 <FieldDescription id='expense-amount-help'>
                     Use a decimal point, for example 24.50.
                 </FieldDescription>
-            </Field>
+            </AmountField>
             {isPersonal ? (
                 <input type='hidden' name='payer' value={data.currentMemberId} />
             ) : (
                 <Field>
                     <FieldLabel htmlFor='expense-payer'>Who paid?</FieldLabel>
-                    <Select
+                    <SelectMenu
                         name='payer'
                         defaultValue={data.currentMemberId}
                         items={data.members.map((member) => ({
@@ -72,21 +65,8 @@ export function ExpenseFields({ data, month, error, amount, onAmountChange }: Pr
                                     ? `${member.name} (you)`
                                     : member.name,
                         }))}
-                    >
-                        <SelectTrigger id='expense-payer' className='w-full'>
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
-                                {data.members.map((member) => (
-                                    <SelectItem key={member.id} value={member.id}>
-                                        {member.name}
-                                        {member.id === data.currentMemberId ? ' (you)' : ''}
-                                    </SelectItem>
-                                ))}
-                            </SelectGroup>
-                        </SelectContent>
-                    </Select>
+                        trigger={{ id: 'expense-payer' }}
+                    />
                 </Field>
             )}
             <div className='grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2'>
@@ -104,24 +84,12 @@ export function ExpenseFields({ data, month, error, amount, onAmountChange }: Pr
                 </Field>
                 <Field>
                     <FieldLabel htmlFor='expense-category'>Category</FieldLabel>
-                    <Select
+                    <SelectMenu
                         name='category'
                         defaultValue='Groceries'
                         items={categories.map((value) => ({ value, label: value }))}
-                    >
-                        <SelectTrigger id='expense-category' className='w-full'>
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
-                                {categories.map((category) => (
-                                    <SelectItem key={category} value={category}>
-                                        {category}
-                                    </SelectItem>
-                                ))}
-                            </SelectGroup>
-                        </SelectContent>
-                    </Select>
+                        trigger={{ id: 'expense-category' }}
+                    />
                 </Field>
             </div>
         </>

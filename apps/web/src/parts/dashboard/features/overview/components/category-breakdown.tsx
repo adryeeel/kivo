@@ -17,9 +17,7 @@ export function CategoryBreakdown({ data, total, onSelect, breakdown }: Props) {
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>By category</h2>
-                </CardTitle>
+                <CardTitle as='h2'>By category</CardTitle>
                 <CardDescription>Share of recorded spending. Choose to explore.</CardDescription>
             </CardHeader>
             <CardContent>

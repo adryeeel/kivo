@@ -39,7 +39,10 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                         <DebtSummary planState={planState} />
                         <div className='grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]'>
                             <div className='flex min-w-0 flex-col gap-5 xl:col-start-2 xl:row-start-1'>
-                                <PlanControls planState={planState} />
+                                <PlanControls
+                                    currency={data.workspace.currency}
+                                    planState={planState}
+                                />
                                 <EstimateAssumptions />
                             </div>
                             <PayoffChart planState={planState} onSchedule={openSchedule} />

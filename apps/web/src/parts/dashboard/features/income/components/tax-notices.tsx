@@ -38,9 +38,7 @@ export function TaxNotices({ data, onNotice, onPayment }: Props) {
             <Card size='sm' variant='outline'>
                 <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
                     <div className='flex min-w-0 flex-col gap-1'>
-                        <CardTitle>
-                            <h2>Tax payments</h2>
-                        </CardTitle>
+                        <CardTitle as='h2'>Tax payments</CardTitle>
                         <CardDescription>
                             Amounts and dates from all recorded notices, separate from income
                             withholding.

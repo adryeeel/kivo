@@ -5,6 +5,7 @@ import { ThemeProvider } from '@kivo/ui/providers/theme';
 
 import { Debts } from '../../debts';
 import { AddDebt } from '../../components/add-debt';
+import { maxTrackedDebts } from '../../helpers/debt';
 import { mockPersonalDashboard } from '../../../../const/personal-data';
 
 function DebtSubject() {
@@ -13,7 +14,8 @@ function DebtSubject() {
     return (
         <>
             <AddDebt
-                disabled={data.debts.length >= 50}
+                currency={data.workspace.currency}
+                disabled={data.debts.length >= maxTrackedDebts}
                 onSave={(debt) =>
                     setData((current) => ({ ...current, debts: [...current.debts, debt] }))
                 }

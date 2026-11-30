@@ -17,9 +17,7 @@ export function LargestExpense({ data, insights }: Props) {
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Biggest expense</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Biggest expense</CardTitle>
                 <CardDescription>
                     The single payment with the most weight this month.
                 </CardDescription>

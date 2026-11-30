@@ -19,8 +19,8 @@ export function MonthlyPlan({ budget, workspace, remaining, budgetSpent }: Props
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>{isPersonal ? 'Your monthly plan' : 'Our monthly plan'}</h2>
+                <CardTitle as='h2'>
+                    {isPersonal ? 'Your monthly plan' : 'Our monthly plan'}
                 </CardTitle>
                 <CardDescription>
                     {isPersonal

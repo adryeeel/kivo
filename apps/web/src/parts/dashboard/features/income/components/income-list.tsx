@@ -30,9 +30,7 @@ export function IncomeList({ data, month, onSave }: Props) {
         <>
             <Card size='sm' variant='outline'>
                 <CardHeader>
-                    <CardTitle>
-                        <h2>Your income</h2>
-                    </CardTitle>
+                    <CardTitle as='h2'>Your income</CardTitle>
                 </CardHeader>
                 <CardContent>
                     {income.length === 0 ? (
@@ -67,6 +65,7 @@ export function IncomeList({ data, month, onSave }: Props) {
                     month={month}
                     months={data.months.map((item) => item.value)}
                     asOf={data.asOf}
+                    currency={data.workspace.currency}
                     onOpenChange={setEditorOpen}
                     onSave={onSave}
                 />

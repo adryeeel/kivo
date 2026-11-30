@@ -32,9 +32,7 @@ export function IncomeOverview({
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Income & taxes</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Income & taxes</CardTitle>
                 <CardDescription>Personal · Only you</CardDescription>
             </CardHeader>
             <CardContent className='flex flex-col gap-3'>

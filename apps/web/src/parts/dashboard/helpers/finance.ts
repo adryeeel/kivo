@@ -35,6 +35,7 @@ export interface RecurringBill {
     category: Category;
     amountMinor: number;
     startMonth: string;
+    endMonth?: string;
     dueDay: number;
 }
 
@@ -63,7 +64,7 @@ export interface DashboardData {
     contributions: HouseholdContribution[];
     debts: Debt[];
     debtPlan: DebtPlan;
-    months: { value: string; budgetMinor: number }[];
+    months: { value: string; budgetMinor?: number }[];
     members: Member[];
     expenses: Expense[];
     recurringBills?: RecurringBill[];
@@ -97,10 +98,7 @@ export function formatMonth(month: string, locale: string, monthStyle: 'short' |
 }
 
 export function cumulativeSpending(expenses: Expense[], month: string) {
-    const start = new Date(`${month}-01T12:00:00Z`);
-    const days = new Date(
-        Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0),
-    ).getUTCDate();
+    const days = daysInMonth(month);
     const daily = Array<number>(days + 1).fill(0);
 
     for (const expense of expenses) {
@@ -110,6 +108,18 @@ export function cumulativeSpending(expenses: Expense[], month: string) {
     for (let day = 1; day <= days; day++) daily[day] += daily[day - 1];
 
     return daily;
+}
+
+export function daysInMonth(month: string) {
+    const date = new Date(`${month}-01T12:00:00Z`);
+    date.setUTCMonth(date.getUTCMonth() + 1, 0);
+    return date.getUTCDate();
+}
+
+export function shiftMonth(month: string, offset: number) {
+    const date = new Date(`${month}-01T12:00:00Z`);
+    date.setUTCMonth(date.getUTCMonth() + offset);
+    return date.toISOString().slice(0, 7);
 }
 
 export function parseAmount(value: unknown) {

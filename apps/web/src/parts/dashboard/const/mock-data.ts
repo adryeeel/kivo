@@ -1,7 +1,12 @@
 import { equalShares } from '../helpers/finance';
 import type { Expense, Category, DashboardData } from '../helpers/finance';
 
-const memberIds = ['alex', 'ana', 'leo'];
+const members = [
+    { id: 'alex', name: 'Alex', avatar: '/avatars/alex.webp' },
+    { id: 'ana', name: 'Ana', avatar: '/avatars/ana.webp' },
+    { id: 'leo', name: 'Leo', avatar: '/avatars/leo.webp' },
+];
+const memberIds = members.map(({ id }) => id);
 
 function expense(
     id: string,
@@ -25,12 +30,14 @@ function expense(
 }
 
 export const mockDashboard: DashboardData = {
+    members,
     debts: [],
     income: [],
     taxNotices: [],
     asOf: '2026-11-26',
     currentMemberId: 'alex',
     debtPlan: { monthlyBudgetMinor: 0, strategy: 'avalanche' },
+    months: ['2026-12', '2026-11', '2026-10', '2026-09'].map((value) => ({ value })),
     workspace: {
         currency: 'EUR',
         locale: 'en-IE',
@@ -39,17 +46,6 @@ export const mockDashboard: DashboardData = {
         name: 'Our family',
         timezone: 'Europe/Lisbon',
     },
-    months: [
-        { budgetMinor: 0, value: '2026-12' },
-        { value: '2026-11', budgetMinor: 180000 },
-        { value: '2026-10', budgetMinor: 180000 },
-        { value: '2026-09', budgetMinor: 170000 },
-    ],
-    members: [
-        { id: 'alex', name: 'Alex', avatar: '/avatars/alex.webp' },
-        { id: 'ana', name: 'Ana', avatar: '/avatars/ana.webp' },
-        { id: 'leo', name: 'Leo', avatar: '/avatars/leo.webp' },
-    ],
     contributions: [
         ...['alex', 'ana', 'leo'].map((memberId) => ({
             memberId,

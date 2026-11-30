@@ -24,9 +24,7 @@ export function SpendingSummary({ data, insights }: Props) {
                         ? 'Private expenses only'
                         : 'Shared expenses'}
                 </CardDescription>
-                <CardTitle>
-                    <h2>This month</h2>
-                </CardTitle>
+                <CardTitle as='h2'>This month</CardTitle>
             </CardHeader>
             <CardContent>
                 <dl className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-6 sm:grid-cols-3'>

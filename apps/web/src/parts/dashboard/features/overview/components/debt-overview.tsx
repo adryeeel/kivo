@@ -19,9 +19,7 @@ export function DebtOverview({ data, onView }: { data: DashboardData; onView: ()
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Your way to debt-free</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Your way to debt-free</CardTitle>
                 <CardDescription>Personal borrowing · Only you</CardDescription>
             </CardHeader>
             <CardContent className='flex flex-col gap-3'>

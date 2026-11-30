@@ -15,6 +15,7 @@ interface Props {
     open: boolean;
     month: string;
     asOf: string;
+    currency: string;
     months: string[];
     onOpenChange: (open: boolean) => void;
     onSave: (income: Income) => void;

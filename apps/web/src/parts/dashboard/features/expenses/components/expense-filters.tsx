@@ -1,13 +1,6 @@
 import { SearchIcon } from '@kivo/ui/icons/symbols';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { InputGroup, InputGroupInput, InputGroupAddon } from '@kivo/ui/primitive/input-group';
-import {
-    Select,
-    SelectItem,
-    SelectValue,
-    SelectGroup,
-    SelectTrigger,
-    SelectContent,
-} from '@kivo/ui/primitive/select';
 
 import { categories } from '../../../helpers/finance';
 import type { Category } from '../../../helpers/finance';
@@ -39,28 +32,15 @@ export function ExpenseFilters({ query, category, onQueryChange, onCategoryChang
                     onChange={handleQueryChange}
                 />
             </InputGroup>
-            <Select
+            <SelectMenu
                 value={category}
                 onValueChange={handleCategoryChange}
                 items={[
                     { value: 'all', label: 'All categories' },
                     ...categories.map((value) => ({ value, label: value })),
                 ]}
-            >
-                <SelectTrigger aria-label='Filter by category' className='w-full sm:w-48'>
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectGroup>
-                        <SelectItem value='all'>All categories</SelectItem>
-                        {categories.map((item) => (
-                            <SelectItem key={item} value={item}>
-                                {item}
-                            </SelectItem>
-                        ))}
-                    </SelectGroup>
-                </SelectContent>
-            </Select>
+                trigger={{ className: 'w-full sm:w-48', 'aria-label': 'Filter by category' }}
+            />
         </div>
     );
 }

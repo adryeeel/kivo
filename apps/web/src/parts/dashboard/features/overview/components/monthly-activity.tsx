@@ -15,6 +15,7 @@ import {
 
 import type { DashboardData } from '../../../helpers/finance';
 import { formatMoney, formatMonth } from '../../../helpers/finance';
+import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
 import { SpendingChangeBadge } from '../../insights/components/spending-change-badge';
 import { getOverviewHistory, getRollingSpending } from '../helpers/get-overview-history';
 
@@ -47,14 +48,10 @@ export function MonthlyActivity({ data, month, family }: Props) {
         },
     };
     const formatTooltip = (value: unknown, name: unknown) => (
-        <>
-            <span className='text-muted-foreground'>
-                {config[name as keyof typeof config]?.label}
-            </span>
-            <span className='ml-auto font-medium tabular-nums'>
-                {typeof value === 'number' ? money(value) : 'Not recorded'}
-            </span>
-        </>
+        <ChartTooltipRow
+            label={config[name as keyof typeof config]?.label}
+            value={typeof value === 'number' ? money(value) : 'Not recorded'}
+        />
     );
     const formatLabel = (value: unknown) =>
         typeof value === 'string' ? formatMonth(value, data.workspace.locale) : '';
@@ -62,8 +59,8 @@ export function MonthlyActivity({ data, month, family }: Props) {
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>{isPersonal ? 'Income & spending' : 'Expense history'}</h2>
+                <CardTitle as='h2'>
+                    {isPersonal ? 'Income & spending' : 'Expense history'}
                 </CardTitle>
                 <CardDescription>
                     {isPersonal

@@ -5,9 +5,9 @@ import { PencilIcon, LandmarkIcon, CreditCardIcon } from '@kivo/ui/icons/symbols
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
 import type { Debt } from '../helpers/debt';
-import { monthlyInterest } from '../helpers/debt';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
 import type { DashboardData } from '../../../helpers/finance';
+import { monthlyInterest, maxTrackedDebts } from '../helpers/debt';
 
 import { DebtEditor } from './debt-editor';
 
@@ -27,9 +27,7 @@ export function DebtList({ data, onSave, planState }: Props) {
             <Card size='sm' variant='outline'>
                 <CardHeader>
                     <div className='flex flex-col gap-1'>
-                        <CardTitle>
-                            <h2>Your debts</h2>
-                        </CardTitle>
+                        <CardTitle as='h2'>Your debts</CardTitle>
                         <CardDescription>
                             Current balances from your statements, separate from family settlements.
                         </CardDescription>
@@ -131,9 +129,9 @@ export function DebtList({ data, onSave, planState }: Props) {
                             );
                         })}
                     </ul>
-                    {data.debts.length >= 50 && (
+                    {data.debts.length >= maxTrackedDebts && (
                         <p className='text-muted-foreground mt-4 text-sm'>
-                            The preview supports up to 50 tracked debts.
+                            The preview supports up to {maxTrackedDebts} tracked debts.
                         </p>
                     )}
                 </CardContent>
@@ -141,6 +139,7 @@ export function DebtList({ data, onSave, planState }: Props) {
             <DebtEditor
                 key={editing?.id ?? 'new'}
                 debt={editing}
+                currency={data.workspace.currency}
                 open={editorOpen}
                 onOpenChange={setEditorOpen}
                 onSave={onSave}

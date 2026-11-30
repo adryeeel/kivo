@@ -3,7 +3,13 @@ import { useState } from 'react';
 import type { DebtPlan } from '../helpers/debt';
 import type { DashboardData } from '../../../helpers/finance';
 import { formatMoney, formatMonth, parseAmount } from '../../../helpers/finance';
-import { debtMonth, projectDebt, paymentForTerm, monthlyInterest } from '../helpers/debt';
+import {
+    debtMonth,
+    projectDebt,
+    paymentForTerm,
+    monthlyInterest,
+    maxProjectionMonths,
+} from '../helpers/debt';
 
 export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) => void) {
     const [schedulePage, setSchedulePage] = useState(0);
@@ -40,7 +46,7 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
               : projection?.status === 'not-decreasing'
                 ? 'This payment does not cover estimated interest. Increase the monthly amount to reduce what you owe.'
                 : projection?.status === 'over-horizon'
-                  ? 'This plan does not clear the debt within 50 years. Increase the monthly amount or review the rates.'
+                  ? `This plan does not clear the debt within ${maxProjectionMonths / 12} years. Increase the monthly amount or review the rates.`
                   : '';
     const updateBudget = (amount: number) => {
         setBudgetInput((amount / 100).toFixed(2));

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldGroup, FieldError } from '@kivo/ui/primitive/field';
@@ -14,6 +13,7 @@ import {
 } from '@kivo/ui/primitive/dialog';
 
 import type { DashboardData } from '../../../helpers/finance';
+import { AmountField } from '../../../components/amount-field';
 import type { TaxNotice, TaxPayment } from '../helpers/income';
 import { parseAmount, formatMoney } from '../../../helpers/finance';
 import { outstandingTax, recordTaxPayment, validBusinessDate } from '../helpers/income';
@@ -75,16 +75,14 @@ export function TaxPaymentDialog({
                 </DialogHeader>
                 <form onSubmit={handleSubmit}>
                     <FieldGroup className='gap-4'>
-                        <Field>
-                            <FieldLabel htmlFor='tax-payment-amount'>Amount paid (EUR)</FieldLabel>
-                            <Input
-                                id='tax-payment-amount'
-                                name='amount'
-                                inputMode='decimal'
-                                defaultValue={(remaining / 100).toFixed(2)}
-                                required
-                            />
-                        </Field>
+                        <AmountField
+                            id='tax-payment-amount'
+                            label='Amount paid'
+                            currency={data.workspace.currency}
+                            name='amount'
+                            defaultValue={(remaining / 100).toFixed(2)}
+                            required
+                        />
                         <Field>
                             <FieldLabel htmlFor='tax-payment-date'>Payment date</FieldLabel>
                             <DatePicker

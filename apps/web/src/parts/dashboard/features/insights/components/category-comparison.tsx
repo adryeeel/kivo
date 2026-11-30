@@ -21,9 +21,7 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle>
-                    <h2>Category changes</h2>
-                </CardTitle>
+                <CardTitle as='h2'>Category changes</CardTitle>
                 <CardDescription>
                     {hasPrevious
                         ? 'Choose a category to see its expenses.'
