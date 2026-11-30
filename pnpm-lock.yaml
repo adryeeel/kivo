@@ -390,6 +390,9 @@ importers:
       '@kivo/vitest':
         specifier: workspace:*
         version: link:../vitest
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
