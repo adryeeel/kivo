@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import type { FormEventHandler } from 'react';
 
-import { categories, equalShares, parseAmount } from '../../../helpers/finance';
 import type { Expense, Category, DashboardData } from '../../../helpers/finance';
+import { categories, equalShares, parseAmount, isExpenseDate } from '../../../helpers/finance';
 
 export function useAddExpense(data: DashboardData, onSave: (expense: Expense) => void) {
     const [open, setOpen] = useState(false);
     const [amount, setAmount] = useState('');
     const [error, setError] = useState('');
+    const [splitLater, setSplitLater] = useState(false);
     const amountMinor = parseAmount(amount);
     const shares = amountMinor
         ? equalShares(
@@ -36,18 +37,11 @@ export function useAddExpense(data: DashboardData, onSave: (expense: Expense) =>
         }
 
         const description = descriptionInput.trim();
-        const validDate =
-            /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-            !Number.isNaN(Date.parse(date)) &&
-            new Date(`${date}T12:00:00Z`).toISOString().slice(0, 10) === date;
-
         if (
             !amountMinor ||
             !description ||
             description.length > 100 ||
-            !validDate ||
-            date > data.asOf ||
-            !data.months.some((item) => date.startsWith(`${item.value}-`)) ||
+            !isExpenseDate(date, data) ||
             !data.members.some((member) => member.id === payerId) ||
             !categories.includes(category as Category)
         ) {
@@ -59,7 +53,8 @@ export function useAddExpense(data: DashboardData, onSave: (expense: Expense) =>
 
         onSave({
             date,
-            shares,
+            shares: splitLater ? [] : shares,
+            ...(splitLater && { splitPending: true }),
             payerId,
             description,
             amountMinor,
@@ -69,17 +64,29 @@ export function useAddExpense(data: DashboardData, onSave: (expense: Expense) =>
         setOpen(false);
         setAmount('');
         setError('');
+        setSplitLater(false);
     };
     const changeOpen = (next: boolean) => {
         setOpen(next);
         if (!next) {
             setAmount('');
             setError('');
+            setSplitLater(false);
         }
     };
     const changeAmount = (value: string) => {
         setAmount(value);
         setError('');
     };
-    return { open, error, amount, shares, submit, changeOpen, changeAmount };
+    return {
+        open,
+        error,
+        amount,
+        shares,
+        submit,
+        changeOpen,
+        splitLater,
+        changeAmount,
+        setSplitLater,
+    };
 }

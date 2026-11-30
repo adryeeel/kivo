@@ -7,6 +7,8 @@ import { Insights } from './features/insights';
 import { Balances } from './features/balances';
 import { IncomeAndTaxes } from './features/income';
 import type { useDashboard } from './hooks/use-dashboard';
+import { HouseholdContributions } from './features/contributions';
+import { RecurringBills } from './features/household-spending/recurring-bills';
 
 interface Props {
     dashboard: ReturnType<typeof useDashboard>;
@@ -21,16 +23,19 @@ export function DashboardView({ dashboard }: Props) {
         category,
         navigate,
         saveDebt,
+        saveBill,
         isPersonal,
         saveIncome,
         contribute,
         navigateHub,
         setCategory,
         saveDebtPlan,
+        splitExpense,
         saveTaxNotice,
         selectCategory,
         saveTaxPayment,
         saveContribution,
+        recordBillPayment,
     } = dashboard;
 
     const viewExpenses = () => navigate('expenses');
@@ -50,28 +55,44 @@ export function DashboardView({ dashboard }: Props) {
                     onNavigateHub={navigateHub}
                     onContribution={saveContribution}
                     onContribute={contribute}
+                    onSplitExpense={splitExpense}
                 />
             )}
             {view === 'expenses' && (
-                <Expenses
-                    data={data}
-                    month={month}
-                    expanded
-                    category={category}
-                    onCategoryChange={setCategory}
-                    onViewAll={viewExpenses}
-                />
+                <div className='flex min-w-0 flex-col gap-5'>
+                    {!isPersonal && (
+                        <RecurringBills
+                            key={month}
+                            data={data}
+                            month={month}
+                            onSave={saveBill}
+                            onPayment={recordBillPayment}
+                        />
+                    )}
+                    <Expenses
+                        data={data}
+                        month={month}
+                        expanded
+                        oneOffOnly={!isPersonal}
+                        category={category}
+                        onCategoryChange={setCategory}
+                        onViewAll={viewExpenses}
+                        onSplitExpense={splitExpense}
+                    />
+                    {!isPersonal && (
+                        <HouseholdContributions
+                            data={data}
+                            month={month}
+                            onChange={saveContribution}
+                        />
+                    )}
+                </div>
             )}
             {view === 'insights' && (
                 <Insights data={data} month={month} onCategorySelect={selectCategory} />
             )}
-            {view === 'budget' && (
-                <Budget
-                    data={data}
-                    family={spaces.family}
-                    month={month}
-                    onContribution={saveContribution}
-                />
+            {isPersonal && view === 'budget' && (
+                <Budget data={data} family={spaces.family} month={month} />
             )}
             {!isPersonal && view === 'balances' && (
                 <div className='max-w-xl'>

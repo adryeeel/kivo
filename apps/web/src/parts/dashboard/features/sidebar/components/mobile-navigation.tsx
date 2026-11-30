@@ -2,7 +2,7 @@ import { cn } from '@kivo/ui/lib/utils';
 
 import type { Hub } from '../../../helpers/finance';
 import type { View } from '../../../const/navigation';
-import { navigation } from '../../../const/navigation';
+import { navigationByHub } from '../../../const/navigation';
 
 interface Props {
     hub: Hub;
@@ -21,7 +21,7 @@ export function MobileNavigation({ hub, view, onNavigate }: Props) {
             aria-label='Mobile dashboard'
             className='bg-sidebar/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden'
         >
-            {navigation
+            {navigationByHub[hub]
                 .filter((item) => primary.includes(item.id))
                 .map(({ id, label, icon: Icon }) => {
                     const navigate = () => onNavigate(hub, id);

@@ -150,7 +150,7 @@ it('opens all family destinations from the mobile sidebar and restores focus on 
         .element(sidebar.getByRole('button', { exact: true, name: 'Balances' }))
         .toBeVisible();
     await expect
-        .element(sidebar.getByRole('button', { exact: true, name: 'Budget' }))
+        .element(sidebar.getByRole('button', { exact: true, name: 'Expenses' }))
         .toBeVisible();
     await expect.element(sidebar.getByRole('button', { name: 'Help & preview' })).toBeVisible();
     await sidebar.getByRole('button', { exact: true, name: 'Balances' }).click();

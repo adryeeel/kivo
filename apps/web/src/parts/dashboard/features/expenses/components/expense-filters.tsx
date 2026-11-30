@@ -27,12 +27,13 @@ export function ExpenseFilters({ query, category, onQueryChange, onCategoryChang
 
     return (
         <div className='flex flex-wrap items-center gap-3'>
-            <InputGroup className='min-w-0 flex-1 basis-56'>
+            <InputGroup className='border-border min-w-0 flex-1 basis-56'>
                 <InputGroupAddon>
                     <SearchIcon aria-hidden='true' />
                 </InputGroupAddon>
                 <InputGroupInput
                     aria-label='Search expenses'
+                    className='placeholder:text-sm'
                     placeholder='Search expenses…'
                     value={query}
                     onChange={handleQueryChange}

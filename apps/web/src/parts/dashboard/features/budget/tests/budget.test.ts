@@ -5,15 +5,6 @@ import { mockPersonalDashboard } from '../../../const/personal-data';
 
 import { renderBudget } from './utils/page';
 
-it('shows the household plan alongside agreed contributions', async () => {
-    const screen = await renderBudget();
-
-    await expect.element(screen.getByRole('heading', { name: 'Our monthly plan' })).toBeVisible();
-    await expect.element(screen.getByRole('heading', { name: 'Home contributions' })).toBeVisible();
-    await expect.element(screen.getByText('€1,280 spent', { exact: true })).toBeVisible();
-    await expect.element(screen.getByText('€520 left', { exact: true })).toBeVisible();
-});
-
 it('counts private spending and only the current member’s family share in the personal plan', async () => {
     const data = structuredClone(mockPersonalDashboard);
     const family = structuredClone(mockDashboard);

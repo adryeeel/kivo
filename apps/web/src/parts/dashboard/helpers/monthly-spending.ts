@@ -1,4 +1,5 @@
 import { categories, getBalances } from './finance';
+import { getHouseholdPlan } from './household-plan';
 import type { Expense, DashboardData } from './finance';
 
 export function getPreviousMonth(month: string) {
@@ -31,9 +32,13 @@ export function getMonthlySpending(data: DashboardData, family: DashboardData, m
         0,
     );
     const balance = isPersonal ? 0 : getBalances(data)[data.currentMemberId];
-    const budget = data.months.find((item) => item.value === month)?.budgetMinor ?? 0;
+    const householdPlan = !isPersonal && data.recurringBills ? getHouseholdPlan(data, month) : null;
+    const budget =
+        householdPlan?.planned ??
+        data.months.find((item) => item.value === month)?.budgetMinor ??
+        0;
     const budgetSpent = isPersonal ? total + yourShare : total;
-    const remaining = budget - budgetSpent;
+    const remaining = householdPlan?.due ?? budget - budgetSpent;
     const breakdown = categories
         .map((name) => ({
             name,
@@ -75,6 +80,7 @@ export function getMonthlySpending(data: DashboardData, family: DashboardData, m
         remaining,
         breakdown,
         budgetSpent,
+        householdPlan,
         previousTotal,
         currentExpenses,
         budgetBreakdown,

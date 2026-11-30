@@ -6,7 +6,7 @@ import { LockKeyholeIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
 
 import type { View } from '../../const/navigation';
-import { navigation } from '../../const/navigation';
+import { navigationByHub } from '../../const/navigation';
 import type { Hub, DashboardData } from '../../helpers/finance';
 
 interface Props {
@@ -45,7 +45,7 @@ export function DashboardHeader({ hub, data, view, sidebarTrigger }: Props) {
                         aria-hidden='true'
                     />
                     <span className='hidden text-sm font-medium sm:inline'>
-                        {navigation.find((item) => item.id === view)?.label}
+                        {navigationByHub[hub].find((item) => item.id === view)?.label}
                     </span>
                 </div>
             </div>

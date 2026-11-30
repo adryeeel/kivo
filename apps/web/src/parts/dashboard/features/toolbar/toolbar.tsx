@@ -10,11 +10,11 @@ import {
 
 import type { Debt } from '../debts/helpers/debt';
 import type { View } from '../../const/navigation';
-import { navigation } from '../../const/navigation';
 import { formatMonth } from '../../helpers/finance';
 import type { Income } from '../income/helpers/income';
 import { AddDebt } from '../debts/components/add-debt';
 import { AddGoal } from '../goals/components/add-goal';
+import { navigationByHub } from '../../const/navigation';
 import { AddIncome } from '../income/components/add-income';
 import { AddExpense } from '../expenses/components/add-expense';
 import type { Goal, Expense, DashboardData } from '../../helpers/finance';
@@ -54,7 +54,9 @@ export function ViewHeader({
                         ? isPersonal
                             ? 'Personal overview'
                             : 'Family overview'
-                        : navigation.find((item) => item.id === view)?.label}
+                        : navigationByHub[isPersonal ? 'personal' : 'family'].find(
+                              (item) => item.id === view,
+                          )?.label}
                 </h1>
                 <p
                     className={
@@ -70,7 +72,7 @@ export function ViewHeader({
                         : view === 'expenses'
                           ? isPersonal
                               ? 'Private expenses, separate from the family.'
-                              : 'Every shared expense, in one place.'
+                              : 'Recurring bills and one-off family expenses.'
                           : view === 'income'
                             ? 'Private income. Shared home contributions.'
                             : view === 'debts'
@@ -84,7 +86,7 @@ export function ViewHeader({
                                     : 'A plan for the everyday.'}
                 </p>
             </div>
-            <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2'>
+            <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2 pointer-coarse:[&>button[aria-haspopup=dialog]]:min-h-11'>
                 {view !== 'goals' && view !== 'balances' && view !== 'debts' && (
                     <Select
                         value={month}
@@ -123,7 +125,7 @@ export function ViewHeader({
                 {!isPersonal && view === 'goals' && (
                     <AddGoal currency={data.workspace.currency} onSave={onSaveGoal} />
                 )}
-                {(view === 'overview' || view === 'expenses') && (
+                {(view === 'overview' || view === 'expenses') && month <= data.asOf.slice(0, 7) && (
                     <AddExpense data={data} month={month} onSave={onSaveExpense} />
                 )}
             </div>

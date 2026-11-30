@@ -31,8 +31,8 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                     {hasPrevious && month === data.asOf.slice(0, 7) && ' Month in progress.'}
                 </CardDescription>
             </CardHeader>
-            <CardContent className='flex min-w-0 flex-col gap-6'>
-                <div className='text-muted-foreground flex flex-wrap gap-x-5 gap-y-2 text-sm'>
+            <CardContent className='@container flex min-w-0 flex-col gap-4'>
+                <div className='text-muted-foreground flex flex-wrap gap-x-4 gap-y-1.5 text-sm'>
                     <span className='flex items-center gap-2'>
                         <span className='bg-primary h-2 w-4 rounded-full' aria-hidden='true' />
                         {monthLabel}
@@ -47,18 +47,18 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                         </span>
                     )}
                 </div>
-                <ul className='divide-y'>
+                <ul className='grid @lg:grid-cols-2 @lg:gap-x-6'>
                     {comparison.map(({ name, amount, previous }) => {
                         const Icon = categoryIcons[name];
                         const selectCategory = () => onCategorySelect(name);
 
                         return (
-                            <li key={name}>
+                            <li key={name} className='min-w-0 border-t'>
                                 <button
                                     type='button'
                                     aria-label={`Explore ${name} expenses`}
                                     onClick={selectCategory}
-                                    className='hover:bg-muted/50 active:bg-muted focus-visible:outline-ring -mx-2 flex w-[calc(100%+1rem)] min-w-0 flex-col gap-3 rounded-md px-2 py-4 text-left outline-offset-2'
+                                    className='group/category focus-visible:outline-ring flex h-full w-full min-w-0 cursor-pointer flex-col gap-2 rounded-sm py-3 text-left outline-offset-2'
                                 >
                                     <span className='flex w-full flex-wrap items-center justify-between gap-2 text-sm'>
                                         <span className='flex items-center gap-2 font-medium'>
@@ -66,7 +66,9 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                                                 className='text-muted-foreground size-4 shrink-0'
                                                 aria-hidden='true'
                                             />
-                                            {name}
+                                            <span className='underline-offset-4 group-hover/category:underline'>
+                                                {name}
+                                            </span>
                                         </span>
                                         {hasPrevious && (
                                             <SpendingChangeBadge
@@ -77,9 +79,9 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                                             />
                                         )}
                                     </span>
-                                    <span className='grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2'>
+                                    <span className='grid w-full grid-cols-[minmax(0,1fr)_min(34%,6.5rem)] items-center gap-x-3 gap-y-1'>
                                         <span
-                                            className='bg-muted h-2 overflow-hidden rounded-full'
+                                            className='bg-muted h-1.5 overflow-hidden rounded-full'
                                             aria-hidden='true'
                                         >
                                             <span
@@ -89,14 +91,14 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                                                 }}
                                             />
                                         </span>
-                                        <span className='text-sm font-medium tabular-nums'>
+                                        <span className='text-right text-sm font-medium wrap-anywhere tabular-nums'>
                                             <span className='sr-only'>{monthLabel}: </span>
                                             {money(amount)}
                                         </span>
                                         {hasPrevious && (
                                             <>
                                                 <span
-                                                    className='bg-muted h-2 overflow-hidden rounded-full'
+                                                    className='bg-muted h-1.5 overflow-hidden rounded-full'
                                                     aria-hidden='true'
                                                 >
                                                     <span
@@ -106,7 +108,7 @@ export function CategoryComparison({ data, month, insights, onCategorySelect }: 
                                                         }}
                                                     />
                                                 </span>
-                                                <span className='text-muted-foreground text-sm tabular-nums'>
+                                                <span className='text-muted-foreground text-right text-sm wrap-anywhere tabular-nums'>
                                                     <span className='sr-only'>
                                                         {previousLabel}:{' '}
                                                     </span>

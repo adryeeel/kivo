@@ -10,7 +10,7 @@ it('offers Add expense only in Overview and Expenses', async () => {
 
     await expect.element(addExpense).toBeVisible();
 
-    for (const view of ['Balances', 'Goals', 'Budget', 'Insights']) {
+    for (const view of ['Balances', 'Goals', 'Insights']) {
         await navigation.getByRole('button', { name: view, exact: true }).click();
         await expect.element(screen.getByRole('heading', { level: 1, name: view })).toBeVisible();
         await expect.element(addExpense).not.toBeInTheDocument();
@@ -63,7 +63,7 @@ it('drills into a category and supports a recoverable empty search', async () =>
         .toMatchTextContent('Groceries');
     await expect.element(screen.getByRole('button', { name: /The weekly shop/ })).toBeVisible();
     await expect
-        .element(screen.getByRole('button', { name: /November rent/ }))
+        .element(screen.getByRole('button', { name: /Metro top-ups/ }))
         .not.toBeInTheDocument();
 
     await screen.getByRole('textbox', { name: 'Search expenses' }).fill('no matching expense');
@@ -71,7 +71,7 @@ it('drills into a category and supports a recoverable empty search', async () =>
     await expect.element(screen.getByText('No expenses found')).toBeVisible();
     await screen.getByRole('button', { name: 'Clear filters' }).click();
 
-    await expect.element(screen.getByRole('button', { name: /November rent/ })).toBeVisible();
+    await expect.element(screen.getByRole('button', { name: /Metro top-ups/ })).toBeVisible();
 });
 
 it('marks a contribution as saved without turning it into an expense', async () => {

@@ -28,8 +28,10 @@ export const navigation = [
 export type View = (typeof navigation)[number]['id'];
 
 export const navigationByHub = {
-    family: navigation.filter((item) => item.id !== 'debts' && item.id !== 'income'),
     personal: navigation.filter((item) => item.id !== 'balances' && item.id !== 'goals'),
+    family: navigation.filter(
+        (item) => item.id !== 'debts' && item.id !== 'income' && item.id !== 'budget',
+    ),
 };
 
 export const categoryIcons = {

@@ -23,7 +23,8 @@ interface Props {
 export function SpendingSummary({ data, spending, onBudget }: Props) {
     const isPersonal = data.workspace.kind === 'personal';
     const money = (amount: number) => formatMoney(amount, data.workspace);
-    const { total, budget, yourShare, remaining, budgetSpent, previousTotal } = spending;
+    const { total, budget, yourShare, remaining, budgetSpent, previousTotal, householdPlan } =
+        spending;
 
     return (
         <section aria-label='Monthly spending' className='min-w-0'>
@@ -44,7 +45,7 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                             className='max-w-full whitespace-normal'
                             onClick={onBudget}
                         >
-                            View budget
+                            {isPersonal ? 'View budget' : 'View expenses'}
                         </Button>
                     </CardAction>
                 </CardHeader>
@@ -67,16 +68,22 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                         </div>
                         <div className='flex min-w-0 flex-col gap-2 min-[480px]:text-right'>
                             <dt className='text-muted-foreground text-sm'>
-                                {budget > 0
-                                    ? remaining < 0
-                                        ? 'Over budget'
-                                        : 'Budget remaining'
-                                    : 'Monthly budget'}
+                                {householdPlan
+                                    ? 'Bills still due'
+                                    : budget > 0
+                                      ? remaining < 0
+                                          ? 'Over budget'
+                                          : 'Budget remaining'
+                                      : 'Monthly budget'}
                             </dt>
                             <dd className='font-heading text-2xl font-medium tracking-tight tabular-nums'>
-                                {budget > 0 ? money(Math.abs(remaining)) : 'Not set'}
+                                {householdPlan
+                                    ? money(householdPlan.due)
+                                    : budget > 0
+                                      ? money(Math.abs(remaining))
+                                      : 'Not set'}
                             </dd>
-                            {budget > 0 && (
+                            {!householdPlan && budget > 0 && (
                                 <dd className='text-muted-foreground text-sm'>
                                     of {money(budget)} planned
                                 </dd>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
 import type { View } from '../const/navigation';
-import { formatMoney } from '../helpers/finance';
+import type { RecurringBill } from '../helpers/finance';
+import { equalShares, formatMoney } from '../helpers/finance';
 import { recordTaxPayment } from '../features/income/helpers/income';
 import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
 import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
@@ -21,7 +22,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
 
     const navigateHub = (nextHub: Hub, nextView: View) => {
         setHub(nextHub);
-        setView(nextView);
+        setView(nextHub === 'family' && nextView === 'budget' ? 'expenses' : nextView);
         setCategory('all');
         if (nextHub !== hub) {
             setNotice('');
@@ -30,7 +31,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         window.scrollTo({ top: 0 });
     };
     const navigate = (next: View) => {
-        setView(next);
+        setView(hub === 'family' && next === 'budget' ? 'expenses' : next);
         setCategory('all');
         window.scrollTo({ top: 0 });
     };
@@ -43,6 +44,55 @@ export function useDashboard(initialData: DashboardSnapshot) {
         setView('expenses');
         setCategory('all');
         setNotice(`Added “${expense.description}”. Sample changes reset on reload.`);
+    };
+    const saveBill = (bill: RecurringBill) => {
+        setSpaces((current) => ({
+            ...current,
+            family: {
+                ...current.family,
+                recurringBills: [...(current.family.recurringBills ?? []), bill],
+            },
+        }));
+    };
+    const recordBillPayment = (expense: Expense) => {
+        const bill = expense.bill;
+        if (!bill) return;
+        setSpaces((current) => {
+            if (
+                current.family.expenses.some(
+                    (item) => item.bill?.id === bill.id && item.bill.month === bill.month,
+                )
+            ) {
+                return current;
+            }
+            return {
+                ...current,
+                family: { ...current.family, expenses: [expense, ...current.family.expenses] },
+            };
+        });
+    };
+    const splitExpense = (id: string, participants: string[]) => {
+        setSpaces((current) => {
+            const family = current.family;
+            const memberIds = family.members
+                .map(({ id }) => id)
+                .filter((id) => participants.includes(id));
+            if (!memberIds.length) return current;
+            return {
+                ...current,
+                family: {
+                    ...family,
+                    expenses: family.expenses.map((expense) => {
+                        if (expense.id !== id || !expense.splitPending) return expense;
+                        return {
+                            ...expense,
+                            splitPending: undefined,
+                            shares: equalShares(expense.amountMinor, memberIds),
+                        };
+                    }),
+                },
+            };
+        });
     };
     const saveDebt = (debt: Debt) => {
         setSpaces((current) => ({
@@ -165,6 +215,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         navigate,
         saveDebt,
         saveGoal,
+        saveBill,
         isPersonal,
         saveIncome,
         contribute,
@@ -172,10 +223,12 @@ export function useDashboard(initialData: DashboardSnapshot) {
         changeMonth,
         setCategory,
         saveExpense,
+        splitExpense,
         saveDebtPlan,
         saveTaxNotice,
         selectCategory,
         saveTaxPayment,
         saveContribution,
+        recordBillPayment,
     };
 }

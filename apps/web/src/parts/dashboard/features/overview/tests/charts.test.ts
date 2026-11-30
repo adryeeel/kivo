@@ -31,15 +31,15 @@ it('keeps household spending, budgets and monthly savings in separate charts', a
         .element(screen.getByText('1.1% higher compared with the previous 30 days'))
         .toBeVisible();
     await expect.element(screen.getByText(/Recorded through/)).not.toBeInTheDocument();
-    const spending = screen.getByRole('figure', { name: 'Monthly household spending and budget' });
-    const spendingChart = spending.getByRole('application', { name: 'Household spending history' });
+    const spending = screen.getByRole('figure', { name: 'Monthly family expenses and budget' });
+    const spendingChart = spending.getByRole('application', { name: 'Family expense history' });
     await expect.element(spendingChart).toBeVisible();
     spendingChart.element().focus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');
     const spendingTooltip = spending.getByRole('status');
     await expect.element(spendingTooltip).toMatchTextContent('November 2026');
     await expect.element(spendingTooltip).toMatchTextContent('€1,280');
-    await expect.element(spendingTooltip).toMatchTextContent('€1,800');
+    await expect.element(spendingTooltip).toMatchTextContent('€1,018');
 
     const savings = screen.getByRole('figure', { name: 'Monthly savings for A summer together' });
     const chart = savings.getByRole('application', { name: 'Goal savings history' });
@@ -54,5 +54,5 @@ it('keeps household spending, budgets and monthly savings in separate charts', a
     await expect.element(tooltip).toMatchTextContent('€740');
     await expect
         .element(spending)
-        .toMatchTextContent('November 2026: spending €1,280; budget €1,800.');
+        .toMatchTextContent('November 2026: spending €1,280; budget €1,018.');
 });

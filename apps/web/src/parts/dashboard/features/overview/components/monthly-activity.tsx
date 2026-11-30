@@ -43,7 +43,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
         income: { color: 'var(--chart-1)', label: 'Income after withholding' },
         spending: {
             color: 'var(--chart-2)',
-            label: isPersonal ? 'Private + family share' : 'Household spending',
+            label: isPersonal ? 'Private + family share' : 'Family expenses',
         },
     };
     const formatTooltip = (value: unknown, name: unknown) => (
@@ -63,7 +63,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
         <Card size='sm' variant='outline'>
             <CardHeader>
                 <CardTitle>
-                    <h2>{isPersonal ? 'Income & spending' : 'Household spending'}</h2>
+                    <h2>{isPersonal ? 'Income & spending' : 'Expense history'}</h2>
                 </CardTitle>
                 <CardDescription>
                     {isPersonal
@@ -99,7 +99,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                             aria-label={
                                 isPersonal
                                     ? 'Monthly income and spending'
-                                    : 'Monthly household spending and budget'
+                                    : 'Monthly family expenses and budget'
                             }
                         >
                             <div className='text-muted-foreground mb-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
@@ -137,7 +137,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                     aria-label={
                                         isPersonal
                                             ? 'Income and spending history'
-                                            : 'Household spending history'
+                                            : 'Family expense history'
                                     }
                                     data={points}
                                     margin={{ top: 12, left: 16, right: 16, bottom: 8 }}

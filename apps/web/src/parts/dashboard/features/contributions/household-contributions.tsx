@@ -1,7 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
-import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
+import { InfoIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@kivo/ui/primitive/collapsible';
 import {
     Popover,
     PopoverTitle,
@@ -20,9 +25,10 @@ import {
 } from '@kivo/ui/primitive/card';
 
 import type { DashboardData } from '../../helpers/finance';
+import { getHouseholdPlan } from '../../helpers/household-plan';
 import { formatMoney, formatMonth } from '../../helpers/finance';
 
-import { ContributionDialog } from './components/contribution-dialog';
+import { ContributionForm } from './components/contribution-form';
 
 interface Props {
     data: DashboardData;
@@ -32,12 +38,22 @@ interface Props {
 
 export function HouseholdContributions({ data, month, onChange }: Props) {
     const [open, setOpen] = useState(false);
+    const editTrigger = useRef<HTMLButtonElement>(null);
     const contributions = data.contributions.filter((item) => item.month === month);
     const agreed = contributions.reduce((sum, item) => sum + item.amountMinor, 0);
-    const target = data.months.find((item) => item.value === month)?.budgetMinor ?? 0;
+    const target = data.recurringBills
+        ? getHouseholdPlan(data, month).planned
+        : (data.months.find((item) => item.value === month)?.budgetMinor ?? 0);
     const yours = contributions.find((item) => item.memberId === data.currentMemberId)?.amountMinor;
     const money = (amount: number) => formatMoney(amount, data.workspace);
-    const openContribution = () => setOpen(true);
+    const closeContribution = () => {
+        setOpen(false);
+        editTrigger.current?.focus();
+    };
+    const saveContribution = (amount: number) => {
+        onChange(amount);
+        closeContribution();
+    };
 
     return (
         <>
@@ -109,24 +125,37 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button
-                        size='sm'
-                        variant='outline'
-                        className='max-w-full whitespace-normal'
-                        onClick={openContribution}
-                    >
-                        Change your contribution
-                    </Button>
+                    <Collapsible open={open} onOpenChange={setOpen} className='w-full min-w-0'>
+                        <CollapsibleTrigger
+                            ref={editTrigger}
+                            render={
+                                <Button
+                                    size='sm'
+                                    variant='outline'
+                                    className='group max-w-full whitespace-normal pointer-coarse:min-h-11'
+                                />
+                            }
+                        >
+                            Change your contribution
+                            <ChevronDownIcon
+                                aria-hidden='true'
+                                data-icon='inline-end'
+                                className='group-aria-expanded:rotate-180'
+                            />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                            <ContributionForm
+                                key={month}
+                                data={data}
+                                month={month}
+                                yours={yours}
+                                onCancel={closeContribution}
+                                onChange={saveContribution}
+                            />
+                        </CollapsibleContent>
+                    </Collapsible>
                 </CardFooter>
             </Card>
-            <ContributionDialog
-                data={data}
-                month={month}
-                yours={yours}
-                open={open}
-                onOpenChange={setOpen}
-                onChange={onChange}
-            />
         </>
     );
 }

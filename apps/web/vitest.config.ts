@@ -6,11 +6,17 @@ import { browserConfig } from '@kivo/vitest/browser';
 export default mergeConfig(
     browserConfig,
     defineConfig({
-        optimizeDeps: { include: ['@kivo/ui > @base-ui/react/tooltip'] },
         test: {
             restoreMocks: true,
             fileParallelism: false,
             setupFiles: ['./src/tests/setup.browser.ts'],
+        },
+        optimizeDeps: {
+            include: [
+                '@kivo/ui > @base-ui/react/collapsible',
+                '@kivo/ui > @base-ui/react/drawer',
+                '@kivo/ui > @base-ui/react/tooltip',
+            ],
         },
         resolve: {
             alias: {

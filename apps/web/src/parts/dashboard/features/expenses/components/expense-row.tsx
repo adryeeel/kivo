@@ -1,5 +1,5 @@
-import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
+import { ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { TableRow, TableCell } from '@kivo/ui/primitive/table';
 
 import { formatMoney } from '../../../helpers/finance';
@@ -11,7 +11,7 @@ import { ExpenseCategoryIcon, ExpenseCategoryBadge } from './expense-category';
 interface Props {
     data: DashboardData;
     expense: Expense;
-    onSelect: (expense: Expense) => void;
+    onSelect: (expense: Expense, trigger: HTMLButtonElement) => void;
 }
 
 export function ExpenseRow({ data, expense, onSelect }: Props) {
@@ -20,7 +20,8 @@ export function ExpenseRow({ data, expense, onSelect }: Props) {
         month: 'short',
         timeZone: 'UTC',
     });
-    const selectExpense = () => onSelect(expense);
+    const selectExpense = (event: React.MouseEvent<HTMLButtonElement>) =>
+        onSelect(expense, event.currentTarget);
     return (
         <TableRow className='even:bg-muted/35'>
             <TableCell className='px-2.5 py-2.5 whitespace-normal @min-[32rem]:px-4 @min-[36rem]:py-3'>
@@ -36,6 +37,9 @@ export function ExpenseRow({ data, expense, onSelect }: Props) {
                         >
                             {dateFormat.format(new Date(`${expense.date}T12:00:00Z`))}
                         </time>
+                        {expense.splitPending && (
+                            <span className='text-muted-foreground text-xs'>Split pending</span>
+                        )}
                     </div>
                 </div>
             </TableCell>
@@ -55,9 +59,9 @@ export function ExpenseRow({ data, expense, onSelect }: Props) {
                     aria-label={`View ${expense.description}`}
                     aria-haspopup='dialog'
                     onClick={selectExpense}
-                    className='hover:border-foreground/40 enabled:hover:bg-foreground/15 [@media(pointer:coarse)]:size-11'
+                    className='text-muted-foreground hover:text-foreground pointer-coarse:size-11'
                 >
-                    <PlusIcon aria-hidden='true' />
+                    <ChevronRightIcon aria-hidden='true' />
                 </Button>
             </TableCell>
         </TableRow>

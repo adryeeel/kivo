@@ -1,7 +1,6 @@
 import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
 
 import { formatMoney } from '../../helpers/finance';
-import { HouseholdContributions } from '../contributions';
 import type { DashboardData } from '../../helpers/finance';
 import { getMonthlySpending } from '../../helpers/monthly-spending';
 import { ExpenseCategoryBadge } from '../expenses/components/expense-category';
@@ -12,11 +11,9 @@ interface Props {
     data: DashboardData;
     family: DashboardData;
     month: string;
-    onContribution: (amountMinor: number) => void;
 }
 
-export function Budget({ data, month, family, onContribution }: Props) {
-    const isHousehold = data.workspace.kind === 'household';
+export function Budget({ data, month, family }: Props) {
     const { budget, remaining, budgetSpent, budgetBreakdown } = getMonthlySpending(
         data,
         family,
@@ -32,11 +29,7 @@ export function Budget({ data, month, family, onContribution }: Props) {
                     budgetSpent={budgetSpent}
                     workspace={data.workspace}
                 />
-                <Card
-                    size='sm'
-                    variant='outline'
-                    className={isHousehold ? '@min-[42rem]:row-span-2' : undefined}
-                >
+                <Card size='sm' variant='outline'>
                     <CardHeader>
                         <CardTitle>
                             <h2>Spending by category</h2>
@@ -62,9 +55,6 @@ export function Budget({ data, month, family, onContribution }: Props) {
                         )}
                     </CardContent>
                 </Card>
-                {isHousehold && (
-                    <HouseholdContributions data={data} month={month} onChange={onContribution} />
-                )}
             </div>
         </div>
     );

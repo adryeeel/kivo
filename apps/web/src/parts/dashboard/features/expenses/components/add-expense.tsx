@@ -25,10 +25,17 @@ interface Props {
 
 export function AddExpense({ data, month, onSave }: Props) {
     const isPersonal = data.workspace.kind === 'personal';
-    const { open, error, amount, shares, submit, changeOpen, changeAmount } = useAddExpense(
-        data,
-        onSave,
-    );
+    const {
+        open,
+        error,
+        amount,
+        shares,
+        submit,
+        changeOpen,
+        splitLater,
+        changeAmount,
+        setSplitLater,
+    } = useAddExpense(data, onSave);
 
     return (
         <Dialog open={open} onOpenChange={changeOpen}>
@@ -44,7 +51,7 @@ export function AddExpense({ data, month, onSave }: Props) {
                     <DialogDescription>
                         {isPersonal
                             ? 'Save an expense to your personal space. Sample changes reset on reload.'
-                            : 'Record an expense and split it with your family. Changes last until you reload.'}
+                            : 'Record a one-off expense. You can split it now or decide later.'}
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={submit}>
@@ -56,7 +63,18 @@ export function AddExpense({ data, month, onSave }: Props) {
                             error={error}
                             onAmountChange={changeAmount}
                         />
-                        <ExpenseSplit data={data} shares={shares} />
+                        {!isPersonal && (
+                            <label className='flex min-h-11 items-center gap-2 text-sm'>
+                                <input
+                                    type='checkbox'
+                                    checked={splitLater}
+                                    onChange={(event) => setSplitLater(event.target.checked)}
+                                    className='accent-primary size-4'
+                                />
+                                Decide the split later
+                            </label>
+                        )}
+                        {!splitLater && <ExpenseSplit data={data} shares={shares} />}
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
                             <Button size='sm' type='submit' className='ml-auto'>

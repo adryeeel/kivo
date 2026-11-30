@@ -17,7 +17,7 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import type { Category, DashboardData } from '../../helpers/finance';
+import type { Expense, Category, DashboardData } from '../../helpers/finance';
 
 import { useExpenses } from './hooks/use-expenses';
 import { ExpenseRow } from './components/expense-row';
@@ -28,59 +28,76 @@ interface Props {
     data: DashboardData;
     month: string;
     expanded: boolean;
+    oneOffOnly?: boolean;
     category: Category | 'all';
     onCategoryChange: (category: Category | 'all') => void;
     onViewAll: () => void;
+    onSplitExpense?: (id: string, members: string[]) => void;
 }
 
-export function Expenses({ data, month, expanded, category, onViewAll, onCategoryChange }: Props) {
+export function Expenses({
+    data,
+    month,
+    expanded,
+    category,
+    onViewAll,
+    onSplitExpense,
+    onCategoryChange,
+    oneOffOnly = false,
+}: Props) {
     const isPersonal = data.workspace.kind === 'personal';
+    const receiptTrigger = useRef<HTMLButtonElement>(null);
     const { query, visible, setQuery, selected, filtered, setSelected } = useExpenses(
         data,
         month,
         expanded,
         category,
+        oneOffOnly,
     );
     const clearFilters = () => {
         setQuery('');
         onCategoryChange('all');
     };
     const closeDetails = () => setSelected(null);
+    const openDetails = (expense: Expense, trigger: HTMLButtonElement) => {
+        receiptTrigger.current = trigger;
+        setSelected(expense);
+    };
 
     return (
         <>
             <Card size='sm' variant='outline' className={visible.length > 0 ? 'pb-0' : undefined}>
-                <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3'>
-                    <div className='flex min-w-0 flex-col gap-1'>
-                        <CardTitle>
-                            <h2>
-                                {expanded
-                                    ? isPersonal
-                                        ? 'Personal expenses'
-                                        : 'Family expenses'
-                                    : 'Recent expenses'}
-                            </h2>
-                        </CardTitle>
-                        <CardDescription>
+                <CardHeader className='gap-x-2 gap-y-1'>
+                    <CardTitle className='min-w-0'>
+                        <h2>
                             {expanded
-                                ? `${filtered.length} ${isPersonal ? 'personal ' : ''}expenses in this month`
-                                : isPersonal
-                                  ? 'Only in your personal workspace.'
-                                  : 'Your latest shared activity.'}
-                        </CardDescription>
-                    </div>
+                                ? isPersonal
+                                    ? 'Personal expenses'
+                                    : category === 'all'
+                                      ? 'One-off expenses'
+                                      : 'Matching expenses'
+                                : 'Recent expenses'}
+                        </h2>
+                    </CardTitle>
                     {!expanded && (
-                        <CardAction className='-mt-1.5 -mr-3 max-w-full'>
+                        <CardAction className='row-span-1 -mt-1.5 -mr-3 max-w-[45cqw]'>
                             <Button
                                 size='sm'
                                 variant='ghost'
-                                className='max-w-full whitespace-normal'
+                                className='h-auto min-h-8 max-w-full py-1 text-right whitespace-normal'
                                 onClick={onViewAll}
                             >
                                 View all expenses
                             </Button>
                         </CardAction>
                     )}
+                    <CardDescription className='col-span-full'>
+                        {expanded
+                            ? `${filtered.length} ${isPersonal ? 'personal ' : ''}expenses in this month`
+                            : isPersonal
+                              ? 'Only in your personal workspace.'
+                              : 'Your latest shared activity.'}
+                    </CardDescription>
                 </CardHeader>
                 <CardContent className='@container flex min-w-0 flex-col gap-4 px-0'>
                     {expanded && (
@@ -138,10 +155,9 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
                                     </TableHead>
                                     <TableHead
                                         scope='col'
+                                        aria-label='Receipt'
                                         className='w-13 px-1 text-center @min-[36rem]:w-14 @min-[56rem]:w-16'
-                                    >
-                                        More
-                                    </TableHead>
+                                    />
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -150,7 +166,7 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
                                         key={expense.id}
                                         data={data}
                                         expense={expense}
-                                        onSelect={setSelected}
+                                        onSelect={openDetails}
                                     />
                                 ))}
                             </TableBody>
@@ -158,7 +174,14 @@ export function Expenses({ data, month, expanded, category, onViewAll, onCategor
                     )}
                 </CardContent>
             </Card>
-            <ExpenseDetails data={data} expense={selected} onClose={closeDetails} />
+            <ExpenseDetails
+                data={data}
+                expense={selected}
+                returnFocus={receiptTrigger}
+                onClose={closeDetails}
+                onSplitExpense={onSplitExpense}
+            />
         </>
     );
 }
+import { useRef } from 'react';

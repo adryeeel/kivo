@@ -24,6 +24,7 @@ interface Props {
     onNavigateHub: (hub: Hub, view: View) => void;
     onContribution: (amountMinor: number) => void;
     onContribute: (goalId: string, amountMinor: number) => void;
+    onSplitExpense?: (id: string, members: string[]) => void;
 }
 
 export function Overview({
@@ -35,6 +36,7 @@ export function Overview({
     onContribute,
     onNavigateHub,
     onContribution,
+    onSplitExpense,
     onCategoryChange,
     onCategorySelect,
 }: Props) {
@@ -60,6 +62,7 @@ export function Overview({
                     category={category}
                     onCategoryChange={onCategoryChange}
                     onViewAll={viewExpenses}
+                    onSplitExpense={onSplitExpense}
                 />
             </div>
             <div className='flex min-w-0 flex-col gap-5'>

@@ -8,12 +8,16 @@ export function useExpenses(
     month: string,
     expanded: boolean,
     category: Category | 'all',
+    oneOffOnly: boolean,
 ) {
     const expenses = getMonthExpenses(data.expenses, month);
     const [query, setQuery] = useState('');
-    const [selected, setSelected] = useState<Expense | null>(null);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const selected = expenses.find(({ id }) => id === selectedId) ?? null;
+    const setSelected = (expense: Expense | null) => setSelectedId(expense?.id ?? null);
     const filtered = expenses.filter(
         (expense) =>
+            (!oneOffOnly || category !== 'all' || !expense.bill) &&
             (category === 'all' || expense.category === category) &&
             expense.description.toLowerCase().includes(query.trim().toLowerCase()),
     );

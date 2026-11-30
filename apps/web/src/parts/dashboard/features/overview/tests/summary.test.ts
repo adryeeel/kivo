@@ -18,6 +18,7 @@ it('keeps private expenses and family shares visible beneath their combined spen
 
 it('shows the full overspend while keeping the budget progress within its range', async () => {
     const data = structuredClone(mockDashboard);
+    delete data.recurringBills;
     data.months = [{ value: '2026-11', budgetMinor: 100000 }];
     const screen = await renderOverview({ data });
     const summary = screen.getByRole('region', { name: 'Monthly spending' });
@@ -33,6 +34,7 @@ it('shows the full overspend while keeping the budget progress within its range'
 
 it('does not present expenses as an overspend when no monthly budget exists', async () => {
     const data = structuredClone(mockDashboard);
+    delete data.recurringBills;
     data.months = [];
     const screen = await renderOverview({ data });
     const summary = screen.getByRole('region', { name: 'Monthly spending' });

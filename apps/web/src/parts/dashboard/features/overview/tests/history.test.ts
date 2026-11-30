@@ -14,8 +14,8 @@ it('compares after-withholding income with private expenses and cent-exact famil
 
 it('keeps household history independent from private income and limits it to the selected period', () => {
     expect(getOverviewHistory(mockDashboard, mockDashboard, '2026-10')).toEqual([
-        { income: 0, budget: 170000, month: '2026-09', spending: 126000 },
-        { income: 0, budget: 180000, month: '2026-10', spending: 135500 },
+        { income: 0, budget: 90000, month: '2026-09', spending: 126000 },
+        { income: 0, budget: 101800, month: '2026-10', spending: 135500 },
     ]);
 });
 

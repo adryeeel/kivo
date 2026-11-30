@@ -1,6 +1,8 @@
 import { it, vi, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
+import { setViewport } from '@/tests/helpers/browser';
+
 import type { Expense } from '../../../helpers/finance';
 
 import { renderExpenses } from './utils/page';
@@ -51,7 +53,25 @@ it('opens details only from the receipt button and restores that button on dismi
     const trigger = table.getByRole('button', { exact: true, name: 'View The weekly shop' });
     trigger.element().focus();
     await userEvent.keyboard('{Enter}');
-    await expect.element(page.getByRole('dialog')).toMatchTextContent('The weekly shop');
+    const receipt = page.getByRole('dialog', { name: 'The weekly shop' });
+    await expect.element(receipt).toHaveAttribute('data-slot', 'sheet-content');
+    await expect.element(receipt).toMatchTextContent('The weekly shop');
     await userEvent.keyboard('{Escape}');
+    await expect.element(trigger).toHaveFocus();
+});
+
+it('shows the mobile receipt in a bottom drawer and returns focus on close', async () => {
+    await setViewport(320, 740);
+    const screen = await renderExpenses();
+    const trigger = screen.getByRole('button', { exact: true, name: 'View The weekly shop' });
+    await trigger.click();
+
+    const receipt = page.getByRole('dialog', { name: 'The weekly shop' });
+    await expect.element(receipt).toHaveAttribute('data-slot', 'drawer-content');
+    await expect.element(receipt).toMatchTextContent('Split equally');
+    await expect.poll(() => receipt.element().getBoundingClientRect().bottom).toBe(740);
+    await receipt.getByRole('button', { exact: true, name: 'Close' }).click();
+
+    await expect.element(receipt).not.toBeInTheDocument();
     await expect.element(trigger).toHaveFocus();
 });

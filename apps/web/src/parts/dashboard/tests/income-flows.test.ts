@@ -8,9 +8,9 @@ it('shares an agreed contribution while keeping earnings and taxes out of Family
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await screen.getByRole('button', { name: 'View income & taxes' }).click();
     await screen.getByRole('button', { name: 'Change your contribution' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Your household contribution' });
-    await dialog.getByLabelText('Your agreed contribution (EUR)').fill('750');
-    await dialog.getByRole('button', { name: 'Share sample contribution' }).click();
+    const form = screen.getByRole('form', { name: 'Your household contribution' });
+    await form.getByLabelText('Your agreed contribution (EUR)').fill('750');
+    await form.getByRole('button', { name: 'Share sample contribution' }).click();
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Family' }).click();
     await expect.element(screen.getByText('€750', { exact: true }).last()).toBeVisible();

@@ -10,29 +10,35 @@ it('shows agreed family amounts and permits an agreed contribution of zero', asy
     const screen = await renderContributions(onChange);
 
     await expect.element(screen.getByText('€1,800', { exact: true })).toBeVisible();
-    await screen.getByRole('button', { name: 'Change your contribution' }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByLabelText('Your agreed contribution (EUR)').fill('0');
-    await dialog.getByRole('button', { name: 'Share sample contribution' }).dblClick();
+    const trigger = screen.getByRole('button', { name: 'Change your contribution' });
+    await trigger.click();
+    const form = screen.getByRole('form', { name: 'Your household contribution' });
+    await form.getByLabelText('Your agreed contribution (EUR)').fill('0');
+    await form.getByRole('button', { name: 'Share sample contribution' }).dblClick();
 
     expect(onChange).toHaveBeenCalledExactlyOnceWith(0);
-    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(form).not.toBeInTheDocument();
+    await expect.element(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 
-it('keeps invalid contributions editable in a narrow dialog with enlarged text', async () => {
+it('keeps invalid contributions editable in a narrow inline form with enlarged text', async () => {
     await setViewport(320, 844);
     enlargeText();
     const onChange = vi.fn<(amountMinor: number) => void>();
     const screen = await renderContributions(onChange);
-    await screen.getByRole('button', { name: 'Change your contribution' }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByLabelText('Your agreed contribution (EUR)').fill('-5');
-    await dialog.getByRole('button', { name: 'Share sample contribution' }).click();
+    const trigger = screen.getByRole('button', { name: 'Change your contribution' });
+    await trigger.click();
+    const form = screen.getByRole('form', { name: 'Your household contribution' });
+    await form.getByLabelText('Your agreed contribution (EUR)').fill('-5');
+    await form.getByRole('button', { name: 'Share sample contribution' }).click();
 
-    await expect.element(dialog.getByRole('alert')).toMatchTextContent('including 0 if agreed');
+    await expect.element(form.getByRole('alert')).toMatchTextContent('including 0 if agreed');
     expect(onChange).not.toHaveBeenCalled();
-    const popup = dialog.element();
-    expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
+    const editor = form.element();
+    expect(editor.scrollWidth).toBeLessThanOrEqual(editor.clientWidth);
+    await form.getByRole('button', { name: 'Cancel' }).click();
+    await expect.element(trigger).toHaveFocus();
+    await expect.element(form).not.toBeInTheDocument();
 });
 
 it('reveals contribution context on hover and by keyboard without changing the agreement', async () => {
@@ -44,7 +50,7 @@ it('reveals contribution context on hover and by keyboard without changing the a
 
     await expect.element(popup).toBeVisible();
     await expect.element(popup).toMatchTextContent('Agreed amounts, not payments.');
-    await expect.element(popup).toMatchTextContent('Matches the €1,800 household budget.');
+    await expect.element(popup).toMatchTextContent('€782 above the €1,018 household budget.');
     await userEvent.keyboard('{Escape}');
     await expect.element(popup).not.toBeInTheDocument();
 

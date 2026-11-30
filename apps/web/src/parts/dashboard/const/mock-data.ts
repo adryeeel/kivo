@@ -10,6 +10,7 @@ function expense(
     date: string,
     category: Category,
     payerId: string,
+    billId?: string,
 ): Expense {
     return {
         id,
@@ -18,6 +19,7 @@ function expense(
         category,
         description,
         amountMinor,
+        ...(billId && { bill: { id: billId, month: date.slice(0, 7) } }),
         shares: equalShares(amountMinor, memberIds),
     };
 }
@@ -29,11 +31,6 @@ export const mockDashboard: DashboardData = {
     asOf: '2026-11-26',
     currentMemberId: 'alex',
     debtPlan: { monthlyBudgetMinor: 0, strategy: 'avalanche' },
-    months: [
-        { value: '2026-11', budgetMinor: 180000 },
-        { value: '2026-10', budgetMinor: 180000 },
-        { value: '2026-09', budgetMinor: 170000 },
-    ],
     workspace: {
         currency: 'EUR',
         locale: 'en-IE',
@@ -42,6 +39,12 @@ export const mockDashboard: DashboardData = {
         name: 'Our family',
         timezone: 'Europe/Lisbon',
     },
+    months: [
+        { budgetMinor: 0, value: '2026-12' },
+        { value: '2026-11', budgetMinor: 180000 },
+        { value: '2026-10', budgetMinor: 180000 },
+        { value: '2026-09', budgetMinor: 170000 },
+    ],
     members: [
         { id: 'alex', name: 'Alex', avatar: '/avatars/alex.webp' },
         { id: 'ana', name: 'Ana', avatar: '/avatars/ana.webp' },
@@ -69,6 +72,32 @@ export const mockDashboard: DashboardData = {
         { senderId: 'leo', amountMinor: 29666, recipientId: 'alex', status: 'confirmed' },
         { senderId: 'ana', amountMinor: 18000, recipientId: 'alex', status: 'confirmed' },
         { senderId: 'leo', amountMinor: 30000, recipientId: 'alex', status: 'confirmed' },
+    ],
+    recurringBills: [
+        {
+            dueDay: 1,
+            id: 'rent',
+            name: 'Rent',
+            category: 'Home',
+            amountMinor: 90000,
+            startMonth: '2026-09',
+        },
+        {
+            dueDay: 5,
+            id: 'internet',
+            category: 'Home',
+            amountMinor: 2800,
+            name: 'Home internet',
+            startMonth: '2026-10',
+        },
+        {
+            dueDay: 19,
+            id: 'electricity',
+            amountMinor: 9000,
+            name: 'Electricity',
+            category: 'Utilities',
+            startMonth: '2026-10',
+        },
     ],
     goals: [
         {
@@ -99,18 +128,18 @@ export const mockDashboard: DashboardData = {
     expenses: [
         expense('nov-7', 'The weekly shop', 9000, '2026-11-25', 'Groceries', 'ana'),
         expense('nov-6', 'Dinner at the neighbourhood place', 7200, '2026-11-23', 'Dining', 'leo'),
-        expense('nov-5', 'Electricity', 8400, '2026-11-19', 'Utilities', 'alex'),
+        expense('nov-5', 'Electricity', 8400, '2026-11-19', 'Utilities', 'alex', 'electricity'),
         expense('nov-4', 'Metro top-ups', 4200, '2026-11-16', 'Transport', 'alex'),
         expense('nov-3', 'Groceries for the weekend', 6400, '2026-11-12', 'Groceries', 'ana'),
-        expense('nov-2', 'Home internet', 2800, '2026-11-05', 'Home', 'leo'),
-        expense('nov-1', 'November rent', 90000, '2026-11-01', 'Home', 'alex'),
-        expense('oct-6', 'October rent', 90000, '2026-10-01', 'Home', 'alex'),
-        expense('oct-5', 'Home internet', 3000, '2026-10-05', 'Home', 'alex'),
+        expense('nov-2', 'Home internet', 2800, '2026-11-05', 'Home', 'leo', 'internet'),
+        expense('nov-1', 'November rent', 90000, '2026-11-01', 'Home', 'alex', 'rent'),
+        expense('oct-6', 'October rent', 90000, '2026-10-01', 'Home', 'alex', 'rent'),
+        expense('oct-5', 'Home internet', 3000, '2026-10-05', 'Home', 'alex', 'internet'),
         expense('oct-4', 'The big shop', 18000, '2026-10-11', 'Groceries', 'ana'),
-        expense('oct-3', 'Electricity', 11000, '2026-10-18', 'Utilities', 'leo'),
+        expense('oct-3', 'Electricity', 11000, '2026-10-18', 'Utilities', 'leo', 'electricity'),
         expense('oct-2', 'Sunday lunch together', 9000, '2026-10-24', 'Dining', 'ana'),
         expense('oct-1', 'Train tickets', 4500, '2026-10-29', 'Transport', 'leo'),
-        expense('sep-3', 'September rent', 90000, '2026-09-01', 'Home', 'alex'),
+        expense('sep-3', 'September rent', 90000, '2026-09-01', 'Home', 'alex', 'rent'),
         expense('sep-2', 'Groceries', 24000, '2026-09-12', 'Groceries', 'ana'),
         expense('sep-1', 'A day by the sea', 12000, '2026-09-21', 'Dining', 'leo'),
     ],

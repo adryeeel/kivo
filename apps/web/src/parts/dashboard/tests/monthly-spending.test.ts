@@ -66,12 +66,13 @@ it('adds only the current member’s family shares to the personal budget', () =
     ]);
 });
 
-it('handles an empty month without changing all-time family balances', () => {
+it('plans bills in a month with no spending without changing all-time family balances', () => {
     const spending = getMonthlySpending(mockDashboard, mockDashboard, '2026-12');
 
     expect(spending.total).toBe(0);
     expect(spending.budgetSpent).toBe(0);
-    expect(spending.remaining).toBe(0);
+    expect(spending.budget).toBe(101800);
+    expect(spending.remaining).toBe(101800);
     expect(spending.breakdown).toEqual([]);
     expect(spending.balance).toBe(6000);
 });

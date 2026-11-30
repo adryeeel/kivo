@@ -40,15 +40,17 @@ function SheetContent({
     children,
     className,
     side = 'right',
+    showOverlay = true,
     showCloseButton = true,
     ...props
 }: SheetPrimitive.Popup.Props & {
     side?: 'top' | 'right' | 'bottom' | 'left';
+    showOverlay?: boolean;
     showCloseButton?: boolean;
 }) {
     return (
         <SheetPortal>
-            <SheetOverlay />
+            {showOverlay && <SheetOverlay />}
             <SheetPrimitive.Popup
                 data-slot='sheet-content'
                 data-side={side}

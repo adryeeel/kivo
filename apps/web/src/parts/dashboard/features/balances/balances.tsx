@@ -1,13 +1,20 @@
+import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
 import {
     Card,
     CardTitle,
     CardHeader,
     CardAction,
-    CardFooter,
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
+import {
+    Popover,
+    PopoverTitle,
+    PopoverContent,
+    PopoverTrigger,
+    PopoverDescription,
+} from '@kivo/ui/primitive/popover';
 
 import { getBalances } from '../../helpers/finance';
 import type { DashboardData } from '../../helpers/finance';
@@ -32,7 +39,36 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
                     </CardTitle>
                     <CardDescription>All time</CardDescription>
                 </div>
-                {!expanded && (
+                {expanded ? (
+                    <CardAction className='-mt-1.5 -mr-2'>
+                        <Popover>
+                            <PopoverTrigger
+                                openOnHover
+                                render={
+                                    <Button
+                                        size='icon-sm'
+                                        variant='ghost'
+                                        aria-label='About family balances'
+                                        className='pointer-coarse:size-11'
+                                    />
+                                }
+                            >
+                                <InfoIcon aria-hidden='true' />
+                            </PopoverTrigger>
+                            <PopoverContent align='end'>
+                                <PopoverTitle>About family balances</PopoverTitle>
+                                <PopoverDescription>
+                                    Shared expenses and confirmed payments determine who owes money
+                                    and who is owed. Balances cover all months.
+                                </PopoverDescription>
+                                <p>
+                                    Repayments happen outside Kivo. Recording them requires
+                                    connected accounts.
+                                </p>
+                            </PopoverContent>
+                        </Popover>
+                    </CardAction>
+                ) : (
                     <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                         <Button
                             size='sm'
@@ -57,19 +93,6 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
                     ))}
                 </ul>
             </CardContent>
-            {expanded && (
-                <CardFooter className='flex flex-col items-start gap-3'>
-                    <p className='text-muted-foreground text-sm leading-6'>
-                        Positive balances mean a member is owed money; negative balances mean they
-                        owe the family. Shared expenses and confirmed payments determine these
-                        balances. Kivo does not send money.
-                    </p>
-                    <p className='text-muted-foreground text-sm leading-6'>
-                        Recording and confirming payments will be available when accounts are
-                        connected.
-                    </p>
-                </CardFooter>
-            )}
         </Card>
     );
 }
