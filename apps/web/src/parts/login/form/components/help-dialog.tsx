@@ -21,7 +21,7 @@ export function LoginHelp({ kind, className }: Props) {
         <Dialog>
             <DialogTrigger
                 render={<Button variant='link' />}
-                className={cn('max-w-full px-0 whitespace-normal', className)}
+                className={cn('h-auto min-h-11 max-w-full px-0 whitespace-normal', className)}
             >
                 {kind === 'reset' ? 'Forgot password?' : 'Create an account'}
             </DialogTrigger>

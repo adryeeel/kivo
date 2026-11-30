@@ -2,11 +2,22 @@ import { expect } from 'vitest';
 import { page } from 'vitest/browser';
 
 import { it } from './utils/context';
+import { renderThemeSwitch } from './utils/page';
 
 const themes = [
     { name: 'Dark', value: 'dark' },
     { name: 'System', value: 'system' },
 ];
+
+it('keeps the compact appearance control labeled and restores focus after selection', async () => {
+    const screen = await renderThemeSwitch(true);
+
+    await screen.getByRole('button', { name: 'Appearance: Light' }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Dark' }).click();
+
+    await expect.element(screen.getByRole('button', { name: 'Appearance: Dark' })).toHaveFocus();
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+});
 
 it('marks the current appearance in one labeled menu', async ({ appearance }) => {
     await appearance.getByRole('button', { name: 'Appearance: Light' }).click();

@@ -15,6 +15,8 @@ Create directories when they acquire code. Routes render page parts; layouts own
 
 Keep a page's features self-contained beneath its part. At each feature root, a named main component composes its child components, and `index.ts` only exports that main component. Put child components in the feature's `components/` directory. For example, `parts/login/form/login-form.tsx` composes its fields and help dialogs from `form/components/`; `parts/home/preview/family-preview.tsx` composes its summary, expense and goal from `preview/components/`. The form also owns its validation schema and tests. Page-level layout tests stay in `parts/login/tests/`. Shared controls remain in the UI package rather than being copied into a part.
 
+The dashboard root wires data, mutations and view selection. Its layout feature owns shell state and composes the sidebar, header, settings, preview help and sign-in features through their public exports. The toolbar owns view actions and month selection; sidebar children remain with the sidebar feature. Keep interaction state beside its UI rather than accumulating page-local controls in a root `components/` directory.
+
 Use `@/` for `src/`. Cross-part imports use the part's public API; feature components use direct imports within their owner. Add `const/`, `hooks/`, `helpers/`, `scripts/` or `tests/` only when that kind of file exists. Lazy imports may bypass a barrel when eager re-export would load deferred code. Tests can import constants or schemas directly to avoid loading unrelated modules.
 
 Keep server components as the default and put client boundaries around browser behavior only. See [Code conventions](../quality/code.md) and [Test structure](../testing/structure.md).

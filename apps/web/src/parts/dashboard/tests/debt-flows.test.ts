@@ -1,0 +1,45 @@
+import { it, expect } from 'vitest';
+import { page } from 'vitest/browser';
+
+import { renderDashboard } from './utils/page';
+it('adds and reconciles a private debt without changing spending or family balances', async () => {
+    const screen = await renderDashboard();
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+    await screen.getByRole('button', { name: 'View payoff plan' }).click();
+    await screen.getByRole('button', { exact: true, name: 'Add debt' }).click();
+    let dialog = page.getByRole('dialog', { name: 'Add a debt' });
+    await dialog.getByLabelText('Debt name').fill('A private study loan');
+    await dialog.getByLabelText('Outstanding balance (EUR)').fill('300');
+    await dialog.getByLabelText('Fixed annual interest (%)').fill('0');
+    await dialog.getByLabelText('Minimum monthly payment (EUR)').fill('50');
+    await dialog.getByRole('button', { name: 'Save sample debt' }).dblClick();
+    await expect.element(screen.getByText('€10,560', { exact: true }).first()).toBeVisible();
+    await screen.getByRole('button', { name: 'Update A private study loan' }).click();
+    dialog = page.getByRole('dialog', { name: 'Update debt' });
+    await dialog.getByLabelText('Outstanding balance (EUR)').fill('0.00');
+    await dialog.getByRole('button', { name: 'Save sample debt' }).click();
+    await expect.element(screen.getByText('€10,260', { exact: true }).first()).toBeVisible();
+    await expect.element(screen.getByText('Paid off', { exact: true })).toBeVisible();
+
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Family' }).click();
+    await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
+    await expect
+        .element(
+            screen
+                .getByRole('navigation', { name: 'Family dashboard' })
+                .getByRole('button', { exact: true, name: 'Debts' }),
+        )
+        .not.toBeInTheDocument();
+    await expect
+        .element(screen.getByText('A private study loan', { exact: true }))
+        .not.toBeInTheDocument();
+    await screen.getByRole('button', { name: /^Switch space:/ }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+    await expect.element(screen.getByText('€167.40', { exact: true })).toBeVisible();
+    await screen.getByRole('button', { name: 'View payoff plan' }).click();
+    await expect
+        .element(screen.getByRole('heading', { name: 'A private study loan' }))
+        .toBeVisible();
+});

@@ -12,6 +12,10 @@ it('explains the product and links to login', async () => {
     await expect
         .element(screen.getByRole('link', { name: 'Get started' }))
         .toHaveAttribute('href', '/login');
+
+    await expect
+        .element(screen.getByRole('link', { name: 'Explore the dashboard' }))
+        .toHaveAttribute('href', '/dashboard');
 });
 
 it('composes one preview notice and the household dashboard', async () => {

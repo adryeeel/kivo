@@ -19,9 +19,13 @@ function DropdownMenuContent({
     align = 'start',
     alignOffset = 0,
     side = 'bottom',
+    collisionAvoidance,
     ...props
 }: MenuPrimitive.Popup.Props &
-    Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>) {
+    Pick<
+        MenuPrimitive.Positioner.Props,
+        'align' | 'alignOffset' | 'side' | 'sideOffset' | 'collisionAvoidance'
+    >) {
     return (
         <MenuPrimitive.Portal>
             <MenuPrimitive.Positioner
@@ -29,12 +33,13 @@ function DropdownMenuContent({
                 align={align}
                 alignOffset={alignOffset}
                 side={side}
+                collisionAvoidance={collisionAvoidance}
                 sideOffset={sideOffset}
             >
                 <MenuPrimitive.Popup
                     data-slot='dropdown-menu-content'
                     className={cn(
-                        'bg-popover text-popover-foreground relative max-h-(--available-height) w-48 max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border p-1.5 shadow-lg transition-[opacity,transform] duration-200 ease-(--ease-out) outline-none data-ending-style:[transform:scale(0.95)] data-ending-style:opacity-0 data-starting-style:[transform:scale(0.95)] data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:transform-none motion-reduce:data-starting-style:transform-none',
+                        'bg-popover text-popover-foreground relative max-h-(--available-height) w-48 max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border p-1.5 text-sm shadow-lg transition-[opacity,transform] duration-200 ease-(--ease-out) outline-none data-ending-style:[transform:scale(0.95)] data-ending-style:opacity-0 data-starting-style:[transform:scale(0.95)] data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:transform-none motion-reduce:data-starting-style:transform-none',
                         className,
                     )}
                     {...props}
@@ -46,6 +51,21 @@ function DropdownMenuContent({
 
 function DropdownMenuGroup(props: MenuPrimitive.Group.Props) {
     return <MenuPrimitive.Group {...props} />;
+}
+
+function DropdownMenuItem({ children, className, ...props }: MenuPrimitive.Item.Props) {
+    return (
+        <MenuPrimitive.Item
+            data-slot='dropdown-menu-item'
+            className={cn(
+                'data-highlighted:bg-accent data-highlighted:text-accent-foreground flex min-h-11 cursor-default items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+                className,
+            )}
+            {...props}
+        >
+            {children}
+        </MenuPrimitive.Item>
+    );
 }
 
 function DropdownMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
@@ -72,6 +92,7 @@ function DropdownMenuRadioItem({ children, className, ...props }: MenuPrimitive.
 
 export {
     DropdownMenu,
+    DropdownMenuItem,
     DropdownMenuGroup,
     DropdownMenuTrigger,
     DropdownMenuContent,

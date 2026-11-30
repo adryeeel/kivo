@@ -14,11 +14,11 @@ export function FamilyPreview() {
         >
             <section
                 aria-label='Household dashboard'
-                className='bg-card @container flex flex-col gap-6 rounded-3xl p-6 wrap-anywhere shadow-xl shadow-black/5 sm:p-10'
+                className='bg-card ring-border @container flex flex-col gap-6 rounded-xl p-6 wrap-anywhere ring-1 sm:p-10'
             >
                 <div className='flex flex-wrap items-center justify-between gap-6'>
                     <div className='flex flex-wrap items-center gap-4'>
-                        <span className='bg-primary/10 text-primary flex size-12 items-center justify-center rounded-2xl'>
+                        <span className='bg-muted text-muted-foreground flex size-12 items-center justify-center rounded-lg'>
                             <UsersIcon aria-hidden='true' className='size-6' />
                         </span>
                         <div className='flex flex-col gap-1'>

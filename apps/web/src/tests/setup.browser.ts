@@ -1,5 +1,5 @@
 import { afterEach, beforeEach } from 'vitest';
-import { page, commands } from 'vitest/browser';
+import { page, commands, userEvent } from 'vitest/browser';
 import 'vitest-browser-react';
 
 import '@kivo/ui/styles.css';
@@ -17,6 +17,7 @@ beforeEach(async () => {
 
     await commands.setReducedMotion('no-preference');
     await page.viewport(1440, 900);
+    await userEvent.hover(document.body, { position: { x: 0, y: 0 } });
 });
 
 afterEach(async () => {

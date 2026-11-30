@@ -8,6 +8,8 @@ Give components one recognizable responsibility. Extract a part when its markup,
 
 Use named function components and local `interface Props`; default exports are for framework entry points. Top-level helpers and hooks use function declarations. Use arrow functions for nested callbacks and handlers; keep nested function declarations only when their behavior requires them. Review this convention when changing code. Keep server components as the default and mark the smallest browser boundary with `'use client'`.
 
+Define event handlers before their owning JSX return or in a feature hook. Pass an existing callback directly when it already matches the component contract; keep validation and multi-step interaction logic out of JSX props.
+
 Keep feature copy and content settings in named objects under `const/` when a separate concern needs an owner. A trivial one-off value can remain inline. Do not create speculative options, empty directories or single-use abstractions.
 
 ## Styles and imports
