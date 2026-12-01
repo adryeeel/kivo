@@ -77,13 +77,13 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
 
     return (
         <>
-            <Card size='sm' variant='outline'>
+            <Card size='sm' variant='outline' className='@container'>
                 <CardHeader>
                     <CardTitle as='h2'>Monthly summary</CardTitle>
                     <CardDescription>{monthLabel}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <dl className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
+                    <dl className='grid grid-cols-2 gap-4 @min-[40rem]:grid-cols-4'>
                         {(
                             [
                                 ['Recurring bill plan', plan.planned],

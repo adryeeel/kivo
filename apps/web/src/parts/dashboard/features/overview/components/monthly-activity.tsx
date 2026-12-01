@@ -1,23 +1,25 @@
 import { useState } from 'react';
 
+import { cn } from '@kivo/ui/lib/utils';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
     Bar,
+    Area,
     Line,
     XAxis,
     YAxis,
     BarChart,
-    LineChart,
     ChartTooltip,
+    ComposedChart,
     CartesianGrid,
     ChartContainer,
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
 import type { DashboardData } from '../../../helpers/finance';
+import { formatMoney, formatMonth } from '../../../helpers/finance';
 import { getOverviewHistory } from '../helpers/get-overview-history';
 import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
-import { shiftMonth, formatMoney, formatMonth } from '../../../helpers/finance';
 
 interface Props {
     data: DashboardData;
@@ -39,20 +41,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
     const shortMonth = (value: string) => monthFormat.format(new Date(`${value}-01T12:00:00Z`));
     const formatLabel = (value: unknown) =>
         typeof value === 'string' ? formatMonth(value, workspace.locale) : '';
-    const plotPoints =
-        !isPersonal && selected
-            ? Array.from({ length: 6 }, (_, index) => {
-                  const month = shiftMonth(selected.month, index - 5);
-                  return (
-                      points.find((point) => point.month === month) ?? {
-                          month,
-                          agreed: null,
-                          spending: null,
-                      }
-                  );
-              })
-            : points;
-    const Chart = isPersonal ? BarChart : LineChart;
+    const Chart = isPersonal ? BarChart : ComposedChart;
     const config = {
         agreed: { color: 'var(--chart-1)', label: 'Agreed contributions' },
         income: { color: 'var(--chart-1)', label: 'Income after withholding' },
@@ -74,7 +63,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                         : 'Monthly spending and agreed contributions.'}
                 </CardDescription>
             </CardHeader>
-            <CardContent className='flex min-w-0 flex-col gap-5'>
+            <CardContent className='@container flex min-w-0 flex-col gap-5'>
                 {selected ? (
                     <>
                         {isPersonal && (
@@ -88,7 +77,12 @@ export function MonthlyActivity({ data, month, family }: Props) {
                             </div>
                         )}
                         <figure
-                            className={`mx-auto w-full ${isPersonal ? 'max-w-md' : 'max-w-xl'}`}
+                            className={cn(
+                                'w-full min-w-0',
+                                isPersonal
+                                    ? 'mx-auto max-w-md'
+                                    : 'grid items-start gap-4 @min-[52rem]:grid-cols-[minmax(0,1fr)_19rem]',
+                            )}
                             aria-label={
                                 isPersonal
                                     ? 'Monthly income and spending'
@@ -115,7 +109,10 @@ export function MonthlyActivity({ data, month, family }: Props) {
                             )}
                             <ChartContainer
                                 config={config}
-                                className='h-52 w-full [touch-action:pan-y_pinch-zoom]'
+                                className={cn(
+                                    'w-full min-w-0 [touch-action:pan-y_pinch-zoom]',
+                                    isPersonal ? 'h-52' : 'h-56',
+                                )}
                             >
                                 <Chart
                                     accessibilityLayer
@@ -124,7 +121,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                             ? 'Income and spending history'
                                             : 'Family expense history'
                                     }
-                                    data={plotPoints}
+                                    data={points}
                                     barGap={2}
                                     barCategoryGap='12%'
                                     margin={{
@@ -184,7 +181,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                             {readout && (
                                                 <ChartTooltip
                                                     active
-                                                    defaultIndex={plotPoints.length - 1}
+                                                    defaultIndex={points.length - 1}
                                                     filterNull={false}
                                                     isAnimationActive={false}
                                                     portal={readout}
@@ -211,8 +208,10 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                                     }}
                                                 />
                                             )}
-                                            <Line
+                                            <Area
                                                 dataKey='spending'
+                                                fill='var(--color-spending)'
+                                                fillOpacity={0.14}
                                                 stroke='var(--color-spending)'
                                                 strokeWidth={2.5}
                                                 dot={{
@@ -240,8 +239,18 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                     )}
                                 </Chart>
                             </ChartContainer>
-                            {!isPersonal && <div ref={setReadout} />}
-                            <figcaption className='text-muted-foreground mt-2 text-sm leading-6'>
+                            {!isPersonal && (
+                                <div
+                                    ref={setReadout}
+                                    className='min-w-0 @min-[52rem]:col-start-2 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1'
+                                />
+                            )}
+                            <figcaption
+                                className={cn(
+                                    'text-muted-foreground text-sm leading-6',
+                                    isPersonal && 'mt-2',
+                                )}
+                            >
                                 {isPersonal
                                     ? 'Before debt and tax payments.'
                                     : 'Swipe, hover, or use the arrow keys to explore months.'}

@@ -60,27 +60,37 @@ export function DashboardView({ dashboard }: Props) {
                 />
             )}
             {view === 'expenses' && (
-                <div className='flex min-w-0 flex-col gap-5'>
+                <div className='grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(19rem,1fr)_minmax(0,2fr)] xl:grid-rows-[auto_1fr]'>
                     {!isPersonal && (
-                        <RecurringBills
-                            key={month}
+                        <div className='flex min-w-0 flex-col gap-5'>
+                            <RecurringBills
+                                key={month}
+                                data={data}
+                                month={month}
+                                onSave={saveBill}
+                                onChange={changeBill}
+                                onPayment={recordBillPayment}
+                            />
+                        </div>
+                    )}
+                    <div
+                        className={
+                            isPersonal
+                                ? 'min-w-0 xl:col-span-full'
+                                : 'min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1'
+                        }
+                    >
+                        <Expenses
                             data={data}
                             month={month}
-                            onSave={saveBill}
-                            onChange={changeBill}
-                            onPayment={recordBillPayment}
+                            expanded
+                            oneOffOnly={!isPersonal}
+                            category={category}
+                            onCategoryChange={setCategory}
+                            onViewAll={viewExpenses}
+                            onSplitExpense={splitExpense}
                         />
-                    )}
-                    <Expenses
-                        data={data}
-                        month={month}
-                        expanded
-                        oneOffOnly={!isPersonal}
-                        category={category}
-                        onCategoryChange={setCategory}
-                        onViewAll={viewExpenses}
-                        onSplitExpense={splitExpense}
-                    />
+                    </div>
                     {!isPersonal && (
                         <HouseholdContributions
                             data={data}

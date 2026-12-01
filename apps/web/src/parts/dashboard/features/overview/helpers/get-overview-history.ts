@@ -5,7 +5,9 @@ import { getMonthlySpending } from '../../../helpers/monthly-spending';
 export function getOverviewHistory(data: DashboardData, family: DashboardData, month: string) {
     const isPersonal = data.workspace.kind === 'personal';
     const months = new Set([
-        ...data.months.map((item) => item.value),
+        ...(isPersonal
+            ? data.months.map((item) => item.value)
+            : data.contributions.map((item) => item.month)),
         ...data.expenses.map((item) => item.date.slice(0, 7)),
         ...(isPersonal ? data.income.map((item) => item.date.slice(0, 7)) : []),
         ...(isPersonal ? family.expenses.map((item) => item.date.slice(0, 7)) : []),

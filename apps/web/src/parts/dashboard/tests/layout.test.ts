@@ -101,3 +101,42 @@ it('puts the family balance and recent expenses ahead of the history on phones',
     expect(balance.getBoundingClientRect().top).toBeLessThan(history.getBoundingClientRect().top);
     expect(expenses.getBoundingClientRect().top).toBeLessThan(history.getBoundingClientRect().top);
 });
+
+it.for([390, 1440, 2195])('arranges family expenses for a %s px viewport', async (width) => {
+    await setViewport(width, 900);
+    const screen = await renderDashboard();
+    const navigation = screen.getByRole('navigation', {
+        name: width < 768 ? 'Mobile dashboard' : 'Family dashboard',
+    });
+    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
+
+    const summary = screen
+        .getByRole('heading', { name: 'Monthly summary' })
+        .element()
+        .closest('[data-slot="card"]')!
+        .getBoundingClientRect();
+    const bills = screen
+        .getByRole('heading', { name: 'Recurring bills' })
+        .element()
+        .closest('[data-slot="card"]')!
+        .getBoundingClientRect();
+    const expenses = screen
+        .getByRole('heading', { name: 'One-off expenses' })
+        .element()
+        .closest('[data-slot="card"]')!
+        .getBoundingClientRect();
+    const contributions = screen
+        .getByRole('heading', { name: 'Home contributions' })
+        .element()
+        .closest('[data-slot="card"]')!
+        .getBoundingClientRect();
+
+    expect(expenses.left > bills.right).toBe(width >= 1280);
+    expect(Math.abs(summary.top - expenses.top) < 1).toBe(width >= 1280);
+    expect(expenses.width > bills.width).toBe(width >= 1280);
+    expect(contributions.left).toBe(bills.left);
+    expect(bills.top).toBeGreaterThan(summary.bottom);
+    expect(expenses.top > bills.bottom).toBe(width < 1280);
+    expect(contributions.top).toBeGreaterThan(width < 1280 ? expenses.bottom : bills.bottom);
+    expect(document.documentElement.scrollWidth).toBe(width);
+});

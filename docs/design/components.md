@@ -20,7 +20,7 @@ Expense lists use shadcn Table with a header on the panel surface, even vertical
 
 Supplementary contribution explanations use a small labeled info button with a shadcn Popover that opens on hover or activation. This preserves tap and keyboard access; Base UI disables Tooltip on touch devices. Keep the amount, month and agreement label visible, and put the commitment-versus-payment explanation and budget comparison in the popup. Escape dismisses the popup and keyboard dismissal restores its trigger. The contribution editor expands in place beneath the agreed amounts.
 
-Family Expenses shows the recurring-bill plan above the bills, one-off expenses, and household contributions. The Personal Budget pairs the monthly plan with a spending-by-category card. The debt payoff chart places estimate assumptions in an aside at wide widths and an inline disclosure below the chart at narrower widths.
+Family Expenses places the monthly summary, recurring bills and household contributions in a supporting column beside the wider one-off expense ledger on desktop. Phones stack the summary, bills, one-off expenses and contributions in that order. The Personal Budget pairs the monthly plan with a spending-by-category card. The debt payoff chart places estimate assumptions in an aside at wide widths and an inline disclosure below the chart at narrower widths.
 
 Use the shadcn Accordion for related rows such as split expenses and monthly debt payments. Keep the month or expense and its key amounts visible in the trigger. Put the breakdown on a muted surface below it. Use Collapsible for a single explanation or inline form. Both controls use a chevron that turns when expanded.
 

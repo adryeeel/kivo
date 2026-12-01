@@ -47,3 +47,17 @@ it('groups recurring spending by payment date and distinguishes unset agreements
         recurring: 112200,
     });
 });
+
+it('omits empty family months while retaining recorded zero agreements', () => {
+    const data = structuredClone(mockDashboard);
+    data.expenses = data.expenses.filter((expense) => expense.date.startsWith('2026-11'));
+    data.contributions = [{ amountMinor: 0, memberId: 'ana', month: '2026-09' }];
+
+    expect(getOverviewHistory(data, data, '2026-11').map((point) => point.month)).toEqual([
+        '2026-09',
+        '2026-11',
+    ]);
+    data.expenses = [];
+    data.contributions = [];
+    expect(getOverviewHistory(data, data, '2026-11')).toEqual([]);
+});
