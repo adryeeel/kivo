@@ -34,7 +34,7 @@ export function LoginForm() {
                 Welcome home.
             </h1>
             <p className='text-muted-foreground mt-2 text-base leading-7'>
-                Sign in to your family space.
+                Sign-in preview. Use sample values to try the form.
             </p>
             <form
                 noValidate

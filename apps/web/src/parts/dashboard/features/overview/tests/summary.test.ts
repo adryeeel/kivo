@@ -44,3 +44,14 @@ it('does not present expenses as an overspend when no monthly budget exists', as
     await expect.element(summary.getByRole('progressbar')).not.toBeInTheDocument();
     await expect.element(summary.getByText('Over budget', { exact: true })).not.toBeInTheDocument();
 });
+
+it('keeps one-off expenses outside the recurring bill plan', async () => {
+    const screen = await renderOverview();
+    const summary = screen.getByRole('region', { name: 'Monthly spending' });
+
+    await expect.element(summary.getByText('€1,280', { exact: true })).toBeVisible();
+    await expect.element(summary.getByText('€1,012 of €1,018 planned')).toBeVisible();
+    await expect.element(summary.getByText('€268', { exact: true })).toBeVisible();
+    await expect.element(summary.getByText('Bills still due', { exact: true })).toBeVisible();
+    await expect.element(summary.getByRole('progressbar')).not.toBeInTheDocument();
+});

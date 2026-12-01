@@ -50,7 +50,9 @@ it('reveals contribution context on hover and by keyboard without changing the a
 
     await expect.element(popup).toBeVisible();
     await expect.element(popup).toMatchTextContent('Agreed amounts, not payments.');
-    await expect.element(popup).toMatchTextContent('€782 above the €1,018 household budget.');
+    await expect
+        .element(screen.getByText('€782 above the €1,018 recurring bill plan.'))
+        .toBeVisible();
     await userEvent.keyboard('{Escape}');
     await expect.element(popup).not.toBeInTheDocument();
 

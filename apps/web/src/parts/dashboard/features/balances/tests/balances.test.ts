@@ -37,3 +37,18 @@ it('shows settled members and explains the expanded balance calculation', async 
         .element(screen.getByRole('button', { name: 'View balances' }))
         .not.toBeInTheDocument();
 });
+
+it('suggests who should repay whom and explains the expenses behind it', async () => {
+    const screen = await renderBalances(mockDashboard, true);
+    const suggestions = screen.getByRole('region', { name: 'Suggested repayments' });
+    await expect.element(suggestions).toMatchTextContent(/Ana.*Alex.*€60/);
+
+    const activity = screen.getByRole('button', { name: 'View balance activity' });
+    await activity.click();
+    const dialog = page.getByRole('dialog', { name: 'Balance activity' });
+    await expect.element(dialog).toMatchTextContent('across all months');
+    await dialog.getByText('The weekly shop · €90').click();
+    await expect.element(dialog.getByText('€30', { exact: true }).first()).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(activity).toHaveFocus();
+});

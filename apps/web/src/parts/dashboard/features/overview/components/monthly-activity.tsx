@@ -27,6 +27,7 @@ interface Props {
 
 export function MonthlyActivity({ data, month, family }: Props) {
     const isPersonal = data.workspace.kind === 'personal';
+    const hasBillPlan = !isPersonal && data.recurringBills !== undefined;
     const points = getOverviewHistory(data, family, month);
     const selected = points.at(-1);
     const money = (amount: number) => formatMoney(amount, data.workspace);
@@ -40,11 +41,16 @@ export function MonthlyActivity({ data, month, family }: Props) {
         end.toISOString().slice(0, 10) < data.asOf ? end.toISOString().slice(0, 10) : data.asOf;
     const rolling = getRollingSpending(data.expenses, through);
     const config = {
-        budget: { label: 'Monthly budget', color: 'var(--muted-foreground)' },
+        billsPaid: { label: 'Bills paid', color: 'var(--chart-2)' },
+        oneOff: { color: 'var(--chart-1)', label: 'One-off expenses' },
         income: { color: 'var(--chart-1)', label: 'Income after withholding' },
         spending: {
             color: 'var(--chart-2)',
             label: isPersonal ? 'Private + family share' : 'Family expenses',
+        },
+        budget: {
+            color: 'var(--muted-foreground)',
+            label: hasBillPlan ? 'Recurring bill plan' : 'Monthly budget',
         },
     };
     const formatTooltip = (value: unknown, name: unknown) => (
@@ -65,7 +71,9 @@ export function MonthlyActivity({ data, month, family }: Props) {
                 <CardDescription>
                     {isPersonal
                         ? 'After withholding, with your family share included in spending.'
-                        : 'Recorded spending against the household budget.'}
+                        : hasBillPlan
+                          ? 'Track recorded bill payments and one-off expenses by month.'
+                          : 'Recorded spending against the household budget.'}
                 </CardDescription>
             </CardHeader>
             <CardContent className='flex min-w-0 flex-col gap-7'>
@@ -96,7 +104,9 @@ export function MonthlyActivity({ data, month, family }: Props) {
                             aria-label={
                                 isPersonal
                                     ? 'Monthly income and spending'
-                                    : 'Monthly family expenses and budget'
+                                    : hasBillPlan
+                                      ? 'Monthly bills and one-off expenses'
+                                      : 'Monthly family expenses and budget'
                             }
                         >
                             <div className='text-muted-foreground mb-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
@@ -108,7 +118,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                         )}
                                         aria-hidden='true'
                                     />
-                                    Spending
+                                    {hasBillPlan ? config.billsPaid.label : 'Spending'}
                                 </span>
                                 {isPersonal ? (
                                     <span className='inline-flex items-center gap-2'>
@@ -124,7 +134,16 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                             className='border-muted-foreground w-3 border-t-2 border-dashed'
                                             aria-hidden='true'
                                         />
-                                        Budget
+                                        {hasBillPlan ? config.budget.label : 'Budget'}
+                                    </span>
+                                )}
+                                {hasBillPlan && (
+                                    <span className='inline-flex items-center gap-2'>
+                                        <span
+                                            className='bg-chart-1 size-2 rounded-sm'
+                                            aria-hidden='true'
+                                        />
+                                        {config.oneOff.label}
                                     </span>
                                 )}
                             </div>
@@ -171,11 +190,28 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                         </>
                                     ) : (
                                         <>
+                                            {hasBillPlan && (
+                                                <Bar
+                                                    dataKey='oneOff'
+                                                    fill='var(--color-oneOff)'
+                                                    radius={[4, 4, 0, 0]}
+                                                    maxBarSize={24}
+                                                    isAnimationActive={false}
+                                                />
+                                            )}
                                             <Area
                                                 type='monotone'
-                                                dataKey='spending'
-                                                stroke='var(--color-spending)'
-                                                fill='var(--color-spending)'
+                                                dataKey={hasBillPlan ? 'billsPaid' : 'spending'}
+                                                stroke={
+                                                    hasBillPlan
+                                                        ? 'var(--color-billsPaid)'
+                                                        : 'var(--color-spending)'
+                                                }
+                                                fill={
+                                                    hasBillPlan
+                                                        ? 'var(--color-billsPaid)'
+                                                        : 'var(--color-spending)'
+                                                }
                                                 fillOpacity={0.12}
                                                 strokeWidth={2.5}
                                                 dot={{ r: 3 }}
@@ -212,14 +248,19 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                     Before debt and tax payments.
                                 </figcaption>
                             )}
+                            {hasBillPlan && (
+                                <figcaption className='text-muted-foreground mt-4 text-sm leading-6'>
+                                    Bill payments count toward the month they cover. One-off
+                                    expenses follow the transaction date.
+                                </figcaption>
+                            )}
                             <ul className='sr-only'>
                                 {points.map((point) => (
                                     <li key={point.month}>
-                                        {formatMonth(point.month, data.workspace.locale)}: spending{' '}
-                                        {money(point.spending)};{' '}
-                                        {isPersonal
-                                            ? `income ${money(point.income)}`
-                                            : `budget ${money(point.budget)}`}
+                                        {formatMonth(point.month, data.workspace.locale)}:{' '}
+                                        {hasBillPlan
+                                            ? `bills paid ${money(point.billsPaid ?? 0)}, recurring bill plan ${money(point.budget)}, one-off expenses ${money(point.oneOff ?? 0)}`
+                                            : `spending ${money(point.spending)}, ${isPersonal ? `income ${money(point.income)}` : `budget ${money(point.budget)}`}`}
                                         .
                                     </li>
                                 ))}

@@ -87,3 +87,17 @@ it.for([390, 768, 1440])(
         expect(Math.abs(firstGap - secondGap)).toBeLessThan(1);
     },
 );
+
+it('puts the family balance and recent expenses ahead of the history on phones', async () => {
+    await setViewport(390, 844);
+    const screen = await renderDashboard();
+    const dock = screen.getByRole('navigation', { name: 'Mobile dashboard' });
+    await expect
+        .element(dock.getByRole('button', { name: 'Overview' }))
+        .toHaveTextContent('Overview');
+    const balance = screen.getByRole('heading', { name: 'Family balances' }).element();
+    const expenses = screen.getByRole('heading', { name: 'Recent expenses' }).element();
+    const history = screen.getByRole('heading', { name: 'Expense history' }).element();
+    expect(balance.getBoundingClientRect().top).toBeLessThan(history.getBoundingClientRect().top);
+    expect(expenses.getBoundingClientRect().top).toBeLessThan(history.getBoundingClientRect().top);
+});

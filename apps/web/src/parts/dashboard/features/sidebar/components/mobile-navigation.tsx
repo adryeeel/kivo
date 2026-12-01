@@ -34,11 +34,12 @@ export function MobileNavigation({ hub, view, onNavigate }: Props) {
                             aria-current={view === id ? 'page' : undefined}
                             onClick={navigate}
                             className={cn(
-                                'text-muted-foreground focus-visible:outline-ring flex min-h-11 min-w-0 items-center justify-center rounded-xl outline-offset-2',
+                                'text-muted-foreground focus-visible:outline-ring flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[0.6875rem] leading-tight font-medium wrap-anywhere outline-offset-2',
                                 view === id && 'bg-sidebar-accent text-sidebar-accent-foreground',
                             )}
                         >
-                            <Icon className='size-5' aria-hidden='true' />
+                            <Icon className='size-5 shrink-0' aria-hidden='true' />
+                            {label}
                         </button>
                     );
                 })}

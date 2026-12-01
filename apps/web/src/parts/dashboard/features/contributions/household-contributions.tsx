@@ -44,6 +44,7 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
     const target = data.recurringBills
         ? getHouseholdPlan(data, month).planned
         : (data.months.find((item) => item.value === month)?.budgetMinor ?? 0);
+    const comparisonLabel = data.recurringBills ? 'recurring bill plan' : 'household budget';
     const yours = contributions.find((item) => item.memberId === data.currentMemberId)?.amountMinor;
     const money = (amount: number) => formatMoney(amount, data.workspace);
     const closeContribution = () => {
@@ -60,7 +61,9 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
             <Card size='sm' variant='outline'>
                 <CardHeader>
                     <CardTitle as='h2'>Home contributions</CardTitle>
-                    <CardDescription>{formatMonth(month, data.workspace.locale)}</CardDescription>
+                    <CardDescription>
+                        Agreed amounts · {formatMonth(month, data.workspace.locale)}
+                    </CardDescription>
                     <CardAction className='-mt-1.5 -mr-2'>
                         <Popover>
                             <PopoverTrigger
@@ -70,6 +73,7 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                                         size='icon-sm'
                                         variant='ghost'
                                         aria-label='About home contributions'
+                                        className='pointer-coarse:size-11'
                                     />
                                 }
                             >
@@ -81,14 +85,6 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                                     Agreed amounts, not payments. Expenses you pay still count
                                     toward balances.
                                 </PopoverDescription>
-                                <p>
-                                    {agreed < target
-                                        ? `${money(target - agreed)} below`
-                                        : agreed > target
-                                          ? `${money(agreed - target)} above`
-                                          : 'Matches'}{' '}
-                                    the {money(target)} household budget.
-                                </p>
                             </PopoverContent>
                         </Popover>
                     </CardAction>
@@ -119,6 +115,11 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                         <p className='flex flex-wrap justify-between gap-2 text-sm'>
                             <span className='text-muted-foreground'>Total agreed</span>
                             <span className='font-medium tabular-nums'>{money(agreed)}</span>
+                        </p>
+                        <p className='text-muted-foreground text-sm'>
+                            {target === 0
+                                ? `No ${comparisonLabel} for this month.`
+                                : `${agreed === target ? 'Matches' : `${money(Math.abs(agreed - target))} ${agreed < target ? 'below' : 'above'}`} the ${money(target)} ${comparisonLabel}.`}
                         </p>
                     </div>
                 </CardContent>

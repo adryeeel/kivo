@@ -16,10 +16,12 @@ import {
     PopoverDescription,
 } from '@kivo/ui/primitive/popover';
 
-import { getBalances } from '../../helpers/finance';
 import type { DashboardData } from '../../helpers/finance';
+import { getBalances, formatMoney } from '../../helpers/finance';
 
 import { MemberBalance } from './components/member-balance';
+import { BalanceActivity } from './components/balance-activity';
+import { suggestRepayments } from './helpers/suggest-repayments';
 
 interface Props {
     data: DashboardData;
@@ -29,6 +31,7 @@ interface Props {
 
 export function Balances({ data, onViewAll, expanded = false }: Props) {
     const balances = getBalances(data);
+    const suggestions = expanded ? suggestRepayments(data.members, balances) : [];
 
     return (
         <Card size='sm' variant='outline'>
@@ -60,8 +63,8 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
                                     and who is owed. Balances cover all months.
                                 </PopoverDescription>
                                 <p>
-                                    Repayments happen outside Kivo. Recording them requires
-                                    connected accounts.
+                                    Repayments happen outside Kivo. This preview shows suggestions
+                                    and sample history.
                                 </p>
                             </PopoverContent>
                         </Popover>
@@ -79,7 +82,35 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
                     </CardAction>
                 )}
             </CardHeader>
-            <CardContent>
+            <CardContent className='grid gap-4'>
+                {expanded && (
+                    <section
+                        aria-label='Suggested repayments'
+                        className='bg-muted/45 grid gap-2 rounded-lg p-3'
+                    >
+                        <h3 className='font-medium'>Suggested repayments</h3>
+                        {suggestions.length ? (
+                            <ul className='grid gap-2'>
+                                {suggestions.map(({ id, sender, amount, recipient }) => (
+                                    <li
+                                        key={id}
+                                        className='flex flex-wrap justify-between gap-x-3 gap-y-1'
+                                    >
+                                        <span>
+                                            {sender} <span aria-hidden='true'>→</span>
+                                            <span className='sr-only'> pays </span> {recipient}
+                                        </span>
+                                        <span className='font-medium tabular-nums'>
+                                            {formatMoney(amount, data.workspace)}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className='text-muted-foreground'>Everyone is settled up.</p>
+                        )}
+                    </section>
+                )}
                 <ul className='divide-y'>
                     {data.members.map((member) => (
                         <MemberBalance
@@ -90,6 +121,11 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
                         />
                     ))}
                 </ul>
+                {expanded && (
+                    <div>
+                        <BalanceActivity data={data} />
+                    </div>
+                )}
             </CardContent>
         </Card>
     );

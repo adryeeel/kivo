@@ -28,6 +28,10 @@ export function getOverviewHistory(data: DashboardData, family: DashboardData, m
                 month: value,
                 budget: spending.budget,
                 spending: spending.budgetSpent,
+                ...(spending.householdPlan && {
+                    oneOff: spending.householdPlan.oneOff,
+                    billsPaid: spending.householdPlan.paid,
+                }),
             };
         });
 }

@@ -18,7 +18,7 @@ it.for(viewports)('fits the hero and preview at $width×$height', async ({ width
 
     const screen = await renderHome();
 
-    await expect.element(screen.getByRole('link', { name: 'Get started' })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: 'Explore the demo' })).toBeVisible();
 
     await expect
         .element(screen.getByRole('complementary', { name: 'Your family space' }))
@@ -34,11 +34,11 @@ it('fits the desktop hero in one viewport', async () => {
     expect(document.documentElement.scrollHeight).toBe(900);
 });
 
-it('keeps the login link reachable on a short screen', async () => {
+it('keeps the demo link reachable on a short screen', async () => {
     await setViewport(320, 240);
 
     const screen = await renderHome();
-    const link = screen.getByRole('link', { name: 'Get started' });
+    const link = screen.getByRole('link', { name: 'Explore the demo' });
 
     link.element().focus();
 
@@ -51,13 +51,13 @@ it('keeps the login link reachable on a short screen', async () => {
 });
 
 it.for(phones)(
-    'keeps the login link reachable at 200% text on a $width px phone',
+    'keeps the demo link reachable at 200% text on a $width px phone',
     async ({ width }) => {
         await setViewport(width, 844);
         enlargeText();
 
         const screen = await renderHome();
-        const link = screen.getByRole('link', { name: 'Get started' });
+        const link = screen.getByRole('link', { name: 'Explore the demo' });
 
         link.element().focus();
 
