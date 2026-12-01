@@ -244,7 +244,7 @@ export function MonthlyActivity({ data, month, family }: Props) {
                             <figcaption className='text-muted-foreground mt-2 text-sm leading-6'>
                                 {isPersonal
                                     ? 'Before debt and tax payments.'
-                                    : 'Swipe or select a month to see its breakdown.'}
+                                    : 'Swipe, hover, or use the arrow keys to explore months.'}
                             </figcaption>
                             <ul className='sr-only'>
                                 {points.map((point) => (
