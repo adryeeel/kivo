@@ -26,7 +26,13 @@ it('changes monthly spending without changing all-time balances', async () => {
     await screen.getByRole('combobox', { name: 'Select month' }).click();
     await page.getByRole('option', { name: 'October 2026' }).click();
 
-    await expect.element(screen.getByText('€1,355', { exact: true })).toBeVisible();
+    await expect
+        .element(
+            screen
+                .getByRole('region', { name: 'Monthly spending' })
+                .getByText('€1,355', { exact: true }),
+        )
+        .toBeVisible();
     await expect.element(screen.getByText('€60', { exact: true }).first()).toBeVisible();
 });
 
@@ -91,7 +97,13 @@ it('marks a contribution as saved without turning it into an expense', async () 
         .getByRole('button', { exact: true, name: 'Overview' })
         .click();
 
-    await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
+    await expect
+        .element(
+            screen
+                .getByRole('region', { name: 'Monthly spending' })
+                .getByText('€1,280', { exact: true }),
+        )
+        .toBeVisible();
     await expect.element(screen.getByText('€60', { exact: true }).first()).toBeVisible();
 });
 

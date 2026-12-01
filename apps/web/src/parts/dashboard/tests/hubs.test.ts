@@ -74,7 +74,13 @@ it('adds a personal expense without a family payer or split and preserves it acr
 
     await family.getByRole('button', { exact: true, name: 'Overview' }).click();
 
-    await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
+    await expect
+        .element(
+            screen
+                .getByRole('region', { name: 'Monthly spending' })
+                .getByText('€1,280', { exact: true }),
+        )
+        .toBeVisible();
 
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();

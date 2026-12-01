@@ -353,6 +353,7 @@ export {
     XAxis,
     YAxis,
     BarChart,
+    LineChart,
     AreaChart,
     ComposedChart,
     CartesianGrid,

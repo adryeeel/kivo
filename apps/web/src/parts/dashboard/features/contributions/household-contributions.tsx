@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
+import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
-import { InfoIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import {
     Collapsible,
     CollapsibleContent,
@@ -143,16 +143,11 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                                 <Button
                                     size='sm'
                                     variant='outline'
-                                    className='group max-w-full whitespace-normal pointer-coarse:min-h-11'
+                                    className='max-w-full whitespace-normal'
                                 />
                             }
                         >
                             Change your contribution
-                            <ChevronDownIcon
-                                aria-hidden='true'
-                                data-icon='inline-end'
-                                className='group-aria-expanded:rotate-180'
-                            />
                         </CollapsibleTrigger>
                         <CollapsibleContent>
                             <ContributionForm

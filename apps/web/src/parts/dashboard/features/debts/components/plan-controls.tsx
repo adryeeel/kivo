@@ -1,6 +1,5 @@
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
-import { ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
     Collapsible,
@@ -97,13 +96,7 @@ export function PlanControls({ currency, planState }: Props) {
                     </Field>
                 </FieldGroup>
                 <Collapsible className='border-t'>
-                    <CollapsibleTrigger className='group flex min-h-11 w-full items-center justify-between gap-2 text-left text-sm font-medium'>
-                        Plan by payoff date
-                        <ChevronDownIcon
-                            aria-hidden='true'
-                            className='text-muted-foreground size-4 shrink-0 group-aria-expanded:rotate-180'
-                        />
-                    </CollapsibleTrigger>
+                    <CollapsibleTrigger>Plan by payoff date</CollapsibleTrigger>
                     <CollapsibleContent className='flex flex-col gap-3 pb-1'>
                         <Field>
                             <FieldLabel htmlFor='debt-target'>Target payoff term</FieldLabel>

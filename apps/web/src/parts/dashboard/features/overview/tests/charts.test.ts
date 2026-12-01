@@ -32,10 +32,12 @@ it('compares total spending and agreed contributions with a monthly breakdown', 
     await expect.element(spendingChart).toBeVisible();
     await expect.element(spendingChart.getByText('Jun', { exact: true })).toBeVisible();
     await expect.element(spendingChart.getByText('Nov', { exact: true })).toBeVisible();
-    spendingChart.element().focus();
-    await expect.element(spending.getByRole('status')).toMatchTextContent('No data');
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
     const spendingTooltip = spending.getByRole('status');
+    await expect.element(spendingTooltip).toMatchTextContent('November 2026');
+    spendingChart.element().focus();
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    await expect.element(spendingTooltip).toMatchTextContent('No data');
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
     await expect.element(spendingTooltip).toMatchTextContent('November 2026');
     await expect.element(spendingTooltip).toMatchTextContent('€1,012');
     await expect.element(spendingTooltip).toMatchTextContent('€1,280');

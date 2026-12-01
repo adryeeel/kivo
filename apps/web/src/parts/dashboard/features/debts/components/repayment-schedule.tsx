@@ -1,11 +1,17 @@
 import type { RefObject } from 'react';
 import { useId, useRef, useState } from 'react';
 
+import { XIcon } from '@kivo/ui/icons/symbols';
 import { Badge } from '@kivo/ui/primitive/badge';
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
-import { XIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
+import {
+    Accordion,
+    AccordionItem,
+    AccordionTrigger,
+    AccordionContent,
+} from '@kivo/ui/primitive/accordion';
 import {
     Dialog,
     DialogClose,
@@ -142,26 +148,30 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                         </Progress>
                     </div>
                     <h3 className='mt-6 mb-1 font-medium'>Monthly payments</h3>
-                    <ol className='divide-y border-y'>
+                    <Accordion
+                        render={<ol />}
+                        className='divide-y border-y'
+                        value={expandedMonth === null ? [] : [expandedMonth]}
+                        onValueChange={([month]) => setExpandedMonth(month ?? null)}
+                    >
                         {visibleMonths.map((month) => {
                             const label = monthLabel(month.month);
-                            const expanded = expandedMonth === month.month;
                             const final = month.balanceMinor === 0;
                             return (
-                                <li
+                                <AccordionItem
+                                    render={<li />}
                                     key={month.month}
+                                    value={month.month}
                                     className={final ? 'bg-primary/5' : undefined}
                                 >
-                                    <button
-                                        type='button'
+                                    <AccordionTrigger
+                                        heading='h4'
                                         aria-label={`Payment breakdown for ${label}`}
                                         aria-describedby={
                                             final
                                                 ? `${detailId}-summary-${month.month} ${detailId}-final`
                                                 : `${detailId}-summary-${month.month}`
                                         }
-                                        aria-expanded={expanded}
-                                        aria-controls={expanded ? detailId : undefined}
                                         ref={
                                             final
                                                 ? (button) => {
@@ -172,12 +182,9 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                                                   }
                                                 : undefined
                                         }
-                                        className='group focus-visible:outline-ring hover:bg-muted/45 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-sm px-2 py-3 text-left outline-offset-[-2px]'
-                                        onClick={() =>
-                                            setExpandedMonth(expanded ? null : month.month)
-                                        }
+                                        className='px-2 outline-offset-[-2px]'
                                     >
-                                        <span className='flex min-w-0 flex-col gap-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:items-center sm:gap-4'>
+                                        <span className='flex min-w-0 flex-1 flex-col gap-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:items-center sm:gap-4'>
                                             <span className='flex flex-wrap items-center gap-x-2 gap-y-1 font-medium'>
                                                 {label}
                                                 {final && (
@@ -214,16 +221,9 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                                                 ))}
                                             </span>
                                         </span>
-                                        <ChevronDownIcon
-                                            aria-hidden='true'
-                                            className='text-muted-foreground size-4 group-aria-expanded:rotate-180'
-                                        />
-                                    </button>
-                                    {expanded && (
-                                        <div
-                                            id={detailId}
-                                            className='bg-muted/45 mx-2 mb-3 rounded-md p-3'
-                                        >
+                                    </AccordionTrigger>
+                                    <AccordionContent className='px-2'>
+                                        <div className='bg-muted/45 rounded-lg p-3 text-sm'>
                                             <dl className='flex flex-wrap gap-x-6 gap-y-2 border-b pb-3'>
                                                 {(
                                                     [
@@ -266,11 +266,11 @@ export function RepaymentSchedule({ open, debts, planState, returnFocus, onOpenC
                                                     ))}
                                             </dl>
                                         </div>
-                                    )}
-                                </li>
+                                    </AccordionContent>
+                                </AccordionItem>
                             );
                         })}
-                    </ol>
+                    </Accordion>
                 </div>
                 <div className='flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-5'>
                     <output className='text-muted-foreground text-xs'>

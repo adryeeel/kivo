@@ -22,6 +22,8 @@ Supplementary contribution explanations use a small labeled info button with a s
 
 Family Expenses shows the recurring-bill plan above the bills, one-off expenses, and household contributions. The Personal Budget pairs the monthly plan with a spending-by-category card. The debt payoff chart places estimate assumptions in an aside at wide widths and an inline disclosure below the chart at narrower widths.
 
+Use the shadcn Accordion for related rows such as split expenses and monthly debt payments. Keep the month or expense and its key amounts visible in the trigger. Put the breakdown on a muted surface below it. Use Collapsible for a single explanation or inline form. Both controls use a chevron that turns when expanded.
+
 Chart summaries emphasize the headline amount and leave space before the legend or plot. Spending comparisons use a compact badge with an upward red arrow for higher spending or a downward green arrow for lower spending. The accessible text identifies the comparison period. Goal cards use a percentage badge for progress toward the target.
 
 ## Verification target

@@ -43,12 +43,16 @@ it('suggests who should repay whom and explains the expenses behind it', async (
     const suggestions = screen.getByRole('region', { name: 'Suggested repayments' });
     await expect.element(suggestions).toMatchTextContent(/Ana.*Alex.*€60/);
 
-    const activity = screen.getByRole('button', { name: 'View balance activity' });
-    await activity.click();
-    const dialog = page.getByRole('dialog', { name: 'Balance activity' });
-    await expect.element(dialog).toMatchTextContent('across all months');
-    await dialog.getByText('The weekly shop · €90').click();
-    await expect.element(dialog.getByText('€30', { exact: true }).first()).toBeVisible();
-    await userEvent.keyboard('{Escape}');
-    await expect.element(activity).toHaveFocus();
+    const activity = screen.getByRole('region', { name: 'Balance activity' });
+    await expect.element(activity).toMatchTextContent('across all months');
+    const expense = activity.getByRole('button', { name: /The weekly shop/ });
+    await expect.element(expense).toHaveAttribute('aria-expanded', 'false');
+    expense.element().focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(activity.getByText('€30', { exact: true }).first()).toBeVisible();
+    await expect.element(expense).toHaveAttribute('aria-expanded', 'true');
+    const next = activity.getByRole('button', { name: /Paid by/ }).nth(1);
+    await next.click();
+    await expect.element(expense).toHaveAttribute('aria-expanded', 'false');
+    await expect.element(next).toHaveAttribute('aria-expanded', 'true');
 });

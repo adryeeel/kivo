@@ -13,6 +13,7 @@ export default mergeConfig(
         },
         optimizeDeps: {
             include: [
+                '@kivo/ui > @base-ui/react/accordion',
                 '@kivo/ui > @base-ui/react/collapsible',
                 '@kivo/ui > @base-ui/react/drawer',
                 '@kivo/ui > @base-ui/react/tooltip',

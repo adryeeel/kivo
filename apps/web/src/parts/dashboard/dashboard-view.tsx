@@ -97,9 +97,7 @@ export function DashboardView({ dashboard }: Props) {
                 <Budget data={data} family={spaces.family} month={month} />
             )}
             {!isPersonal && view === 'balances' && (
-                <div className='max-w-xl'>
-                    <Balances data={data} expanded onViewAll={viewBalances} />
-                </div>
+                <Balances data={data} expanded onViewAll={viewBalances} />
             )}
             {!isPersonal && view === 'goals' && <Goals data={data} onContribute={contribute} />}
             {isPersonal && view === 'debts' && (

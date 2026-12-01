@@ -33,7 +33,7 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
     const balances = getBalances(data);
     const suggestions = expanded ? suggestRepayments(data.members, balances) : [];
 
-    return (
+    const summary = (
         <Card size='sm' variant='outline'>
             <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-2'>
                 <div className='flex min-w-0 flex-col gap-1'>
@@ -121,12 +121,16 @@ export function Balances({ data, onViewAll, expanded = false }: Props) {
                         />
                     ))}
                 </ul>
-                {expanded && (
-                    <div>
-                        <BalanceActivity data={data} />
-                    </div>
-                )}
             </CardContent>
         </Card>
+    );
+
+    return expanded ? (
+        <div className='grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]'>
+            {summary}
+            <BalanceActivity data={data} />
+        </div>
+    ) : (
+        summary
     );
 }
