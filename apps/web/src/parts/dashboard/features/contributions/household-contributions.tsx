@@ -44,7 +44,10 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
     const target = data.recurringBills
         ? getHouseholdPlan(data, month).planned
         : (data.months.find((item) => item.value === month)?.budgetMinor ?? 0);
-    const comparisonLabel = data.recurringBills ? 'recurring bill plan' : 'household budget';
+    const comparisonLabel = data.recurringBills ? 'Bill plan' : 'Household budget';
+    const difference = agreed - target;
+    const differenceLabel =
+        difference === 0 ? 'Difference' : difference < 0 ? 'Below plan' : 'Above plan';
     const yours = contributions.find((item) => item.memberId === data.currentMemberId)?.amountMinor;
     const money = (amount: number) => formatMoney(amount, data.workspace);
     const closeContribution = () => {
@@ -111,17 +114,26 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                             );
                         })}
                     </dl>
-                    <div className='flex flex-col gap-2 border-t pt-3'>
-                        <p className='flex flex-wrap justify-between gap-2 text-sm'>
-                            <span className='text-muted-foreground'>Total agreed</span>
-                            <span className='font-medium tabular-nums'>{money(agreed)}</span>
-                        </p>
-                        <p className='text-muted-foreground text-sm'>
-                            {target === 0
-                                ? `No ${comparisonLabel} for this month.`
-                                : `${agreed === target ? 'Matches' : `${money(Math.abs(agreed - target))} ${agreed < target ? 'below' : 'above'}`} the ${money(target)} ${comparisonLabel}.`}
-                        </p>
-                    </div>
+                    <dl className='grid gap-y-2 border-t pt-3 text-sm'>
+                        <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1'>
+                            <dt className='font-medium'>Total agreed</dt>
+                            <dd className='text-base font-semibold tabular-nums'>
+                                {contributions.length ? money(agreed) : 'Not set'}
+                            </dd>
+                        </div>
+                        <div className='text-muted-foreground flex flex-wrap justify-between gap-x-3 gap-y-1'>
+                            <dt>{comparisonLabel}</dt>
+                            <dd className='tabular-nums'>
+                                {target > 0 ? money(target) : 'Not set'}
+                            </dd>
+                        </div>
+                        {target > 0 && contributions.length > 0 && (
+                            <div className='text-muted-foreground flex flex-wrap justify-between gap-x-3 gap-y-1'>
+                                <dt>{differenceLabel}</dt>
+                                <dd className='tabular-nums'>{money(Math.abs(difference))}</dd>
+                            </div>
+                        )}
+                    </dl>
                 </CardContent>
                 <CardFooter>
                     <Collapsible open={open} onOpenChange={setOpen} className='w-full min-w-0'>

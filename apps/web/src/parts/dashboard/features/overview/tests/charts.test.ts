@@ -23,23 +23,23 @@ it('reads income and combined spending with the keyboard without presenting them
     await expect.element(figure).toMatchTextContent('Before debt and tax payments.');
 });
 
-it('compares bill payments with their plan and shows one-offs and savings separately', async () => {
+it('compares total spending and agreed contributions with a monthly breakdown', async () => {
     const screen = await renderOverview();
-    await expect.element(screen.getByText('Last 30 days', { exact: true })).toBeVisible();
-    await expect.element(screen.getByText('€1,325', { exact: true })).toBeVisible();
-    await expect
-        .element(screen.getByText('1.1% higher compared with the previous 30 days'))
-        .toBeVisible();
-    await expect.element(screen.getByText(/Recorded through/)).not.toBeInTheDocument();
-    const spending = screen.getByRole('figure', { name: 'Monthly bills and one-off expenses' });
+    const spending = screen.getByRole('figure', {
+        name: 'Monthly spending and agreed contributions',
+    });
     const spendingChart = spending.getByRole('application', { name: 'Family expense history' });
     await expect.element(spendingChart).toBeVisible();
+    await expect.element(spendingChart.getByText('Jun', { exact: true })).toBeVisible();
+    await expect.element(spendingChart.getByText('Nov', { exact: true })).toBeVisible();
     spendingChart.element().focus();
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect.element(spending.getByRole('status')).toMatchTextContent('No data');
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
     const spendingTooltip = spending.getByRole('status');
     await expect.element(spendingTooltip).toMatchTextContent('November 2026');
     await expect.element(spendingTooltip).toMatchTextContent('€1,012');
-    await expect.element(spendingTooltip).toMatchTextContent('€1,018');
+    await expect.element(spendingTooltip).toMatchTextContent('€1,280');
+    await expect.element(spendingTooltip).toMatchTextContent('€1,800');
 
     await expect.element(spendingTooltip).toMatchTextContent('€268');
 
@@ -57,6 +57,6 @@ it('compares bill payments with their plan and shows one-offs and savings separa
     await expect
         .element(spending)
         .toMatchTextContent(
-            'November 2026: bills paid €1,012, recurring bill plan €1,018, one-off expenses €268.',
+            'November 2026: total spent €1,280, recurring bills €1,012, one-off expenses €268, agreed contributions €1,800.',
         );
 });

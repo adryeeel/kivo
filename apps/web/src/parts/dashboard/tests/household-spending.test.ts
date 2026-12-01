@@ -22,7 +22,7 @@ it('plans recurring bills, records one payment, and carries the bill into the ne
 
     const bill = screen.getByRole('listitem').filter({ hasText: 'Building fees' });
     await expect.element(bill).toMatchTextContent('Due 30 Nov');
-    await expect.element(screen.getByText('€1,078', { exact: true })).toBeVisible();
+    await expect.element(screen.getByText('€1,078', { exact: true }).first()).toBeVisible();
     const billActions = bill.getByRole('button', { name: 'Actions for Building fees' });
     await billActions.click();
     await page.getByRole('menuitem', { name: 'Details' }).click();

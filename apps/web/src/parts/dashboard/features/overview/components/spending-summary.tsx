@@ -103,9 +103,13 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                             <>
                                 <div className='flex flex-wrap justify-between gap-2'>
                                     <dt className='text-muted-foreground'>Bills paid</dt>
-                                    <dd className='font-medium tabular-nums'>
-                                        {money(householdPlan.paid)} of{' '}
-                                        {money(householdPlan.planned)} planned
+                                    <dd className='flex flex-col items-end gap-0.5 text-right tabular-nums'>
+                                        <span className='font-semibold'>
+                                            {money(householdPlan.paid)}
+                                        </span>
+                                        <span className='text-muted-foreground text-xs'>
+                                            {money(householdPlan.planned)} planned
+                                        </span>
                                     </dd>
                                 </div>
                                 <div className='flex flex-wrap justify-between gap-2'>

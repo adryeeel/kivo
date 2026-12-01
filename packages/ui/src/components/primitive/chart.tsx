@@ -346,4 +346,14 @@ export {
     ChartTooltipContent,
 };
 
-export { Bar, Area, Line, XAxis, YAxis, AreaChart, ComposedChart, CartesianGrid } from 'recharts';
+export {
+    Bar,
+    Area,
+    Line,
+    XAxis,
+    YAxis,
+    BarChart,
+    AreaChart,
+    ComposedChart,
+    CartesianGrid,
+} from 'recharts';
