@@ -1,14 +1,29 @@
+import { useId } from 'react';
+
 import { Debts } from './features/debts';
 import { Goals } from './features/goals';
 import { Budget } from './features/budget';
+import type { View } from './const/navigation';
 import { Overview } from './features/overview';
 import { Expenses } from './features/expenses';
 import { Insights } from './features/insights';
 import { Balances } from './features/balances';
+import { navigation } from './const/navigation';
 import { IncomeAndTaxes } from './features/income';
 import type { useDashboard } from './hooks/use-dashboard';
 import { HouseholdContributions } from './features/contributions';
 import { RecurringBills } from './features/household-spending/recurring-bills';
+
+const sectionHeadings: Record<View, string> = {
+    balances: 'Who owes what',
+    debts: 'Repayment and balances',
+    income: 'Income and commitments',
+    expenses: 'Spending and activity',
+    goals: 'Working toward, together',
+    budget: 'Your plan for the month',
+    insights: 'Where your money goes',
+    overview: 'This month at a glance',
+};
 
 interface Props {
     dashboard: ReturnType<typeof useDashboard>;
@@ -39,11 +54,23 @@ export function DashboardView({ dashboard }: Props) {
         recordBillPayment,
     } = dashboard;
 
+    const sectionId = useId();
+    const Icon = navigation.find((item) => item.id === view)?.icon;
+    const sectionHeading =
+        view === 'expenses' && !isPersonal ? 'Bills and spending' : sectionHeadings[view];
+
     const viewExpenses = () => navigate('expenses');
     const viewBalances = () => navigate('balances');
 
     return (
-        <>
+        <section aria-labelledby={sectionId} className='flex min-w-0 flex-col gap-4'>
+            <h2
+                id={sectionId}
+                className='font-heading flex items-center gap-2 text-lg leading-snug font-semibold'
+            >
+                {Icon && <Icon aria-hidden='true' className='text-primary size-5 shrink-0' />}
+                {sectionHeading}
+            </h2>
             {view === 'overview' && (
                 <Overview
                     data={data}
@@ -124,6 +151,6 @@ export function DashboardView({ dashboard }: Props) {
                     onContribution={saveContribution}
                 />
             )}
-        </>
+        </section>
     );
 }

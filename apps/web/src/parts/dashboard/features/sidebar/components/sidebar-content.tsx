@@ -25,6 +25,9 @@ interface Props {
     onAccount: (trigger: HTMLButtonElement) => void;
 }
 
+const destinationClass =
+    'relative rounded-lg data-active:bg-primary/8 data-active:text-primary data-active:font-semibold data-active:before:bg-primary data-active:before:absolute data-active:before:inset-y-2.5 data-active:before:left-0 data-active:before:w-0.5 data-active:before:rounded-full';
+
 const menuRowClass =
     'h-auto min-h-10 gap-2 border border-transparent px-2 py-0 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:px-2! group-data-[collapsible=icon]:py-0! group-data-[collapsible=icon]:[&>span:last-child]:opacity-0 max-md:[&>span:last-child]:overflow-visible max-md:[&>span:last-child]:whitespace-normal [@media(pointer:coarse)]:min-h-11 motion-safe:[&>span:last-child]:transition-opacity';
 
@@ -52,7 +55,7 @@ export function SidebarContent({
     return (
         <>
             <SidebarScroll className='flex-none overflow-visible group-data-[collapsible=icon]:overflow-y-auto md:flex-1 md:overflow-auto'>
-                <SidebarGroup>
+                <SidebarGroup className='pt-1'>
                     <nav
                         aria-label={`${hub === 'personal' ? 'Personal' : 'Family'} dashboard`}
                         className='flex shrink-0 flex-col gap-1'
@@ -72,7 +75,7 @@ export function SidebarContent({
                                             isActive={view === id}
                                             aria-label={label}
                                             aria-current={view === id ? 'page' : undefined}
-                                            className={menuRowClass}
+                                            className={`${menuRowClass} ${destinationClass}`}
                                             tooltip={label}
                                         >
                                             <span className='flex size-7 shrink-0 items-center justify-center'>
@@ -87,7 +90,7 @@ export function SidebarContent({
                     </nav>
                 </SidebarGroup>
             </SidebarScroll>
-            <SidebarFooter className='mt-auto shrink-0 gap-1'>
+            <SidebarFooter className='mt-auto shrink-0 gap-1 border-t'>
                 <SidebarMenu className='gap-1'>
                     <SidebarMenuItem>
                         <SidebarMenuButton
@@ -119,7 +122,7 @@ export function SidebarContent({
                     </SidebarMenuItem>
                 </SidebarMenu>
                 {current && (
-                    <div className='pt-3'>
+                    <div className='pt-1'>
                         <AccountMenu member={current} onOpen={onAccount} />
                     </div>
                 )}

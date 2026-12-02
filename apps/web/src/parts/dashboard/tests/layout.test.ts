@@ -28,12 +28,15 @@ it('keeps navigation usable with enlarged text on a narrow screen', async () => 
     const screen = await renderDashboard();
 
     expect(document.documentElement.scrollWidth).toBe(320);
-    await screen
-        .getByRole('navigation', { name: 'Mobile dashboard' })
-        .getByRole('button', { exact: true, name: 'Expenses' })
-        .click();
+    const dock = screen.getByRole('navigation', { name: 'Mobile dashboard' });
+    const expenses = dock.getByRole('button', { exact: true, name: 'Expenses' });
+    await expenses.click();
 
+    await expect.element(expenses).toHaveAttribute('aria-current', 'page');
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
+    await expect
+        .element(screen.getByRole('heading', { level: 2, name: 'Bills and spending' }))
+        .toBeVisible();
     expect(document.documentElement.scrollWidth).toBe(320);
 });
 

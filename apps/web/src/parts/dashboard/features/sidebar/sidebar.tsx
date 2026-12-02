@@ -33,7 +33,7 @@ export function DashboardSidebar(props: Props) {
     return (
         <>
             <Sidebar variant='inset' collapsible='icon' className='top-8 h-[calc(100svh-2rem)]'>
-                <SidebarHeader className='shrink-0 gap-4'>
+                <SidebarHeader className='shrink-0 gap-3'>
                     <div className='flex min-h-10 flex-wrap items-center justify-between gap-2'>
                         <Tooltip disabled={!collapsed}>
                             <TooltipTrigger
