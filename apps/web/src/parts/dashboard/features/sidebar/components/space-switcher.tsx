@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 
-import { cn } from '@kivo/ui/lib/utils';
 import { Separator } from '@kivo/ui/primitive/separator';
 import { useSidebar, SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
 import { PlusIcon, UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
@@ -60,7 +59,7 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
                     />
                 }
             >
-                <SpaceIcon id={current.id} Icon={current.icon} />
+                <SpaceIcon Icon={current.icon} />
                 <span className='flex min-w-0 flex-1 flex-col gap-0.5 group-data-[collapsible=icon]:hidden'>
                     <span className='font-heading text-sm font-semibold'>{current.label}</span>
                     <span className='text-muted-foreground text-xs leading-tight'>
@@ -93,12 +92,12 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
                             aria-label={label}
                             closeOnClick
                             onClick={() => onChange(id)}
-                            className='data-checked:text-primary data-highlighted:ring-primary/30 items-center gap-2.5 px-2.5 py-2 pr-8 data-highlighted:ring-1'
+                            className='group/space data-checked:text-primary data-highlighted:ring-primary/30 data-checked:data-highlighted:text-primary items-center gap-2.5 px-2.5 py-2 pr-8 data-highlighted:ring-1'
                         >
-                            <SpaceIcon id={id} Icon={Icon} />
+                            <SpaceIcon Icon={Icon} />
                             <span className='flex min-w-0 flex-1 flex-col items-start gap-0.5'>
                                 <span className='font-heading font-semibold'>{label}</span>
-                                <span className='text-muted-foreground text-xs leading-tight'>
+                                <span className='text-muted-foreground group-data-checked/space:text-primary text-xs leading-tight'>
                                     {description}
                                 </span>
                             </span>
@@ -115,14 +114,9 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
     );
 }
 
-function SpaceIcon({ id, Icon }: { id: Hub; Icon: typeof UsersIcon }) {
+function SpaceIcon({ Icon }: { Icon: typeof UsersIcon }) {
     return (
-        <span
-            className={cn(
-                'flex size-7 shrink-0 items-center justify-center',
-                id === 'family' ? 'text-primary' : 'text-chart-2',
-            )}
-        >
+        <span className='flex size-7 shrink-0 items-center justify-center'>
             <Icon className='size-4' aria-hidden='true' />
         </span>
     );
