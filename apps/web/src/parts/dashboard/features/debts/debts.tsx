@@ -27,11 +27,12 @@ import { type Debt, type DebtPlan, maxTrackedDebts } from './helpers/debt';
 
 interface Props {
     data: DashboardData;
+    reviewMonth?: string;
     onSave: (debt: Debt) => void;
     onPlanChange: (plan: DebtPlan) => void;
 }
 
-export function Debts({ data, onSave, onPlanChange }: Props) {
+export function Debts({ data, onSave, reviewMonth, onPlanChange }: Props) {
     const [plannerOpen, setPlannerOpen] = useState(false);
     const [addedDebt, setAddedDebt] = useState('');
     const plannerTrigger = useRef<HTMLButtonElement>(null);
@@ -95,6 +96,7 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                     asOf={data.asOf}
                     debts={data.debts}
                     planState={planState}
+                    reviewMonth={reviewMonth}
                     onEditPlan={openPlanner}
                 />
                 {data.debts.length > 0 ? (

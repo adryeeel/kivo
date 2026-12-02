@@ -39,7 +39,7 @@ export function TaxNoticeRow({ data, notice, onPayment }: Props) {
                     <h3
                         id={`tax-notice-${notice.id}`}
                         tabIndex={-1}
-                        className='focus-visible:outline-ring text-sm font-medium outline-offset-2 focus-visible:outline-2'
+                        className='focus-visible:outline-ring scroll-mt-24 text-sm font-medium outline-offset-2 focus-visible:outline-2'
                     >
                         {notice.description}
                     </h3>

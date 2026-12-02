@@ -14,7 +14,7 @@ it('separates the selected month’s take-home, withholding and unpaid tax notic
     await expect.element(income.getByText('€719.50', { exact: true })).toBeVisible();
     await expect.element(income.getByRole('note').getByText('€394.58')).toBeVisible();
     await expect
-        .element(income.getByRole('note').getByText('Includes overdue notices'))
+        .element(income.getByRole('note').getByText('SS contribution notice +1 more · Overdue'))
         .toBeVisible();
     await expect.element(notifications.getByText('Overdue tax notices')).toBeVisible();
     await expect

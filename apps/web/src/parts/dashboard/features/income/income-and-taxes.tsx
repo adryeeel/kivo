@@ -16,6 +16,7 @@ interface Props {
     data: DashboardData;
     family: DashboardData;
     month: string;
+    reviewNoticeId?: string;
     onSave: (income: Income) => void;
     onNotice: (notice: TaxNotice) => void;
     onPayment: (noticeId: string, payment: TaxPayment) => void;
@@ -30,6 +31,7 @@ export function IncomeAndTaxes({
     onNotice,
     onPayment,
     onContribution,
+    reviewNoticeId,
 }: Props) {
     return (
         <div className='flex min-w-0 flex-col gap-5'>
@@ -37,7 +39,12 @@ export function IncomeAndTaxes({
             <div className='grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]'>
                 <div className='flex min-w-0 flex-col gap-5'>
                     <IncomeList data={data} month={month} onSave={onSave} />
-                    <TaxNotices data={data} onNotice={onNotice} onPayment={onPayment} />
+                    <TaxNotices
+                        data={data}
+                        reviewNoticeId={reviewNoticeId}
+                        onNotice={onNotice}
+                        onPayment={onPayment}
+                    />
                 </div>
                 <div className='flex min-w-0 flex-col gap-5'>
                     <HouseholdContributions data={family} month={month} onChange={onContribution} />

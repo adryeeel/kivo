@@ -13,21 +13,24 @@ import { formatMoney, formatMonth } from '../../../helpers/finance';
 import type { getDebtOverview } from '../helpers/get-debt-overview';
 import { DebtPaymentBadge } from '../../debts/components/debt-payment-badge';
 
-import { PaymentAlert } from './payment-alert';
+import { PaymentReminder } from './payment-reminder';
 
 export function DebtOverview({
     data,
     onView,
     summary,
+    onReview,
 }: {
     data: DashboardData;
     summary: ReturnType<typeof getDebtOverview>;
     onView: () => void;
+    onReview: (month: string) => void;
 }) {
     const { debtPlan, workspace } = data;
     const { next, total, active, settled, payoffMonth } = summary;
     const money = (amount: number) => formatMoney(amount, workspace);
     const monthLabel = (month: string) => formatMonth(month, workspace.locale);
+    const debtLabel = next?.count === 1 ? (next.firstDebtName ?? '1 debt') : `${next?.count} debts`;
 
     return (
         <section aria-label='Debts'>
@@ -59,7 +62,7 @@ export function DebtOverview({
                         </div>
                     )}
                     {next && (
-                        <PaymentAlert
+                        <PaymentReminder
                             status={next.status}
                             title={
                                 next.status === 'overdue'
@@ -68,8 +71,12 @@ export function DebtOverview({
                                       ? 'Payment due'
                                       : 'Upcoming payment'
                             }
-                            detail={`${monthLabel(next.month)} · ${next.count} ${next.count === 1 ? 'debt' : 'debts'}`}
+                            detail={`${monthLabel(next.month)} · ${debtLabel}`}
                             amount={money(next.paymentMinor)}
+                            review={{
+                                onClick: () => onReview(next.month),
+                                label: `Review debt payments for ${monthLabel(next.month)}`,
+                            }}
                         />
                     )}
                     {payoffMonth ? (

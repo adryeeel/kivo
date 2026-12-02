@@ -21,6 +21,7 @@ export function getDebtOverview(data: DashboardData, currentMonth: string) {
                   count: unpaid.payments.length,
                   paymentMinor: unpaid.paymentMinor,
                   status: paymentStatus(nextMonth, currentMonth, false),
+                  firstDebtName: active.find(({ id }) => id === unpaid.payments[0].debtId)?.name,
               }
             : undefined;
 

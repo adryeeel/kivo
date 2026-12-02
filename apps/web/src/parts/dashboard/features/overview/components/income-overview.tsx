@@ -14,24 +14,27 @@ import { formatMoney, formatMonth } from '../../../helpers/finance';
 import { incomeAfterWithholding } from '../../income/helpers/income';
 import type { getMonthlyTaxNotices } from '../../income/helpers/income';
 
-import { PaymentAlert } from './payment-alert';
+import { PaymentReminder } from './payment-reminder';
 
 export function IncomeOverview({
     data,
     month,
     onView,
+    onReview,
     taxNotices,
 }: {
     data: DashboardData;
     month: string;
     taxNotices: ReturnType<typeof getMonthlyTaxNotices>;
     onView: () => void;
+    onReview: (noticeId: string) => void;
 }) {
     const { workspace } = data;
     const income = data.income.filter((item) => item.date.startsWith(`${month}-`));
     const received = income.reduce((sum, item) => sum + incomeAfterWithholding(item), 0);
     const gross = income.reduce((sum, item) => sum + item.grossMinor, 0);
-    const { due, count, overdue } = taxNotices;
+    const { due, count, overdue, firstOutstanding, outstandingCount } = taxNotices;
+    const otherNotices = outstandingCount - 1;
 
     return (
         <section aria-label='Income & taxes'>
@@ -80,15 +83,19 @@ export function IncomeOverview({
                     ) : (
                         <p className='text-muted-foreground'>No income recorded for this month.</p>
                     )}
-                    {due > 0 ? (
-                        <PaymentAlert
+                    {firstOutstanding ? (
+                        <PaymentReminder
                             status={overdue ? 'overdue' : 'due'}
                             title='Tax payments due'
-                            detail={overdue ? 'Includes overdue notices' : 'Notices for this month'}
+                            detail={`${firstOutstanding.description}${otherNotices > 0 ? ` +${otherNotices} more` : ''}${overdue ? ' · Overdue' : ''}`}
+                            review={{
+                                onClick: () => onReview(firstOutstanding.id),
+                                label: `Review tax notice: ${firstOutstanding.description}`,
+                            }}
                             amount={formatMoney(due, workspace)}
                         />
                     ) : count > 0 ? (
-                        <PaymentAlert
+                        <PaymentReminder
                             status='paid'
                             title='Tax notices paid'
                             detail={`${count} ${count === 1 ? 'notice' : 'notices'} settled`}

@@ -1,4 +1,4 @@
-import { useId, useRef, Fragment, useState } from 'react';
+import { useId, useRef, Fragment, useState, useEffect } from 'react';
 
 import { Label } from '@kivo/ui/primitive/label';
 import { Button } from '@kivo/ui/primitive/button';
@@ -46,16 +46,26 @@ const pageSize = 6;
 interface Props {
     asOf: string;
     debts: Debt[];
+    reviewMonth?: string;
     planState: ReturnType<typeof useDebtPlan>;
     onEditPlan: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props) {
+export function RepaymentSchedule({ asOf, debts, planState, onEditPlan, reviewMonth }: Props) {
     const { plan, total, money, projection, monthLabel, planMessage, setPaymentPaid } = planState;
     const [selectedYear, setYear] = useState('all');
     const [statusFilter, setStatusFilter] = useState('all');
-    const [page, setPage] = useState(0);
-    const [expanded, setExpanded] = useState<number>();
+    const reviewIndex =
+        reviewMonth && projection?.status === 'paid-off'
+            ? projection.months.findIndex(({ month }) => debtMonth(asOf, month) === reviewMonth)
+            : -1;
+    const [page, setPage] = useState(() => Math.floor(Math.max(0, reviewIndex) / pageSize));
+    const [expanded, setExpanded] = useState(() => projection?.months[reviewIndex]?.month);
+    const reviewTrigger = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        reviewTrigger.current?.focus();
+    }, []);
     const [notice, setNotice] = useState('');
     const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
     const heading = useRef<HTMLHeadingElement>(null);
@@ -293,9 +303,14 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                 </TableCell>
                                                 <TableCell className='px-1 py-1 text-right'>
                                                     <Button
+                                                        ref={
+                                                            month === reviewMonth
+                                                                ? reviewTrigger
+                                                                : undefined
+                                                        }
                                                         size='icon-sm'
                                                         variant='ghost'
-                                                        className='aria-expanded:bg-muted pointer-coarse:size-10'
+                                                        className='aria-expanded:bg-muted scroll-mt-24 pointer-coarse:size-10'
                                                         aria-label={`Payment breakdown for ${label}`}
                                                         aria-expanded={open}
                                                         aria-controls={open ? detailsId : undefined}

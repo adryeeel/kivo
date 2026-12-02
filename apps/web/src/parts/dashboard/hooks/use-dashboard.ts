@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-import type { View } from '../const/navigation';
 import type { RecurringBill } from '../helpers/finance';
 import { equalShares, formatMoney } from '../helpers/finance';
+import type { View, PaymentReview } from '../const/navigation';
 import { recordTaxPayment } from '../features/income/helpers/income';
 import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
 import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
@@ -30,6 +30,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
     const data = spaces[hub];
     const isPersonal = hub === 'personal';
     const [month, setMonth] = useState(initialData.family.asOf.slice(0, 7));
+    const [paymentReview, setPaymentReview] = useState<PaymentReview>();
     const [view, setView] = useState<View>('overview');
     const [category, setCategory] = useState<Category | 'all'>('all');
     const [notice, setNotice] = useState('');
@@ -40,8 +41,9 @@ export function useDashboard(initialData: DashboardSnapshot) {
             return next === current[key] ? current : { ...current, [key]: next };
         });
     };
-    const navigateHub = (nextHub: Hub, nextView: View) => {
+    const navigateHub = (nextHub: Hub, nextView: View, review?: PaymentReview) => {
         setHub(nextHub);
+        setPaymentReview(review);
         setView(nextHub === 'family' && nextView === 'budget' ? 'expenses' : nextView);
         setCategory('all');
         if (nextHub !== hub) {
@@ -51,6 +53,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         window.scrollTo({ top: 0 });
     };
     const navigate = (next: View) => navigateHub(hub, next);
+    const reviewPayment = (review: PaymentReview) => navigateHub('personal', review.view, review);
     const saveExpense = (expense: Expense) => {
         updateSpace(hub, (space) => ({ ...space, expenses: [expense, ...space.expenses] }));
         setMonth(expense.date.slice(0, 7));
@@ -208,6 +211,8 @@ export function useDashboard(initialData: DashboardSnapshot) {
         splitExpense,
         saveDebtPlan,
         saveTaxNotice,
+        paymentReview,
+        reviewPayment,
         selectCategory,
         saveTaxPayment,
         saveContribution,

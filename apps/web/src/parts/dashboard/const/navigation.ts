@@ -51,3 +51,5 @@ export const categoryIcons = {
     Transport: TrainFrontIcon,
     Groceries: ShoppingBasketIcon,
 };
+
+export type PaymentReview = { view: 'debts'; month: string } | { view: 'income'; noticeId: string };

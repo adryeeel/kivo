@@ -31,6 +31,8 @@ export function DashboardView({ dashboard }: Props) {
         setCategory,
         saveDebtPlan,
         splitExpense,
+        paymentReview,
+        reviewPayment,
         saveTaxNotice,
         selectCategory,
         saveTaxPayment,
@@ -52,6 +54,7 @@ export function DashboardView({ dashboard }: Props) {
                     onCategoryChange={setCategory}
                     onCategorySelect={selectCategory}
                     onNavigate={navigate}
+                    onReviewPayment={reviewPayment}
                     onContribution={saveContribution}
                     onContribute={contribute}
                     onSplitExpense={splitExpense}
@@ -109,7 +112,12 @@ export function DashboardView({ dashboard }: Props) {
             )}
             {!isPersonal && view === 'goals' && <Goals data={data} onContribute={contribute} />}
             {isPersonal && view === 'debts' && (
-                <Debts data={data} onSave={saveDebt} onPlanChange={saveDebtPlan} />
+                <Debts
+                    data={data}
+                    reviewMonth={paymentReview?.view === 'debts' ? paymentReview.month : undefined}
+                    onSave={saveDebt}
+                    onPlanChange={saveDebtPlan}
+                />
             )}
             {isPersonal && view === 'income' && (
                 <IncomeAndTaxes
@@ -117,6 +125,9 @@ export function DashboardView({ dashboard }: Props) {
                     family={spaces.family}
                     month={month}
                     onSave={saveIncome}
+                    reviewNoticeId={
+                        paymentReview?.view === 'income' ? paymentReview.noticeId : undefined
+                    }
                     onNotice={saveTaxNotice}
                     onPayment={saveTaxPayment}
                     onContribution={saveContribution}

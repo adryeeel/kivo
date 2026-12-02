@@ -5,12 +5,12 @@ import { Card, CardTitle, CardHeader, CardAction, CardDescription } from '@kivo/
 
 import { Expenses } from '../expenses';
 import { Balances } from '../balances';
-import type { View } from '../../const/navigation';
 import { GoalCard } from '../goals/components/goal-card';
 import { HouseholdContributions } from '../contributions';
 import { GoalHistory } from '../goals/components/goal-history';
 import { getMonthlyTaxNotices } from '../income/helpers/income';
 import { formatMoney, formatMonth } from '../../helpers/finance';
+import type { View, PaymentReview } from '../../const/navigation';
 import { getMonthlySpending } from '../../helpers/monthly-spending';
 import type { Category, DashboardData } from '../../helpers/finance';
 
@@ -31,6 +31,7 @@ interface Props {
     onCategoryChange: (category: Category | 'all') => void;
     onCategorySelect: (category: Category) => void;
     onNavigate: (view: View) => void;
+    onReviewPayment: (review: PaymentReview) => void;
     onContribution: (amountMinor: number) => void;
     onContribute: (goalId: string, amountMinor: number) => void;
     onSplitExpense?: (id: string, members: string[]) => void;
@@ -45,6 +46,7 @@ export function Overview({
     onContribute,
     onContribution,
     onSplitExpense,
+    onReviewPayment,
     onCategoryChange,
     onCategorySelect,
 }: Props) {
@@ -63,6 +65,9 @@ export function Overview({
     const debt = isPersonal ? getDebtOverview(data, currentMonth) : undefined;
     const taxes = isPersonal ? getMonthlyTaxNotices(data.taxNotices, month, data.asOf) : undefined;
     const next = debt?.next;
+    const reviewDebt = (paymentMonth: string) =>
+        onReviewPayment({ view: 'debts', month: paymentMonth });
+    const reviewTax = (noticeId: string) => onReviewPayment({ noticeId, view: 'income' });
     const bills = spending.householdPlan;
     const notifications: OverviewNotification[] = [];
 
@@ -70,17 +75,18 @@ export function Overview({
         const overdue = next.status === 'overdue';
         notifications.push({
             overdue,
-            onReview: viewDebts,
             action: 'Review debt payments',
+            onReview: () => reviewDebt(next.month),
             title: overdue ? 'Debt payment overdue' : 'Debt payment due',
             detail: `${monthLabel(next.month)} · ${money(next.paymentMinor)} still to pay`,
         });
     }
-    if (taxes && taxes.due > 0) {
+    if (taxes?.firstOutstanding) {
+        const { id } = taxes.firstOutstanding;
         notifications.push({
-            onReview: viewIncome,
             overdue: taxes.overdue,
             action: 'Review tax notices',
+            onReview: () => reviewTax(id),
             detail: `${monthLabel(month)} · ${money(taxes.due)} still to pay`,
             title: taxes.overdue ? 'Overdue tax notices' : 'Unpaid tax notices',
         });
@@ -153,8 +159,14 @@ export function Overview({
                             month={month}
                             taxNotices={taxes}
                             onView={viewIncome}
+                            onReview={reviewTax}
                         />
-                        <DebtOverview data={data} summary={debt} onView={viewDebts} />
+                        <DebtOverview
+                            data={data}
+                            summary={debt}
+                            onView={viewDebts}
+                            onReview={reviewDebt}
+                        />
                     </>
                 )}
                 <CategoryBreakdown
