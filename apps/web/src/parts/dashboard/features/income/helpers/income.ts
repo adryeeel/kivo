@@ -102,3 +102,16 @@ export function taxStatus(notice: TaxNotice, asOf: string) {
 
     return notice.payments.length > 0 ? 'Part paid' : 'Due';
 }
+
+export function getMonthlyTaxNotices(notices: TaxNotice[], month: string, asOf: string) {
+    const summary = { due: 0, count: 0, overdue: false };
+    for (const notice of notices) {
+        if (!notice.dueDate.startsWith(`${month}-`)) continue;
+        const outstanding = outstandingTax(notice);
+        summary.count += 1;
+        summary.due += outstanding;
+        summary.overdue ||= outstanding > 0 && notice.dueDate < asOf;
+    }
+
+    return summary;
+}

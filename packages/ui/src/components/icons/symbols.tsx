@@ -3,6 +3,7 @@ export { SunIcon, MoonIcon, MonitorIcon } from 'lucide-react';
 export {
     EyeIcon,
     MailIcon,
+    BellIcon,
     UsersIcon,
     CheckIcon,
     ClockIcon,

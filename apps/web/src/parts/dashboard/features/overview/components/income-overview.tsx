@@ -15,16 +15,18 @@ import {
 
 import type { DashboardData } from '../../../helpers/finance';
 import { formatMoney, formatMonth } from '../../../helpers/finance';
-import { outstandingTax, incomeAfterWithholding } from '../../income/helpers/income';
+import { getMonthlyTaxNotices, incomeAfterWithholding } from '../../income/helpers/income';
 
 export function IncomeOverview({
     data,
     month,
     onView,
     onFamily,
+    taxNotices,
 }: {
     data: DashboardData;
     month: string;
+    taxNotices: ReturnType<typeof getMonthlyTaxNotices>;
     onView: () => void;
     onFamily: () => void;
 }) {
@@ -32,14 +34,7 @@ export function IncomeOverview({
     const income = data.income.filter((item) => item.date.startsWith(`${month}-`));
     const received = income.reduce((sum, item) => sum + incomeAfterWithholding(item), 0);
     const gross = income.reduce((sum, item) => sum + item.grossMinor, 0);
-    const notices = data.taxNotices.filter((notice) => notice.dueDate.startsWith(`${month}-`));
-    let due = 0;
-    let overdue = false;
-    for (const notice of notices) {
-        const outstanding = outstandingTax(notice);
-        due += outstanding;
-        overdue ||= outstanding > 0 && notice.dueDate < data.asOf;
-    }
+    const { due, count, overdue } = taxNotices;
 
     return (
         <section aria-label='Income & taxes'>
@@ -95,7 +90,7 @@ export function IncomeOverview({
                             <p className='text-muted-foreground text-xs tabular-nums'>
                                 {due > 0
                                     ? `${formatMoney(due, workspace)} still to pay`
-                                    : notices.length > 0
+                                    : count > 0
                                       ? 'All notices are paid'
                                       : 'No notices due'}
                             </p>
@@ -110,7 +105,7 @@ export function IncomeOverview({
                                 <CircleAlertIcon aria-hidden='true' />
                                 Due
                             </Badge>
-                        ) : notices.length > 0 ? (
+                        ) : count > 0 ? (
                             <Badge className='bg-primary/8 text-primary'>
                                 <CheckIcon aria-hidden='true' />
                                 Paid

@@ -55,3 +55,14 @@ it('keeps one-off expenses outside the recurring bill plan', async () => {
     await expect.element(summary.getByText('Bills still due', { exact: true })).toBeVisible();
     await expect.element(summary.getByRole('progressbar')).not.toBeInTheDocument();
 });
+
+it('shows only household payment reminders in Family', async () => {
+    const data = structuredClone(mockDashboard);
+    data.expenses = data.expenses.filter(({ bill }) => bill?.id !== 'electricity');
+    const screen = await renderOverview({ data });
+    const notifications = screen.getByRole('region', { name: 'Notifications' });
+
+    await expect.element(notifications.getByText('Overdue household bills')).toBeVisible();
+    await expect.element(notifications.getByText('November 2026 · €90 still to pay')).toBeVisible();
+    await expect.poll(() => notifications.getByRole('listitem').all().length).toBe(1);
+});
