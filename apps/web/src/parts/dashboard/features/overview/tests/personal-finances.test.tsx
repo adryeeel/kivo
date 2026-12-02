@@ -12,9 +12,14 @@ it('separates the selected month’s take-home, withholding and unpaid tax notic
     await expect.element(income.getByText('€2,830.50', { exact: true })).toBeVisible();
     await expect.element(income.getByText('€3,550', { exact: true })).toBeVisible();
     await expect.element(income.getByText('€719.50', { exact: true })).toBeVisible();
-    await expect.element(income.getByText('€394.58 still to pay')).toBeVisible();
-    await expect.element(income.getByText('Has overdue')).toBeVisible();
+    await expect.element(income.getByRole('note').getByText('€394.58')).toBeVisible();
+    await expect
+        .element(income.getByRole('note').getByText('Includes overdue notices'))
+        .toBeVisible();
     await expect.element(notifications.getByText('Overdue tax notices')).toBeVisible();
+    await expect
+        .element(income.getByRole('button', { name: 'View family expenses' }))
+        .not.toBeInTheDocument();
 
     await screen.rerender(<OverviewSubject data={mockPersonalDashboard} month='2026-10' />);
     await expect.element(income.getByText('€2,074', { exact: true })).toBeVisible();
@@ -37,7 +42,7 @@ it('shows only the still-unpaid debt amounts and confirms when the month is sett
         await expect
             .element(notifications.getByText('December 2026 · €290 still to pay'))
             .toBeVisible();
-        await expect.element(debts.getByText('December 2026 · 2 unpaid payments')).toBeVisible();
+        await expect.element(debts.getByText('December 2026 · 2 debts')).toBeVisible();
         await expect.element(debts.getByText('€290', { exact: true })).toBeVisible();
 
         await screen.rerender(

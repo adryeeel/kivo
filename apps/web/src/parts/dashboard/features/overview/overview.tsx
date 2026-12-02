@@ -12,7 +12,7 @@ import { GoalHistory } from '../goals/components/goal-history';
 import { getMonthlyTaxNotices } from '../income/helpers/income';
 import { formatMoney, formatMonth } from '../../helpers/finance';
 import { getMonthlySpending } from '../../helpers/monthly-spending';
-import type { Hub, Category, DashboardData } from '../../helpers/finance';
+import type { Category, DashboardData } from '../../helpers/finance';
 
 import { DebtOverview } from './components/debt-overview';
 import { IncomeOverview } from './components/income-overview';
@@ -31,7 +31,6 @@ interface Props {
     onCategoryChange: (category: Category | 'all') => void;
     onCategorySelect: (category: Category) => void;
     onNavigate: (view: View) => void;
-    onNavigateHub: (hub: Hub, view: View) => void;
     onContribution: (amountMinor: number) => void;
     onContribute: (goalId: string, amountMinor: number) => void;
     onSplitExpense?: (id: string, members: string[]) => void;
@@ -44,7 +43,6 @@ export function Overview({
     category,
     onNavigate,
     onContribute,
-    onNavigateHub,
     onContribution,
     onSplitExpense,
     onCategoryChange,
@@ -57,7 +55,6 @@ export function Overview({
     const viewExpenses = () => onNavigate('expenses');
     const viewDebts = () => onNavigate('debts');
     const viewIncome = () => onNavigate('income');
-    const viewFamilyExpenses = () => onNavigateHub('family', 'expenses');
     const viewBalances = () => onNavigate('balances');
     const viewGoals = () => onNavigate('goals');
 
@@ -156,7 +153,6 @@ export function Overview({
                             month={month}
                             taxNotices={taxes}
                             onView={viewIncome}
-                            onFamily={viewFamilyExpenses}
                         />
                         <DebtOverview data={data} summary={debt} onView={viewDebts} />
                     </>

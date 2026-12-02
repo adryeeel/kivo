@@ -28,7 +28,6 @@ export function DashboardView({ dashboard }: Props) {
         isPersonal,
         saveIncome,
         contribute,
-        navigateHub,
         setCategory,
         saveDebtPlan,
         splitExpense,
@@ -53,7 +52,6 @@ export function DashboardView({ dashboard }: Props) {
                     onCategoryChange={setCategory}
                     onCategorySelect={selectCategory}
                     onNavigate={navigate}
-                    onNavigateHub={navigateHub}
                     onContribution={saveContribution}
                     onContribute={contribute}
                     onSplitExpense={splitExpense}

@@ -1,6 +1,4 @@
 import { Button } from '@kivo/ui/primitive/button';
-import { Alert, AlertTitle, AlertDescription } from '@kivo/ui/primitive/alert';
-import { CircleAlertIcon, CalendarDaysIcon, TriangleAlertIcon } from '@kivo/ui/icons/symbols';
 import {
     Card,
     CardTitle,
@@ -15,6 +13,8 @@ import { formatMoney, formatMonth } from '../../../helpers/finance';
 import type { getDebtOverview } from '../helpers/get-debt-overview';
 import { DebtPaymentBadge } from '../../debts/components/debt-payment-badge';
 
+import { PaymentAlert } from './payment-alert';
+
 export function DebtOverview({
     data,
     onView,
@@ -26,15 +26,6 @@ export function DebtOverview({
 }) {
     const { debtPlan, workspace } = data;
     const { next, total, active, settled, payoffMonth } = summary;
-    const overdue = next?.status === 'overdue';
-    const due = next?.status === 'due';
-    const PaymentIcon = overdue ? TriangleAlertIcon : due ? CircleAlertIcon : CalendarDaysIcon;
-    const title = overdue ? 'Payment overdue' : due ? 'Payment due' : 'Upcoming payment';
-    const tone = overdue
-        ? 'border-destructive/25 bg-destructive/8 text-destructive'
-        : due
-          ? 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-400/25 dark:bg-amber-400/12 dark:text-amber-100'
-          : 'border-border bg-muted/40';
     const money = (amount: number) => formatMoney(amount, workspace);
     const monthLabel = (month: string) => formatMonth(month, workspace.locale);
 
@@ -68,21 +59,18 @@ export function DebtOverview({
                         </div>
                     )}
                     {next && (
-                        <Alert role='note' className={tone}>
-                            <PaymentIcon aria-hidden='true' />
-                            <AlertTitle className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
-                                <span>{title}</span>
-                                <span className='font-heading text-base font-semibold tabular-nums'>
-                                    {money(next.paymentMinor)}
-                                </span>
-                            </AlertTitle>
-                            <AlertDescription
-                                className={due || overdue ? '' : 'text-muted-foreground'}
-                            >
-                                {monthLabel(next.month)} · {next.count} unpaid{' '}
-                                {next.count === 1 ? 'payment' : 'payments'}
-                            </AlertDescription>
-                        </Alert>
+                        <PaymentAlert
+                            status={next.status}
+                            title={
+                                next.status === 'overdue'
+                                    ? 'Payment overdue'
+                                    : next.status === 'due'
+                                      ? 'Payment due'
+                                      : 'Upcoming payment'
+                            }
+                            detail={`${monthLabel(next.month)} · ${next.count} ${next.count === 1 ? 'debt' : 'debts'}`}
+                            amount={money(next.paymentMinor)}
+                        />
                     )}
                     {payoffMonth ? (
                         <dl className='flex flex-wrap justify-between gap-x-3 gap-y-2 text-xs tabular-nums [&>div]:flex [&>div]:flex-wrap [&>div]:gap-x-1.5'>

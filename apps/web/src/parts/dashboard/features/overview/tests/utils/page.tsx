@@ -24,7 +24,6 @@ export function OverviewSubject({ month = '2026-11', data = mockDashboard }: Pro
             onCategoryChange={setCategory}
             onCategorySelect={() => {}}
             onNavigate={() => {}}
-            onNavigateHub={() => {}}
             onContribution={() => {}}
             onContribute={() => {}}
         />
