@@ -15,6 +15,7 @@ export interface Debt {
 export interface DebtPlan {
     monthlyBudgetMinor: number;
     strategy: 'avalanche' | 'snowball';
+    paidMonths?: string[];
 }
 
 interface DebtPayment {
@@ -180,4 +181,18 @@ export function paymentForTerm(debts: Debt[], months: number, strategy: DebtPlan
 
 export function debtMonth(asOf: string, number: number) {
     return shiftMonth(asOf.slice(0, 7), number);
+}
+
+export function paymentStatus(month: string, currentMonth: string, paidMonths: readonly string[]) {
+    if (paidMonths.includes(month)) return 'paid';
+    if (month < currentMonth) return 'overdue';
+    return month === currentMonth ? 'due' : 'upcoming';
+}
+
+export function nextUnpaidDebtMonth(
+    months: DebtMonth[],
+    asOf: string,
+    paidMonths: readonly string[],
+) {
+    return months.find((item) => !paidMonths.includes(debtMonth(asOf, item.month)));
 }

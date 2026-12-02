@@ -9,12 +9,17 @@ import {
 } from '@kivo/ui/primitive/card';
 
 import type { DashboardData } from '../../../helpers/finance';
-import { debtMonth, projectDebt } from '../../debts/helpers/debt';
 import { formatMoney, formatMonth } from '../../../helpers/finance';
+import { debtMonth, projectDebt, nextUnpaidDebtMonth } from '../../debts/helpers/debt';
 
 export function DebtOverview({ data, onView }: { data: DashboardData; onView: () => void }) {
     const total = data.debts.reduce((sum, debt) => sum + debt.balanceMinor, 0);
     const projection = total > 0 ? projectDebt(data.debts, data.debtPlan) : null;
+
+    const nextPayment =
+        projection?.status === 'paid-off'
+            ? nextUnpaidDebtMonth(projection.months, data.asOf, data.debtPlan.paidMonths ?? [])
+            : undefined;
 
     return (
         <Card size='sm' variant='outline'>
@@ -42,10 +47,23 @@ export function DebtOverview({ data, onView }: { data: DashboardData; onView: ()
                         at {formatMoney(data.debtPlan.monthlyBudgetMinor, data.workspace)} / month.
                     </p>
                 )}
+                {nextPayment && (
+                    <p className='text-muted-foreground text-sm'>
+                        Next unpaid payment{' '}
+                        <span className='text-foreground font-medium tabular-nums'>
+                            {formatMoney(nextPayment.paymentMinor, data.workspace)}
+                        </span>
+                        {' · '}
+                        {formatMonth(
+                            debtMonth(data.asOf, nextPayment.month),
+                            data.workspace.locale,
+                        )}
+                    </p>
+                )}
             </CardContent>
             <CardFooter>
                 <Button size='sm' variant='outline' onClick={onView}>
-                    View payoff plan
+                    View debts
                 </Button>
             </CardFooter>
         </Card>

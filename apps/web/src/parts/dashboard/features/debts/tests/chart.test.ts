@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import { setViewport } from '@/tests/helpers/browser';
 
@@ -8,6 +8,7 @@ import { renderDebts } from './utils/page';
 it('shows estimate assumptions beside the chart on wide screens and inline on phones', async () => {
     await setViewport(1280, 900);
     const screen = await renderDebts();
+    await screen.getByRole('tab', { name: 'Payoff plan' }).click();
     const aside = screen.getByRole('complementary', { name: 'Debt estimate assumptions' });
     const figure = screen.getByRole('figure', {
         name: 'Estimated debt balance after each payment',
@@ -30,6 +31,7 @@ it('shows estimate assumptions beside the chart on wide screens and inline on ph
 });
 it('reads the library debt chart through payoff and resets when the monthly plan changes', async () => {
     const screen = await renderDebts();
+    await screen.getByRole('tab', { name: 'Payoff plan' }).click();
     const figure = screen.getByRole('figure', {
         name: 'Estimated debt balance after each payment',
     });
@@ -47,7 +49,12 @@ it('reads the library debt chart through payoff and resets when the monthly plan
         await expect.element(tooltip).toMatchTextContent(date);
     }
     await expect.element(tooltip).toMatchTextContent('August 2028Remaining debt€0');
-    await screen.getByLabelText('Monthly debt budget (EUR)').fill('800');
+    const edit = screen.getByRole('button', { name: 'Edit payoff plan' });
+    await edit.click();
+    const planner = page.getByRole('dialog', { name: 'Build your payoff plan' });
+    await planner.getByLabelText('Monthly debt budget (EUR)').fill('800');
+    await planner.getByRole('button', { name: 'Done' }).click();
+    await expect.element(edit).toHaveFocus();
     chart.element().focus();
     await expect.element(tooltip).toMatchTextContent('NowRemaining debt€10,260');
     for (let month = 1; month <= 14; month++) {

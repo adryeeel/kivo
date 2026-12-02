@@ -1,13 +1,10 @@
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
 
-import type { Debt } from '../debts/helpers/debt';
 import type { View } from '../../const/navigation';
 import { formatMonth } from '../../helpers/finance';
 import type { Income } from '../income/helpers/income';
-import { AddDebt } from '../debts/components/add-debt';
 import { AddGoal } from '../goals/components/add-goal';
-import { maxTrackedDebts } from '../debts/helpers/debt';
 import { navigationByHub } from '../../const/navigation';
 import { AddIncome } from '../income/components/add-income';
 import { AddExpense } from '../expenses/components/add-expense';
@@ -19,7 +16,6 @@ interface Props {
     month: string;
     onMonthChange: (month: string) => void;
     onSaveExpense: (expense: Expense) => void;
-    onSaveDebt: (debt: Debt) => void;
     onSaveGoal: (goal: Goal) => void;
     onSaveIncome: (income: Income) => void;
 }
@@ -28,7 +24,6 @@ export function ViewHeader({
     data,
     view,
     month,
-    onSaveDebt,
     onSaveGoal,
     onSaveIncome,
     onMonthChange,
@@ -104,13 +99,6 @@ export function ViewHeader({
                         asOf={data.asOf}
                         currency={data.workspace.currency}
                         onSave={onSaveIncome}
-                    />
-                )}
-                {isPersonal && view === 'debts' && (
-                    <AddDebt
-                        currency={data.workspace.currency}
-                        onSave={onSaveDebt}
-                        disabled={data.debts.length >= maxTrackedDebts}
                     />
                 )}
                 {!isPersonal && view === 'goals' && (

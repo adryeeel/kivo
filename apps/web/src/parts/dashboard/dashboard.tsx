@@ -27,7 +27,6 @@ export function Dashboard({ initialData }: Props) {
                 month={dashboard.month}
                 onMonthChange={dashboard.changeMonth}
                 onSaveExpense={dashboard.saveExpense}
-                onSaveDebt={dashboard.saveDebt}
                 onSaveGoal={dashboard.saveGoal}
                 onSaveIncome={dashboard.saveIncome}
             />

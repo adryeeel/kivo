@@ -20,7 +20,7 @@ interface Props {
 export function DebtList({ data, onSave, planState }: Props) {
     const [editing, setEditing] = useState<Debt>();
     const [editorOpen, setEditorOpen] = useState(false);
-    const { ready, money, firstMonth } = planState;
+    const { ready, money, nextUnpaid, monthLabel } = planState;
 
     return (
         <>
@@ -38,7 +38,7 @@ export function DebtList({ data, onSave, planState }: Props) {
                         {data.debts.map((debt) => {
                             const Icon =
                                 debt.kind === 'credit-card' ? CreditCardIcon : LandmarkIcon;
-                            const allocation = firstMonth?.payments.find(
+                            const allocation = nextUnpaid?.payments.find(
                                 (item) => item.debtId === debt.id,
                             );
                             const editDebt = () => {
@@ -105,7 +105,9 @@ export function DebtList({ data, onSave, planState }: Props) {
                                         </div>
                                         <div className='flex flex-col gap-1'>
                                             <dt className='text-muted-foreground text-sm'>
-                                                Next payment
+                                                {nextUnpaid
+                                                    ? `Plan · ${monthLabel(nextUnpaid.month, 'short')}`
+                                                    : 'Planned payment'}
                                             </dt>
                                             <dd className='text-sm font-medium tabular-nums'>
                                                 {ready && allocation

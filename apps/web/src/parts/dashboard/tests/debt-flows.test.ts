@@ -6,7 +6,7 @@ it('adds and reconciles a private debt without changing spending or family balan
     const screen = await renderDashboard();
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-    await screen.getByRole('button', { name: 'View payoff plan' }).click();
+    await screen.getByRole('button', { name: 'View debts' }).click();
     await screen.getByRole('button', { exact: true, name: 'Add debt' }).click();
     let dialog = page.getByRole('dialog', { name: 'Add a debt' });
     await dialog.getByLabelText('Debt name').fill('A private study loan');
@@ -15,6 +15,10 @@ it('adds and reconciles a private debt without changing spending or family balan
     await dialog.getByLabelText('Minimum monthly payment (EUR)').fill('50');
     await dialog.getByRole('button', { name: 'Save sample debt' }).dblClick();
     await expect.element(screen.getByText('€10,560', { exact: true }).first()).toBeVisible();
+    await screen.getByRole('button', { name: 'Review payoff plan' }).click();
+    const planner = page.getByRole('dialog', { name: 'Build your payoff plan' });
+    await expect.element(planner.getByLabelText('Monthly debt budget (EUR)')).toHaveValue('550.00');
+    await planner.getByRole('button', { name: 'Done' }).click();
     await screen.getByRole('button', { name: 'Update A private study loan' }).click();
     dialog = page.getByRole('dialog', { name: 'Update debt' });
     await dialog.getByLabelText('Outstanding balance (EUR)').fill('0.00');
@@ -44,7 +48,7 @@ it('adds and reconciles a private debt without changing spending or family balan
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await expect.element(screen.getByText('€167.40', { exact: true })).toBeVisible();
-    await screen.getByRole('button', { name: 'View payoff plan' }).click();
+    await screen.getByRole('button', { name: 'View debts' }).click();
     await expect
         .element(screen.getByRole('heading', { name: 'A private study loan' }))
         .toBeVisible();

@@ -23,7 +23,7 @@ import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;
-    onSchedule: React.MouseEventHandler<HTMLButtonElement>;
+    onSchedule: () => void;
 }
 
 export function PayoffChart({ planState, onSchedule }: Props) {
@@ -125,10 +125,9 @@ export function PayoffChart({ planState, onSchedule }: Props) {
                     variant='outline'
                     className='pointer-coarse:min-h-11'
                     disabled={!ready}
-                    aria-haspopup='dialog'
                     onClick={onSchedule}
                 >
-                    View monthly schedule
+                    Open payment board
                 </Button>
             </CardFooter>
         </Card>
