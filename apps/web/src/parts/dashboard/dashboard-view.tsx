@@ -17,7 +17,9 @@ interface Props {
 export function DashboardView({ dashboard }: Props) {
     const {
         data,
+        debt,
         view,
+        taxes,
         month,
         spaces,
         category,
@@ -48,6 +50,8 @@ export function DashboardView({ dashboard }: Props) {
             {view === 'overview' && (
                 <Overview
                     data={data}
+                    debt={debt}
+                    taxes={taxes}
                     family={spaces.family}
                     month={month}
                     category={category}
@@ -113,6 +117,7 @@ export function DashboardView({ dashboard }: Props) {
             {!isPersonal && view === 'goals' && <Goals data={data} onContribute={contribute} />}
             {isPersonal && view === 'debts' && (
                 <Debts
+                    key={paymentReview?.view === 'debts' ? paymentReview.revision : 0}
                     data={data}
                     reviewMonth={paymentReview?.view === 'debts' ? paymentReview.month : undefined}
                     onSave={saveDebt}
@@ -121,6 +126,7 @@ export function DashboardView({ dashboard }: Props) {
             )}
             {isPersonal && view === 'income' && (
                 <IncomeAndTaxes
+                    key={paymentReview?.view === 'income' ? paymentReview.revision : 0}
                     data={data}
                     family={spaces.family}
                     month={month}

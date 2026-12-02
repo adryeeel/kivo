@@ -5,7 +5,9 @@ import { ThemeProvider } from '@kivo/ui/providers/theme';
 
 import { Overview } from '../../overview';
 import { mockDashboard } from '../../../../const/mock-data';
+import { getDebtOverview } from '../../helpers/get-debt-overview';
 import type { Category, DashboardData } from '../../../../helpers/finance';
+import { getMonthlyTaxNotices } from '../../../../features/income/helpers/income';
 
 interface Props {
     month?: string;
@@ -15,9 +17,14 @@ interface Props {
 export function OverviewSubject({ month = '2026-11', data = mockDashboard }: Props) {
     const [category, setCategory] = useState<Category | 'all'>('all');
 
+    const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
+    const personal = data.workspace.kind === 'personal';
+
     return (
         <Overview
             data={data}
+            debt={personal ? getDebtOverview(data, currentMonth) : undefined}
+            taxes={personal ? getMonthlyTaxNotices(data.taxNotices, month, data.asOf) : undefined}
             family={mockDashboard}
             month={month}
             category={category}

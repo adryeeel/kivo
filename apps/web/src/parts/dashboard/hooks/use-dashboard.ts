@@ -3,11 +3,13 @@ import { useState } from 'react';
 import type { RecurringBill } from '../helpers/finance';
 import { equalShares, formatMoney } from '../helpers/finance';
 import type { View, PaymentReview } from '../const/navigation';
-import { recordTaxPayment } from '../features/income/helpers/income';
 import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
 import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
+import { getDashboardNotifications } from '../helpers/dashboard-notifications';
 import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
+import { getDebtOverview } from '../features/overview/helpers/get-debt-overview';
 import type { Income, TaxNotice, TaxPayment } from '../features/income/helpers/income';
+import { recordTaxPayment, getMonthlyTaxNotices } from '../features/income/helpers/income';
 import type {
     Hub,
     Goal,
@@ -29,8 +31,9 @@ export function useDashboard(initialData: DashboardSnapshot) {
     const [hub, setHub] = useState<Hub>('family');
     const data = spaces[hub];
     const isPersonal = hub === 'personal';
+    const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
     const [month, setMonth] = useState(initialData.family.asOf.slice(0, 7));
-    const [paymentReview, setPaymentReview] = useState<PaymentReview>();
+    const [paymentReview, setPaymentReview] = useState<PaymentReview & { revision: number }>();
     const [view, setView] = useState<View>('overview');
     const [category, setCategory] = useState<Category | 'all'>('all');
     const [notice, setNotice] = useState('');
@@ -43,7 +46,9 @@ export function useDashboard(initialData: DashboardSnapshot) {
     };
     const navigateHub = (nextHub: Hub, nextView: View, review?: PaymentReview) => {
         setHub(nextHub);
-        setPaymentReview(review);
+        setPaymentReview((previous) =>
+            review ? { ...review, revision: (previous?.revision ?? 0) + 1 } : undefined,
+        );
         setView(nextHub === 'family' && nextView === 'budget' ? 'expenses' : nextView);
         setCategory('all');
         if (nextHub !== hub) {
@@ -187,10 +192,23 @@ export function useDashboard(initialData: DashboardSnapshot) {
         setNotice('Sample data reset.');
     };
 
+    const debt = isPersonal ? getDebtOverview(data, currentMonth) : undefined;
+    const taxes = isPersonal ? getMonthlyTaxNotices(data.taxNotices, month, data.asOf) : undefined;
+    const notifications = getDashboardNotifications({
+        data,
+        debt,
+        month,
+        taxes,
+        navigate,
+        reviewPayment,
+    });
+
     return {
         hub,
+        debt,
         data,
         view,
+        taxes,
         month,
         reset,
         spaces,
@@ -210,6 +228,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         saveExpense,
         splitExpense,
         saveDebtPlan,
+        notifications,
         saveTaxNotice,
         paymentReview,
         reviewPayment,

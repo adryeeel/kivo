@@ -8,15 +8,19 @@ import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primi
 import type { View } from '../../const/navigation';
 import { navigation } from '../../const/navigation';
 import type { Hub, DashboardData } from '../../helpers/finance';
+import type { DashboardNotification } from '../../helpers/dashboard-notifications';
+
+import { NotificationBell } from './notification-bell';
 
 interface Props {
     hub: Hub;
     view: View;
     data: DashboardData;
+    notifications: DashboardNotification[];
     sidebarTrigger: RefObject<HTMLButtonElement | null>;
 }
 
-export function DashboardHeader({ hub, data, view, sidebarTrigger }: Props) {
+export function DashboardHeader({ hub, data, view, notifications, sidebarTrigger }: Props) {
     const isPersonal = hub === 'personal';
     const { open, isMobile, openMobile } = useSidebar();
 
@@ -56,21 +60,24 @@ export function DashboardHeader({ hub, data, view, sidebarTrigger }: Props) {
                     </ol>
                 </nav>
             </div>
-            <div className='hidden items-center gap-3 sm:flex'>
-                <span className='text-muted-foreground inline-flex items-center gap-1.5 text-sm'>
-                    {isPersonal && <LockKeyholeIcon className='size-3.5' aria-hidden='true' />}
-                    {isPersonal ? 'Only you' : 'Shared with your family'}
-                </span>
-                {!isPersonal && (
-                    <AvatarGroup>
-                        {data.members.map((member) => (
-                            <Avatar key={member.id} size='sm'>
-                                <AvatarImage src={member.avatar} alt={member.name} />
-                                <AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback>
-                            </Avatar>
-                        ))}
-                    </AvatarGroup>
-                )}
+            <div className='flex shrink-0 items-center gap-3'>
+                <div className='hidden items-center gap-3 sm:flex'>
+                    <span className='text-muted-foreground inline-flex items-center gap-1.5 text-sm'>
+                        {isPersonal && <LockKeyholeIcon className='size-3.5' aria-hidden='true' />}
+                        {isPersonal ? 'Only you' : 'Shared with your family'}
+                    </span>
+                    {!isPersonal && (
+                        <AvatarGroup>
+                            {data.members.map((member) => (
+                                <Avatar key={member.id} size='sm'>
+                                    <AvatarImage src={member.avatar} alt={member.name} />
+                                    <AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback>
+                                </Avatar>
+                            ))}
+                        </AvatarGroup>
+                    )}
+                </div>
+                <NotificationBell key={hub} items={notifications} />
             </div>
         </header>
     );

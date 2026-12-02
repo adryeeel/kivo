@@ -60,6 +60,9 @@ it('opens the exact payment month and tax notice from Personal Overview', async 
         const screen = await renderDashboard();
         await screen.getByRole('button', { name: /^Switch space:/ }).click();
         await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+        await expect
+            .element(screen.getByRole('button', { name: 'Switch space: Personal' }))
+            .toHaveFocus();
         await screen
             .getByRole('button', { name: /Review debt payments for December 2026/ })
             .click();

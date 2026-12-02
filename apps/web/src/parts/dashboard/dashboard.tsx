@@ -18,6 +18,7 @@ export function Dashboard({ initialData }: Props) {
             hub={dashboard.hub}
             view={dashboard.view}
             spaces={dashboard.spaces}
+            notifications={dashboard.notifications}
             onNavigate={dashboard.navigateHub}
             onReset={dashboard.reset}
         >

@@ -11,6 +11,7 @@ import { PreviewHelp } from '../preview-help';
 import { DashboardSettings } from '../settings';
 import type { View } from '../../const/navigation';
 import type { Hub, DashboardSnapshot } from '../../helpers/finance';
+import type { DashboardNotification } from '../../helpers/dashboard-notifications';
 
 import { useDashboardLayout } from './hooks/use-dashboard-layout';
 
@@ -18,12 +19,21 @@ interface Props {
     hub: Hub;
     view: View;
     spaces: DashboardSnapshot;
+    notifications: DashboardNotification[];
     children: ReactNode;
     onNavigate: (hub: Hub, view: View) => void;
     onReset: () => void;
 }
 
-export function DashboardLayout({ hub, view, spaces, onReset, children, onNavigate }: Props) {
+export function DashboardLayout({
+    hub,
+    view,
+    spaces,
+    onReset,
+    children,
+    onNavigate,
+    notifications,
+}: Props) {
     return (
         <>
             <PreviewBanner subtle />
@@ -40,6 +50,7 @@ export function DashboardLayout({ hub, view, spaces, onReset, children, onNaviga
                     hub={hub}
                     view={view}
                     spaces={spaces}
+                    notifications={notifications}
                     onReset={onReset}
                     onNavigate={onNavigate}
                 >
@@ -50,7 +61,15 @@ export function DashboardLayout({ hub, view, spaces, onReset, children, onNaviga
     );
 }
 
-function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Props) {
+function DashboardFrame({
+    hub,
+    view,
+    spaces,
+    onReset,
+    children,
+    onNavigate,
+    notifications,
+}: Props) {
     const layout = useDashboardLayout();
 
     return (
@@ -97,6 +116,7 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                     data={spaces[hub]}
                     hub={hub}
                     view={view}
+                    notifications={notifications}
                     sidebarTrigger={layout.sidebarTrigger}
                 />
                 <div
