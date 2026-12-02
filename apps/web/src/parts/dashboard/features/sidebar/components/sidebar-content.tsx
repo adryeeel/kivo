@@ -14,7 +14,6 @@ import { navigationGroupsByHub } from '../../../const/navigation';
 import type { Hub, DashboardSnapshot } from '../../../helpers/finance';
 
 import { AccountMenu } from './account-menu';
-import { SpaceSwitcher } from './space-switcher';
 
 interface Props {
     hub: Hub;
@@ -25,11 +24,10 @@ interface Props {
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
     onAccount: (trigger: HTMLButtonElement) => void;
-    onManageSpaces: (trigger: HTMLButtonElement) => void;
 }
 
 const destinationClass =
-    'relative rounded-lg data-active:bg-primary/8 data-active:text-primary data-active:font-semibold data-active:before:bg-primary data-active:before:absolute data-active:before:inset-y-2.5 data-active:before:left-0 data-active:before:w-0.5 data-active:before:rounded-full';
+    'relative rounded-lg data-active:bg-transparent data-active:text-primary data-active:font-semibold data-active:before:bg-primary data-active:before:absolute data-active:before:inset-y-2.5 data-active:before:left-0 data-active:before:w-0.5 data-active:before:rounded-full';
 
 const menuRowClass =
     'h-auto min-h-10 gap-2 border border-transparent px-2 py-0 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:px-2! group-data-[collapsible=icon]:py-0! group-data-[collapsible=icon]:[&>span:last-child]:opacity-0 max-md:[&>span:last-child]:overflow-visible max-md:[&>span:last-child]:whitespace-normal [@media(pointer:coarse)]:min-h-11 motion-safe:[&>span:last-child]:transition-opacity';
@@ -43,24 +41,22 @@ export function SidebarContent({
     onAccount,
     onNavigate,
     onSettings,
-    onManageSpaces,
 }: Props) {
     const current = spaces.personal.members.find(
         (member) => member.id === spaces.personal.currentMemberId,
     );
 
-    const changeSpace = (next: Hub) => onNavigate(next, 'overview');
     const openSettings = (event: React.MouseEvent<HTMLButtonElement>) =>
         onSettings(event.currentTarget);
-    const openHelp = (event: React.MouseEvent<HTMLButtonElement>) => {
-        onClose();
-        onHelp(event.currentTarget);
-    };
+    const openHelp = (event: React.MouseEvent<HTMLButtonElement>) => onHelp(event.currentTarget);
 
     return (
         <>
             <SidebarScroll className='flex-none overflow-visible group-data-[collapsible=icon]:overflow-y-auto md:flex-1 md:overflow-auto'>
                 <SidebarGroup className='pt-1'>
+                    <p className='text-muted-foreground mb-1 truncate px-2 text-xs font-medium group-data-[collapsible=icon]:invisible'>
+                        Dashboard
+                    </p>
                     <nav
                         aria-label={`${hub === 'personal' ? 'Personal' : 'Family'} dashboard`}
                         className='flex shrink-0 flex-col gap-3'
@@ -98,17 +94,6 @@ export function SidebarContent({
                 </SidebarGroup>
             </SidebarScroll>
             <SidebarFooter className='mt-auto shrink-0 gap-2'>
-                <div className='flex flex-col gap-1.5'>
-                    <p className='text-muted-foreground px-2 text-xs font-medium group-data-[collapsible=icon]:hidden'>
-                        Spaces
-                    </p>
-                    <SpaceSwitcher
-                        hub={hub}
-                        spaces={spaces}
-                        onChange={changeSpace}
-                        onManage={onManageSpaces}
-                    />
-                </div>
                 <Separator />
                 <SidebarMenu className='gap-1'>
                     <SidebarMenuItem>

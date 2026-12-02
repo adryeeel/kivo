@@ -129,6 +129,8 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
     expect(title.right <= close.left || title.bottom <= close.top).toBe(true);
     await sidebar.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+    await expect.element(sidebar).not.toBeInTheDocument();
+    await screen.getByRole('button', { name: 'Open sidebar' }).click();
     await expect
         .element(sidebar.getByRole('button', { exact: true, name: 'Balances' }))
         .not.toBeInTheDocument();

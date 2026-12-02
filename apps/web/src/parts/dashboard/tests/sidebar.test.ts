@@ -29,31 +29,29 @@ it('switches spaces with the keyboard and marks the current space in the menu', 
     await userEvent.keyboard('{Escape}');
 });
 
-it.for([320, 1440])('opens the space management sign-in dialog at %s px', async (width) => {
+it.for([320, 1440])('offers a login link for space management at %s px', async (width) => {
     await setViewport(width, 844);
     const screen = await renderDashboard();
     const mobile = width < 768;
-    const sidebarToggle = screen.getByRole('button', { name: 'Open sidebar' });
-    if (mobile) await sidebarToggle.click();
+    if (mobile) await screen.getByRole('button', { name: 'Open sidebar' }).click();
     const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
     const switcher = (mobile ? sidebar : screen).getByRole('button', {
         name: 'Switch space: Family',
     });
     await switcher.click();
     await page.getByRole('menuitem', { name: 'Manage or create spaces' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Manage or create spaces' });
-    await expect.element(dialog.getByText(/^Sign in to create a space/)).toBeVisible();
-    await expect
-        .element(dialog.getByRole('heading', { name: 'Welcome home.' }))
-        .not.toBeInTheDocument();
-    await expect.element(dialog.getByLabelText('Email address')).toHaveFocus();
-    await expect.element(sidebar).not.toBeInTheDocument();
+    const prompt = page.getByRole('dialog', { name: 'Manage or create spaces' });
+    const signIn = prompt.getByRole('link', { name: 'Go to sign in' });
+    await expect.element(prompt.getByText(/^Sign in to create a space/)).toBeVisible();
+    await expect.element(signIn).toHaveAttribute('href', '/login');
+    await expect.element(signIn).toHaveFocus();
+    await expect.element(prompt.getByRole('textbox')).not.toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
-    await expect.element(dialog).not.toBeInTheDocument();
-    await expect.element(mobile ? sidebarToggle : switcher).toHaveFocus();
+    await expect.element(prompt).not.toBeInTheDocument();
+    await expect.element(switcher).toHaveFocus();
 });
 
-it('opens the existing sign-in form from Account without repeating Settings', async () => {
+it('offers a login link from Account without repeating Settings', async () => {
     const screen = await renderDashboard();
     const account = screen.getByRole('button', { name: 'Account menu for Alex' });
     await account.click();
@@ -62,29 +60,15 @@ it('opens the existing sign-in form from Account without repeating Settings', as
     await expect.element(menu.getByText('Alex', { exact: true })).toBeVisible();
     await expect.element(menu.getByRole('menuitem', { name: 'Settings' })).not.toBeInTheDocument();
     await menu.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-    const dialog = page.getByRole('dialog', { exact: true, name: 'Sign in' });
+    const prompt = page.getByRole('dialog', { exact: true, name: 'Account' });
 
-    await expect.element(dialog.getByRole('form', { name: 'Sign in' })).toBeVisible();
-    await expect.element(dialog.getByLabelText('Email address')).toHaveFocus();
-    await expect.element(dialog.getByLabelText('Password', { exact: true })).toBeVisible();
+    await expect.element(prompt.getByText('Sign in to manage your account.')).toBeVisible();
+    await expect
+        .element(prompt.getByRole('link', { name: 'Go to sign in' }))
+        .toHaveAttribute('href', '/login');
     await userEvent.keyboard('{Escape}');
-    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(prompt).not.toBeInTheDocument();
     await expect.element(account).toHaveFocus();
-});
-
-it('keeps password recovery inside the sign-in dialog and restores its trigger', async () => {
-    const screen = await renderDashboard();
-    await screen.getByRole('button', { name: 'Account menu for Alex' }).click();
-    await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-    const signIn = page.getByRole('dialog', { exact: true, name: 'Sign in' });
-    const recovery = signIn.getByRole('button', { name: 'Forgot password?' });
-    await recovery.click();
-
-    const dialog = page.getByRole('dialog', { name: 'Password recovery' });
-    await expect.element(dialog).toBeVisible();
-    await userEvent.keyboard('{Escape}');
-    await expect.element(dialog).not.toBeInTheDocument();
-    await expect.element(recovery).toHaveFocus();
 });
 
 it('collapses and expands the desktop sidebar from the breadcrumb toolbar without changing the view', async () => {
@@ -162,33 +146,32 @@ it('keeps appearance changes available through Settings', async () => {
         .toBeVisible();
 });
 
-it.for(['settings', 'account'] as const)(
-    'opens %s from the mobile drawer without leaving focus in a hidden sidebar',
-    async (panel) => {
-        await setViewport(320, 844);
-        enlargeText();
-        const screen = await renderDashboard();
-        const trigger = screen.getByRole('button', { name: 'Open sidebar' });
-        await trigger.click();
-        const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
-
-        if (panel === 'settings') {
-            await sidebar.getByRole('button', { exact: true, name: 'Settings' }).click();
-        } else {
-            await sidebar.getByRole('button', { name: 'Account menu for Alex' }).click();
-            await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-        }
-        const dialog = page.getByRole('dialog', {
-            name: panel === 'settings' ? 'Settings' : 'Sign in',
-        });
-        await expect.element(dialog).toBeVisible();
-        await expect.element(sidebar).not.toBeInTheDocument();
-        expect(dialog.element().scrollWidth).toBeLessThanOrEqual(dialog.element().clientWidth);
-        await userEvent.keyboard('{Escape}');
-        await expect.element(dialog).not.toBeInTheDocument();
-        await expect.element(trigger).toHaveFocus();
-    },
-);
+it.for([
+    { name: 'Settings', trigger: 'Settings' },
+    { trigger: 'Help & preview', name: 'About this preview' },
+    { name: 'Account', trigger: 'Account menu for Alex' },
+])('keeps the mobile drawer open while showing $name', async ({ name, trigger }) => {
+    await setViewport(320, 844);
+    enlargeText();
+    const screen = await renderDashboard();
+    const toggle = screen.getByRole('button', { name: 'Open sidebar' });
+    await toggle.click();
+    const sidebar = page.getByRole('dialog', { exact: true, name: 'Sidebar' });
+    const drawer = sidebar.element();
+    const opener = sidebar.getByRole('button', { exact: true, name: trigger });
+    const openerElement = opener.element();
+    await opener.click();
+    if (name === 'Account')
+        await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
+    const panel = page.getByRole('dialog', { name, exact: true });
+    await expect.element(panel).toBeVisible();
+    expect(drawer.checkVisibility()).toBe(true);
+    expect(panel.element().scrollWidth).toBeLessThanOrEqual(panel.element().clientWidth);
+    await userEvent.keyboard('{Escape}');
+    await expect.element(panel).not.toBeInTheDocument();
+    await expect.element(sidebar).toBeVisible();
+    await expect.element(openerElement).toHaveFocus();
+});
 
 it.for([false, true])(
     'keeps the account menu inside a phone viewport (enlarged text: %s)',

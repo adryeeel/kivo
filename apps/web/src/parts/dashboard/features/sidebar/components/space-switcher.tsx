@@ -47,9 +47,6 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
     const { open, isMobile } = useSidebar();
     const collapsed = !isMobile && !open;
     const current = hub === 'personal' ? options[1] : options[0];
-    const changeSpace = (value: string) => {
-        if (value === 'family' || value === 'personal') onChange(value);
-    };
 
     return (
         <DropdownMenu onOpenChange={changeOpen}>
@@ -59,7 +56,7 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
                 render={
                     <SidebarMenuButton
                         tooltip={`Switch space: ${current.label}`}
-                        className='bg-card data-popup-open:bg-card hover:border-primary/40 hover:bg-card h-auto min-h-14 gap-2 rounded-xl border p-2 shadow-xs transition-colors group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:px-0! group-data-[collapsible=icon]:shadow-none'
+                        className='h-auto min-h-14 gap-2 border border-transparent bg-transparent p-2 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0!'
                     />
                 }
             >
@@ -77,8 +74,7 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 className='w-64 p-1.5'
-                side={collapsed ? 'right' : 'top'}
-                align={collapsed ? 'end' : 'start'}
+                side={collapsed ? 'right' : 'bottom'}
                 sideOffset={8}
                 finalFocus={() => !openingDialog.current}
             >
@@ -88,7 +84,6 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
                 <DropdownMenuRadioGroup
                     aria-label='Your spaces'
                     value={hub}
-                    onValueChange={changeSpace}
                     className='flex flex-col gap-1'
                 >
                     {options.map(({ id, label, icon: Icon, description }) => (
@@ -97,7 +92,8 @@ export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
                             value={id}
                             aria-label={label}
                             closeOnClick
-                            className='data-checked:bg-primary/8 data-checked:text-primary data-highlighted:ring-primary/30 items-center gap-2.5 px-2.5 py-2 pr-8 data-highlighted:ring-1'
+                            onClick={() => onChange(id)}
+                            className='data-checked:text-primary data-highlighted:ring-primary/30 items-center gap-2.5 px-2.5 py-2 pr-8 data-highlighted:ring-1'
                         >
                             <SpaceIcon id={id} Icon={Icon} />
                             <span className='flex min-w-0 flex-1 flex-col items-start gap-0.5'>
@@ -123,8 +119,8 @@ function SpaceIcon({ id, Icon }: { id: Hub; Icon: typeof UsersIcon }) {
     return (
         <span
             className={cn(
-                'flex size-7 shrink-0 items-center justify-center rounded-lg',
-                id === 'family' ? 'bg-primary/12 text-primary' : 'bg-chart-2/12 text-chart-2',
+                'flex size-7 shrink-0 items-center justify-center',
+                id === 'family' ? 'text-primary' : 'text-chart-2',
             )}
         >
             <Icon className='size-4' aria-hidden='true' />

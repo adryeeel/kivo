@@ -70,7 +70,30 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                 onAccount={layout.openAccount}
                 onManageSpaces={layout.openManageSpaces}
                 onHelp={layout.openHelp}
-            />
+            >
+                <DashboardSettings
+                    data={spaces[hub]}
+                    open={layout.panelOpen && layout.panel === 'settings'}
+                    onOpenChange={layout.setPanelOpen}
+                    finalFocus={layout.finalFocus}
+                />
+                <DashboardSignIn
+                    open={
+                        layout.panelOpen &&
+                        (layout.panel === 'sign-in' || layout.panel === 'spaces')
+                    }
+                    anchor={layout.panelTrigger}
+                    forSpaces={layout.panel === 'spaces'}
+                    onOpenChange={layout.setPanelOpen}
+                    finalFocus={layout.finalFocus}
+                />
+                <PreviewHelp
+                    open={layout.panelOpen && layout.panel === 'help'}
+                    onOpenChange={layout.setPanelOpen}
+                    onReset={onReset}
+                    finalFocus={layout.finalFocus}
+                />
+            </DashboardSidebar>
             <SidebarInset
                 id='dashboard-main'
                 className='min-w-0 overflow-hidden md:rounded-xl md:border md:shadow-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0'
@@ -88,24 +111,6 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                     <div className='flex min-w-0 flex-col gap-6'>{children}</div>
                 </div>
             </SidebarInset>
-            <DashboardSettings
-                data={spaces[hub]}
-                open={layout.panelOpen && layout.panel === 'settings'}
-                onOpenChange={layout.setPanelOpen}
-                finalFocus={layout.finalFocus}
-            />
-            <DashboardSignIn
-                open={layout.panelOpen && (layout.panel === 'sign-in' || layout.panel === 'spaces')}
-                forSpaces={layout.panel === 'spaces'}
-                onOpenChange={layout.setPanelOpen}
-                finalFocus={layout.finalFocus}
-            />
-            <PreviewHelp
-                open={layout.panelOpen && layout.panel === 'help'}
-                onOpenChange={layout.setPanelOpen}
-                onReset={onReset}
-                finalFocus={layout.finalFocus}
-            />
         </>
     );
 }

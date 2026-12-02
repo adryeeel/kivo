@@ -1,9 +1,6 @@
 import { useRef, useState } from 'react';
 
-import { useSidebar } from '@kivo/ui/primitive/sidebar';
-
 export function useDashboardLayout() {
-    const { setOpenMobile } = useSidebar();
     const [panel, setPanel] = useState<'settings' | 'sign-in' | 'help' | 'spaces'>('settings');
     const [panelOpen, setPanelOpen] = useState(false);
     const sidebarTrigger = useRef<HTMLButtonElement>(null);
@@ -11,7 +8,6 @@ export function useDashboardLayout() {
 
     const openPanel = (next: typeof panel, trigger: HTMLButtonElement) => {
         panelTrigger.current = trigger;
-        setOpenMobile(false);
         setPanel(next);
         setPanelOpen(true);
     };
@@ -28,6 +24,7 @@ export function useDashboardLayout() {
         panelOpen,
         finalFocus,
         openAccount,
+        panelTrigger,
         openSettings,
         setPanelOpen,
         sidebarTrigger,

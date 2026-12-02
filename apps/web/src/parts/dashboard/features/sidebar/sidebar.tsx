@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { XIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
@@ -10,6 +11,7 @@ import { Brand } from '@/components/brand';
 import type { View } from '../../const/navigation';
 import type { Hub, DashboardSnapshot } from '../../helpers/finance';
 
+import { SpaceSwitcher } from './components/space-switcher';
 import { SidebarContent } from './components/sidebar-content';
 import { MobileNavigation } from './components/mobile-navigation';
 
@@ -17,6 +19,7 @@ interface Props {
     hub: Hub;
     view: View;
     spaces: DashboardSnapshot;
+    children: ReactNode;
     onNavigate: (hub: Hub, view: View) => void;
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
@@ -24,10 +27,15 @@ interface Props {
     onManageSpaces: (trigger: HTMLButtonElement) => void;
 }
 
-export function DashboardSidebar(props: Props) {
+export function DashboardSidebar({ children, onManageSpaces, ...props }: Props) {
     const { open, isMobile, setOpenMobile } = useSidebar();
     const collapsed = !isMobile && !open;
     const closeSidebar = () => setOpenMobile(false);
+
+    const changeSpace = (hub: Hub) => {
+        if (hub !== props.hub) props.onNavigate(hub, 'overview');
+        closeSidebar();
+    };
 
     return (
         <>
@@ -53,8 +61,20 @@ export function DashboardSidebar(props: Props) {
                             <XIcon aria-hidden='true' />
                         </Button>
                     </div>
+                    <div className='flex flex-col gap-1'>
+                        <p className='text-muted-foreground truncate px-2 text-xs font-medium group-data-[collapsible=icon]:invisible'>
+                            Spaces
+                        </p>
+                        <SpaceSwitcher
+                            hub={props.hub}
+                            spaces={props.spaces}
+                            onChange={changeSpace}
+                            onManage={onManageSpaces}
+                        />
+                    </div>
                 </SidebarHeader>
                 <SidebarContent {...props} onClose={closeSidebar} />
+                {children}
             </Sidebar>
             <MobileNavigation hub={props.hub} view={props.view} onNavigate={props.onNavigate} />
         </>

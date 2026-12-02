@@ -41,7 +41,7 @@ it('keeps navigation usable with enlarged text on a narrow screen', async () => 
 });
 
 it.for([390, 768, 1440])(
-    'aligns sidebar labels and places the space selector above the footer actions at %s px',
+    'aligns sidebar labels and places the space selector above navigation at %s px',
     async (width) => {
         await setViewport(width, 900);
         const screen = await renderDashboard();
@@ -82,12 +82,10 @@ it.for([390, 768, 1440])(
         );
         expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
         const nav = scope.getByRole('navigation', { name: 'Family dashboard' }).element();
-        expect(space.element().getBoundingClientRect().top).toBeGreaterThan(
-            nav.getBoundingClientRect().bottom,
-        );
         expect(space.element().getBoundingClientRect().bottom).toBeLessThan(
-            settings.element().getBoundingClientRect().top,
+            nav.getBoundingClientRect().top,
         );
+        await expect.element(scope.getByText('Dashboard', { exact: true })).toBeVisible();
     },
 );
 

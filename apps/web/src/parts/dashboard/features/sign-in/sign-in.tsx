@@ -1,27 +1,54 @@
-import { Dialog, DialogTitle, DialogContent, DialogDescription } from '@kivo/ui/primitive/dialog';
+import Link from 'next/link';
+import { useRef } from 'react';
+import type { RefObject } from 'react';
 
-import { LoginForm } from '@/parts/login/form';
+import { buttonVariants } from '@kivo/ui/primitive/button';
+import {
+    Popover,
+    PopoverTitle,
+    PopoverHeader,
+    PopoverContent,
+    PopoverDescription,
+} from '@kivo/ui/primitive/popover';
 
 interface Props {
     open: boolean;
     forSpaces?: boolean;
+    anchor: RefObject<HTMLButtonElement | null>;
     onOpenChange: (open: boolean) => void;
     finalFocus: () => HTMLElement | null;
 }
 
-export function DashboardSignIn({ open, forSpaces, finalFocus, onOpenChange }: Props) {
+export function DashboardSignIn({ open, anchor, forSpaces, finalFocus, onOpenChange }: Props) {
+    const link = useRef<HTMLAnchorElement>(null);
+
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent finalFocus={finalFocus} className='wrap-anywhere'>
-                <DialogTitle className={forSpaces ? undefined : 'sr-only'}>
-                    {forSpaces ? 'Manage or create spaces' : 'Sign in'}
-                </DialogTitle>
-                <DialogDescription className='min-h-8 pr-10 [@media(pointer:coarse)]:min-h-11'>
-                    {forSpaces && 'Sign in to create a space or manage the spaces you belong to. '}
-                    Preview only. Don’t enter real credentials.
-                </DialogDescription>
-                <LoginForm showIntro={!forSpaces} />
-            </DialogContent>
-        </Dialog>
+        <Popover open={open} onOpenChange={onOpenChange}>
+            <PopoverContent
+                anchor={anchor}
+                side={forSpaces ? 'bottom' : 'top'}
+                align='start'
+                sideOffset={8}
+                initialFocus={link}
+                finalFocus={finalFocus}
+            >
+                <PopoverHeader>
+                    <PopoverTitle>{forSpaces ? 'Manage or create spaces' : 'Account'}</PopoverTitle>
+                    <PopoverDescription>
+                        {forSpaces
+                            ? 'Sign in to create a space or manage the spaces you belong to.'
+                            : 'Sign in to manage your account.'}
+                    </PopoverDescription>
+                </PopoverHeader>
+                <Link
+                    href='/login'
+                    ref={link}
+                    className={buttonVariants({ size: 'sm' })}
+                    onClick={() => onOpenChange(false)}
+                >
+                    Go to sign in
+                </Link>
+            </PopoverContent>
+        </Popover>
     );
 }

@@ -12,7 +12,7 @@ import { loginSchema } from '@/parts/login/form/helpers/login-schema';
 import { EmailField } from '@/parts/login/form/components/email-field';
 import { PasswordField } from '@/parts/login/form/components/password-field';
 
-export function LoginForm({ showIntro = true }: { showIntro?: boolean }) {
+export function LoginForm() {
     const [notice, setNotice] = useState(false);
     const form = useForm({
         mode: 'onSubmit',
@@ -30,20 +30,16 @@ export function LoginForm({ showIntro = true }: { showIntro?: boolean }) {
 
     return (
         <div className='w-full max-w-sm'>
-            {showIntro && (
-                <>
-                    <h1 className='font-heading text-3xl leading-tight font-semibold tracking-tight'>
-                        Welcome home.
-                    </h1>
-                    <p className='text-muted-foreground mt-2 text-base leading-7'>
-                        Sign-in preview. Use sample values to try the form.
-                    </p>
-                </>
-            )}
+            <h1 className='font-heading text-3xl leading-tight font-semibold tracking-tight'>
+                Welcome home.
+            </h1>
+            <p className='text-muted-foreground mt-2 text-base leading-7'>
+                Sign-in preview. Use sample values to try the form.
+            </p>
             <form
                 noValidate
                 aria-label='Sign in'
-                className={showIntro ? 'mt-8' : undefined}
+                className='mt-8'
                 onChange={clearNotice}
                 onSubmit={submit}
             >
