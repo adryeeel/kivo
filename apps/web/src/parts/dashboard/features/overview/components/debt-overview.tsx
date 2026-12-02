@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
 import { Button } from '@kivo/ui/primitive/button';
-import { ArrowRightIcon, CalendarDaysIcon } from '@kivo/ui/icons/symbols';
+import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
 import {
     Card,
     CardTitle,
     CardHeader,
-    CardFooter,
+    CardAction,
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
@@ -47,6 +47,11 @@ export function DebtOverview({ data, onView }: { data: DashboardData; onView: ()
                             ? `Across ${active.length} active ${active.length === 1 ? 'debt' : 'debts'}`
                             : 'No outstanding debts'}
                     </CardDescription>
+                    <CardAction className='-mt-1.5 -mr-3'>
+                        <Button variant='ghost' onClick={onView}>
+                            View debts
+                        </Button>
+                    </CardAction>
                 </CardHeader>
                 <CardContent className='flex flex-col gap-4'>
                     <div>
@@ -105,12 +110,6 @@ export function DebtOverview({ data, onView }: { data: DashboardData; onView: ()
                         </p>
                     ) : null}
                 </CardContent>
-                <CardFooter className='border-t'>
-                    <Button variant='ghost' className='text-primary -ml-2' onClick={onView}>
-                        View debts
-                        <ArrowRightIcon data-icon='inline-end' aria-hidden='true' />
-                    </Button>
-                </CardFooter>
             </Card>
         </section>
     );

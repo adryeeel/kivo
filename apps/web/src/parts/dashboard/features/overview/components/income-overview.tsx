@@ -2,17 +2,13 @@ import { Badge } from '@kivo/ui/primitive/badge';
 import { Button } from '@kivo/ui/primitive/button';
 import { Progress } from '@kivo/ui/primitive/progress';
 import { Separator } from '@kivo/ui/primitive/separator';
-import {
-    CheckIcon,
-    ArrowRightIcon,
-    CircleAlertIcon,
-    TriangleAlertIcon,
-} from '@kivo/ui/icons/symbols';
+import { CheckIcon, CircleAlertIcon, TriangleAlertIcon } from '@kivo/ui/icons/symbols';
 import {
     Card,
     CardTitle,
     CardHeader,
     CardFooter,
+    CardAction,
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
@@ -51,6 +47,11 @@ export function IncomeOverview({
                 <CardHeader>
                     <CardTitle as='h2'>Income & taxes</CardTitle>
                     <CardDescription>{formatMonth(month, workspace.locale)}</CardDescription>
+                    <CardAction className='-mt-1.5 -mr-3'>
+                        <Button variant='ghost' aria-label='View income & taxes' onClick={onView}>
+                            View income
+                        </Button>
+                    </CardAction>
                 </CardHeader>
                 <CardContent className='flex flex-col gap-4'>
                     {income.length > 0 ? (
@@ -117,12 +118,12 @@ export function IncomeOverview({
                         ) : null}
                     </div>
                 </CardContent>
-                <CardFooter className='flex flex-wrap gap-1 border-t'>
-                    <Button variant='ghost' className='text-primary -ml-2' onClick={onView}>
-                        View income & taxes
-                        <ArrowRightIcon data-icon='inline-end' aria-hidden='true' />
-                    </Button>
-                    <Button variant='ghost' className='text-muted-foreground' onClick={onFamily}>
+                <CardFooter className='justify-end'>
+                    <Button
+                        variant='ghost'
+                        className='text-muted-foreground -mr-3'
+                        onClick={onFamily}
+                    >
                         View family expenses
                     </Button>
                 </CardFooter>
