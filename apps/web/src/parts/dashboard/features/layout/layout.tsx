@@ -67,7 +67,6 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                 spaces={spaces}
                 onNavigate={onNavigate}
                 onSettings={layout.openSettings}
-                onAccount={layout.openAccount}
                 onManageSpaces={layout.openManageSpaces}
                 onHelp={layout.openHelp}
             >
@@ -78,12 +77,8 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                     finalFocus={layout.finalFocus}
                 />
                 <DashboardSignIn
-                    open={
-                        layout.panelOpen &&
-                        (layout.panel === 'sign-in' || layout.panel === 'spaces')
-                    }
+                    open={layout.panelOpen && layout.panel === 'spaces'}
                     anchor={layout.panelTrigger}
-                    forSpaces={layout.panel === 'spaces'}
                     onOpenChange={layout.setPanelOpen}
                     finalFocus={layout.finalFocus}
                 />

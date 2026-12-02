@@ -51,23 +51,17 @@ it.for([320, 1440])('offers a login link for space management at %s px', async (
     await expect.element(switcher).toHaveFocus();
 });
 
-it('offers a login link from Account without repeating Settings', async () => {
+it('links directly to sign-in from the profile menu', async () => {
     const screen = await renderDashboard();
     const account = screen.getByRole('button', { name: 'Account menu for Alex' });
     await account.click();
     const menu = page.getByRole('menu', { name: 'Account menu for Alex' });
-
     await expect.element(menu.getByText('Alex', { exact: true })).toBeVisible();
-    await expect.element(menu.getByRole('menuitem', { name: 'Settings' })).not.toBeInTheDocument();
-    await menu.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-    const prompt = page.getByRole('dialog', { exact: true, name: 'Account' });
-
-    await expect.element(prompt.getByText('Sign in to manage your account.')).toBeVisible();
     await expect
-        .element(prompt.getByRole('link', { name: 'Go to sign in' }))
+        .element(menu.getByRole('menuitem', { exact: true, name: 'Sign in' }))
         .toHaveAttribute('href', '/login');
     await userEvent.keyboard('{Escape}');
-    await expect.element(prompt).not.toBeInTheDocument();
+    await expect.element(menu).not.toBeInTheDocument();
     await expect.element(account).toHaveFocus();
 });
 
@@ -129,6 +123,12 @@ it('keeps appearance changes available through Settings', async () => {
     const settings = page.getByRole('dialog', { name: 'Settings' });
 
     await expect.element(settings.getByText('EUR', { exact: true })).toBeVisible();
+    const language = settings.getByRole('combobox', { name: 'Language' });
+    await expect.element(language).toMatchTextContent(/English/);
+    await language.click();
+    await page.getByRole('option', { exact: true, name: 'Português' }).click();
+    await expect.element(language).toMatchTextContent(/Português/);
+    await expect.element(settings.getByRole('heading', { name: 'Settings' })).toBeVisible();
     await settings.getByRole('button', { name: /^Appearance:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Dark' }).click();
     await expect.element(settings.getByRole('button', { name: 'Appearance: Dark' })).toHaveFocus();
@@ -149,7 +149,6 @@ it('keeps appearance changes available through Settings', async () => {
 it.for([
     { name: 'Settings', trigger: 'Settings' },
     { trigger: 'Help & preview', name: 'About this preview' },
-    { name: 'Account', trigger: 'Account menu for Alex' },
 ])('keeps the mobile drawer open while showing $name', async ({ name, trigger }) => {
     await setViewport(320, 844);
     enlargeText();
@@ -161,15 +160,11 @@ it.for([
     const opener = sidebar.getByRole('button', { exact: true, name: trigger });
     const openerElement = opener.element();
     await opener.click();
-    if (name === 'Account')
-        await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
     const panel = page.getByRole('dialog', { name, exact: true });
     await expect.element(panel).toBeVisible();
     expect(drawer.checkVisibility()).toBe(true);
     const backdrop = document.querySelector('[data-slot="dialog-overlay"][data-open]');
-    expect(backdrop && getComputedStyle(backdrop).backdropFilter !== 'none').toBe(
-        name === 'Account' ? null : true,
-    );
+    expect(backdrop && getComputedStyle(backdrop).backdropFilter !== 'none').toBe(true);
     expect(panel.element().scrollWidth).toBeLessThanOrEqual(panel.element().clientWidth);
     await userEvent.keyboard('{Escape}');
     await expect.element(panel).not.toBeInTheDocument();
@@ -196,7 +191,7 @@ it.for([false, true])(
             .poll(() => menu.element().getBoundingClientRect().left)
             .toBeGreaterThanOrEqual(0);
         await expect
-            .element(menu.getByRole('menuitem', { exact: true, name: 'Account' }))
+            .element(menu.getByRole('menuitem', { exact: true, name: 'Sign in' }))
             .toBeVisible();
     },
 );

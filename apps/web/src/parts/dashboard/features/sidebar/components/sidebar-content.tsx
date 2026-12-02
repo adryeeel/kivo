@@ -23,7 +23,6 @@ interface Props {
     onNavigate: (hub: Hub, view: View) => void;
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
-    onAccount: (trigger: HTMLButtonElement) => void;
 }
 
 const destinationClass =
@@ -38,7 +37,6 @@ export function SidebarContent({
     spaces,
     onHelp,
     onClose,
-    onAccount,
     onNavigate,
     onSettings,
 }: Props) {
@@ -127,7 +125,7 @@ export function SidebarContent({
                 </SidebarMenu>
                 {current && (
                     <div className='pt-1'>
-                        <AccountMenu member={current} onOpen={onAccount} />
+                        <AccountMenu member={current} />
                     </div>
                 )}
             </SidebarFooter>

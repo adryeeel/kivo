@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 export function useDashboardLayout() {
-    const [panel, setPanel] = useState<'settings' | 'sign-in' | 'help' | 'spaces'>('settings');
+    const [panel, setPanel] = useState<'settings' | 'help' | 'spaces'>('settings');
     const [panelOpen, setPanelOpen] = useState(false);
     const sidebarTrigger = useRef<HTMLButtonElement>(null);
     const panelTrigger = useRef<HTMLButtonElement | null>(null);
@@ -12,7 +12,6 @@ export function useDashboardLayout() {
         setPanelOpen(true);
     };
     const openSettings = (trigger: HTMLButtonElement) => openPanel('settings', trigger);
-    const openAccount = (trigger: HTMLButtonElement) => openPanel('sign-in', trigger);
     const openManageSpaces = (trigger: HTMLButtonElement) => openPanel('spaces', trigger);
     const openHelp = (trigger: HTMLButtonElement) => openPanel('help', trigger);
     const finalFocus = () =>
@@ -23,7 +22,6 @@ export function useDashboardLayout() {
         openHelp,
         panelOpen,
         finalFocus,
-        openAccount,
         panelTrigger,
         openSettings,
         setPanelOpen,

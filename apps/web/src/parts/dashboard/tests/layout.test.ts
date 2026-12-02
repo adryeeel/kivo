@@ -28,16 +28,16 @@ it.for([390, 1440])('aligns the dashboard controls and date field at %s px', asy
     const month = screen.getByRole('combobox', { name: 'Select month' });
     const add = screen.getByRole('button', { exact: true, name: 'Add expense' });
 
-    expect(month.element().getBoundingClientRect().height).toBe(44);
-    expect(add.element().getBoundingClientRect().height).toBe(44);
+    expect(month.element().getBoundingClientRect().height).toBe(36);
+    expect(add.element().getBoundingClientRect().height).toBe(36);
     await add.click();
 
     const dialog = page.getByRole('dialog', { name: 'Add a shared expense' });
     const date = dialog.getByLabelText('Date', { exact: true }).element();
     const field = date.closest('[data-slot="input-group"]')!;
     const calendar = dialog.getByRole('button', { name: 'Choose expense date' });
-    await expect.poll(() => field.getBoundingClientRect().height).toBe(44);
-    expect(calendar.element().getBoundingClientRect().height).toBe(44);
+    await expect.poll(() => field.getBoundingClientRect().height).toBe(36);
+    expect(calendar.element().getBoundingClientRect().height).toBe(36);
     await calendar.click();
     await expect.element(page.getByRole('dialog', { name: 'Choose expense date' })).toBeVisible();
 });

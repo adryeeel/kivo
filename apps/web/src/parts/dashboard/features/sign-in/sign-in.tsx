@@ -13,31 +13,28 @@ import {
 
 interface Props {
     open: boolean;
-    forSpaces?: boolean;
     anchor: RefObject<HTMLButtonElement | null>;
     onOpenChange: (open: boolean) => void;
     finalFocus: () => HTMLElement | null;
 }
 
-export function DashboardSignIn({ open, anchor, forSpaces, finalFocus, onOpenChange }: Props) {
+export function DashboardSignIn({ open, anchor, finalFocus, onOpenChange }: Props) {
     const link = useRef<HTMLAnchorElement>(null);
 
     return (
         <Popover open={open} onOpenChange={onOpenChange}>
             <PopoverContent
                 anchor={anchor}
-                side={forSpaces ? 'bottom' : 'top'}
+                side='bottom'
                 align='start'
                 sideOffset={8}
                 initialFocus={link}
                 finalFocus={finalFocus}
             >
                 <PopoverHeader>
-                    <PopoverTitle>{forSpaces ? 'Manage or create spaces' : 'Account'}</PopoverTitle>
+                    <PopoverTitle>Manage or create spaces</PopoverTitle>
                     <PopoverDescription>
-                        {forSpaces
-                            ? 'Sign in to create a space or manage the spaces you belong to.'
-                            : 'Sign in to manage your account.'}
+                        Sign in to create a space or manage the spaces you belong to.
                     </PopoverDescription>
                 </PopoverHeader>
                 <Link

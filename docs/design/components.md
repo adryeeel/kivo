@@ -2,7 +2,7 @@
 
 Prefer semantic HTML. Shared components belong in [the UI package](../architecture/ui.md), while feature composition stays in the app. Add dependencies and wrappers for actual interaction requirements.
 
-Use the shared 44px minimum height for standalone buttons, select triggers, and date fields. Calendar and password triggers share their field’s 44px tap target. Table controls and calendar grid navigation use compact variants. Menu options share the same text size as standard buttons. Secondary lines in menus use the smaller supporting text size.
+Use the shared 36px minimum height for standalone buttons, select triggers, and date fields. Calendar and password triggers match the 36px field height. Table controls and calendar grid navigation use compact variants. Menu options share the same text size as standard buttons. Secondary lines in menus use the smaller supporting text size.
 
 Dashboard date fields use the shadcn Calendar in a Popover beside a typed date input. Expense, income and payment calendars disable dates outside the allowed period. The form submits a calendar date as `YYYY-MM-DD`, regardless of the browser’s time zone.
 
@@ -12,7 +12,7 @@ The dashboard uses shadcn SidebarProvider, Sidebar, SidebarInset, SidebarTrigger
 
 The sidebar puts the space switcher under Spaces near the top. It shows the current space with an icon and sharing context. Choosing Family or Personal updates the navigation, opens that space’s overview, and closes the mobile drawer. The breadcrumb shows the active space and current view at every viewport width.
 
-Dashboard labels the sidebar destinations. Settings and Help & preview sit in the footer above the account menu. Settings and Help open dialogs with a blurred backdrop above the mobile drawer. Account and Manage or create spaces show a short explanation and link to the login page. Dismissing a dialog or prompt returns focus to its trigger in the sidebar.
+Dashboard labels the sidebar destinations. Settings and Help & preview sit in the footer above the account menu. Settings and Help open dialogs with a blurred backdrop above the mobile drawer. The profile menu links directly to the login page. Manage or create spaces shows a short explanation and a login link. Settings includes a preview language selector. Dismissing a dialog or prompt returns focus to its trigger in the sidebar.
 
 On phones, the dock keeps destination labels visible and highlights the current icon with a small circular indicator.
 

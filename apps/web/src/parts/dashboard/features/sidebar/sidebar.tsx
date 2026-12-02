@@ -23,7 +23,6 @@ interface Props {
     onNavigate: (hub: Hub, view: View) => void;
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
-    onAccount: (trigger: HTMLButtonElement) => void;
     onManageSpaces: (trigger: HTMLButtonElement) => void;
 }
 
