@@ -129,21 +129,20 @@ it('keeps appearance changes available through Settings', async () => {
     await page.getByRole('option', { exact: true, name: 'Português' }).click();
     await expect.element(language).toMatchTextContent(/Português/);
     await expect.element(settings.getByRole('heading', { name: 'Settings' })).toBeVisible();
-    await settings.getByRole('button', { name: /^Appearance:/ }).click();
-    await page.getByRole('menuitemradio', { exact: true, name: 'Dark' }).click();
-    await expect.element(settings.getByRole('button', { name: 'Appearance: Dark' })).toHaveFocus();
+    const appearance = settings.getByRole('combobox', { name: 'Appearance' });
+    expect(appearance.element().getBoundingClientRect().width).toBe(
+        language.element().getBoundingClientRect().width,
+    );
+    await appearance.click();
+    await page.getByRole('option', { exact: true, name: 'Dark' }).click();
+    await expect.element(appearance).toMatchTextContent(/Dark/);
+    await expect.element(appearance).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await expect.element(settings).not.toBeInTheDocument();
     await expect.element(trigger).toHaveFocus();
 
     await trigger.click();
-    await expect
-        .element(
-            page
-                .getByRole('dialog', { name: 'Settings' })
-                .getByRole('button', { name: 'Appearance: Dark' }),
-        )
-        .toBeVisible();
+    await expect.element(appearance).toMatchTextContent(/Dark/);
 });
 
 it.for([

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { useTheme } from '@kivo/ui/providers/theme';
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { SunIcon, MoonIcon, MonitorIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import {
     DropdownMenu,
@@ -26,9 +27,10 @@ function subscribe() {
 
 interface Props {
     compact?: boolean;
+    selectId?: string;
 }
 
-export function ThemeSwitch({ compact = false }: Props) {
+export function ThemeSwitch({ selectId, compact = false }: Props) {
     const mounted = useSyncExternalStore(
         subscribe,
         () => true,
@@ -37,6 +39,20 @@ export function ThemeSwitch({ compact = false }: Props) {
     const { theme, setTheme } = useTheme();
     const current = options.find(({ value }) => mounted && value === theme) ?? options[2];
     const Icon = current.Icon;
+
+    if (selectId) {
+        return (
+            <SelectMenu
+                value={current.value}
+                disabled={!mounted}
+                onValueChange={(value) => {
+                    if (value) setTheme(value);
+                }}
+                items={options.map(({ value, label }) => ({ value, label }))}
+                trigger={{ id: selectId, className: 'w-36' }}
+            />
+        );
+    }
 
     return (
         <DropdownMenu>

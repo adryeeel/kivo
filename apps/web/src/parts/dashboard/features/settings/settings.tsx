@@ -34,8 +34,10 @@ export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Prop
                     </DialogDescription>
                 </DialogHeader>
                 <div className='flex flex-wrap items-center justify-between gap-3'>
-                    <span className='font-medium'>Appearance</span>
-                    <ThemeSwitch />
+                    <label htmlFor='settings-appearance' className='font-medium'>
+                        Appearance
+                    </label>
+                    <ThemeSwitch selectId='settings-appearance' />
                 </div>
                 <div className='flex flex-col gap-1.5'>
                     <div className='flex flex-wrap items-center justify-between gap-3'>
@@ -51,7 +53,7 @@ export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Prop
                                 { value: 'en', label: 'English' },
                                 { value: 'pt', label: 'Português' },
                             ]}
-                            trigger={{ className: 'w-fit', id: 'settings-language' }}
+                            trigger={{ className: 'w-36', id: 'settings-language' }}
                         />
                     </div>
                     <p className='text-muted-foreground text-xs'>

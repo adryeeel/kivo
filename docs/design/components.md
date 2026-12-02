@@ -6,7 +6,7 @@ Use the shared 36px minimum height for standalone buttons, select triggers, and 
 
 Dashboard date fields use the shadcn Calendar in a Popover beside a typed date input. Expense, income and payment calendars disable dates outside the allowed period. The form submits a calendar date as `YYYY-MM-DD`, regardless of the browser’s time zone.
 
-Appearance uses one labeled menu button showing the selected preference. Light, Dark and System are exclusive radio choices with a selected checkmark; System remains labeled System regardless of the resolved OS theme. Choosing a mode closes the menu and returns focus to the button. The control stays disabled until hydration, while the existing theme provider initializes the page appearance.
+Appearance and Language use matching labeled Select controls in Settings. The site header uses an Appearance menu button. Light, Dark and System show the selected choice with a checkmark. System keeps its label regardless of the resolved OS theme. Choosing a mode closes the menu and returns focus to the button. The control stays disabled until hydration, while the existing theme provider initializes the page appearance.
 
 The dashboard uses shadcn SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, header/content/footer, and menu components from the UI package. The provider owns desktop collapse, mobile drawer state and the standard keyboard shortcut. The collapsed desktop rail keeps the Kivo mark, space selector, navigation and footer controls visible. Icons retain their accessible names and show tooltips on hover and keyboard focus. The mobile drawer is bounded by the viewport at enlarged text sizes.
 
