@@ -68,6 +68,7 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                 onNavigate={onNavigate}
                 onSettings={layout.openSettings}
                 onAccount={layout.openAccount}
+                onManageSpaces={layout.openManageSpaces}
                 onHelp={layout.openHelp}
             />
             <SidebarInset
@@ -94,7 +95,8 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                 finalFocus={layout.finalFocus}
             />
             <DashboardSignIn
-                open={layout.panelOpen && layout.panel === 'sign-in'}
+                open={layout.panelOpen && (layout.panel === 'sign-in' || layout.panel === 'spaces')}
+                forSpaces={layout.panel === 'spaces'}
                 onOpenChange={layout.setPanelOpen}
                 finalFocus={layout.finalFocus}
             />

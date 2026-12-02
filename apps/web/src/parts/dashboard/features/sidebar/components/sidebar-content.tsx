@@ -1,3 +1,4 @@
+import { Separator } from '@kivo/ui/primitive/separator';
 import { SettingsIcon, CircleHelpIcon } from '@kivo/ui/icons/symbols';
 import {
     SidebarMenu,
@@ -13,6 +14,7 @@ import { navigationByHub } from '../../../const/navigation';
 import type { Hub, DashboardSnapshot } from '../../../helpers/finance';
 
 import { AccountMenu } from './account-menu';
+import { SpaceSwitcher } from './space-switcher';
 
 interface Props {
     hub: Hub;
@@ -23,6 +25,7 @@ interface Props {
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
     onAccount: (trigger: HTMLButtonElement) => void;
+    onManageSpaces: (trigger: HTMLButtonElement) => void;
 }
 
 const destinationClass =
@@ -40,11 +43,13 @@ export function SidebarContent({
     onAccount,
     onNavigate,
     onSettings,
+    onManageSpaces,
 }: Props) {
     const current = spaces.personal.members.find(
         (member) => member.id === spaces.personal.currentMemberId,
     );
 
+    const changeSpace = (next: Hub) => onNavigate(next, 'overview');
     const openSettings = (event: React.MouseEvent<HTMLButtonElement>) =>
         onSettings(event.currentTarget);
     const openHelp = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -90,7 +95,19 @@ export function SidebarContent({
                     </nav>
                 </SidebarGroup>
             </SidebarScroll>
-            <SidebarFooter className='mt-auto shrink-0 gap-1 border-t'>
+            <SidebarFooter className='mt-auto shrink-0 gap-2'>
+                <div className='flex flex-col gap-1.5'>
+                    <p className='text-muted-foreground px-2 text-xs font-medium group-data-[collapsible=icon]:hidden'>
+                        Spaces
+                    </p>
+                    <SpaceSwitcher
+                        hub={hub}
+                        spaces={spaces}
+                        onChange={changeSpace}
+                        onManage={onManageSpaces}
+                    />
+                </div>
+                <Separator />
                 <SidebarMenu className='gap-1'>
                     <SidebarMenuItem>
                         <SidebarMenuButton

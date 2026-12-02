@@ -35,13 +35,13 @@ it('keeps navigation usable with enlarged text on a narrow screen', async () => 
     await expect.element(expenses).toHaveAttribute('aria-current', 'page');
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
     await expect
-        .element(screen.getByRole('heading', { level: 2, name: 'Bills and spending' }))
-        .toBeVisible();
+        .element(screen.getByRole('heading', { name: 'Bills and spending' }))
+        .not.toBeInTheDocument();
     expect(document.documentElement.scrollWidth).toBe(320);
 });
 
 it.for([390, 768, 1440])(
-    'aligns sidebar icon and label columns with even group spacing at %s px',
+    'aligns sidebar labels and places the space selector above the footer actions at %s px',
     async (width) => {
         await setViewport(width, 900);
         const screen = await renderDashboard();
@@ -81,13 +81,13 @@ it.for([390, 768, 1440])(
             (row) => row.element().getBoundingClientRect().height,
         );
         expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
-        const brandRow = width < 768 ? brand.element().parentElement! : brand.element();
-        const firstGap =
-            space.element().getBoundingClientRect().top - brandRow.getBoundingClientRect().bottom;
-        const secondGap =
-            overview.element().getBoundingClientRect().top -
-            space.element().getBoundingClientRect().bottom;
-        expect(Math.abs(firstGap - secondGap)).toBeLessThan(1);
+        const nav = scope.getByRole('navigation', { name: 'Family dashboard' }).element();
+        expect(space.element().getBoundingClientRect().top).toBeGreaterThan(
+            nav.getBoundingClientRect().bottom,
+        );
+        expect(space.element().getBoundingClientRect().bottom).toBeLessThan(
+            settings.element().getBoundingClientRect().top,
+        );
     },
 );
 

@@ -1,8 +1,12 @@
+import { useRef } from 'react';
+
 import { cn } from '@kivo/ui/lib/utils';
+import { Separator } from '@kivo/ui/primitive/separator';
 import { useSidebar, SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
-import { UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
+import { PlusIcon, UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
 import {
     DropdownMenu,
+    DropdownMenuItem,
     DropdownMenuTrigger,
     DropdownMenuContent,
     DropdownMenuRadioItem,
@@ -15,6 +19,7 @@ interface Props {
     hub: Hub;
     spaces: DashboardSnapshot;
     onChange: (hub: Hub) => void;
+    onManage: (trigger: HTMLButtonElement) => void;
 }
 
 const options = [
@@ -27,7 +32,18 @@ const options = [
     },
 ] as const;
 
-export function SpaceSwitcher({ hub, spaces, onChange }: Props) {
+export function SpaceSwitcher({ hub, spaces, onChange, onManage }: Props) {
+    const trigger = useRef<HTMLButtonElement>(null);
+    const openingDialog = useRef(false);
+    const changeOpen = (open: boolean) => {
+        if (open) openingDialog.current = false;
+    };
+    const manageSpaces = () => {
+        if (!trigger.current) return;
+        openingDialog.current = true;
+        onManage(trigger.current);
+    };
+
     const { open, isMobile } = useSidebar();
     const collapsed = !isMobile && !open;
     const current = hub === 'personal' ? options[1] : options[0];
@@ -36,8 +52,9 @@ export function SpaceSwitcher({ hub, spaces, onChange }: Props) {
     };
 
     return (
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={changeOpen}>
             <DropdownMenuTrigger
+                ref={trigger}
                 aria-label={`Switch space: ${current.label}`}
                 render={
                     <SidebarMenuButton
@@ -60,8 +77,10 @@ export function SpaceSwitcher({ hub, spaces, onChange }: Props) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 className='w-64 p-1.5'
-                side={collapsed ? 'right' : 'bottom'}
+                side={collapsed ? 'right' : 'top'}
+                align={collapsed ? 'end' : 'start'}
                 sideOffset={8}
+                finalFocus={() => !openingDialog.current}
             >
                 <p className='text-muted-foreground px-2.5 pt-1.5 pb-2 text-xs font-medium'>
                     Switch space
@@ -90,6 +109,11 @@ export function SpaceSwitcher({ hub, spaces, onChange }: Props) {
                         </DropdownMenuRadioItem>
                     ))}
                 </DropdownMenuRadioGroup>
+                <Separator className='my-1' />
+                <DropdownMenuItem onClick={manageSpaces}>
+                    <PlusIcon aria-hidden='true' />
+                    Manage or create spaces
+                </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     );

@@ -10,7 +10,6 @@ import { Brand } from '@/components/brand';
 import type { View } from '../../const/navigation';
 import type { Hub, DashboardSnapshot } from '../../helpers/finance';
 
-import { SpaceSwitcher } from './components/space-switcher';
 import { SidebarContent } from './components/sidebar-content';
 import { MobileNavigation } from './components/mobile-navigation';
 
@@ -22,13 +21,13 @@ interface Props {
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
     onAccount: (trigger: HTMLButtonElement) => void;
+    onManageSpaces: (trigger: HTMLButtonElement) => void;
 }
 
 export function DashboardSidebar(props: Props) {
     const { open, isMobile, setOpenMobile } = useSidebar();
     const collapsed = !isMobile && !open;
     const closeSidebar = () => setOpenMobile(false);
-    const changeSpace = (next: Hub) => props.onNavigate(next, 'overview');
 
     return (
         <>
@@ -54,7 +53,6 @@ export function DashboardSidebar(props: Props) {
                             <XIcon aria-hidden='true' />
                         </Button>
                     </div>
-                    <SpaceSwitcher hub={props.hub} spaces={props.spaces} onChange={changeSpace} />
                 </SidebarHeader>
                 <SidebarContent {...props} onClose={closeSidebar} />
             </Sidebar>

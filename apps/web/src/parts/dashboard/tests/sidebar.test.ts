@@ -17,7 +17,7 @@ it('switches spaces with the keyboard and marks the current space in the menu', 
     await expect
         .element(page.getByRole('menuitemradio', { exact: true, name: 'Family' }))
         .toHaveFocus();
-    await userEvent.keyboard('{End}{Enter}');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
 
     const personal = screen.getByRole('button', { name: 'Switch space: Personal' });
     await expect.element(personal).toHaveFocus();
@@ -27,6 +27,30 @@ it('switches spaces with the keyboard and marks the current space in the menu', 
         .element(page.getByRole('menuitemradio', { exact: true, name: 'Personal' }))
         .toHaveAttribute('aria-checked', 'true');
     await userEvent.keyboard('{Escape}');
+});
+
+it.for([320, 1440])('opens the space management sign-in dialog at %s px', async (width) => {
+    await setViewport(width, 844);
+    const screen = await renderDashboard();
+    const mobile = width < 768;
+    const sidebarToggle = screen.getByRole('button', { name: 'Open sidebar' });
+    if (mobile) await sidebarToggle.click();
+    const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
+    const switcher = (mobile ? sidebar : screen).getByRole('button', {
+        name: 'Switch space: Family',
+    });
+    await switcher.click();
+    await page.getByRole('menuitem', { name: 'Manage or create spaces' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Manage or create spaces' });
+    await expect.element(dialog.getByText(/^Sign in to create a space/)).toBeVisible();
+    await expect
+        .element(dialog.getByRole('heading', { name: 'Welcome home.' }))
+        .not.toBeInTheDocument();
+    await expect.element(dialog.getByLabelText('Email address')).toHaveFocus();
+    await expect.element(sidebar).not.toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(mobile ? sidebarToggle : switcher).toHaveFocus();
 });
 
 it('opens the existing sign-in form from Account without repeating Settings', async () => {
