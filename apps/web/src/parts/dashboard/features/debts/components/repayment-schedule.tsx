@@ -188,12 +188,19 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                         aria-label='Monthly payment accrual'
                         className='table-fixed border-y tabular-nums @3xl:table-auto'
                     >
+                        <colgroup>
+                            <col className='w-[31%] @3xl:w-auto' />
+                            <col className='w-[31%] @3xl:w-auto' />
+                            <col />
+                            <col span={3} className='collapse w-0 @3xl:visible @3xl:w-auto' />
+                            <col className='w-12' />
+                        </colgroup>
                         <TableHeader>
                             <TableRow className='bg-muted'>
                                 <TableHead
                                     scope='col'
                                     aria-label='Month'
-                                    className='h-10 w-[31%] px-2 sm:pl-4 @3xl:w-auto'
+                                    className='h-10 px-2 sm:pl-4'
                                 >
                                     <ColumnFilter
                                         label='Month'
@@ -214,11 +221,7 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                         onChange={changeYear}
                                     />
                                 </TableHead>
-                                <TableHead
-                                    scope='col'
-                                    aria-label='Status'
-                                    className='h-10 w-[31%] px-2 @3xl:w-auto'
-                                >
+                                <TableHead scope='col' aria-label='Status' className='h-10 px-2'>
                                     <ColumnFilter
                                         label='Status'
                                         accessibleLabel='Filter by status'
@@ -232,19 +235,19 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='hidden text-right @3xl:table-cell'
+                                    className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'
                                 >
                                     Principal
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='hidden text-right @3xl:table-cell'
+                                    className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'
                                 >
                                     Interest
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='hidden text-right @3xl:table-cell'
+                                    className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'
                                 >
                                     Balance
                                 </TableHead>
@@ -257,12 +260,11 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                             {filtered.length === 0 && (
                                 <TableRow>
                                     <TableCell
-                                        colSpan={4}
+                                        colSpan={7}
                                         className='text-muted-foreground p-4 whitespace-normal'
                                     >
                                         No payments match these filters.
                                     </TableCell>
-                                    <TableCell colSpan={3} className='hidden @3xl:table-cell' />
                                 </TableRow>
                             )}
                             {filtered
@@ -311,16 +313,16 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                 <TableCell className='px-2 py-2 text-right font-medium wrap-anywhere whitespace-normal'>
                                                     {money(payment.paymentMinor)}
                                                 </TableCell>
-                                                <TableCell className='hidden text-right @3xl:table-cell'>
+                                                <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
                                                     {money(
                                                         payment.paymentMinor -
                                                             payment.interestMinor,
                                                     )}
                                                 </TableCell>
-                                                <TableCell className='hidden text-right @3xl:table-cell'>
+                                                <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
                                                     {money(payment.interestMinor)}
                                                 </TableCell>
-                                                <TableCell className='hidden text-right @3xl:table-cell'>
+                                                <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
                                                     {money(payment.balanceMinor)}
                                                 </TableCell>
                                                 <TableCell className='px-1 py-1 text-right'>
@@ -350,8 +352,8 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                 <TableRow className='bg-background'>
                                                     <TableCell
                                                         id={detailsId}
-                                                        colSpan={4}
-                                                        className='border-l-primary/25 border-l-2 px-3 py-3 whitespace-normal sm:px-4'
+                                                        colSpan={7}
+                                                        className='border-l-primary/25 border-l-2 px-3 py-3 whitespace-normal sm:px-4 [&:has([role=checkbox])]:pr-3 sm:[&:has([role=checkbox])]:pr-4'
                                                     >
                                                         <PaymentDetails
                                                             id={detailsId}
@@ -389,10 +391,6 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                             }}
                                                         />
                                                     </TableCell>
-                                                    <TableCell
-                                                        colSpan={3}
-                                                        className='hidden @3xl:table-cell'
-                                                    />
                                                 </TableRow>
                                             )}
                                         </Fragment>
@@ -529,7 +527,7 @@ function PaymentDetails({
     );
 
     return (
-        <div className='flex max-w-xl flex-col gap-3'>
+        <div className='flex flex-col gap-3'>
             <dl className='grid grid-cols-2 gap-3 text-xs @3xl:hidden'>
                 {[
                     { label: 'Principal', amount: payment.paymentMinor - payment.interestMinor },

@@ -37,6 +37,13 @@ it('edits the payoff plan in a dialog and carries the projection into the schedu
     const schedule = screen.getByRole('region', { name: 'Payment accrual' });
     await schedule.getByRole('button', { name: 'Payment breakdown for December 2026' }).click();
     await expect.element(schedule.getByText('Payment by debt')).toBeVisible();
+    const table = schedule.getByRole('table', { name: 'Monthly payment accrual' });
+    const details = table.getByRole('group', { name: 'Payment by debt' });
+    const inset =
+        table.element().getBoundingClientRect().right -
+        details.element().getBoundingClientRect().right;
+    expect(inset).toBeGreaterThan(8);
+    expect(inset).toBeLessThan(24);
     await expect.element(schedule.getByRole('cell', { exact: true, name: '€85.90' })).toBeVisible();
 });
 
@@ -56,7 +63,9 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await expect.element(table.getByRole('row', { name: /Jan 2027 Due/ })).toBeVisible();
     await expect.element(table.getByRole('row', { name: /Feb 2027 Upcoming/ })).toBeVisible();
 
-    const openingX = paymentDetails('January 2027').element().getBoundingClientRect().x;
+    const buttonBounds = paymentDetails('January 2027').element().getBoundingClientRect();
+    const openingX = buttonBounds.x;
+    expect(table.element().getBoundingClientRect().right - buttonBounds.right).toBeLessThan(20);
     const checks = table.getByRole('checkbox');
     const card = table.getByRole('checkbox', { name: 'Mark Everyday credit card paid' });
     await paymentDetails('January 2027').click();
