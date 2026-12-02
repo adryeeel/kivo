@@ -3,9 +3,9 @@ import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
 
 import type { View } from '../../const/navigation';
 import { formatMonth } from '../../helpers/finance';
+import { navigation } from '../../const/navigation';
 import type { Income } from '../income/helpers/income';
 import { AddGoal } from '../goals/components/add-goal';
-import { navigationByHub } from '../../const/navigation';
 import { AddIncome } from '../income/components/add-income';
 import { AddExpense } from '../expenses/components/add-expense';
 import type { Goal, Expense, DashboardData } from '../../helpers/finance';
@@ -43,9 +43,7 @@ export function ViewHeader({
                         ? isPersonal
                             ? 'Personal overview'
                             : 'Family overview'
-                        : navigationByHub[isPersonal ? 'personal' : 'family'].find(
-                              (item) => item.id === view,
-                          )?.label}
+                        : navigation[view].label}
                 </h1>
                 <p
                     className={

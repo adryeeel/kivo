@@ -10,7 +10,7 @@ import {
 } from '@kivo/ui/primitive/sidebar';
 
 import type { View } from '../../../const/navigation';
-import { navigationByHub } from '../../../const/navigation';
+import { navigationGroupsByHub } from '../../../const/navigation';
 import type { Hub, DashboardSnapshot } from '../../../helpers/finance';
 
 import { AccountMenu } from './account-menu';
@@ -63,35 +63,37 @@ export function SidebarContent({
                 <SidebarGroup className='pt-1'>
                     <nav
                         aria-label={`${hub === 'personal' ? 'Personal' : 'Family'} dashboard`}
-                        className='flex shrink-0 flex-col gap-1'
+                        className='flex shrink-0 flex-col gap-3'
                     >
-                        <SidebarMenu className='gap-1'>
-                            {navigationByHub[hub].map(({ id, label, icon: Icon }) => {
-                                const navigate = () => {
-                                    onNavigate(hub, id);
-                                    onClose();
-                                };
+                        {navigationGroupsByHub[hub].map((group) => (
+                            <SidebarMenu key={group[0].id} className='gap-1'>
+                                {group.map(({ id, label, icon: Icon }) => {
+                                    const navigate = () => {
+                                        onNavigate(hub, id);
+                                        onClose();
+                                    };
 
-                                return (
-                                    <SidebarMenuItem key={id}>
-                                        <SidebarMenuButton
-                                            type='button'
-                                            onClick={navigate}
-                                            isActive={view === id}
-                                            aria-label={label}
-                                            aria-current={view === id ? 'page' : undefined}
-                                            className={`${menuRowClass} ${destinationClass}`}
-                                            tooltip={label}
-                                        >
-                                            <span className='flex size-7 shrink-0 items-center justify-center'>
-                                                <Icon className='size-4' aria-hidden='true' />
-                                            </span>
-                                            <span>{label}</span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                );
-                            })}
-                        </SidebarMenu>
+                                    return (
+                                        <SidebarMenuItem key={id}>
+                                            <SidebarMenuButton
+                                                type='button'
+                                                onClick={navigate}
+                                                isActive={view === id}
+                                                aria-label={label}
+                                                aria-current={view === id ? 'page' : undefined}
+                                                className={`${menuRowClass} ${destinationClass}`}
+                                                tooltip={label}
+                                            >
+                                                <span className='flex size-7 shrink-0 items-center justify-center'>
+                                                    <Icon className='size-4' aria-hidden='true' />
+                                                </span>
+                                                <span>{label}</span>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    );
+                                })}
+                            </SidebarMenu>
+                        ))}
                     </nav>
                 </SidebarGroup>
             </SidebarScroll>
