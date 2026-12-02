@@ -1,6 +1,5 @@
 import { useId, useRef, Fragment, useState } from 'react';
 
-import { Badge } from '@kivo/ui/primitive/badge';
 import { Label } from '@kivo/ui/primitive/label';
 import { Button } from '@kivo/ui/primitive/button';
 import { Checkbox } from '@kivo/ui/primitive/checkbox';
@@ -14,46 +13,31 @@ import {
     TableHeader,
 } from '@kivo/ui/primitive/table';
 import {
+    CheckIcon,
+    ClockIcon,
+    ListFilterIcon,
+    ChevronDownIcon,
+    CalendarDaysIcon,
+} from '@kivo/ui/icons/symbols';
+import {
     DropdownMenu,
     DropdownMenuTrigger,
     DropdownMenuContent,
     DropdownMenuRadioItem,
     DropdownMenuRadioGroup,
 } from '@kivo/ui/primitive/dropdown-menu';
-import {
-    CheckIcon,
-    ClockIcon,
-    ListFilterIcon,
-    ChevronDownIcon,
-    CircleAlertIcon,
-    CalendarDaysIcon,
-    TriangleAlertIcon,
-} from '@kivo/ui/icons/symbols';
 
 import type { Debt, DebtMonth } from '../helpers/debt';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
 import { debtMonth, paidDebtIds, paymentStatus, scheduledDebtPayments } from '../helpers/debt';
 
-const successTone = 'bg-primary/8 text-primary';
-const statuses = {
-    upcoming: { icon: null, label: 'Upcoming', tone: 'text-muted-foreground' },
-    paid: { label: 'Paid', icon: CheckIcon, tone: `border-transparent ${successTone}` },
-    overdue: {
-        label: 'Overdue',
-        icon: TriangleAlertIcon,
-        tone: 'border-transparent bg-destructive/10 text-destructive',
-    },
-    due: {
-        label: 'Due',
-        icon: CircleAlertIcon,
-        tone: 'border-transparent bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200',
-    },
-} as const;
+import { DebtPaymentBadge, debtPaymentStatuses } from './debt-payment-badge';
 
+const successTone = 'bg-primary/8 text-primary';
 const statusOptions = [
     { value: 'all', icon: ListFilterIcon, label: 'All statuses', tone: 'text-muted-foreground' },
     ...(['overdue', 'due', 'upcoming', 'paid'] as const).map((value) => {
-        const { icon, tone, label } = statuses[value];
+        const { icon, tone, label } = debtPaymentStatuses[value];
         return { tone, value, label, icon: icon ?? ClockIcon };
     }),
 ];
@@ -267,11 +251,6 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                 .map(({ paid, month, status, payment, scheduled, paidCount }) => {
                                     const label = monthLabel(payment.month);
                                     const open = expanded === payment.month;
-                                    const {
-                                        tone,
-                                        icon: StatusIcon,
-                                        label: statusLabel,
-                                    } = statuses[status];
                                     const detailsId = `${id}-${payment.month}`;
                                     return (
                                         <Fragment key={month}>
@@ -288,15 +267,7 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                     </span>
                                                 </TableHead>
                                                 <TableCell className='px-2 py-2'>
-                                                    <Badge
-                                                        variant='outline'
-                                                        className={`gap-1 px-1.5 ${tone}`}
-                                                    >
-                                                        {StatusIcon && (
-                                                            <StatusIcon aria-hidden='true' />
-                                                        )}
-                                                        {statusLabel}
-                                                    </Badge>
+                                                    <DebtPaymentBadge status={status} />
                                                     {paidCount > 0 &&
                                                         paidCount < scheduled.length && (
                                                             <span className='text-muted-foreground mt-1 block text-xs whitespace-normal'>

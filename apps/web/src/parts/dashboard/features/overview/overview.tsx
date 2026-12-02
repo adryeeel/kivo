@@ -102,23 +102,24 @@ export function Overview({
                         </GoalCard>
                     </section>
                 )}
-                <CategoryBreakdown
-                    data={data}
-                    breakdown={spending.breakdown}
-                    total={spending.total}
-                    onSelect={onCategorySelect}
-                />
-                {isPersonal ? (
+                {isPersonal && (
                     <>
-                        <DebtOverview data={data} onView={viewDebts} />
                         <IncomeOverview
                             data={data}
                             month={month}
                             onView={viewIncome}
                             onFamily={viewFamilyExpenses}
                         />
+                        <DebtOverview data={data} onView={viewDebts} />
                     </>
-                ) : (
+                )}
+                <CategoryBreakdown
+                    data={data}
+                    breakdown={spending.breakdown}
+                    total={spending.total}
+                    onSelect={onCategorySelect}
+                />
+                {!isPersonal && (
                     <>
                         <div className='hidden xl:block'>
                             <Balances data={data} onViewAll={viewBalances} />
