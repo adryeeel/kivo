@@ -1,10 +1,17 @@
 import { useId, useRef, Fragment, useState } from 'react';
 
 import { Badge } from '@kivo/ui/primitive/badge';
+import { Label } from '@kivo/ui/primitive/label';
 import { Button } from '@kivo/ui/primitive/button';
+import { Checkbox } from '@kivo/ui/primitive/checkbox';
 import { SelectMenu } from '@kivo/ui/primitive/select';
-import { CheckIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
+import {
+    CheckIcon,
+    ChevronDownIcon,
+    CircleAlertIcon,
+    TriangleAlertIcon,
+} from '@kivo/ui/icons/symbols';
 import {
     Table,
     TableRow,
@@ -16,13 +23,22 @@ import {
 
 import type { Debt, DebtMonth } from '../helpers/debt';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
-import { debtMonth, paymentStatus } from '../helpers/debt';
+import { debtMonth, paidDebtIds, paymentStatus, scheduledDebtPayments } from '../helpers/debt';
 
+const successTone = 'bg-primary/8 text-primary';
 const statuses = {
-    due: { label: 'Due', variant: 'default' },
-    paid: { label: 'Paid', variant: 'secondary' },
-    upcoming: { label: 'Upcoming', variant: 'outline' },
-    overdue: { label: 'Overdue', variant: 'destructive' },
+    upcoming: { icon: null, label: 'Upcoming', tone: 'text-muted-foreground' },
+    paid: { label: 'Paid', icon: CheckIcon, tone: `border-transparent ${successTone}` },
+    overdue: {
+        label: 'Overdue',
+        icon: TriangleAlertIcon,
+        tone: 'border-transparent bg-destructive/10 text-destructive',
+    },
+    due: {
+        label: 'Due',
+        icon: CircleAlertIcon,
+        tone: 'border-transparent bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200',
+    },
 } as const;
 
 const statusOptions = [
@@ -30,7 +46,6 @@ const statusOptions = [
     ...Object.entries(statuses).map(([value, { label }]) => ({ value, label })),
 ];
 const pageSize = 6;
-const successTone = 'bg-primary/8 text-primary';
 
 interface Props {
     asOf: string;
@@ -40,7 +55,7 @@ interface Props {
 }
 
 export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props) {
-    const { total, money, projection, monthLabel, paidMonths, togglePaid, planMessage } = planState;
+    const { plan, total, money, projection, monthLabel, planMessage, setPaymentPaid } = planState;
     const [selectedYear, setYear] = useState('all');
     const [statusFilter, setStatusFilter] = useState('all');
     const [page, setPage] = useState(0);
@@ -92,7 +107,18 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
 
     const payments = projection.months.map((payment) => {
         const month = debtMonth(asOf, payment.month);
-        return { month, payment, status: paymentStatus(month, currentMonth, paidMonths) };
+        const scheduled = scheduledDebtPayments(payment);
+        const paid = paidDebtIds(plan, month, scheduled);
+        const paidCount = scheduled.filter(({ debtId }) => paid.includes(debtId)).length;
+
+        return {
+            paid,
+            month,
+            payment,
+            scheduled,
+            paidCount,
+            status: paymentStatus(month, currentMonth, paidCount === scheduled.length),
+        };
     });
     const monthlyPayment = payments.find(({ month }) => month === currentMonth);
     const settled =
@@ -177,16 +203,22 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                     </div>
                 </CardHeader>
                 <CardContent className='px-0'>
-                    <Table aria-label='Monthly payment accrual' className='border-y tabular-nums'>
+                    <Table
+                        aria-label='Monthly payment accrual'
+                        className='table-fixed border-y tabular-nums @3xl:table-auto'
+                    >
                         <TableHeader>
-                            <TableRow className='bg-muted/45'>
-                                <TableHead scope='col' className='px-2 sm:pl-4'>
+                            <TableRow className='bg-muted'>
+                                <TableHead
+                                    scope='col'
+                                    className='h-10 w-[31%] px-2 sm:pl-4 @3xl:w-auto'
+                                >
                                     Month
                                 </TableHead>
-                                <TableHead scope='col' className='px-2'>
+                                <TableHead scope='col' className='h-10 w-[31%] px-2 @3xl:w-auto'>
                                     Status
                                 </TableHead>
-                                <TableHead scope='col' className='px-2 text-right'>
+                                <TableHead scope='col' className='h-10 px-2 text-right'>
                                     Payment
                                 </TableHead>
                                 <TableHead
@@ -207,7 +239,7 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                 >
                                     Balance
                                 </TableHead>
-                                <TableHead scope='col' className='w-10 px-2'>
+                                <TableHead scope='col' className='w-12 px-1'>
                                     <span className='sr-only'>Details</span>
                                 </TableHead>
                             </TableRow>
@@ -216,23 +248,28 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                             {filtered.length === 0 && (
                                 <TableRow>
                                     <TableCell
-                                        colSpan={7}
+                                        colSpan={4}
                                         className='text-muted-foreground p-4 whitespace-normal'
                                     >
                                         No payments match these filters.
                                     </TableCell>
+                                    <TableCell colSpan={3} className='hidden @3xl:table-cell' />
                                 </TableRow>
                             )}
                             {filtered
                                 .slice(start, start + pageSize)
-                                .map(({ month, status, payment }) => {
+                                .map(({ paid, month, status, payment, scheduled, paidCount }) => {
                                     const label = monthLabel(payment.month);
                                     const open = expanded === payment.month;
-                                    const paid = status === 'paid';
+                                    const {
+                                        tone,
+                                        icon: StatusIcon,
+                                        label: statusLabel,
+                                    } = statuses[status];
                                     const detailsId = `${id}-${payment.month}`;
                                     return (
                                         <Fragment key={month}>
-                                            <TableRow>
+                                            <TableRow className='bg-card has-aria-expanded:bg-card'>
                                                 <TableHead
                                                     scope='row'
                                                     className='h-auto px-2 py-2 whitespace-normal sm:pl-4'
@@ -244,15 +281,25 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                         {label}
                                                     </span>
                                                 </TableHead>
-                                                <TableCell className='px-2'>
+                                                <TableCell className='px-2 py-2'>
                                                     <Badge
-                                                        variant={statuses[status].variant}
-                                                        className={paid ? successTone : undefined}
+                                                        variant='outline'
+                                                        className={`gap-1 px-1.5 ${tone}`}
                                                     >
-                                                        {statuses[status].label}
+                                                        {StatusIcon && (
+                                                            <StatusIcon aria-hidden='true' />
+                                                        )}
+                                                        {statusLabel}
                                                     </Badge>
+                                                    {paidCount > 0 &&
+                                                        paidCount < scheduled.length && (
+                                                            <span className='text-muted-foreground mt-1 block text-xs whitespace-normal'>
+                                                                {paidCount} of {scheduled.length}{' '}
+                                                                paid
+                                                            </span>
+                                                        )}
                                                 </TableCell>
-                                                <TableCell className='px-2 text-right font-medium'>
+                                                <TableCell className='px-2 py-2 text-right font-medium wrap-anywhere whitespace-normal'>
                                                     {money(payment.paymentMinor)}
                                                 </TableCell>
                                                 <TableCell className='hidden text-right @3xl:table-cell'>
@@ -267,11 +314,11 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                 <TableCell className='hidden text-right @3xl:table-cell'>
                                                     {money(payment.balanceMinor)}
                                                 </TableCell>
-                                                <TableCell className='px-2 text-right'>
+                                                <TableCell className='px-1 py-1 text-right'>
                                                     <Button
                                                         size='icon-sm'
                                                         variant='ghost'
-                                                        className='pointer-coarse:size-10'
+                                                        className='aria-expanded:bg-muted pointer-coarse:size-10'
                                                         aria-label={`Payment breakdown for ${label}`}
                                                         aria-expanded={open}
                                                         aria-controls={open ? detailsId : undefined}
@@ -291,37 +338,52 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                                 </TableCell>
                                             </TableRow>
                                             {open && (
-                                                <TableRow className='bg-muted/40'>
+                                                <TableRow className='bg-background'>
                                                     <TableCell
                                                         id={detailsId}
-                                                        colSpan={7}
-                                                        className='px-3 py-4 whitespace-normal sm:px-4'
+                                                        colSpan={4}
+                                                        className='border-l-primary/25 border-l-2 px-3 py-3 whitespace-normal sm:px-4'
                                                     >
                                                         <PaymentDetails
-                                                            payment={payment}
+                                                            id={detailsId}
+                                                            paid={paid}
+                                                            paidCount={paidCount}
                                                             money={money}
+                                                            payment={payment}
+                                                            scheduled={scheduled}
                                                             debtNames={debtNames}
-                                                        />
-                                                        <Button
-                                                            size='sm'
-                                                            variant='outline'
-                                                            className='mt-3 pointer-coarse:min-h-11'
-                                                            aria-label={`Mark ${paid ? 'unpaid' : 'paid'} for ${label}`}
-                                                            onClick={() => {
-                                                                if (statusFilter !== 'all') {
+                                                            onChange={(debtId, checked) => {
+                                                                const count =
+                                                                    paidCount + (checked ? 1 : -1);
+                                                                const nextStatus = paymentStatus(
+                                                                    month,
+                                                                    currentMonth,
+                                                                    count === scheduled.length,
+                                                                );
+                                                                if (
+                                                                    statusFilter !== 'all' &&
+                                                                    nextStatus !== status
+                                                                ) {
                                                                     heading.current?.focus();
                                                                     setExpanded(undefined);
                                                                     setPage(shownPage);
                                                                 }
-                                                                togglePaid(month);
+                                                                setPaymentPaid(
+                                                                    month,
+                                                                    debtId,
+                                                                    checked,
+                                                                    paid,
+                                                                );
                                                                 setNotice(
-                                                                    `${label} marked ${paid ? 'unpaid' : 'paid'}.`,
+                                                                    `${debtNames.get(debtId)}, ${label}, marked ${checked ? 'paid' : 'unpaid'}.`,
                                                                 );
                                                             }}
-                                                        >
-                                                            {paid ? 'Mark unpaid' : 'Mark paid'}
-                                                        </Button>
+                                                        />
                                                     </TableCell>
+                                                    <TableCell
+                                                        colSpan={3}
+                                                        className='hidden @3xl:table-cell'
+                                                    />
                                                 </TableRow>
                                             )}
                                         </Fragment>
@@ -372,41 +434,83 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
 }
 
 function PaymentDetails({
+    id,
+    paid,
     money,
     payment,
+    onChange,
+    paidCount,
+    scheduled,
     debtNames,
 }: {
+    id: string;
+    paid: string[];
+    paidCount: number;
     payment: DebtMonth;
+    scheduled: DebtMonth['payments'];
     money: (amount: number) => string;
     debtNames: Map<string, string>;
+    onChange: (debtId: string, checked: boolean) => void;
 }) {
+    const unpaid = scheduled.reduce(
+        (sum, item) => sum + (paid.includes(item.debtId) ? 0 : item.paymentMinor),
+        0,
+    );
+
     return (
-        <div className='flex flex-col gap-3'>
-            <dl className='grid grid-cols-2 gap-3 sm:grid-cols-3 @3xl:hidden'>
+        <div className='flex max-w-xl flex-col gap-3'>
+            <dl className='grid grid-cols-2 gap-3 text-xs @3xl:hidden'>
                 {[
                     { label: 'Principal', amount: payment.paymentMinor - payment.interestMinor },
                     { label: 'Interest', amount: payment.interestMinor },
-                    { label: 'Remaining balance', amount: payment.balanceMinor },
                 ].map(({ label, amount }) => (
-                    <div key={label} className='min-w-0'>
+                    <div key={label} className='flex min-w-0 flex-wrap items-baseline gap-x-1.5'>
                         <dt className='text-muted-foreground'>{label}</dt>
                         <dd className='font-medium wrap-anywhere'>{money(amount)}</dd>
                     </div>
                 ))}
             </dl>
-            <div className='flex min-w-0 flex-col gap-1'>
-                <p className='font-medium'>Payment by debt</p>
-                <dl className='flex max-w-md flex-col gap-1'>
-                    {payment.payments.map((item) => (
-                        <div key={item.debtId} className='flex flex-wrap justify-between gap-x-3'>
-                            <dt className='text-muted-foreground min-w-0 wrap-anywhere'>
-                                {debtNames.get(item.debtId)}
-                            </dt>
-                            <dd>{money(item.paymentMinor)}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </div>
+            <fieldset
+                aria-labelledby={`${id}-heading`}
+                className='bg-card min-w-0 overflow-hidden rounded-lg border'
+            >
+                <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-3 py-2'>
+                    <div>
+                        <p id={`${id}-heading`} className='font-medium'>
+                            Payment by debt
+                        </p>
+                        <p className='text-muted-foreground text-xs'>
+                            {paidCount} of {scheduled.length} paid
+                        </p>
+                    </div>
+                    <p className='text-muted-foreground text-xs'>
+                        Still to pay{' '}
+                        <strong className='text-foreground font-medium'>{money(unpaid)}</strong>
+                    </p>
+                </div>
+                <div className='divide-y'>
+                    {scheduled.map(({ debtId, paymentMinor }) => {
+                        const name = debtNames.get(debtId) ?? debtId;
+                        const checkboxId = `${id}-${debtId}`;
+                        return (
+                            <Label
+                                key={debtId}
+                                htmlFor={checkboxId}
+                                className='hover:bg-muted/40 min-h-11 cursor-pointer gap-2.5 px-3 py-2 leading-snug'
+                            >
+                                <Checkbox
+                                    id={checkboxId}
+                                    aria-label={`Mark ${name} paid`}
+                                    checked={paid.includes(debtId)}
+                                    onCheckedChange={(checked) => onChange(debtId, checked)}
+                                />
+                                <span className='min-w-0 flex-1 wrap-anywhere'>{name}</span>
+                                <span className='shrink-0'>{money(paymentMinor)}</span>
+                            </Label>
+                        );
+                    })}
+                </div>
+            </fieldset>
         </div>
     );
 }

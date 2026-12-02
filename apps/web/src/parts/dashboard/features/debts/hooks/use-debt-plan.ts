@@ -37,16 +37,16 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
     const monthLabel = (number: number, monthStyle?: 'short' | 'long') =>
         formatMonth(debtMonth(data.asOf, number), data.workspace.locale, monthStyle);
     const payoff = ready ? monthLabel(projection.months.length) : 'Review your plan';
-    const paidMonths = data.debtPlan.paidMonths ?? [];
-    const nextUnpaid = ready
-        ? nextUnpaidDebtMonth(projection.months, data.asOf, paidMonths)
-        : undefined;
-    const togglePaid = (month: string) => {
+    const nextUnpaid = ready ? nextUnpaidDebtMonth(projection.months, data.asOf, plan) : undefined;
+    const setPaymentPaid = (month: string, debtId: string, checked: boolean, paid: string[]) => {
         onPlanChange({
             ...data.debtPlan,
-            paidMonths: paidMonths.includes(month)
-                ? paidMonths.filter((paid) => paid !== month)
-                : [...paidMonths, month],
+            paidPayments: {
+                ...data.debtPlan.paidPayments,
+                [month]: checked
+                    ? [...new Set([...paid, debtId])]
+                    : paid.filter((id) => id !== debtId),
+            },
         });
     };
     const planMessage =
@@ -90,13 +90,12 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
         projection,
         monthLabel,
         nextUnpaid,
-        paidMonths,
-        togglePaid,
         budgetInput,
         planMessage,
         targetMonths,
         updateBudget,
         changeBudget,
+        setPaymentPaid,
         changeStrategy,
         setTargetMonths,
     };

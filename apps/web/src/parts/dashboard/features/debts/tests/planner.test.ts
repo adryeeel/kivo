@@ -56,8 +56,34 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await expect.element(table.getByRole('row', { name: /Jan 2027 Due/ })).toBeVisible();
     await expect.element(table.getByRole('row', { name: /Feb 2027 Upcoming/ })).toBeVisible();
 
+    const openingX = paymentDetails('January 2027').element().getBoundingClientRect().x;
+    const checks = table.getByRole('checkbox');
+    const card = table.getByRole('checkbox', { name: 'Mark Everyday credit card paid' });
     await paymentDetails('January 2027').click();
-    await table.getByRole('button', { name: 'Mark paid for January 2027' }).click();
+    expect(paymentDetails('January 2027').element().getBoundingClientRect().x).toBe(openingX);
+    expect(paymentDetails('December 2026').element().getBoundingClientRect().x).toBe(openingX);
+    const headerRow = table.getByRole('row', { name: /Month Status Payment/ }).element();
+    const monthRow = table.getByRole('row', { name: /Jan 2027 Due/ }).element();
+    const detailRow = table.getByRole('row').filter({ hasText: 'Payment by debt' }).element();
+    const surfaces = new Set(
+        [headerRow, monthRow, detailRow].map((row) => getComputedStyle(row).backgroundColor),
+    );
+    expect(surfaces.size).toBe(3);
+    const viewport = table.element().parentElement!;
+    expect(viewport.scrollWidth).toBe(viewport.clientWidth);
+
+    await table.getByText('Everyday credit card', { exact: true }).click();
+    await expect.element(card).toBeChecked();
+    await expect
+        .element(table.getByRole('row', { name: /Jan 2027 Due 1 of 3 paid/ }))
+        .toBeVisible();
+    const debtPayments = table.getByRole('group', { name: 'Payment by debt' });
+    await expect.element(debtPayments.getByText('€290', { exact: true })).toBeVisible();
+    checks.nth(1).element().focus();
+    await userEvent.keyboard(' ');
+    await expect.element(checks.nth(1)).toBeChecked();
+    await checks.nth(2).click();
+    await expect.element(table.getByRole('row', { name: /Jan 2027 Paid/ })).toBeVisible();
     await expect.element(settled).not.toBeInTheDocument();
 
     await status.click();
@@ -66,7 +92,16 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await paymentDetails('December 2026').click();
     const details = table.getByRole('row').filter({ hasText: 'Payment by debt' });
     await expect.element(details.getByText('€85.90', { exact: true })).toBeVisible();
-    await table.getByRole('button', { name: 'Mark paid for December 2026' }).click();
+    await expect.element(details.getByText('Remaining balance')).not.toBeInTheDocument();
+    await card.click();
+    await expect.element(card).toBeChecked();
+    await expect.element(debtPayments.getByText('€290', { exact: true })).toBeVisible();
+    await expect
+        .element(screen.getByRole('region', { name: 'Debt summary' }))
+        .toMatchTextContent(/Next unpaid payment.*€290/);
+    await checks.nth(1).click();
+    await expect.element(settled).not.toBeInTheDocument();
+    await checks.nth(2).click();
     await expect.element(settled).toBeVisible();
     await expect.element(table.getByText('No payments match these filters.')).toBeVisible();
 
@@ -76,7 +111,8 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await page.getByRole('option', { exact: true, name: '2027' }).click();
     await expect.element(paymentDetails('December 2026')).not.toBeInTheDocument();
     await paymentDetails('January 2027').click();
-    await table.getByRole('button', { name: 'Mark unpaid for January 2027' }).click();
+    await expect.element(card).toBeChecked();
+    await card.click();
     await expect.element(settled).not.toBeInTheDocument();
 
     await status.click();

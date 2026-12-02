@@ -18,7 +18,7 @@ export function DebtOverview({ data, onView }: { data: DashboardData; onView: ()
 
     const nextPayment =
         projection?.status === 'paid-off'
-            ? nextUnpaidDebtMonth(projection.months, data.asOf, data.debtPlan.paidMonths ?? [])
+            ? nextUnpaidDebtMonth(projection.months, data.asOf, data.debtPlan)
             : undefined;
 
     return (
