@@ -73,7 +73,7 @@ export function ViewHeader({
                                     : 'A plan for the everyday.'}
                 </p>
             </div>
-            <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2 pointer-coarse:[&>button[aria-haspopup=dialog]]:min-h-11'>
+            <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2'>
                 {view !== 'goals' && view !== 'balances' && view !== 'debts' && (
                     <SelectMenu
                         value={month}
@@ -83,7 +83,6 @@ export function ViewHeader({
                             label: formatMonth(item.value, data.workspace.locale),
                         }))}
                         trigger={{
-                            size: 'sm',
                             className: 'max-w-full',
                             'aria-label': 'Select month',
                         }}

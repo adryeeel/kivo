@@ -95,9 +95,7 @@ export function TaxPaymentDialog({
                         </Field>
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
-                            <Button size='sm' type='submit'>
-                                Record sample payment
-                            </Button>
+                            <Button type='submit'>Record sample payment</Button>
                         </DialogFooter>
                     </FieldGroup>
                 </form>

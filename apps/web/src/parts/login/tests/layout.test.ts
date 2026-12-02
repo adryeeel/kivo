@@ -23,6 +23,8 @@ it.for(viewports)('keeps the login usable at $width×$height', async ({ width, h
         .toBeVisible();
 
     expect(document.documentElement.scrollWidth).toBe(width);
+    const submit = screen.getByRole('button', { exact: true, name: 'Sign in' });
+    expect(submit.element().getBoundingClientRect().height).toBe(44);
 
     await expect
         .element(screen.getByRole('complementary', { name: 'Preview notice' }))

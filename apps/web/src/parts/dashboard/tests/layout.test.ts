@@ -22,6 +22,26 @@ it.for(cases)('fits a $width px viewport in $theme mode', async ({ width, theme 
     expect(document.documentElement.scrollWidth).toBe(width);
 });
 
+it.for([390, 1440])('aligns the dashboard controls and date field at %s px', async (width) => {
+    await setViewport(width, 844);
+    const screen = await renderDashboard();
+    const month = screen.getByRole('combobox', { name: 'Select month' });
+    const add = screen.getByRole('button', { exact: true, name: 'Add expense' });
+
+    expect(month.element().getBoundingClientRect().height).toBe(44);
+    expect(add.element().getBoundingClientRect().height).toBe(44);
+    await add.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Add a shared expense' });
+    const date = dialog.getByLabelText('Date', { exact: true }).element();
+    const field = date.closest('[data-slot="input-group"]')!;
+    const calendar = dialog.getByRole('button', { name: 'Choose expense date' });
+    await expect.poll(() => field.getBoundingClientRect().height).toBe(44);
+    expect(calendar.element().getBoundingClientRect().height).toBe(44);
+    await calendar.click();
+    await expect.element(page.getByRole('dialog', { name: 'Choose expense date' })).toBeVisible();
+});
+
 it('keeps navigation usable with enlarged text on a narrow screen', async () => {
     await setViewport(320, 844);
     enlargeText();

@@ -166,6 +166,10 @@ it.for([
     const panel = page.getByRole('dialog', { name, exact: true });
     await expect.element(panel).toBeVisible();
     expect(drawer.checkVisibility()).toBe(true);
+    const backdrop = document.querySelector('[data-slot="dialog-overlay"][data-open]');
+    expect(backdrop && getComputedStyle(backdrop).backdropFilter !== 'none').toBe(
+        name === 'Account' ? null : true,
+    );
     expect(panel.element().scrollWidth).toBeLessThanOrEqual(panel.element().clientWidth);
     await userEvent.keyboard('{Escape}');
     await expect.element(panel).not.toBeInTheDocument();

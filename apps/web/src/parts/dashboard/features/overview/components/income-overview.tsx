@@ -47,10 +47,10 @@ export function IncomeOverview({
                 </p>
             </CardContent>
             <CardFooter className='flex flex-wrap gap-2'>
-                <Button size='sm' variant='outline' onClick={onView}>
+                <Button variant='outline' onClick={onView}>
                     View income & taxes
                 </Button>
-                <Button size='sm' variant='ghost' onClick={onFamily}>
+                <Button variant='ghost' onClick={onFamily}>
                     View family expenses
                 </Button>
             </CardFooter>

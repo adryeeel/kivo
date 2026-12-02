@@ -40,7 +40,6 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                     </div>
                     <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                         <Button
-                            size='sm'
                             variant='ghost'
                             className='max-w-full whitespace-normal'
                             onClick={onBudget}

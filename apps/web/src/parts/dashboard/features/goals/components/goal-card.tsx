@@ -44,7 +44,6 @@ export function GoalCard({ goal, children, workspace, onViewAll, onContribute }:
                     {onViewAll && (
                         <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                             <Button
-                                size='sm'
                                 variant='ghost'
                                 className='max-w-full whitespace-normal'
                                 onClick={onViewAll}
@@ -86,11 +85,7 @@ export function GoalCard({ goal, children, workspace, onViewAll, onContribute }:
                     </p>
                     <DialogTrigger
                         render={
-                            <Button
-                                size='sm'
-                                variant='outline'
-                                className='max-w-full whitespace-normal'
-                            />
+                            <Button variant='outline' className='max-w-full whitespace-normal' />
                         }
                     >
                         <PlusIcon data-icon='inline-start' aria-hidden='true' />

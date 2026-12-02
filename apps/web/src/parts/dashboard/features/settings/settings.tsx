@@ -21,7 +21,7 @@ interface Props {
 export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Props) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent finalFocus={finalFocus}>
+            <DialogContent finalFocus={finalFocus} forceBackdrop>
                 <DialogHeader>
                     <DialogTitle>Settings</DialogTitle>
                     <DialogDescription>

@@ -43,7 +43,7 @@ export function DashboardSignIn({ open, anchor, forSpaces, finalFocus, onOpenCha
                 <Link
                     href='/login'
                     ref={link}
-                    className={buttonVariants({ size: 'sm' })}
+                    className={buttonVariants()}
                     onClick={() => onOpenChange(false)}
                 >
                     Go to sign in

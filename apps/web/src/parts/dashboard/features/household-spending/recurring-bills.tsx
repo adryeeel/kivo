@@ -110,9 +110,7 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
                     </CardDescription>
                     <CardAction className='row-span-1 -mt-1.5 -mr-3'>
                         <Button
-                            size='sm'
                             variant='ghost'
-                            className='pointer-coarse:min-h-11'
                             ref={addButton}
                             aria-haspopup='dialog'
                             onClick={(event) => openEditor(event.currentTarget, { type: 'add' })}

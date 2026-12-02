@@ -53,9 +53,7 @@ export function GoalContributionForm({ goal, open, onSaved, currency, onContribu
                     )}
                 </AmountField>
                 <DialogFooter>
-                    <Button size='sm' type='submit'>
-                        Mark sample amount as saved
-                    </Button>
+                    <Button type='submit'>Mark sample amount as saved</Button>
                 </DialogFooter>
             </FieldGroup>
         </form>

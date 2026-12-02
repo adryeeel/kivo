@@ -18,7 +18,11 @@ it.for(viewports)('fits the hero and preview at $width×$height', async ({ width
 
     const screen = await renderHome();
 
-    await expect.element(screen.getByRole('link', { name: 'Explore the demo' })).toBeVisible();
+    const demo = screen.getByRole('link', { name: 'Explore the demo' });
+    await expect.element(demo).toBeVisible();
+    expect(demo.element().getBoundingClientRect().height).toBe(44);
+    const signIn = screen.getByRole('link', { name: 'Sign-in preview' });
+    expect(signIn.element().getBoundingClientRect().height).toBe(44);
 
     await expect
         .element(screen.getByRole('complementary', { name: 'Your family space' }))

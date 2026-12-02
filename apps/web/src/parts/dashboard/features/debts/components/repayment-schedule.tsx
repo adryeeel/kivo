@@ -103,12 +103,7 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                             : 'Add a debt with an outstanding balance to start a schedule.'}
                     </p>
                     {total > 0 && (
-                        <Button
-                            size='sm'
-                            variant='outline'
-                            aria-haspopup='dialog'
-                            onClick={onEditPlan}
-                        >
+                        <Button variant='outline' aria-haspopup='dialog' onClick={onEditPlan}>
                             Review payoff plan
                         </Button>
                     )}
@@ -407,7 +402,6 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                         {lastPage > 0 && (
                             <div className='flex flex-wrap gap-2'>
                                 <Button
-                                    size='sm'
                                     variant='outline'
                                     disabled={shownPage === 0}
                                     onClick={() => {
@@ -418,7 +412,6 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                                     Previous
                                 </Button>
                                 <Button
-                                    size='sm'
                                     variant='outline'
                                     disabled={shownPage === lastPage}
                                     onClick={() => {
@@ -467,7 +460,6 @@ function ColumnFilter({
             <DropdownMenuTrigger
                 render={
                     <Button
-                        size='sm'
                         variant='ghost'
                         className='data-[filtered]:bg-primary/10 data-[filtered]:text-primary -ml-1.5 gap-1 px-1.5 pointer-coarse:min-h-10'
                     />

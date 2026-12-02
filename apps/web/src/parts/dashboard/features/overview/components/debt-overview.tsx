@@ -62,7 +62,7 @@ export function DebtOverview({ data, onView }: { data: DashboardData; onView: ()
                 )}
             </CardContent>
             <CardFooter>
-                <Button size='sm' variant='outline' onClick={onView}>
+                <Button variant='outline' onClick={onView}>
                     View debts
                 </Button>
             </CardFooter>

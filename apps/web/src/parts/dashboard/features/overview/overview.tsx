@@ -71,12 +71,7 @@ export function Overview({
                             <CardTitle as='h2'>Family balances</CardTitle>
                             <CardDescription>{balanceLabel} · All time</CardDescription>
                             <CardAction className='-mt-1 -mr-2'>
-                                <Button
-                                    size='sm'
-                                    variant='ghost'
-                                    className='pointer-coarse:min-h-11'
-                                    onClick={viewBalances}
-                                >
+                                <Button variant='ghost' onClick={viewBalances}>
                                     View balances
                                 </Button>
                             </CardAction>

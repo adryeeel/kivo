@@ -77,7 +77,7 @@ export function AddTaxNotice({
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <Button size='sm' variant='outline' aria-haspopup='dialog' onClick={openNotice}>
+            <Button variant='outline' aria-haspopup='dialog' onClick={openNotice}>
                 Add tax notice
             </Button>
             <DialogContent>
@@ -100,7 +100,6 @@ export function AddTaxNotice({
                                     { value: 'irs', label: 'IRS · Income tax' },
                                 ]}
                                 trigger={{
-                                    size: 'sm',
                                     id: 'notice-kind',
                                     className:
                                         'w-full *:data-[slot=select-value]:whitespace-normal',
@@ -150,7 +149,6 @@ export function AddTaxNotice({
                                     })),
                                 ]}
                                 trigger={{
-                                    size: 'sm',
                                     id: 'notice-income',
                                     className:
                                         'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
@@ -159,9 +157,7 @@ export function AddTaxNotice({
                         </Field>
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
-                            <Button size='sm' type='submit'>
-                                Save sample notice
-                            </Button>
+                            <Button type='submit'>Save sample notice</Button>
                         </DialogFooter>
                     </FieldGroup>
                 </form>

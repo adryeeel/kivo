@@ -39,14 +39,16 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
 function DialogContent({
     children,
     className,
+    forceBackdrop = false,
     showCloseButton = true,
     ...props
 }: DialogPrimitive.Popup.Props & {
     showCloseButton?: boolean;
+    forceBackdrop?: boolean;
 }) {
     return (
         <DialogPortal>
-            <DialogOverlay />
+            <DialogOverlay forceRender={forceBackdrop} />
             <DialogPrimitive.Popup
                 data-slot='dialog-content'
                 className={cn(

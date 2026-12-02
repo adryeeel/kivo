@@ -65,9 +65,7 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                     {total > 0 && (
                         <Button
                             ref={planButton}
-                            size='sm'
                             variant='outline'
-                            className='pointer-coarse:min-h-11'
                             aria-haspopup='dialog'
                             onClick={openPlanner}
                         >
@@ -88,12 +86,7 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                         <p className='min-w-0 text-sm wrap-anywhere'>
                             Review your monthly payoff plan for <strong>{addedDebt}</strong>.
                         </p>
-                        <Button
-                            size='sm'
-                            variant='outline'
-                            aria-haspopup='dialog'
-                            onClick={openPlanner}
-                        >
+                        <Button variant='outline' aria-haspopup='dialog' onClick={openPlanner}>
                             Review payoff plan
                         </Button>
                     </div>
@@ -139,7 +132,7 @@ export function Debts({ data, onSave, onPlanChange }: Props) {
                     </DialogHeader>
                     <PlanControls currency={currency} planState={planState} />
                     <DialogFooter>
-                        <DialogClose render={<Button size='sm' />}>Done</DialogClose>
+                        <DialogClose render={<Button />}>Done</DialogClose>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>

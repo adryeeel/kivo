@@ -75,7 +75,6 @@ export function PlanControls({ currency, planState }: Props) {
                             },
                         ]}
                         trigger={{
-                            size: 'sm',
                             id: 'debt-strategy',
                             className:
                                 'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
@@ -102,7 +101,6 @@ export function PlanControls({ currency, planState }: Props) {
                                 label: `Debt-free within ${value} months`,
                             }))}
                             trigger={{
-                                size: 'sm',
                                 id: 'debt-target',
                                 className:
                                     'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
@@ -117,7 +115,6 @@ export function PlanControls({ currency, planState }: Props) {
                         , including today’s minimums.
                     </p>
                     <Button
-                        size='sm'
                         variant='outline'
                         className='w-full whitespace-normal'
                         disabled={required > 1000000000}

@@ -103,7 +103,6 @@ export function TaxNoticeRow({ data, notice, onPayment }: Props) {
             </Collapsible>
             {remaining > 0 && (
                 <Button
-                    size='sm'
                     variant='outline'
                     className='w-fit max-w-full whitespace-normal'
                     aria-label={`Record payment for ${notice.description}`}

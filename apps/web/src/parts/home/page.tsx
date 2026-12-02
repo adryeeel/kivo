@@ -37,7 +37,7 @@ export function HomePage() {
                                 className={buttonVariants({
                                     variant: 'outline',
                                     className:
-                                        'h-auto min-h-11 max-w-full py-2.5 text-center whitespace-normal wrap-anywhere',
+                                        'max-w-full text-center whitespace-normal wrap-anywhere',
                                 })}
                             >
                                 Sign-in preview

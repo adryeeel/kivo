@@ -59,7 +59,7 @@ export function AddGoal({ onSave, currency }: Props) {
 
     return (
         <Dialog open={open} onOpenChange={changeOpen}>
-            <DialogTrigger render={<Button size='sm' />}>
+            <DialogTrigger render={<Button />}>
                 <PlusIcon data-icon='inline-start' aria-hidden='true' />
                 Add goal
             </DialogTrigger>
@@ -105,9 +105,7 @@ export function AddGoal({ onSave, currency }: Props) {
                             <Textarea id='goal-description' name='description' maxLength={200} />
                         </Field>
                         <DialogFooter>
-                            <Button size='sm' type='submit'>
-                                Create goal
-                            </Button>
+                            <Button type='submit'>Create goal</Button>
                         </DialogFooter>
                     </FieldGroup>
                 </form>

@@ -97,9 +97,8 @@ export function BalanceActivity({ data }: Props) {
                             </Accordion>
                             {expenses.length > previewCount && (
                                 <Button
-                                    size='sm'
                                     variant='ghost'
-                                    className='mt-2 pointer-coarse:min-h-11'
+                                    className='mt-2'
                                     aria-expanded={showAll}
                                     aria-controls={expensesId}
                                     onClick={() => setShowAll(!showAll)}

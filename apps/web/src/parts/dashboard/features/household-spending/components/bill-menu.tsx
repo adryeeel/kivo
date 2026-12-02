@@ -45,11 +45,7 @@ export function BillMenu({ name, onEdit, onDetails }: Props) {
             >
                 <EllipsisVerticalIcon aria-hidden='true' />
             </DropdownMenuTrigger>
-            <DropdownMenuContent
-                align='end'
-                sideOffset={6}
-                className='w-36 [&>[role=menuitem]]:pointer-fine:min-h-9'
-            >
+            <DropdownMenuContent align='end' sideOffset={6} className='w-36'>
                 <DropdownMenuItem
                     onClick={() => {
                         pending.current = onDetails;

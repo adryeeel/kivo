@@ -39,7 +39,7 @@ export function AddExpense({ data, month, onSave }: Props) {
 
     return (
         <Dialog open={open} onOpenChange={changeOpen}>
-            <DialogTrigger render={<Button size='sm' />}>
+            <DialogTrigger render={<Button />}>
                 <PlusIcon aria-hidden='true' data-icon='inline-start' />
                 Add expense
             </DialogTrigger>
@@ -77,7 +77,7 @@ export function AddExpense({ data, month, onSave }: Props) {
                         {!splitLater && <ExpenseSplit data={data} shares={shares} />}
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
-                            <Button size='sm' type='submit' className='ml-auto'>
+                            <Button type='submit' className='ml-auto'>
                                 Add sample expense
                             </Button>
                         </DialogFooter>

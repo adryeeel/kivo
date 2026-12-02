@@ -122,7 +122,7 @@ export function Expenses({
                                 Try another search or category, or add your first expense.
                             </EmptyDescription>
                         </EmptyHeader>
-                        <Button size='sm' variant='outline' onClick={clearFilters}>
+                        <Button variant='outline' onClick={clearFilters}>
                             Clear filters
                         </Button>
                     </Empty>

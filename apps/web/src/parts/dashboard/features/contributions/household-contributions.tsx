@@ -141,7 +141,6 @@ export function HouseholdContributions({ data, month, onChange }: Props) {
                             ref={editTrigger}
                             render={
                                 <Button
-                                    size='sm'
                                     variant='outline'
                                     className='max-w-full whitespace-normal'
                                 />

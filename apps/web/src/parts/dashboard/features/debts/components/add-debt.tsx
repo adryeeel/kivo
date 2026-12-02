@@ -19,13 +19,7 @@ export function AddDebt({ onSave, disabled, currency }: Props) {
 
     return (
         <>
-            <Button
-                size='sm'
-                className='pointer-coarse:min-h-11'
-                disabled={disabled}
-                aria-haspopup='dialog'
-                onClick={openEditor}
-            >
+            <Button disabled={disabled} aria-haspopup='dialog' onClick={openEditor}>
                 <PlusIcon data-icon='inline-start' aria-hidden='true' />
                 Add debt
             </Button>
