@@ -4,14 +4,7 @@ import { Badge } from '@kivo/ui/primitive/badge';
 import { Label } from '@kivo/ui/primitive/label';
 import { Button } from '@kivo/ui/primitive/button';
 import { Checkbox } from '@kivo/ui/primitive/checkbox';
-import { SelectMenu } from '@kivo/ui/primitive/select';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
-import {
-    CheckIcon,
-    ChevronDownIcon,
-    CircleAlertIcon,
-    TriangleAlertIcon,
-} from '@kivo/ui/icons/symbols';
 import {
     Table,
     TableRow,
@@ -20,6 +13,22 @@ import {
     TableCell,
     TableHeader,
 } from '@kivo/ui/primitive/table';
+import {
+    DropdownMenu,
+    DropdownMenuTrigger,
+    DropdownMenuContent,
+    DropdownMenuRadioItem,
+    DropdownMenuRadioGroup,
+} from '@kivo/ui/primitive/dropdown-menu';
+import {
+    CheckIcon,
+    ClockIcon,
+    ListFilterIcon,
+    ChevronDownIcon,
+    CircleAlertIcon,
+    CalendarDaysIcon,
+    TriangleAlertIcon,
+} from '@kivo/ui/icons/symbols';
 
 import type { Debt, DebtMonth } from '../helpers/debt';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
@@ -42,8 +51,11 @@ const statuses = {
 } as const;
 
 const statusOptions = [
-    { value: 'all', label: 'All statuses' },
-    ...Object.entries(statuses).map(([value, { label }]) => ({ value, label })),
+    { value: 'all', icon: ListFilterIcon, label: 'All statuses', tone: 'text-muted-foreground' },
+    ...(['overdue', 'due', 'upcoming', 'paid'] as const).map((value) => {
+        const { icon, tone, label } = statuses[value];
+        return { tone, value, label, icon: icon ?? ClockIcon };
+    }),
 ];
 const pageSize = 6;
 
@@ -69,12 +81,12 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
         setPage(0);
         setExpanded(undefined);
     };
-    const changeYear = (value: string | null) => {
-        if (value) setYear(value);
+    const changeYear = (value: string) => {
+        setYear(value);
         resetRows();
     };
-    const changeStatus = (value: string | null) => {
-        if (value) setStatusFilter(value);
+    const changeStatus = (value: string) => {
+        setStatusFilter(value);
         resetRows();
     };
 
@@ -170,37 +182,6 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                             Monthly projections. Payment status resets on reload.
                         </CardDescription>
                     </div>
-                    <div className='flex flex-wrap gap-3'>
-                        <div className='flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium sm:flex-none'>
-                            <label htmlFor={`${id}-status`}>Status</label>
-                            <SelectMenu
-                                value={statusFilter}
-                                items={statusOptions}
-                                onValueChange={changeStatus}
-                                trigger={{
-                                    size: 'sm',
-                                    id: `${id}-status`,
-                                    'aria-label': 'Filter by status',
-                                }}
-                            />
-                        </div>
-                        <div className='flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium sm:flex-none'>
-                            <label htmlFor={`${id}-year`}>Year</label>
-                            <SelectMenu
-                                value={year}
-                                items={[
-                                    { value: 'all', label: 'All years' },
-                                    ...years.map((value) => ({ value, label: value })),
-                                ]}
-                                onValueChange={changeYear}
-                                trigger={{
-                                    size: 'sm',
-                                    id: `${id}-year`,
-                                    'aria-label': 'Filter by year',
-                                }}
-                            />
-                        </div>
-                    </div>
                 </CardHeader>
                 <CardContent className='px-0'>
                     <Table
@@ -211,12 +192,40 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
                             <TableRow className='bg-muted'>
                                 <TableHead
                                     scope='col'
+                                    aria-label='Month'
                                     className='h-10 w-[31%] px-2 sm:pl-4 @3xl:w-auto'
                                 >
-                                    Month
+                                    <ColumnFilter
+                                        label='Month'
+                                        accessibleLabel='Filter by year'
+                                        value={year}
+                                        options={[
+                                            {
+                                                value: 'all',
+                                                label: 'All years',
+                                                icon: CalendarDaysIcon,
+                                            },
+                                            ...years.map((value) => ({
+                                                value,
+                                                label: value,
+                                                icon: CalendarDaysIcon,
+                                            })),
+                                        ]}
+                                        onChange={changeYear}
+                                    />
                                 </TableHead>
-                                <TableHead scope='col' className='h-10 w-[31%] px-2 @3xl:w-auto'>
-                                    Status
+                                <TableHead
+                                    scope='col'
+                                    aria-label='Status'
+                                    className='h-10 w-[31%] px-2 @3xl:w-auto'
+                                >
+                                    <ColumnFilter
+                                        label='Status'
+                                        accessibleLabel='Filter by status'
+                                        value={statusFilter}
+                                        options={statusOptions}
+                                        onChange={changeStatus}
+                                    />
                                 </TableHead>
                                 <TableHead scope='col' className='h-10 px-2 text-right'>
                                     Payment
@@ -433,6 +442,68 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
     );
 }
 
+interface FilterOption {
+    value: string;
+    label: string;
+    icon: typeof ListFilterIcon;
+    tone?: string;
+}
+
+function ColumnFilter({
+    label,
+    value,
+    options,
+    onChange,
+    accessibleLabel,
+}: {
+    label: string;
+    accessibleLabel: string;
+    value: string;
+    options: FilterOption[];
+    onChange: (value: string) => void;
+}) {
+    const selected = options.find((option) => option.value === value)?.label;
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger
+                render={
+                    <Button
+                        size='sm'
+                        variant='ghost'
+                        className='data-[filtered]:bg-primary/10 data-[filtered]:text-primary -ml-1.5 gap-1 px-1.5 pointer-coarse:min-h-10'
+                    />
+                }
+                aria-label={accessibleLabel}
+                aria-description={selected}
+                title={selected}
+                data-filtered={value !== 'all' ? '' : undefined}
+            >
+                {label}
+                <ListFilterIcon className='size-3.5' aria-hidden='true' />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+                <DropdownMenuRadioGroup
+                    value={value}
+                    onValueChange={onChange}
+                    aria-label={accessibleLabel}
+                >
+                    {options.map(({ tone, value, label, icon: Icon }) => (
+                        <DropdownMenuRadioItem key={value} value={value} closeOnClick>
+                            <span
+                                className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full ${tone ?? 'text-muted-foreground'}`}
+                            >
+                                <Icon aria-hidden='true' />
+                            </span>
+                            {label}
+                        </DropdownMenuRadioItem>
+                    ))}
+                </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
 function PaymentDetails({
     id,
     paid,
@@ -470,11 +541,8 @@ function PaymentDetails({
                     </div>
                 ))}
             </dl>
-            <fieldset
-                aria-labelledby={`${id}-heading`}
-                className='bg-card min-w-0 overflow-hidden rounded-lg border'
-            >
-                <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-3 py-2'>
+            <fieldset aria-labelledby={`${id}-heading`} className='min-w-0'>
+                <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b pb-2'>
                     <div>
                         <p id={`${id}-heading`} className='font-medium'>
                             Payment by debt
@@ -496,7 +564,7 @@ function PaymentDetails({
                             <Label
                                 key={debtId}
                                 htmlFor={checkboxId}
-                                className='hover:bg-muted/40 min-h-11 cursor-pointer gap-2.5 px-3 py-2 leading-snug'
+                                className='hover:bg-muted/50 min-h-11 cursor-pointer gap-2.5 py-2 leading-snug'
                             >
                                 <Checkbox
                                     id={checkboxId}

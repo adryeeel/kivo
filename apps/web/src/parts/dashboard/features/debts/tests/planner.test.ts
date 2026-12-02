@@ -47,8 +47,8 @@ it('filters payment rows and confirms the month is settled only when past and cu
     const schedule = screen.getByRole('region', { name: 'Payment accrual' });
     const table = schedule.getByRole('table', { name: 'Monthly payment accrual' });
     const settled = schedule.getByText('All settled for the month');
-    const status = schedule.getByRole('combobox', { name: 'Filter by status' });
-    const year = schedule.getByRole('combobox', { name: 'Filter by year' });
+    const status = schedule.getByRole('button', { name: 'Filter by status' });
+    const year = schedule.getByRole('button', { name: 'Filter by year' });
     const paymentDetails = (month: string) =>
         table.getByRole('button', { name: `Payment breakdown for ${month}` });
 
@@ -87,7 +87,9 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await expect.element(settled).not.toBeInTheDocument();
 
     await status.click();
-    await page.getByRole('option', { exact: true, name: 'Overdue' }).click();
+    const overdue = page.getByRole('menuitemradio', { exact: true, name: 'Overdue' });
+    expect(overdue.element().querySelector('span > svg')).not.toBeNull();
+    await overdue.click();
     await expect.element(paymentDetails('January 2027')).not.toBeInTheDocument();
     await paymentDetails('December 2026').click();
     const details = table.getByRole('row').filter({ hasText: 'Payment by debt' });
@@ -106,9 +108,9 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await expect.element(table.getByText('No payments match these filters.')).toBeVisible();
 
     await status.click();
-    await page.getByRole('option', { exact: true, name: 'Paid' }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: 'Paid' }).click();
     await year.click();
-    await page.getByRole('option', { exact: true, name: '2027' }).click();
+    await page.getByRole('menuitemradio', { exact: true, name: '2027' }).click();
     await expect.element(paymentDetails('December 2026')).not.toBeInTheDocument();
     await paymentDetails('January 2027').click();
     await expect.element(card).toBeChecked();
@@ -116,7 +118,7 @@ it('filters payment rows and confirms the month is settled only when past and cu
     await expect.element(settled).not.toBeInTheDocument();
 
     await status.click();
-    await page.getByRole('option', { name: 'All statuses' }).click();
+    await page.getByRole('menuitemradio', { name: 'All statuses' }).click();
     await schedule.getByRole('button', { exact: true, name: 'Next' }).click();
     await expect.element(paymentDetails('July 2027')).toBeVisible();
     await expect.element(screen.getByRole('heading', { name: 'Your debts' })).toBeVisible();
