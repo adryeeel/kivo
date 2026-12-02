@@ -1,46 +1,73 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, Fragment, useState } from 'react';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 import { Button } from '@kivo/ui/primitive/button';
-import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
+import { SelectMenu } from '@kivo/ui/primitive/select';
+import { CheckIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
+import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
-    Collapsible,
-    CollapsibleTrigger,
-    CollapsibleContent,
-} from '@kivo/ui/primitive/collapsible';
+    Table,
+    TableRow,
+    TableBody,
+    TableHead,
+    TableCell,
+    TableHeader,
+} from '@kivo/ui/primitive/table';
 
 import type { Debt, DebtMonth } from '../helpers/debt';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
 import { debtMonth, paymentStatus } from '../helpers/debt';
 
-type PlanState = ReturnType<typeof useDebtPlan>;
+const statuses = {
+    due: { label: 'Due', variant: 'default' },
+    paid: { label: 'Paid', variant: 'secondary' },
+    upcoming: { label: 'Upcoming', variant: 'outline' },
+    overdue: { label: 'Overdue', variant: 'destructive' },
+} as const;
 
-const lanes = [
-    { label: 'Overdue', status: 'overdue', variant: 'destructive', empty: 'No overdue payments' },
-    { label: 'Due', status: 'due', variant: 'default', empty: 'Nothing due this month' },
-    { label: 'Upcoming', status: 'upcoming', variant: 'outline', empty: 'No upcoming payments' },
-    { label: 'Paid', status: 'paid', variant: 'secondary', empty: 'No payments marked paid' },
-] as const;
-
-const lanePageSize = 3;
+const statusOptions = [
+    { value: 'all', label: 'All statuses' },
+    ...Object.entries(statuses).map(([value, { label }]) => ({ value, label })),
+];
+const pageSize = 6;
+const successTone = 'bg-primary/8 text-primary';
 
 interface Props {
     asOf: string;
     debts: Debt[];
-    planState: PlanState;
+    planState: ReturnType<typeof useDebtPlan>;
     onEditPlan: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props) {
-    const { total, money, payoff, projection, paidMonths, planMessage } = planState;
+    const { total, money, projection, monthLabel, paidMonths, togglePaid, planMessage } = planState;
+    const [selectedYear, setYear] = useState('all');
+    const [statusFilter, setStatusFilter] = useState('all');
+    const [page, setPage] = useState(0);
+    const [expanded, setExpanded] = useState<number>();
     const [notice, setNotice] = useState('');
     const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
+    const heading = useRef<HTMLHeadingElement>(null);
+    const id = useId();
+
+    const resetRows = () => {
+        setPage(0);
+        setExpanded(undefined);
+    };
+    const changeYear = (value: string | null) => {
+        if (value) setYear(value);
+        resetRows();
+    };
+    const changeStatus = (value: string | null) => {
+        if (value) setStatusFilter(value);
+        resetRows();
+    };
 
     if (projection?.status !== 'paid-off' || total === 0) {
         return (
             <Card size='sm' variant='outline'>
                 <CardHeader>
-                    <CardTitle as='h2'>Payment board</CardTitle>
+                    <CardTitle as='h2'>Payment accrual</CardTitle>
                 </CardHeader>
                 <CardContent className='flex flex-col items-start gap-3'>
                     <p className='text-muted-foreground text-sm'>
@@ -63,200 +90,323 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan }: Props)
         );
     }
 
-    const paymentsByStatus: Record<ReturnType<typeof paymentStatus>, DebtMonth[]> = {
-        due: [],
-        paid: [],
-        overdue: [],
-        upcoming: [],
-    };
-    for (const payment of projection.months) {
-        const status = paymentStatus(debtMonth(asOf, payment.month), currentMonth, paidMonths);
-        paymentsByStatus[status].push(payment);
-    }
-
+    const payments = projection.months.map((payment) => {
+        const month = debtMonth(asOf, payment.month);
+        return { month, payment, status: paymentStatus(month, currentMonth, paidMonths) };
+    });
+    const monthlyPayment = payments.find(({ month }) => month === currentMonth);
+    const settled =
+        monthlyPayment?.status === 'paid' && !payments.some(({ status }) => status === 'overdue');
+    const years = [...new Set(payments.map(({ month }) => month.slice(0, 4)))];
+    const year = years.includes(selectedYear) ? selectedYear : 'all';
+    const filtered = payments.filter(
+        ({ month, status }) =>
+            (year === 'all' || month.startsWith(year)) &&
+            (statusFilter === 'all' || statusFilter === status),
+    );
+    const lastPage = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
+    const shownPage = Math.min(page, lastPage);
+    const start = shownPage * pageSize;
     const debtNames = new Map(debts.map(({ id, name }) => [id, name]));
-    const togglePayment = (month: number, paid: boolean) => {
-        planState.togglePaid(debtMonth(asOf, month));
-        setNotice(
-            paid
-                ? `${planState.monthLabel(month)} marked unpaid.`
-                : `${planState.monthLabel(month)} marked paid.`,
-        );
-    };
 
     return (
-        <section aria-label='Payment board' className='@container flex min-w-0 flex-col gap-4'>
-            <div className='flex flex-wrap items-start justify-between gap-3'>
-                <div className='flex min-w-0 flex-col gap-1'>
-                    <h2 className='font-heading text-lg font-semibold'>Payment board</h2>
-                    <p className='text-muted-foreground text-sm'>
-                        Amounts are projected. Paid status is tracked for this demo.
-                    </p>
-                </div>
-                <div className='bg-primary/5 border-primary/20 rounded-lg border px-3 py-2 text-sm'>
-                    <span className='text-muted-foreground'>Estimated debt-free</span>{' '}
-                    <strong className='font-medium'>{payoff}</strong>
-                    <span className='text-muted-foreground block tabular-nums'>
-                        {money(projection.totalPaidMinor)} projected total
+        <section aria-labelledby={id} className='@container flex min-w-0 flex-col gap-3'>
+            {settled && (
+                <div
+                    className={`border-primary/20 flex items-start gap-3 rounded-xl border p-4 ${successTone}`}
+                >
+                    <span className='bg-primary/12 flex size-9 shrink-0 items-center justify-center rounded-full'>
+                        <CheckIcon className='size-5' aria-hidden='true' />
                     </span>
+                    <div className='flex min-w-0 flex-col gap-1'>
+                        <p className='font-heading text-base font-semibold'>
+                            All settled for the month
+                        </p>
+                        <p className='text-foreground/80 text-sm'>
+                            All scheduled payments through{' '}
+                            {monthLabel(monthlyPayment.payment.month)} are marked paid.
+                        </p>
+                    </div>
                 </div>
-            </div>
+            )}
+            <Card size='sm' variant='outline'>
+                <CardHeader className='gap-3'>
+                    <div className='flex flex-col gap-1'>
+                        <h2
+                            ref={heading}
+                            id={id}
+                            tabIndex={-1}
+                            className='font-heading text-base font-semibold'
+                        >
+                            Payment accrual
+                        </h2>
+                        <CardDescription>
+                            Monthly projections. Payment status resets on reload.
+                        </CardDescription>
+                    </div>
+                    <div className='flex flex-wrap gap-3'>
+                        <div className='flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium sm:flex-none'>
+                            <label htmlFor={`${id}-status`}>Status</label>
+                            <SelectMenu
+                                value={statusFilter}
+                                items={statusOptions}
+                                onValueChange={changeStatus}
+                                trigger={{
+                                    size: 'sm',
+                                    id: `${id}-status`,
+                                    'aria-label': 'Filter by status',
+                                }}
+                            />
+                        </div>
+                        <div className='flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium sm:flex-none'>
+                            <label htmlFor={`${id}-year`}>Year</label>
+                            <SelectMenu
+                                value={year}
+                                items={[
+                                    { value: 'all', label: 'All years' },
+                                    ...years.map((value) => ({ value, label: value })),
+                                ]}
+                                onValueChange={changeYear}
+                                trigger={{
+                                    size: 'sm',
+                                    id: `${id}-year`,
+                                    'aria-label': 'Filter by year',
+                                }}
+                            />
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent className='px-0'>
+                    <Table aria-label='Monthly payment accrual' className='border-y tabular-nums'>
+                        <TableHeader>
+                            <TableRow className='bg-muted/45'>
+                                <TableHead scope='col' className='px-2 sm:pl-4'>
+                                    Month
+                                </TableHead>
+                                <TableHead scope='col' className='px-2'>
+                                    Status
+                                </TableHead>
+                                <TableHead scope='col' className='px-2 text-right'>
+                                    Payment
+                                </TableHead>
+                                <TableHead
+                                    scope='col'
+                                    className='hidden text-right @3xl:table-cell'
+                                >
+                                    Principal
+                                </TableHead>
+                                <TableHead
+                                    scope='col'
+                                    className='hidden text-right @3xl:table-cell'
+                                >
+                                    Interest
+                                </TableHead>
+                                <TableHead
+                                    scope='col'
+                                    className='hidden text-right @3xl:table-cell'
+                                >
+                                    Balance
+                                </TableHead>
+                                <TableHead scope='col' className='w-10 px-2'>
+                                    <span className='sr-only'>Details</span>
+                                </TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {filtered.length === 0 && (
+                                <TableRow>
+                                    <TableCell
+                                        colSpan={7}
+                                        className='text-muted-foreground p-4 whitespace-normal'
+                                    >
+                                        No payments match these filters.
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                            {filtered
+                                .slice(start, start + pageSize)
+                                .map(({ month, status, payment }) => {
+                                    const label = monthLabel(payment.month);
+                                    const open = expanded === payment.month;
+                                    const paid = status === 'paid';
+                                    const detailsId = `${id}-${payment.month}`;
+                                    return (
+                                        <Fragment key={month}>
+                                            <TableRow>
+                                                <TableHead
+                                                    scope='row'
+                                                    className='h-auto px-2 py-2 whitespace-normal sm:pl-4'
+                                                >
+                                                    <span className='sm:hidden'>
+                                                        {monthLabel(payment.month, 'short')}
+                                                    </span>
+                                                    <span className='hidden sm:inline'>
+                                                        {label}
+                                                    </span>
+                                                </TableHead>
+                                                <TableCell className='px-2'>
+                                                    <Badge
+                                                        variant={statuses[status].variant}
+                                                        className={paid ? successTone : undefined}
+                                                    >
+                                                        {statuses[status].label}
+                                                    </Badge>
+                                                </TableCell>
+                                                <TableCell className='px-2 text-right font-medium'>
+                                                    {money(payment.paymentMinor)}
+                                                </TableCell>
+                                                <TableCell className='hidden text-right @3xl:table-cell'>
+                                                    {money(
+                                                        payment.paymentMinor -
+                                                            payment.interestMinor,
+                                                    )}
+                                                </TableCell>
+                                                <TableCell className='hidden text-right @3xl:table-cell'>
+                                                    {money(payment.interestMinor)}
+                                                </TableCell>
+                                                <TableCell className='hidden text-right @3xl:table-cell'>
+                                                    {money(payment.balanceMinor)}
+                                                </TableCell>
+                                                <TableCell className='px-2 text-right'>
+                                                    <Button
+                                                        size='icon-sm'
+                                                        variant='ghost'
+                                                        className='pointer-coarse:size-10'
+                                                        aria-label={`Payment breakdown for ${label}`}
+                                                        aria-expanded={open}
+                                                        aria-controls={open ? detailsId : undefined}
+                                                        onClick={() =>
+                                                            setExpanded(
+                                                                open ? undefined : payment.month,
+                                                            )
+                                                        }
+                                                    >
+                                                        <ChevronDownIcon
+                                                            className={
+                                                                open ? 'rotate-180' : undefined
+                                                            }
+                                                            aria-hidden='true'
+                                                        />
+                                                    </Button>
+                                                </TableCell>
+                                            </TableRow>
+                                            {open && (
+                                                <TableRow className='bg-muted/40'>
+                                                    <TableCell
+                                                        id={detailsId}
+                                                        colSpan={7}
+                                                        className='px-3 py-4 whitespace-normal sm:px-4'
+                                                    >
+                                                        <PaymentDetails
+                                                            payment={payment}
+                                                            money={money}
+                                                            debtNames={debtNames}
+                                                        />
+                                                        <Button
+                                                            size='sm'
+                                                            variant='outline'
+                                                            className='mt-3 pointer-coarse:min-h-11'
+                                                            aria-label={`Mark ${paid ? 'unpaid' : 'paid'} for ${label}`}
+                                                            onClick={() => {
+                                                                if (statusFilter !== 'all') {
+                                                                    heading.current?.focus();
+                                                                    setExpanded(undefined);
+                                                                    setPage(shownPage);
+                                                                }
+                                                                togglePaid(month);
+                                                                setNotice(
+                                                                    `${label} marked ${paid ? 'unpaid' : 'paid'}.`,
+                                                                );
+                                                            }}
+                                                        >
+                                                            {paid ? 'Mark unpaid' : 'Mark paid'}
+                                                        </Button>
+                                                    </TableCell>
+                                                </TableRow>
+                                            )}
+                                        </Fragment>
+                                    );
+                                })}
+                        </TableBody>
+                    </Table>
+                    <div className='flex flex-wrap items-center justify-between gap-2 px-4 pt-3'>
+                        <p className='text-muted-foreground text-sm' aria-live='polite'>
+                            {filtered.length
+                                ? `${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} payments`
+                                : '0 payments'}
+                        </p>
+                        {lastPage > 0 && (
+                            <div className='flex flex-wrap gap-2'>
+                                <Button
+                                    size='sm'
+                                    variant='outline'
+                                    disabled={shownPage === 0}
+                                    onClick={() => {
+                                        setPage(shownPage - 1);
+                                        setExpanded(undefined);
+                                    }}
+                                >
+                                    Previous
+                                </Button>
+                                <Button
+                                    size='sm'
+                                    variant='outline'
+                                    disabled={shownPage === lastPage}
+                                    onClick={() => {
+                                        setPage(shownPage + 1);
+                                        setExpanded(undefined);
+                                    }}
+                                >
+                                    Next
+                                </Button>
+                            </div>
+                        )}
+                    </div>
+                </CardContent>
+            </Card>
             <output className='sr-only' aria-live='polite'>
                 {notice}
             </output>
-            <div className='grid min-w-0 items-start gap-3 @xl:grid-cols-2 @5xl:grid-cols-4'>
-                {lanes.map((lane) => (
-                    <PaymentLane
-                        key={lane.status}
-                        lane={lane}
-                        payments={paymentsByStatus[lane.status]}
-                        debtNames={debtNames}
-                        planState={planState}
-                        onToggle={togglePayment}
-                    />
-                ))}
-            </div>
         </section>
     );
 }
 
-interface LaneProps {
-    lane: (typeof lanes)[number];
-    payments: DebtMonth[];
+function PaymentDetails({
+    money,
+    payment,
+    debtNames,
+}: {
+    payment: DebtMonth;
+    money: (amount: number) => string;
     debtNames: Map<string, string>;
-    planState: PlanState;
-    onToggle: (month: number, paid: boolean) => void;
-}
-
-function PaymentLane({ lane, payments, onToggle, debtNames, planState }: LaneProps) {
-    const [visibleCount, setVisibleCount] = useState(lanePageSize);
-    const heading = useRef<HTMLHeadingElement>(null);
-    const { money, monthLabel, projection } = planState;
-    const paid = lane.status === 'paid';
-    const action = paid ? 'Mark unpaid' : 'Mark paid';
-    const ordered = paid ? payments.toReversed() : payments;
-    const remaining = payments.length - visibleCount;
-
+}) {
     return (
-        <section
-            aria-label={lane.label}
-            className='bg-muted/45 flex min-w-0 flex-col gap-3 rounded-xl border p-3'
-        >
-            <div className='flex flex-wrap items-center justify-between gap-2'>
-                <h3
-                    ref={heading}
-                    tabIndex={-1}
-                    className='flex items-center gap-2 text-sm font-semibold'
-                >
-                    <Badge variant={lane.variant} className='text-sm'>
-                        {lane.label}
-                    </Badge>
-                    <span className='text-muted-foreground font-medium tabular-nums'>
-                        {payments.length}
-                    </span>
-                </h3>
-                {payments.length > 0 && (
-                    <span className='text-muted-foreground text-sm tabular-nums'>
-                        {money(payments.reduce((sum, payment) => sum + payment.paymentMinor, 0))}
-                    </span>
-                )}
+        <div className='flex flex-col gap-3'>
+            <dl className='grid grid-cols-2 gap-3 sm:grid-cols-3 @3xl:hidden'>
+                {[
+                    { label: 'Principal', amount: payment.paymentMinor - payment.interestMinor },
+                    { label: 'Interest', amount: payment.interestMinor },
+                    { label: 'Remaining balance', amount: payment.balanceMinor },
+                ].map(({ label, amount }) => (
+                    <div key={label} className='min-w-0'>
+                        <dt className='text-muted-foreground'>{label}</dt>
+                        <dd className='font-medium wrap-anywhere'>{money(amount)}</dd>
+                    </div>
+                ))}
+            </dl>
+            <div className='flex min-w-0 flex-col gap-1'>
+                <p className='font-medium'>Payment by debt</p>
+                <dl className='flex max-w-md flex-col gap-1'>
+                    {payment.payments.map((item) => (
+                        <div key={item.debtId} className='flex flex-wrap justify-between gap-x-3'>
+                            <dt className='text-muted-foreground min-w-0 wrap-anywhere'>
+                                {debtNames.get(item.debtId)}
+                            </dt>
+                            <dd>{money(item.paymentMinor)}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
-            {payments.length === 0 && (
-                <p className='text-muted-foreground rounded-lg border border-dashed px-3 py-4 text-sm'>
-                    {lane.empty}
-                </p>
-            )}
-            {ordered.slice(0, visibleCount).map((payment) => {
-                const label = monthLabel(payment.month);
-                return (
-                    <Card
-                        key={payment.month}
-                        size='sm'
-                        variant='outline'
-                        className='min-w-0 gap-2 py-3'
-                    >
-                        <CardHeader className='gap-1 px-3'>
-                            <CardTitle as='h4' className='text-sm wrap-anywhere'>
-                                {label}
-                            </CardTitle>
-                            <p className='font-heading text-xl font-semibold wrap-anywhere tabular-nums'>
-                                {money(payment.paymentMinor)}
-                            </p>
-                            <p className='text-muted-foreground text-sm'>
-                                {payment.month === projection?.months.length
-                                    ? 'Final payment'
-                                    : `${money(payment.balanceMinor)} projected remaining`}
-                            </p>
-                        </CardHeader>
-                        <CardContent className='px-3'>
-                            <Collapsible className='border-t'>
-                                <CollapsibleTrigger
-                                    aria-label={`Payment breakdown for ${label}`}
-                                    className='py-2 text-sm'
-                                >
-                                    Breakdown
-                                </CollapsibleTrigger>
-                                <CollapsibleContent className='bg-muted/60 mb-2 flex flex-col gap-3 rounded-lg p-2 text-sm'>
-                                    <dl className='grid gap-1 tabular-nums'>
-                                        <div className='flex flex-wrap justify-between gap-x-2'>
-                                            <dt className='text-muted-foreground'>Principal</dt>
-                                            <dd>
-                                                {money(
-                                                    payment.paymentMinor - payment.interestMinor,
-                                                )}
-                                            </dd>
-                                        </div>
-                                        <div className='flex flex-wrap justify-between gap-x-2'>
-                                            <dt className='text-muted-foreground'>Interest</dt>
-                                            <dd>{money(payment.interestMinor)}</dd>
-                                        </div>
-                                    </dl>
-                                    <div className='border-t pt-2'>
-                                        <p className='mb-1 font-medium'>Payment by debt</p>
-                                        <dl className='flex flex-col gap-1'>
-                                            {payment.payments.map((item) => (
-                                                <div
-                                                    key={item.debtId}
-                                                    className='flex flex-wrap justify-between gap-x-2'
-                                                >
-                                                    <dt className='text-muted-foreground min-w-0 wrap-anywhere'>
-                                                        {debtNames.get(item.debtId)}
-                                                    </dt>
-                                                    <dd className='tabular-nums'>
-                                                        {money(item.paymentMinor)}
-                                                    </dd>
-                                                </div>
-                                            ))}
-                                        </dl>
-                                    </div>
-                                </CollapsibleContent>
-                            </Collapsible>
-                            <Button
-                                size='sm'
-                                variant='outline'
-                                className='w-full pointer-coarse:min-h-11'
-                                aria-label={`${action} for ${label}`}
-                                onClick={() => {
-                                    heading.current?.focus();
-                                    onToggle(payment.month, paid);
-                                }}
-                            >
-                                {action}
-                            </Button>
-                        </CardContent>
-                    </Card>
-                );
-            })}
-            {remaining > 0 && (
-                <Button
-                    size='sm'
-                    variant='ghost'
-                    aria-label={`Show ${Math.min(remaining, lanePageSize)} more ${lane.label.toLowerCase()} payments`}
-                    onClick={() => setVisibleCount(visibleCount + lanePageSize)}
-                >
-                    Show {Math.min(remaining, lanePageSize)} more
-                </Button>
-            )}
-        </section>
+        </div>
     );
 }

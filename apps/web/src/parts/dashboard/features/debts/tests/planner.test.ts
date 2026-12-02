@@ -10,7 +10,7 @@ afterEach(() => vi.useRealTimers());
 it('edits the payoff plan in a dialog and carries the projection into the schedule', async () => {
     const screen = await renderDebts();
 
-    await expect.element(screen.getByText('August 2028', { exact: true })).toBeVisible();
+    await expect.element(screen.getByText('August 2028', { exact: true }).first()).toBeVisible();
     await expect.element(screen.getByText('€832.45', { exact: true })).toBeVisible();
     const edit = screen.getByRole('button', { name: 'Edit payoff plan' });
     await edit.click();
@@ -34,46 +34,56 @@ it('edits the payoff plan in a dialog and carries the projection into the schedu
     await expect.element(planner).not.toBeInTheDocument();
     await expect.element(edit).toHaveFocus();
 
-    await screen.getByRole('tab', { name: 'Payoff plan' }).click();
-    await screen.getByRole('button', { name: 'Open payment board' }).click();
-    await expect.element(screen.getByRole('tab', { name: 'Schedule' })).toHaveFocus();
-    const schedule = screen.getByRole('region', { name: 'Payment board' });
+    const schedule = screen.getByRole('region', { name: 'Payment accrual' });
     await schedule.getByRole('button', { name: 'Payment breakdown for December 2026' }).click();
-    await expect.element(schedule.getByText('€85.90', { exact: true })).toBeVisible();
+    await expect.element(schedule.getByText('Payment by debt')).toBeVisible();
+    await expect.element(schedule.getByRole('cell', { exact: true, name: '€85.90' })).toBeVisible();
 });
 
-it('groups monthly payments by status and moves paid payments between lanes at 320px', async () => {
+it('filters payment rows and confirms the month is settled only when past and current rows are paid', async () => {
     vi.setSystemTime(new Date('2027-01-15T12:00:00Z'));
     await setViewport(320, 600);
     const screen = await renderDebts();
-    const scheduleTab = screen.getByRole('tab', { name: 'Schedule' });
-    await scheduleTab.click();
-    const schedule = screen.getByRole('region', { name: 'Payment board' });
-    const overdue = schedule.getByRole('region', { name: 'Overdue' });
-    const due = schedule.getByRole('region', { name: 'Due', exact: true });
-    const upcoming = schedule.getByRole('region', { name: 'Upcoming' });
-    const paid = schedule.getByRole('region', { exact: true, name: 'Paid' });
+    const schedule = screen.getByRole('region', { name: 'Payment accrual' });
+    const table = schedule.getByRole('table', { name: 'Monthly payment accrual' });
+    const settled = schedule.getByText('All settled for the month');
+    const status = schedule.getByRole('combobox', { name: 'Filter by status' });
+    const year = schedule.getByRole('combobox', { name: 'Filter by year' });
+    const paymentDetails = (month: string) =>
+        table.getByRole('button', { name: `Payment breakdown for ${month}` });
 
-    await expect.element(overdue.getByRole('heading', { name: 'December 2026' })).toBeVisible();
-    await expect.element(due.getByRole('heading', { name: 'January 2027' })).toBeVisible();
-    await expect.element(upcoming.getByRole('heading', { name: 'February 2027' })).toBeVisible();
-    const details = overdue.getByRole('button', { name: 'Payment breakdown for December 2026' });
-    await details.click();
-    await expect.element(details).toHaveAttribute('aria-expanded', 'true');
-    await expect.element(overdue.getByText('Payment by debt')).toBeVisible();
+    await expect.element(table.getByRole('row', { name: /Dec 2026 Overdue/ })).toBeVisible();
+    await expect.element(table.getByRole('row', { name: /Jan 2027 Due/ })).toBeVisible();
+    await expect.element(table.getByRole('row', { name: /Feb 2027 Upcoming/ })).toBeVisible();
 
-    await overdue.getByRole('button', { name: 'Mark paid for December 2026' }).click();
-    await expect.element(overdue.getByText('No overdue payments')).toBeVisible();
-    await expect.element(paid.getByRole('heading', { name: 'December 2026' })).toBeVisible();
-    await expect
-        .element(screen.getByRole('region', { name: 'Debt summary' }))
-        .toMatchTextContent('Next unpaid payment€550January 2027');
+    await paymentDetails('January 2027').click();
+    await table.getByRole('button', { name: 'Mark paid for January 2027' }).click();
+    await expect.element(settled).not.toBeInTheDocument();
 
-    await screen.getByRole('tab', { name: 'Accounts' }).click();
-    await scheduleTab.click();
-    await paid.getByRole('button', { name: 'Mark unpaid for December 2026' }).click();
-    await expect.element(overdue.getByRole('heading', { name: 'December 2026' })).toBeVisible();
-    await upcoming.getByRole('button', { name: 'Show 3 more upcoming payments' }).click();
-    await expect.element(upcoming.getByRole('heading', { name: 'May 2027' })).toBeVisible();
+    await status.click();
+    await page.getByRole('option', { exact: true, name: 'Overdue' }).click();
+    await expect.element(paymentDetails('January 2027')).not.toBeInTheDocument();
+    await paymentDetails('December 2026').click();
+    const details = table.getByRole('row').filter({ hasText: 'Payment by debt' });
+    await expect.element(details.getByText('€85.90', { exact: true })).toBeVisible();
+    await table.getByRole('button', { name: 'Mark paid for December 2026' }).click();
+    await expect.element(settled).toBeVisible();
+    await expect.element(table.getByText('No payments match these filters.')).toBeVisible();
+
+    await status.click();
+    await page.getByRole('option', { exact: true, name: 'Paid' }).click();
+    await year.click();
+    await page.getByRole('option', { exact: true, name: '2027' }).click();
+    await expect.element(paymentDetails('December 2026')).not.toBeInTheDocument();
+    await paymentDetails('January 2027').click();
+    await table.getByRole('button', { name: 'Mark unpaid for January 2027' }).click();
+    await expect.element(settled).not.toBeInTheDocument();
+
+    await status.click();
+    await page.getByRole('option', { name: 'All statuses' }).click();
+    await schedule.getByRole('button', { exact: true, name: 'Next' }).click();
+    await expect.element(paymentDetails('July 2027')).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: 'Your debts' })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: 'Your path to zero' })).toBeVisible();
     expect(document.documentElement.scrollWidth).toBe(320);
 });

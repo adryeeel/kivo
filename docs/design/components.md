@@ -22,7 +22,7 @@ Supplementary contribution explanations use a small labeled info button with a s
 
 Family Expenses places the monthly summary, recurring bills and household contributions in a supporting column beside the wider one-off expense ledger on desktop. Phones stack the summary, bills, one-off expenses and contributions in that order. The Personal Budget pairs the monthly plan with a spending-by-category card. The debt payoff chart places estimate assumptions in an aside at wide widths and an inline disclosure below the chart at narrower widths.
 
-Use the shadcn Accordion for related rows such as split expenses. Keep the expense and its key amounts visible in the trigger. Put the breakdown on a muted surface below it. Use Collapsible for a single explanation, an inline form, or the breakdown inside each debt payment card. Both controls use a chevron that turns when expanded.
+Use the shadcn Accordion for related rows such as split expenses. Keep the expense and its key amounts visible in the trigger. Put the breakdown on a muted surface below it. Use Collapsible for a single explanation or inline form. The debt accrual table uses a disclosure button to open the payment breakdown in the row below. Both controls use a chevron that turns when expanded.
 
 Chart summaries emphasize the headline amount and leave space before the legend or plot. Spending comparisons use a compact badge with an upward red arrow for higher spending or a downward green arrow for lower spending. The accessible text identifies the comparison period. Goal cards use a percentage badge for progress toward the target.
 

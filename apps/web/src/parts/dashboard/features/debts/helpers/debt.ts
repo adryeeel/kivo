@@ -183,7 +183,11 @@ export function debtMonth(asOf: string, number: number) {
     return shiftMonth(asOf.slice(0, 7), number);
 }
 
-export function paymentStatus(month: string, currentMonth: string, paidMonths: readonly string[]) {
+export function paymentStatus(
+    month: string,
+    currentMonth: string,
+    paidMonths: readonly string[],
+): 'paid' | 'overdue' | 'due' | 'upcoming' {
     if (paidMonths.includes(month)) return 'paid';
     if (month < currentMonth) return 'overdue';
     return month === currentMonth ? 'due' : 'upcoming';
