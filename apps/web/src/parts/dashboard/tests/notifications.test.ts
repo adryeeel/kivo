@@ -26,6 +26,15 @@ it.for([320, 1440])(
             if (width === 320) await header.getByRole('button', { name: 'Open sidebar' }).click();
             await page.getByRole('button', { name: 'Switch space: Family' }).click();
             await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+            const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
+            const switcher = screen.getByRole('button', { name: 'Switch space: Personal' });
+            await expect
+                .poll(() =>
+                    width === 320
+                        ? sidebar.elements().length === 0
+                        : switcher.elements()[0] === document.activeElement,
+                )
+                .toBe(true);
 
             const personalBell = header.getByRole('button', { name: 'Notifications, 2 pending' });
             await personalBell.click();
