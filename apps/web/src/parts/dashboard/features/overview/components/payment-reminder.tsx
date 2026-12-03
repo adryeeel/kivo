@@ -33,11 +33,9 @@ export function PaymentReminder({
     const { tone, icon: Icon } = styles[status];
     const content = (
         <>
+            <Icon className={`size-4 shrink-0 ${tone}`} aria-hidden='true' />
             <span className='flex min-w-0 flex-1 flex-col gap-0.5'>
-                <span className={`flex items-center gap-1.5 leading-snug font-medium ${tone}`}>
-                    <Icon className='size-4 shrink-0' aria-hidden='true' />
-                    <span>{title}</span>
-                </span>
+                <span className={`leading-snug font-medium ${tone}`}>{title}</span>
                 <span
                     id={detailId}
                     className='text-muted-foreground text-xs leading-snug wrap-anywhere'
