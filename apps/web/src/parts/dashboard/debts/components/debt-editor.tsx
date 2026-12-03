@@ -1,0 +1,176 @@
+import { useState } from 'react';
+
+import { Input } from '@kivo/ui/primitive/input';
+import { Button } from '@kivo/ui/primitive/button';
+import { SelectMenu } from '@kivo/ui/primitive/select';
+import {
+    Field,
+    FieldLabel,
+    FieldError,
+    FieldGroup,
+    FieldDescription,
+} from '@kivo/ui/primitive/field';
+import {
+    Dialog,
+    DialogTitle,
+    DialogHeader,
+    DialogFooter,
+    DialogContent,
+    DialogDescription,
+} from '@kivo/ui/primitive/dialog';
+
+import type { Debt } from '../helpers/debt';
+import { parseInterestRate } from '../helpers/debt';
+import { parseAmount } from '../../helpers/finance';
+import { AmountField } from '../../components/amount-field';
+
+interface Props {
+    debt?: Debt;
+    open: boolean;
+    currency: string;
+    onOpenChange: (open: boolean) => void;
+    onSave: (debt: Debt) => void;
+}
+
+export function DebtEditor({ debt, open, onSave, currency, onOpenChange }: Props) {
+    const [error, setError] = useState('');
+    const handleOpenChange = (next: boolean) => {
+        setError('');
+        onOpenChange(next);
+    };
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (!open) return;
+        const fields = new FormData(event.currentTarget);
+        const name = fields.get('name');
+        const kind = fields.get('kind');
+        const rawBalance = fields.get('balance');
+        const balanceMinor =
+            rawBalance === '0' || rawBalance === '0.0' || rawBalance === '0.00'
+                ? 0
+                : parseAmount(rawBalance);
+        const minimumPaymentMinor = parseAmount(fields.get('minimum'));
+        const annualRateBps = parseInterestRate(fields.get('rate'));
+
+        if (
+            typeof name !== 'string' ||
+            !name.trim() ||
+            name.trim().length > 80 ||
+            (kind !== 'credit-card' && kind !== 'loan' && kind !== 'instalment') ||
+            balanceMinor === null ||
+            minimumPaymentMinor === null ||
+            annualRateBps === null
+        ) {
+            setError(
+                'Check the name, balance, minimum payment, and rate. Use a decimal point; the annual rate must be between 0 and 100%.',
+            );
+            return;
+        }
+
+        setError('');
+        onSave({
+            kind,
+            balanceMinor,
+            annualRateBps,
+            name: name.trim(),
+            minimumPaymentMinor,
+            id: debt?.id ?? crypto.randomUUID(),
+        });
+        onOpenChange(false);
+    };
+
+    return (
+        <Dialog open={open} onOpenChange={handleOpenChange}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{debt ? 'Update debt' : 'Add a debt'}</DialogTitle>
+                    <DialogDescription>
+                        Use your latest statement. This updates your sample tracker, without
+                        recording a payment or moving money.
+                    </DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleSubmit}>
+                    <FieldGroup className='gap-4'>
+                        <Field>
+                            <FieldLabel htmlFor='debt-name'>Debt name</FieldLabel>
+                            <Input
+                                id='debt-name'
+                                name='name'
+                                maxLength={80}
+                                defaultValue={debt?.name}
+                                placeholder='e.g. Everyday credit card'
+                                required
+                            />
+                        </Field>
+                        <Field>
+                            <FieldLabel htmlFor='debt-kind'>Debt type</FieldLabel>
+                            <SelectMenu
+                                name='kind'
+                                defaultValue={debt?.kind ?? 'credit-card'}
+                                items={[
+                                    { value: 'credit-card', label: 'Credit card' },
+                                    { value: 'loan', label: 'Personal loan' },
+                                    { value: 'instalment', label: 'Instalment plan' },
+                                ]}
+                                trigger={{
+                                    size: 'sm',
+                                    id: 'debt-kind',
+                                    className:
+                                        'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
+                                }}
+                            />
+                        </Field>
+                        <AmountField
+                            id='debt-balance'
+                            label='Outstanding balance'
+                            currency={currency}
+                            name='balance'
+                            defaultValue={debt ? (debt.balanceMinor / 100).toFixed(2) : ''}
+                            placeholder='0.00'
+                            required
+                        >
+                            <FieldDescription>
+                                Enter 0 when the debt is fully repaid.
+                            </FieldDescription>
+                        </AmountField>
+                        <Field>
+                            <FieldLabel htmlFor='debt-rate'>Fixed annual interest (%)</FieldLabel>
+                            <Input
+                                id='debt-rate'
+                                name='rate'
+                                inputMode='decimal'
+                                defaultValue={debt ? (debt.annualRateBps / 100).toFixed(2) : ''}
+                                placeholder='e.g. 19.90'
+                                required
+                            />
+                            <FieldDescription>
+                                Use the nominal rate (TAN), excluding fees. Do not enter TAEG or a
+                                cost-inclusive APR.
+                            </FieldDescription>
+                        </Field>
+                        <AmountField
+                            id='debt-minimum'
+                            label='Minimum monthly payment'
+                            currency={currency}
+                            name='minimum'
+                            defaultValue={debt ? (debt.minimumPaymentMinor / 100).toFixed(2) : ''}
+                            placeholder='e.g. 75.00'
+                            required
+                        >
+                            <FieldDescription>
+                                Your current contractual payment. The preview keeps this amount
+                                fixed.
+                            </FieldDescription>
+                        </AmountField>
+                        {error && <FieldError>{error}</FieldError>}
+                        <DialogFooter>
+                            <Button size='sm' type='submit'>
+                                Save sample debt
+                            </Button>
+                        </DialogFooter>
+                    </FieldGroup>
+                </form>
+            </DialogContent>
+        </Dialog>
+    );
+}

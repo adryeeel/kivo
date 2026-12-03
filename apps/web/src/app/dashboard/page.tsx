@@ -1,12 +1,7 @@
-import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { DashboardPage } from '@/parts/dashboard';
-
-export const metadata: Metadata = {
-    title: 'Dashboard | Kivo',
-    robots: { index: false, follow: false },
-};
+import { dashboardHref } from '@/parts/dashboard/routes';
 
 export default function Page() {
-    return <DashboardPage />;
+    redirect(dashboardHref('family', 'overview'));
 }

@@ -28,7 +28,7 @@ For a target term, calculate the lowest monthly amount, to the cent, that comple
 
 ### Implemented preview model
 
-`apps/web/src/parts/dashboard/features/debts/helpers/debt.ts` owns the pure calculator. Amounts are integer cents, annual nominal rates are integer basis points, and business periods are calendar months. The model starts from the declared current balance. The first simulated payment is in the month after the sample `asOf` month; it is not a real due date.
+`apps/web/src/parts/dashboard/debts/helpers/debt.ts` owns the pure calculator. Amounts are integer cents, annual nominal rates are integer basis points, and business periods are calendar months. The model starts from the declared current balance. The first simulated payment is in the month after the sample `asOf` month; it is not a real due date.
 
 For each month:
 

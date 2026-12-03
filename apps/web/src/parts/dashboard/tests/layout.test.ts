@@ -30,7 +30,7 @@ it('keeps navigation usable with enlarged text on a narrow screen', async () => 
     expect(document.documentElement.scrollWidth).toBe(320);
     await screen
         .getByRole('navigation', { name: 'Mobile dashboard' })
-        .getByRole('button', { exact: true, name: 'Expenses' })
+        .getByRole('link', { exact: true, name: 'Expenses' })
         .click();
 
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
@@ -48,7 +48,7 @@ it.for([390, 768, 1440])(
         const space = scope.getByRole('button', { name: 'Switch space: Family' });
         const overview = scope
             .getByRole('navigation', { name: 'Family dashboard' })
-            .getByRole('button', { exact: true, name: 'Overview' });
+            .getByRole('link', { exact: true, name: 'Overview' });
 
         await expect.element(space).toBeVisible();
         const settings = scope.getByRole('button', { exact: true, name: 'Settings' });

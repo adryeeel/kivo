@@ -1,7 +1,9 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../const/mock-data';
-import { mockPersonalDashboard } from '../const/personal-data';
+import { getBalances } from '../helpers/finance';
+import { mockDashboard } from '../preview/mock-data';
+import { getHouseholdShares } from '../preview/household-shares';
+import { mockPersonalDashboard } from '../preview/personal-data';
 import {
     getMonthExpenses,
     getPreviousMonth,
@@ -53,7 +55,11 @@ it('adds only the current member’s family shares to the personal budget', () =
     ];
     data.months = [{ value: '2026-11', budgetMinor: 10000 }];
 
-    const spending = getMonthlySpending(data, family, '2026-11');
+    const spending = getMonthlySpending(
+        data,
+        getHouseholdShares(family.expenses, data.currentMemberId),
+        '2026-11',
+    );
 
     expect(spending.total).toBe(2500);
     expect(spending.yourShare).toBe(3000);
@@ -67,12 +73,12 @@ it('adds only the current member’s family shares to the personal budget', () =
 });
 
 it('plans bills in a month with no spending without changing all-time family balances', () => {
-    const spending = getMonthlySpending(mockDashboard, mockDashboard, '2026-12');
+    const spending = getMonthlySpending(mockDashboard, {}, '2026-12');
 
     expect(spending.total).toBe(0);
     expect(spending.budgetSpent).toBe(0);
     expect(spending.budget).toBe(101800);
     expect(spending.remaining).toBe(101800);
     expect(spending.breakdown).toEqual([]);
-    expect(spending.balance).toBe(6000);
+    expect(getBalances(mockDashboard)[mockDashboard.currentMemberId]).toBe(6000);
 });

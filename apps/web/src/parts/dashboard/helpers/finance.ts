@@ -1,5 +1,5 @@
-import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
-import type { Income, TaxNotice, HouseholdContribution } from '../features/income/helpers/income';
+import type { Debt, DebtPlan } from '../debts/helpers/debt';
+import type { Income, TaxNotice, HouseholdContribution } from '../income/helpers/income';
 
 export interface Member {
     id: string;
@@ -16,6 +16,7 @@ export const categories = [
     'Other',
 ] as const;
 export type Category = (typeof categories)[number];
+export type HouseholdShares = Partial<Record<string, Partial<Record<Category, number>>>>;
 
 export interface Expense {
     id: string;

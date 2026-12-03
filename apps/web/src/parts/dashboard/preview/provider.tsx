@@ -1,0 +1,98 @@
+'use client';
+
+import { useState, useContext, createContext, type ReactNode } from 'react';
+
+import { getContributionSummary } from '../contributions/summary';
+import type { Hub, DashboardData, DashboardSnapshot } from '../helpers/finance';
+
+import { getHouseholdShares } from './household-shares';
+
+interface PreviewState {
+    spaces: DashboardSnapshot;
+    revision: number;
+    clearNotice: () => void;
+    update: (hub: Hub, change: (data: DashboardData) => DashboardData) => void;
+    announce: (hub: Hub, message: string) => void;
+    notice: { hub: Hub; message: string } | null;
+    reset: (hub: Hub) => void;
+}
+
+const PreviewContext = createContext<PreviewState | null>(null);
+
+export function PreviewProvider({
+    children,
+    initialData,
+}: {
+    initialData: DashboardSnapshot;
+    children: ReactNode;
+}) {
+    const [spaces, setSpaces] = useState(initialData);
+    const [revision, setRevision] = useState(0);
+    const [notice, setNotice] = useState<PreviewState['notice']>(null);
+
+    const update: PreviewState['update'] = (hub, change) => {
+        setSpaces((current) => {
+            const next = change(current[hub]);
+            return next === current[hub] ? current : { ...current, [hub]: next };
+        });
+    };
+    const announce: PreviewState['announce'] = (hub, message) => setNotice({ hub, message });
+    const reset: PreviewState['reset'] = (hub) => {
+        setSpaces(initialData);
+        setRevision((value) => value + 1);
+        announce(hub, 'Sample data reset.');
+    };
+
+    const clearNotice = () => setNotice(null);
+
+    return (
+        <PreviewContext.Provider
+            value={{ reset, spaces, update, notice, revision, announce, clearNotice }}
+        >
+            {children}
+        </PreviewContext.Provider>
+    );
+}
+
+function usePreview() {
+    const state = useContext(PreviewContext);
+    if (!state) throw new Error('Missing dashboard preview provider.');
+    return state;
+}
+
+export function usePreviewSpace(hub: Hub) {
+    const { spaces, update, announce } = usePreview();
+    return {
+        data: spaces[hub],
+        announce: (message: string) => announce(hub, message),
+        update: (change: (data: DashboardData) => DashboardData) => update(hub, change),
+    };
+}
+
+export function usePreviewShell(hub: Hub) {
+    const { reset, spaces, notice, revision, clearNotice } = usePreview();
+    const { members, workspace } = spaces[hub];
+    const account = spaces.personal.members.find(
+        ({ id }) => id === spaces.personal.currentMemberId,
+    );
+    return {
+        account,
+        revision,
+        clearNotice,
+        reset: () => reset(hub),
+        space: { members, workspace },
+        familyName: spaces.family.workspace.name,
+        notice: notice?.hub === hub ? notice.message : undefined,
+    };
+}
+
+export function usePreviewHouseholdShares(hub: Hub) {
+    const { spaces } = usePreview();
+    return hub === 'personal'
+        ? getHouseholdShares(spaces.family.expenses, spaces[hub].currentMemberId)
+        : {};
+}
+
+export function usePreviewHouseholdContributions(month: string) {
+    return getContributionSummary(usePreview().spaces.family, month);
+}

@@ -1,6 +1,7 @@
+import type { HouseholdShares } from './finance';
+import { categories, shiftMonth } from './finance';
 import { getHouseholdPlan } from './household-plan';
 import type { Expense, DashboardData } from './finance';
-import { categories, shiftMonth, getBalances } from './finance';
 
 export function getPreviousMonth(month: string) {
     return shiftMonth(month, -1);
@@ -27,7 +28,7 @@ function rankCategories(totals: Partial<Record<Expense['category'], number>>) {
         .toSorted((a, b) => b.amount - a.amount);
 }
 
-export function getMonthlySpending(data: DashboardData, family: DashboardData, month: string) {
+export function getMonthlySpending(data: DashboardData, shares: HouseholdShares, month: string) {
     const isPersonal = data.workspace.kind === 'personal';
     const currentExpenses = getMonthExpenses(data.expenses, month);
     const previousMonth = getPreviousMonth(month);
@@ -36,14 +37,16 @@ export function getMonthlySpending(data: DashboardData, family: DashboardData, m
     );
     const total = currentExpenses.reduce((sum, expense) => sum + expense.amountMinor, 0);
     const previousTotal = previousExpenses.reduce((sum, expense) => sum + expense.amountMinor, 0);
-    const familyExpenses = family.expenses.filter((expense) => expense.date.startsWith(month));
-    const memberShare = (expense: Expense) =>
-        expense.shares.find(({ memberId }) => memberId === data.currentMemberId)?.amountMinor ?? 0;
-    const yourShare = (isPersonal ? familyExpenses : currentExpenses).reduce(
-        (sum, expense) => sum + memberShare(expense),
-        0,
-    );
-    const balance = isPersonal ? 0 : getBalances(data)[data.currentMemberId];
+    const familyShares = isPersonal ? (shares[month] ?? {}) : {};
+    const yourShare = isPersonal
+        ? Object.values(familyShares).reduce((sum, amount) => sum + amount, 0)
+        : currentExpenses.reduce(
+              (sum, expense) =>
+                  sum +
+                  (expense.shares.find(({ memberId }) => memberId === data.currentMemberId)
+                      ?.amountMinor ?? 0),
+              0,
+          );
     const householdPlan = !isPersonal && data.recurringBills ? getHouseholdPlan(data, month) : null;
     const budget =
         householdPlan?.planned ??
@@ -53,7 +56,6 @@ export function getMonthlySpending(data: DashboardData, family: DashboardData, m
     const remaining = householdPlan?.due ?? budget - budgetSpent;
     const totals = categoryTotals(currentExpenses, (expense) => expense.amountMinor);
     const breakdown = rankCategories(totals);
-    const familyShares = isPersonal ? categoryTotals(familyExpenses, memberShare) : {};
     const budgetBreakdown = isPersonal
         ? rankCategories(
               Object.fromEntries(
@@ -65,15 +67,12 @@ export function getMonthlySpending(data: DashboardData, family: DashboardData, m
     return {
         total,
         budget,
-        balance,
         yourShare,
         remaining,
         breakdown,
         budgetSpent,
         householdPlan,
         previousTotal,
-        currentExpenses,
         budgetBreakdown,
-        previousExpenses,
     };
 }

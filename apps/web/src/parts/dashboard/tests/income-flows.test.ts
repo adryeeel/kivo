@@ -6,7 +6,7 @@ it('shares an agreed contribution while keeping earnings and taxes out of Family
     const screen = await renderDashboard();
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-    await screen.getByRole('button', { name: 'View income & taxes' }).click();
+    await screen.getByRole('link', { name: 'View income & taxes' }).click();
     await screen.getByRole('button', { name: 'Change your contribution' }).click();
     const form = screen.getByRole('form', { name: 'Your household contribution' });
     await form.getByLabelText('Your agreed contribution (EUR)').fill('750');
@@ -20,7 +20,7 @@ it('shares an agreed contribution while keeping earnings and taxes out of Family
         .element(
             screen
                 .getByRole('navigation', { name: 'Family dashboard' })
-                .getByRole('button', { name: 'Income & taxes' }),
+                .getByRole('link', { name: 'Income & taxes' }),
         )
         .not.toBeInTheDocument();
     for (const text of [

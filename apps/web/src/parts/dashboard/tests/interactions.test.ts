@@ -11,12 +11,12 @@ it('offers Add expense only in Overview and Expenses', async () => {
     await expect.element(addExpense).toBeVisible();
 
     for (const view of ['Balances', 'Goals', 'Insights']) {
-        await navigation.getByRole('button', { name: view, exact: true }).click();
+        await navigation.getByRole('link', { name: view, exact: true }).click();
         await expect.element(screen.getByRole('heading', { level: 1, name: view })).toBeVisible();
         await expect.element(addExpense).not.toBeInTheDocument();
     }
 
-    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await navigation.getByRole('link', { exact: true, name: 'Expenses' }).click();
     await expect.element(addExpense).toBeVisible();
 });
 
@@ -56,7 +56,7 @@ it('adds an expense with cent-exact shares and updates the visible ledger', asyn
 it('drills into a category and supports a recoverable empty search', async () => {
     const screen = await renderDashboard();
 
-    await screen.getByRole('button', { exact: true, name: 'Groceries €154 12%' }).click();
+    await screen.getByRole('link', { exact: true, name: 'Groceries €154 12%' }).click();
 
     await expect
         .element(screen.getByRole('combobox', { name: 'Filter by category' }))
@@ -79,7 +79,7 @@ it('marks a contribution as saved without turning it into an expense', async () 
 
     await screen
         .getByRole('navigation', { exact: true, name: 'Family dashboard' })
-        .getByRole('button', { exact: true, name: 'Goals' })
+        .getByRole('link', { exact: true, name: 'Goals' })
         .click();
     await screen.getByRole('button', { name: 'Mark as saved for A summer together' }).click();
     await page.getByRole('dialog').getByLabelText('Amount (EUR)').fill('60');
@@ -88,7 +88,7 @@ it('marks a contribution as saved without turning it into an expense', async () 
     await expect.element(screen.getByText('€800', { exact: false }).first()).toBeVisible();
     await screen
         .getByRole('navigation', { exact: true, name: 'Family dashboard' })
-        .getByRole('button', { exact: true, name: 'Overview' })
+        .getByRole('link', { exact: true, name: 'Overview' })
         .click();
 
     await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
@@ -100,7 +100,7 @@ it('creates a family goal from the Goals toolbar after validating the target', a
     const navigation = screen.getByRole('navigation', { name: 'Family dashboard' });
     const addGoal = screen.getByRole('button', { exact: true, name: 'Add goal' });
     await expect.element(addGoal).not.toBeInTheDocument();
-    await navigation.getByRole('button', { exact: true, name: 'Goals' }).click();
+    await navigation.getByRole('link', { exact: true, name: 'Goals' }).click();
     await addGoal.click();
 
     const dialog = page.getByRole('dialog', { name: 'Add goal' });

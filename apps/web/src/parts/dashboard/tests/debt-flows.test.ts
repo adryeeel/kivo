@@ -6,7 +6,7 @@ it('adds and reconciles a private debt without changing spending or family balan
     const screen = await renderDashboard();
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-    await screen.getByRole('button', { name: 'View payoff plan' }).click();
+    await screen.getByRole('link', { name: 'View payoff plan' }).click();
     await screen.getByRole('button', { exact: true, name: 'Add debt' }).click();
     let dialog = page.getByRole('dialog', { name: 'Add a debt' });
     await dialog.getByLabelText('Debt name').fill('A private study loan');
@@ -29,7 +29,7 @@ it('adds and reconciles a private debt without changing spending or family balan
         .element(
             screen
                 .getByRole('navigation', { name: 'Family dashboard' })
-                .getByRole('button', { exact: true, name: 'Debts' }),
+                .getByRole('link', { exact: true, name: 'Debts' }),
         )
         .not.toBeInTheDocument();
     await expect
@@ -38,7 +38,7 @@ it('adds and reconciles a private debt without changing spending or family balan
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
     await expect.element(screen.getByText('€167.40', { exact: true })).toBeVisible();
-    await screen.getByRole('button', { name: 'View payoff plan' }).click();
+    await screen.getByRole('link', { name: 'View payoff plan' }).click();
     await expect
         .element(screen.getByRole('heading', { name: 'A private study loan' }))
         .toBeVisible();

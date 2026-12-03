@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../const/mock-data';
+import { mockDashboard } from '../preview/mock-data';
 import {
     equalShares,
     parseAmount,
