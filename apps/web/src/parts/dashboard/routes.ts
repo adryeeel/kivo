@@ -16,7 +16,7 @@ import {
     ChartNoAxesCombinedIcon,
 } from '@kivo/ui/icons/symbols';
 
-import type { Hub, Category } from './helpers/finance';
+import type { Hub, Category } from './finance';
 
 export const navigation = [
     {

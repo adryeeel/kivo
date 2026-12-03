@@ -1,4 +1,13 @@
 import { useState } from 'react';
+import type { DashboardData } from '@dashboard/finance';
+import { parseAmount, formatMoney } from '@dashboard/finance';
+import { AmountField } from '@dashboard/components/amount-field';
+import type { TaxNotice, TaxPayment } from '@dashboard/income/helpers/income';
+import {
+    outstandingTax,
+    recordTaxPayment,
+    validBusinessDate,
+} from '@dashboard/income/helpers/income';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
@@ -11,12 +20,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { DashboardData } from '../../helpers/finance';
-import { AmountField } from '../../components/amount-field';
-import type { TaxNotice, TaxPayment } from '../helpers/income';
-import { parseAmount, formatMoney } from '../../helpers/finance';
-import { outstandingTax, recordTaxPayment, validBusinessDate } from '../helpers/income';
 
 export function TaxPaymentDialog({
     data,

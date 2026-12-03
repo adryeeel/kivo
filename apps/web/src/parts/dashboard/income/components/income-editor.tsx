@@ -1,3 +1,5 @@
+import type { Income } from '@dashboard/income/helpers/income';
+
 import {
     Dialog,
     DialogTitle,
@@ -5,8 +7,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { Income } from '../helpers/income';
 
 import { IncomeForm } from './income-form';
 

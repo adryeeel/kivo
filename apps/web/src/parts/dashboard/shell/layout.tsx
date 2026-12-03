@@ -1,11 +1,10 @@
+import type { View } from '@dashboard/routes';
 import type { ReactNode, CSSProperties } from 'react';
+import type { Hub, Member, DashboardData } from '@dashboard/finance';
 
 import { SidebarInset, SidebarProvider } from '@kivo/ui/primitive/sidebar';
 
 import { PreviewBanner } from '@/components/preview-banner';
-
-import type { View } from '../routes';
-import type { Hub, Member, DashboardData } from '../helpers/finance';
 
 import { DashboardHeader } from './header';
 import { DashboardSignIn } from './sign-in';

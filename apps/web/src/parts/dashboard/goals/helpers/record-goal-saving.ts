@@ -1,4 +1,4 @@
-import type { Goal } from '../../helpers/finance';
+import type { Goal } from '@dashboard/finance';
 
 export function recordGoalSaving(goal: Goal, amountMinor: number, month: string): Goal {
     const savedMinor = goal.savedMinor + amountMinor;

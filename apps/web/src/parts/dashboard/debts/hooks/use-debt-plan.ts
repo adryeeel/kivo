@@ -1,15 +1,14 @@
 import { useState } from 'react';
-
-import type { DebtPlan } from '../helpers/debt';
-import type { DashboardData } from '../../helpers/finance';
-import { formatMoney, formatMonth, parseAmount } from '../../helpers/finance';
+import type { DashboardData } from '@dashboard/finance';
+import type { DebtPlan } from '@dashboard/debts/helpers/debt';
+import { formatMoney, formatMonth, parseAmount } from '@dashboard/finance';
 import {
     debtMonth,
     projectDebt,
     paymentForTerm,
     monthlyInterest,
     maxProjectionMonths,
-} from '../helpers/debt';
+} from '@dashboard/debts/helpers/debt';
 
 export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) => void) {
     const [schedulePage, setSchedulePage] = useState(0);

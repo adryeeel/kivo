@@ -1,9 +1,8 @@
 import { it, expect } from 'vitest';
 import { page } from 'vitest/browser';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
 
 import { setViewport } from '@/tests/helpers/browser';
-
-import { mockPersonalDashboard } from '../../preview/personal-data';
 
 import { renderExpenses } from './utils/page';
 

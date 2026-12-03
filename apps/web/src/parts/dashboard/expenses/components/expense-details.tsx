@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
+import { formatMoney } from '@dashboard/finance';
+import type { Expense, DashboardData } from '@dashboard/finance';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { AvatarGroup } from '@kivo/ui/primitive/avatar';
@@ -13,9 +15,6 @@ import {
     SheetContent,
     SheetDescription,
 } from '@kivo/ui/primitive/sheet';
-
-import { formatMoney } from '../../helpers/finance';
-import type { Expense, DashboardData } from '../../helpers/finance';
 
 import { ExpenseMemberAvatar } from './expense-people';
 import { ExpenseCategoryBadge } from './expense-category';

@@ -1,10 +1,10 @@
-import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
+import { formatMoney } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import type { HouseholdShares } from '@dashboard/finance';
+import { ExpenseCategoryBadge } from '@dashboard/expenses';
+import { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
 
-import { formatMoney } from '../helpers/finance';
-import { ExpenseCategoryBadge } from '../expenses';
-import type { DashboardData } from '../helpers/finance';
-import type { HouseholdShares } from '../helpers/finance';
-import { getMonthlySpending } from '../helpers/monthly-spending';
+import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
 
 import { MonthlyPlan } from './components/monthly-plan';
 

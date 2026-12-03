@@ -1,11 +1,11 @@
+import { categories } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import { AmountField } from '@dashboard/components/amount-field';
+
 import { Input } from '@kivo/ui/primitive/input';
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldDescription } from '@kivo/ui/primitive/field';
-
-import { categories } from '../../helpers/finance';
-import type { DashboardData } from '../../helpers/finance';
-import { AmountField } from '../../components/amount-field';
 
 interface Props {
     data: DashboardData;

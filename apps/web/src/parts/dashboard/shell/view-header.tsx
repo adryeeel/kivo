@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
+import { destination } from '@dashboard/routes';
+import { useDashboardNavigation } from '@dashboard/navigation';
+import { formatMonth, type DashboardData } from '@dashboard/finance';
 
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
-
-import { destination } from '../routes';
-import { useDashboardNavigation } from '../navigation';
-import { formatMonth, type DashboardData } from '../helpers/finance';
 
 export function ViewHeader({
     data,

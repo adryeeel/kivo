@@ -1,9 +1,8 @@
 import type { Route } from 'next';
+import type { Category, DashboardData } from '@dashboard/finance';
 
 import { Card, CardContent } from '@kivo/ui/primitive/card';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
-
-import type { Category, DashboardData } from '../helpers/finance';
 
 import { SpendingTrend } from './components/spending-trend';
 import { LargestExpense } from './components/largest-expense';

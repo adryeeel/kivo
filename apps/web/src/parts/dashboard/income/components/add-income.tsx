@@ -1,9 +1,8 @@
 import { useState } from 'react';
+import type { Income } from '@dashboard/income/helpers/income';
 
 import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
-
-import type { Income } from '../helpers/income';
 
 import { IncomeEditor } from './income-editor';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { ViewHeader } from '../shell/view-header';
-import type { DashboardPageProps } from '../route-page';
-import { usePreviewSpace, usePreviewHouseholdShares } from '../preview/provider';
+import { ViewHeader } from '@dashboard/shell/view-header';
+import type { DashboardPageProps } from '@dashboard/route-page';
+import { usePreviewSpace, usePreviewHouseholdShares } from '@dashboard/preview';
 
 import { Budget } from './budget';
 

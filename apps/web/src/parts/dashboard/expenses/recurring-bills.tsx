@@ -1,4 +1,11 @@
 import { useRef, useState } from 'react';
+import { formatMoney, formatMonth } from '@dashboard/finance';
+import type { Expense, DashboardData, RecurringBill } from '@dashboard/finance';
+import {
+    isBillActive,
+    getHouseholdPlan,
+    getBillChangeMonth,
+} from '@dashboard/helpers/household-plan';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 import { Button } from '@kivo/ui/primitive/button';
@@ -11,10 +18,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { formatMoney, formatMonth } from '../helpers/finance';
-import type { Expense, DashboardData, RecurringBill } from '../helpers/finance';
-import { isBillActive, getHouseholdPlan, getBillChangeMonth } from '../helpers/household-plan';
 
 import { BillEditor } from './components/bill-editor';
 import type { BillAction } from './components/bill-editor';

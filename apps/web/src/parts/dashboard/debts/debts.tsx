@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react';
+import type { DashboardData } from '@dashboard/finance';
 
 import { Card, CardContent } from '@kivo/ui/primitive/card';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
-
-import type { DashboardData } from '../helpers/finance';
 
 import { DebtList } from './components/debt-list';
 import { useDebtPlan } from './hooks/use-debt-plan';

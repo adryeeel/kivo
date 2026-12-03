@@ -1,4 +1,4 @@
-import type { Hub, DashboardSnapshot } from '../helpers/finance';
+import type { Hub, DashboardSnapshot } from '@dashboard/finance';
 
 import { mockDashboard } from './mock-data';
 import { mockPersonalDashboard } from './personal-data';

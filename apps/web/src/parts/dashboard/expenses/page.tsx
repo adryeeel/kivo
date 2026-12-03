@@ -1,17 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-
-import { ViewHeader } from '../shell/view-header';
-import type { Expense } from '../helpers/finance';
-import { usePreviewSpace } from '../preview/provider';
-import { useDashboardNavigation } from '../navigation';
-import type { DashboardPageProps } from '../route-page';
+import type { Expense } from '@dashboard/finance';
+import { usePreviewSpace } from '@dashboard/preview';
+import { ViewHeader } from '@dashboard/shell/view-header';
+import { useDashboardNavigation } from '@dashboard/navigation';
+import type { DashboardPageProps } from '@dashboard/route-page';
 import {
     HouseholdContributions,
     getContributionSummary,
     useContributionActions,
-} from '../contributions';
+} from '@dashboard/contributions';
 
 import { Expenses } from './expenses';
 import { useExpenseActions } from './actions';

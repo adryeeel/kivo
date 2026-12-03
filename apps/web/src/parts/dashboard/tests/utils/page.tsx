@@ -1,23 +1,22 @@
 import { useState } from 'react';
+import { DebtsPage } from '@dashboard/debts';
+import { GoalsPage } from '@dashboard/goals';
 import { render } from 'vitest-browser-react';
+import { BudgetPage } from '@dashboard/budget';
+import { IncomePage } from '@dashboard/income';
+import { BalancesPage } from '@dashboard/balances';
+import { ExpensesPage } from '@dashboard/expenses';
+import { InsightsPage } from '@dashboard/insights';
+import { OverviewPage } from '@dashboard/overview';
+import { PreviewProvider } from '@dashboard/preview';
+import { DashboardFrame } from '@dashboard/shell/frame';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { DashboardNavigationContext } from '@dashboard/navigation';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
+import { readDashboardFilters, dashboardDefaultMonth } from '@dashboard/filters';
+import { type View, dashboardHref, matchDashboardPath } from '@dashboard/routes';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
-
-import { DebtsPage } from '../../debts';
-import { GoalsPage } from '../../goals';
-import { BudgetPage } from '../../budget';
-import { IncomePage } from '../../income';
-import { BalancesPage } from '../../balances';
-import { ExpensesPage } from '../../expenses';
-import { InsightsPage } from '../../insights';
-import { OverviewPage } from '../../overview';
-import { DashboardFrame } from '../../shell/frame';
-import { mockDashboard } from '../../preview/mock-data';
-import { PreviewProvider } from '../../preview/provider';
-import { DashboardNavigationContext } from '../../navigation';
-import { mockPersonalDashboard } from '../../preview/personal-data';
-import { readDashboardFilters, dashboardDefaultMonth } from '../../filters';
-import { type View, dashboardHref, matchDashboardPath } from '../../routes';
 
 const pages = {
     debts: DebtsPage,

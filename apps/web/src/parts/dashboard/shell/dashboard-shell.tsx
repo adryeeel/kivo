@@ -1,17 +1,16 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import type { Hub } from '@dashboard/finance';
+import { matchDashboardPath } from '@dashboard/routes';
+import { DashboardNavigationContext } from '@dashboard/navigation';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-
-import type { Hub } from '../helpers/finance';
-import { matchDashboardPath } from '../routes';
-import { DashboardNavigationContext } from '../navigation';
 import {
     type DashboardQuery,
     readDashboardFilters,
     type DashboardPeriod,
     dashboardDefaultMonth,
-} from '../filters';
+} from '@dashboard/filters';
 
 import { DashboardFrame } from './frame';
 

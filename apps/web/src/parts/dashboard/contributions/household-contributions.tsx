@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { formatMoney, formatMonth } from '@dashboard/finance';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { InfoIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
@@ -23,8 +24,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { formatMoney, formatMonth } from '../helpers/finance';
 
 import type { ContributionSummary } from './summary';
 import { ContributionForm } from './components/contribution-form';

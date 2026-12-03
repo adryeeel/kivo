@@ -1,3 +1,5 @@
+import type { Hub } from '@dashboard/finance';
+
 import { SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
 import { UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
 import {
@@ -8,8 +10,6 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuRadioGroup,
 } from '@kivo/ui/primitive/dropdown-menu';
-
-import type { Hub } from '../../../helpers/finance';
 
 interface Props {
     hub: Hub;

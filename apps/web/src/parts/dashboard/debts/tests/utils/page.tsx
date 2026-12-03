@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { render } from 'vitest-browser-react';
+import { Debts } from '@dashboard/debts/debts';
+import { AddDebt } from '@dashboard/debts/components/add-debt';
+import { maxTrackedDebts } from '@dashboard/debts/helpers/debt';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
-
-import { Debts } from '../../debts';
-import { AddDebt } from '../../components/add-debt';
-import { maxTrackedDebts } from '../../helpers/debt';
-import { mockPersonalDashboard } from '../../../preview/personal-data';
 
 function DebtSubject() {
     const [data, setData] = useState(() => structuredClone(mockPersonalDashboard));

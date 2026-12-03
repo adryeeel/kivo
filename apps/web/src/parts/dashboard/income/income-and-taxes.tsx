@@ -1,5 +1,5 @@
-import type { DashboardData } from '../helpers/finance';
-import { HouseholdContributions, type ContributionSummary } from '../contributions';
+import type { DashboardData } from '@dashboard/finance';
+import { HouseholdContributions, type ContributionSummary } from '@dashboard/contributions';
 
 import { IncomeList } from './components/income-list';
 import { TaxNotices } from './components/tax-notices';

@@ -1,12 +1,12 @@
 'use client';
 
-import { useGoalActions } from '../goals';
-import { ViewHeader } from '../shell/view-header';
-import { useDashboardNavigation } from '../navigation';
-import type { DashboardPageProps } from '../route-page';
-import { useContributionActions } from '../contributions';
-import { AddExpense, useExpenseActions } from '../expenses';
-import { usePreviewSpace, usePreviewHouseholdShares } from '../preview/provider';
+import { useGoalActions } from '@dashboard/goals';
+import { ViewHeader } from '@dashboard/shell/view-header';
+import { useDashboardNavigation } from '@dashboard/navigation';
+import type { DashboardPageProps } from '@dashboard/route-page';
+import { useContributionActions } from '@dashboard/contributions';
+import { AddExpense, useExpenseActions } from '@dashboard/expenses';
+import { usePreviewSpace, usePreviewHouseholdShares } from '@dashboard/preview';
 
 import { Overview } from './overview';
 

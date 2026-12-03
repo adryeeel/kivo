@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import type { Member } from '@dashboard/finance';
 
 import { Separator } from '@kivo/ui/primitive/separator';
 import { SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
@@ -11,8 +12,6 @@ import {
     DropdownMenuTrigger,
     DropdownMenuContent,
 } from '@kivo/ui/primitive/dropdown-menu';
-
-import type { Member } from '../../../helpers/finance';
 
 interface Props {
     member: Member;

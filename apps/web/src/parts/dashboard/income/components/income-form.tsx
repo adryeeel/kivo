@@ -1,4 +1,12 @@
 import { useState } from 'react';
+import { parseAmount } from '@dashboard/finance';
+import type { Income } from '@dashboard/income/helpers/income';
+import { AmountField } from '@dashboard/components/amount-field';
+import {
+    validBusinessDate,
+    parseNonnegativeAmount,
+    incomeAfterWithholding,
+} from '@dashboard/income/helpers/income';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
@@ -12,15 +20,6 @@ import {
     FieldError,
     FieldDescription,
 } from '@kivo/ui/primitive/field';
-
-import type { Income } from '../helpers/income';
-import { parseAmount } from '../../helpers/finance';
-import { AmountField } from '../../components/amount-field';
-import {
-    validBusinessDate,
-    parseNonnegativeAmount,
-    incomeAfterWithholding,
-} from '../helpers/income';
 
 interface Props {
     income?: Income;

@@ -1,3 +1,13 @@
+import type { DashboardData } from '@dashboard/finance';
+import { SpendingChangeBadge } from '@dashboard/insights';
+import type { HouseholdShares } from '@dashboard/finance';
+import { formatMoney, formatMonth } from '@dashboard/finance';
+import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
+import {
+    getOverviewHistory,
+    getRollingSpending,
+} from '@dashboard/overview/helpers/get-overview-history';
+
 import { cn } from '@kivo/ui/lib/utils';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
@@ -12,13 +22,6 @@ import {
     ChartContainer,
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
-
-import { SpendingChangeBadge } from '../../insights';
-import type { DashboardData } from '../../helpers/finance';
-import type { HouseholdShares } from '../../helpers/finance';
-import { formatMoney, formatMonth } from '../../helpers/finance';
-import { ChartTooltipRow } from '../../components/chart-tooltip-row';
-import { getOverviewHistory, getRollingSpending } from '../helpers/get-overview-history';
 
 interface Props {
     data: DashboardData;

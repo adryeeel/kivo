@@ -1,6 +1,6 @@
-import { TargetIcon } from '@kivo/ui/icons/symbols';
+import type { DashboardData } from '@dashboard/finance';
 
-import type { DashboardData } from '../helpers/finance';
+import { TargetIcon } from '@kivo/ui/icons/symbols';
 
 import { GoalCard } from './components/goal-card';
 

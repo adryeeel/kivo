@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { render } from 'vitest-browser-react';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { IncomeAndTaxes } from '@dashboard/income/income-and-taxes';
+import { recordTaxPayment } from '@dashboard/income/helpers/income';
+import { AddIncome } from '@dashboard/income/components/add-income';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
+import { getContributionSummary } from '@dashboard/contributions/summary';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
-
-import { IncomeAndTaxes } from '../../income-and-taxes';
-import { recordTaxPayment } from '../../helpers/income';
-import { AddIncome } from '../../components/add-income';
-import { mockDashboard } from '../../../preview/mock-data';
-import { mockPersonalDashboard } from '../../../preview/personal-data';
-import { getContributionSummary } from '../../../contributions/summary';
 
 function IncomeSubject() {
     const [data, setData] = useState(() => structuredClone(mockPersonalDashboard));

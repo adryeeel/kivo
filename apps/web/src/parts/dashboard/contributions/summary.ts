@@ -1,5 +1,5 @@
-import type { DashboardData } from '../helpers/finance';
-import { getHouseholdPlan } from '../helpers/household-plan';
+import type { DashboardData } from '@dashboard/finance';
+import { getHouseholdPlan } from '@dashboard/helpers/household-plan';
 
 export function getContributionSummary(data: DashboardData, month: string) {
     return {

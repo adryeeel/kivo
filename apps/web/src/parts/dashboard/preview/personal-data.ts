@@ -1,5 +1,5 @@
-import type { Expense, DashboardData } from '../helpers/finance';
-import { mockIncome, mockTaxNotices } from '../income/const/mock-data';
+import type { Expense, DashboardData } from '@dashboard/finance';
+import { mockIncome, mockTaxNotices } from '@dashboard/income/const/mock-data';
 
 const expenses: Omit<Expense, 'payerId' | 'shares'>[] = [
     {

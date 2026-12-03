@@ -7,8 +7,8 @@ import { useContext, createContext, type ComponentProps } from 'react';
 import { cn } from '@kivo/ui/lib/utils';
 import { buttonVariants } from '@kivo/ui/primitive/button';
 
+import type { Hub, Category } from './finance';
 import { type View, dashboardHref } from './routes';
-import type { Hub, Category } from './helpers/finance';
 
 interface DashboardNavigation {
     hub: Hub;

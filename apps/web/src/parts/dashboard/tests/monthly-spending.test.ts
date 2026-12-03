@@ -1,14 +1,13 @@
 import { it, expect } from 'vitest';
-
-import { getBalances } from '../helpers/finance';
-import { mockDashboard } from '../preview/mock-data';
-import { getHouseholdShares } from '../preview/household-shares';
-import { mockPersonalDashboard } from '../preview/personal-data';
+import { getBalances } from '@dashboard/finance';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { getHouseholdShares } from '@dashboard/preview/household-shares';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
 import {
     getMonthExpenses,
     getPreviousMonth,
     getMonthlySpending,
-} from '../helpers/monthly-spending';
+} from '@dashboard/helpers/monthly-spending';
 
 it('compares January with December of the previous year', () => {
     expect(getPreviousMonth('2026-01')).toBe('2025-12');

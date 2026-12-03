@@ -1,6 +1,6 @@
-import type { Hub } from './helpers/finance';
+import type { Hub } from './finance';
 import { type View, destination, dashboardHref } from './routes';
-import { categories, type Category, type DashboardData } from './helpers/finance';
+import { categories, type Category, type DashboardData } from './finance';
 
 export type DashboardQuery = Record<string, string | string[] | undefined>;
 export type DashboardPeriod = Pick<DashboardData, 'months' | 'asOf'>;

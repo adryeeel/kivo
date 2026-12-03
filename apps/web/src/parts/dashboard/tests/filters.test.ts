@@ -1,7 +1,6 @@
 import { it, expect } from 'vitest';
-
-import { matchDashboardPath } from '../routes';
-import { readDashboardFilters } from '../filters';
+import { matchDashboardPath } from '@dashboard/routes';
+import { readDashboardFilters } from '@dashboard/filters';
 
 const period = {
     asOf: '2026-11-26',

@@ -1,6 +1,6 @@
-import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
+import type { Member, Expense } from '@dashboard/finance';
 
-import type { Member, Expense } from '../../helpers/finance';
+import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
 
 interface Props {
     expense: Expense;

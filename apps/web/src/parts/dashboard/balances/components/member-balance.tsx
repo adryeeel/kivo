@@ -1,8 +1,8 @@
+import { formatMoney } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+
 import { CheckIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarFallback } from '@kivo/ui/primitive/avatar';
-
-import { formatMoney } from '../../helpers/finance';
-import type { DashboardData } from '../../helpers/finance';
 
 interface Props {
     member: DashboardData['members'][number];

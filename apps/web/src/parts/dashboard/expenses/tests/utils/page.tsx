@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { render } from 'vitest-browser-react';
+import { dashboardHref } from '@dashboard/routes';
+import { Expenses } from '@dashboard/expenses/expenses';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { AddExpense } from '@dashboard/expenses/components/add-expense';
+import type { Expense, Category, DashboardData } from '@dashboard/finance';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
-
-import { Expenses } from '../../expenses';
-import { dashboardHref } from '../../../routes';
-import { AddExpense } from '../../components/add-expense';
-import { mockDashboard } from '../../../preview/mock-data';
-import type { Expense, Category, DashboardData } from '../../../helpers/finance';
 
 interface Props {
     data?: DashboardData;

@@ -2,7 +2,8 @@
     "extends": "@kivo/typescript/next",
     "compilerOptions": {
         "paths": {
-            "@/*": ["./src/*"]
+            "@/*": ["./src/*"],
+            "@dashboard/*": ["./src/parts/dashboard/*"]
         },
         "resolveJsonModule": true,
         "moduleResolution": "bundler"

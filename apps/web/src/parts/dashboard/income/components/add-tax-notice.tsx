@@ -1,4 +1,9 @@
 import { useState } from 'react';
+import { parseAmount } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import { AmountField } from '@dashboard/components/amount-field';
+import type { TaxNotice } from '@dashboard/income/helpers/income';
+import { validBusinessDate } from '@dashboard/income/helpers/income';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
@@ -19,12 +24,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { TaxNotice } from '../helpers/income';
-import { parseAmount } from '../../helpers/finance';
-import { validBusinessDate } from '../helpers/income';
-import type { DashboardData } from '../../helpers/finance';
-import { AmountField } from '../../components/amount-field';
 
 export function AddTaxNotice({
     data,

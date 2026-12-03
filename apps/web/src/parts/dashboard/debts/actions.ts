@@ -1,6 +1,6 @@
-import { upsert } from '../preview/upsert';
-import type { Hub } from '../helpers/finance';
-import { usePreviewSpace } from '../preview/provider';
+import type { Hub } from '@dashboard/finance';
+import { upsert } from '@dashboard/preview/upsert';
+import { usePreviewSpace } from '@dashboard/preview';
 
 import type { Debt, DebtPlan } from './helpers/debt';
 

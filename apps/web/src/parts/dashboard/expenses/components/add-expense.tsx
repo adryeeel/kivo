@@ -1,3 +1,6 @@
+import type { Expense, DashboardData } from '@dashboard/finance';
+import { useAddExpense } from '@dashboard/expenses/hooks/use-add-expense';
+
 import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
 import { FieldGroup, FieldError } from '@kivo/ui/primitive/field';
@@ -10,9 +13,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import { useAddExpense } from '../hooks/use-add-expense';
-import type { Expense, DashboardData } from '../../helpers/finance';
 
 import { ExpenseSplit } from './expense-split';
 import { ExpenseFields } from './expense-fields';

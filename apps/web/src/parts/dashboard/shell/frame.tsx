@@ -1,8 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
-
-import { dashboardHref } from '../routes';
-import { usePreviewShell } from '../preview/provider';
-import { useDashboardNavigation } from '../navigation';
+import { dashboardHref } from '@dashboard/routes';
+import { usePreviewShell } from '@dashboard/preview';
+import { useDashboardNavigation } from '@dashboard/navigation';
 
 import { DashboardLayout } from './layout';
 

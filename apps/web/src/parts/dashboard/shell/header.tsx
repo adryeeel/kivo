@@ -1,13 +1,12 @@
 import type { RefObject } from 'react';
+import type { View } from '@dashboard/routes';
+import { navigationByHub } from '@dashboard/routes';
+import type { Hub, DashboardData } from '@dashboard/finance';
 
 import { Separator } from '@kivo/ui/primitive/separator';
 import { useSidebar, SidebarTrigger } from '@kivo/ui/primitive/sidebar';
 import { LockKeyholeIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
-
-import type { View } from '../routes';
-import { navigationByHub } from '../routes';
-import type { Hub, DashboardData } from '../helpers/finance';
 
 interface Props {
     hub: Hub;

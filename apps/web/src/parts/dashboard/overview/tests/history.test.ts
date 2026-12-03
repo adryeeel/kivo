@@ -1,9 +1,11 @@
 import { it, expect } from 'vitest';
-
-import { mockDashboard } from '../../preview/mock-data';
-import { getHouseholdShares } from '../../preview/household-shares';
-import { mockPersonalDashboard } from '../../preview/personal-data';
-import { getOverviewHistory, getRollingSpending } from '../helpers/get-overview-history';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { getHouseholdShares } from '@dashboard/preview/household-shares';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
+import {
+    getOverviewHistory,
+    getRollingSpending,
+} from '@dashboard/overview/helpers/get-overview-history';
 
 it('compares after-withholding income with private expenses and cent-exact family shares', () => {
     expect(

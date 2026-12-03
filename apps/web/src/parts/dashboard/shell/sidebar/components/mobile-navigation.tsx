@@ -1,9 +1,9 @@
-import { cn } from '@kivo/ui/lib/utils';
+import type { View } from '@dashboard/routes';
+import type { Hub } from '@dashboard/finance';
+import { navigationByHub } from '@dashboard/routes';
+import { DashboardLink, useDashboardNavigation } from '@dashboard/navigation';
 
-import type { View } from '../../../routes';
-import { navigationByHub } from '../../../routes';
-import type { Hub } from '../../../helpers/finance';
-import { DashboardLink, useDashboardNavigation } from '../../../navigation';
+import { cn } from '@kivo/ui/lib/utils';
 
 interface Props {
     hub: Hub;

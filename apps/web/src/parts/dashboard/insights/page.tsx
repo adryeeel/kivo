@@ -1,9 +1,9 @@
 'use client';
 
-import { ViewHeader } from '../shell/view-header';
-import { usePreviewSpace } from '../preview/provider';
-import { useDashboardNavigation } from '../navigation';
-import type { DashboardPageProps } from '../route-page';
+import { usePreviewSpace } from '@dashboard/preview';
+import { ViewHeader } from '@dashboard/shell/view-header';
+import { useDashboardNavigation } from '@dashboard/navigation';
+import type { DashboardPageProps } from '@dashboard/route-page';
 
 import { Insights } from './insights';
 

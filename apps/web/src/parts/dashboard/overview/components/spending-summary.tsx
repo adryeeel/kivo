@@ -1,4 +1,9 @@
 import type { Route } from 'next';
+import { formatMoney } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import { SpendingChangeBadge } from '@dashboard/insights';
+import { DashboardButtonLink } from '@dashboard/navigation';
+import type { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
 
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
 import {
@@ -9,12 +14,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { formatMoney } from '../../helpers/finance';
-import { SpendingChangeBadge } from '../../insights';
-import { DashboardButtonLink } from '../../navigation';
-import type { DashboardData } from '../../helpers/finance';
-import type { getMonthlySpending } from '../../helpers/monthly-spending';
 
 interface Props {
     data: DashboardData;

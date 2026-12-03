@@ -1,9 +1,8 @@
 'use client';
 
+import { getContributionSummary } from '@dashboard/contributions/summary';
 import { useState, useContext, createContext, type ReactNode } from 'react';
-
-import { getContributionSummary } from '../contributions/summary';
-import type { Hub, DashboardData, DashboardSnapshot } from '../helpers/finance';
+import type { Hub, DashboardData, DashboardSnapshot } from '@dashboard/finance';
 
 import { getHouseholdShares } from './household-shares';
 

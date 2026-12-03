@@ -1,3 +1,5 @@
+import type { DashboardData } from '@dashboard/finance';
+
 import { Separator } from '@kivo/ui/primitive/separator';
 import {
     Dialog,
@@ -8,8 +10,6 @@ import {
 } from '@kivo/ui/primitive/dialog';
 
 import { ThemeSwitch } from '@/components/theme-switch';
-
-import type { DashboardData } from '../helpers/finance';
 
 interface Props {
     open: boolean;

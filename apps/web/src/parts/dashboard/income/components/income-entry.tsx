@@ -1,10 +1,10 @@
+import { formatMoney } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import type { Income } from '@dashboard/income/helpers/income';
+import { incomeAfterWithholding } from '@dashboard/income/helpers/income';
+
 import { Button } from '@kivo/ui/primitive/button';
 import { PencilIcon, BanknoteIcon } from '@kivo/ui/icons/symbols';
-
-import type { Income } from '../helpers/income';
-import { formatMoney } from '../../helpers/finance';
-import { incomeAfterWithholding } from '../helpers/income';
-import type { DashboardData } from '../../helpers/finance';
 
 interface Props {
     data: DashboardData;

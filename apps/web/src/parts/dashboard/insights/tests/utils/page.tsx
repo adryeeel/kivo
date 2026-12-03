@@ -1,11 +1,10 @@
 import { render } from 'vitest-browser-react';
+import { dashboardHref } from '@dashboard/routes';
+import { Insights } from '@dashboard/insights/insights';
+import type { DashboardData } from '@dashboard/finance';
+import { mockDashboard } from '@dashboard/preview/mock-data';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
-
-import { Insights } from '../../insights';
-import { dashboardHref } from '../../../routes';
-import { mockDashboard } from '../../../preview/mock-data';
-import type { DashboardData } from '../../../helpers/finance';
 
 interface Props {
     data?: DashboardData;

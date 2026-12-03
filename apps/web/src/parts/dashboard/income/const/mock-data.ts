@@ -1,4 +1,4 @@
-import type { Income, TaxNotice } from '../helpers/income';
+import type { Income, TaxNotice } from '@dashboard/income/helpers/income';
 
 export const mockIncome: Income[] = [
     {

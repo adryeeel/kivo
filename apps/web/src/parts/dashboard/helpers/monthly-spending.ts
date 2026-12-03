@@ -1,7 +1,8 @@
-import type { HouseholdShares } from './finance';
-import { categories, shiftMonth } from './finance';
+import type { HouseholdShares } from '@dashboard/finance';
+import { categories, shiftMonth } from '@dashboard/finance';
+import type { Expense, DashboardData } from '@dashboard/finance';
+
 import { getHouseholdPlan } from './household-plan';
-import type { Expense, DashboardData } from './finance';
 
 export function getPreviousMonth(month: string) {
     return shiftMonth(month, -1);

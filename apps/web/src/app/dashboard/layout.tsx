@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-
-import { PreviewProvider } from '@/parts/dashboard/preview/provider';
-import { DashboardShell } from '@/parts/dashboard/shell/dashboard-shell';
-import { loadDashboard, getPreviewPeriod } from '@/parts/dashboard/preview/load';
+import { PreviewProvider } from '@dashboard/preview';
+import { DashboardShell } from '@dashboard/shell/dashboard-shell';
+import { loadDashboard, getPreviewPeriod } from '@dashboard/preview/load';
 
 export const metadata: Metadata = {
     title: 'Dashboard | Kivo',

@@ -1,7 +1,7 @@
-import { usePreviewSpace } from '../preview/provider';
-import { useDashboardNavigation } from '../navigation';
-import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
-import { type Hub, equalShares, type Expense, type RecurringBill } from '../helpers/finance';
+import { usePreviewSpace } from '@dashboard/preview';
+import { useDashboardNavigation } from '@dashboard/navigation';
+import { isBillActive, changeRecurringBill } from '@dashboard/helpers/household-plan';
+import { type Hub, equalShares, type Expense, type RecurringBill } from '@dashboard/finance';
 
 export function useExpenseActions(hub: Hub) {
     const { update, announce } = usePreviewSpace(hub);

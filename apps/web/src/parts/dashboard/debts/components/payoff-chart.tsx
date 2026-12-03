@@ -1,3 +1,6 @@
+import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
+import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
+
 import { Button } from '@kivo/ui/primitive/button';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
 import {
@@ -17,9 +20,6 @@ import {
     ChartContainer,
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
-
-import type { useDebtPlan } from '../hooks/use-debt-plan';
-import { ChartTooltipRow } from '../../components/chart-tooltip-row';
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;

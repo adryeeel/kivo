@@ -1,9 +1,9 @@
+import { formatMoney } from '@dashboard/finance';
+import type { Expense, DashboardData } from '@dashboard/finance';
+
 import { Button } from '@kivo/ui/primitive/button';
 import { ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { TableRow, TableCell } from '@kivo/ui/primitive/table';
-
-import { formatMoney } from '../../helpers/finance';
-import type { Expense, DashboardData } from '../../helpers/finance';
 
 import { ExpensePeople } from './expense-people';
 import { ExpenseCategoryIcon, ExpenseCategoryBadge } from './expense-category';

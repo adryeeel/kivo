@@ -1,3 +1,7 @@
+import { formatMoney, formatMonth } from '@dashboard/finance';
+import type { Goal, DashboardData } from '@dashboard/finance';
+import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
+
 import {
     Area,
     XAxis,
@@ -8,10 +12,6 @@ import {
     ChartContainer,
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
-
-import { formatMoney, formatMonth } from '../../helpers/finance';
-import type { Goal, DashboardData } from '../../helpers/finance';
-import { ChartTooltipRow } from '../../components/chart-tooltip-row';
 
 interface Props {
     goal: Goal;

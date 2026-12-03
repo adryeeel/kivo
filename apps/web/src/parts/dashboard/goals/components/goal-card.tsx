@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import type { Route } from 'next';
 import type { ReactNode } from 'react';
+import { formatMoney } from '@dashboard/finance';
+import { DashboardButtonLink } from '@dashboard/navigation';
+import type { Goal, DashboardData } from '@dashboard/finance';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 import { PlusIcon } from '@kivo/ui/icons/symbols';
@@ -16,10 +19,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { formatMoney } from '../../helpers/finance';
-import { DashboardButtonLink } from '../../navigation';
-import type { Goal, DashboardData } from '../../helpers/finance';
 
 import { GoalContribution } from './goal-contribution';
 

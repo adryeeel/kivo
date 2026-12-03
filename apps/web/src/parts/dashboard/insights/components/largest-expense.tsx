@@ -1,8 +1,8 @@
-import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
+import { formatMoney } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import type { getSpendingInsights } from '@dashboard/insights/helpers/get-spending-insights';
 
-import { formatMoney } from '../../helpers/finance';
-import type { DashboardData } from '../../helpers/finance';
-import type { getSpendingInsights } from '../helpers/get-spending-insights';
+import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
 interface Props {
     data: DashboardData;

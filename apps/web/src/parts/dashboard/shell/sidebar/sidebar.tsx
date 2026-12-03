@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import type { View } from '@dashboard/routes';
+import { dashboardHref } from '@dashboard/routes';
+import type { Hub, Member } from '@dashboard/finance';
+import { useDashboardNavigation } from '@dashboard/navigation';
 
 import { XIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
@@ -6,11 +10,6 @@ import { Sidebar, useSidebar, SidebarHeader } from '@kivo/ui/primitive/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@kivo/ui/primitive/tooltip';
 
 import { Brand } from '@/components/brand';
-
-import type { View } from '../../routes';
-import { dashboardHref } from '../../routes';
-import type { Hub, Member } from '../../helpers/finance';
-import { useDashboardNavigation } from '../../navigation';
 
 import { SpaceSwitcher } from './components/space-switcher';
 import { SidebarContent } from './components/sidebar-content';

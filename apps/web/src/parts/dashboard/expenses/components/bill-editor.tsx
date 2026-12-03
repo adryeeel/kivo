@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
+import { AmountField } from '@dashboard/components/amount-field';
+import type { Expense, Category, DashboardData, RecurringBill } from '@dashboard/finance';
+import {
+    categories,
+    equalShares,
+    formatMonth,
+    parseAmount,
+    isExpenseDate,
+} from '@dashboard/finance';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
@@ -14,16 +23,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import { AmountField } from '../../components/amount-field';
-import type { Expense, Category, DashboardData, RecurringBill } from '../../helpers/finance';
-import {
-    categories,
-    equalShares,
-    formatMonth,
-    parseAmount,
-    isExpenseDate,
-} from '../../helpers/finance';
 
 export type BillAction = { type: 'add' } | { type: 'pay' | 'edit'; bill: RecurringBill };
 

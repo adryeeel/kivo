@@ -1,11 +1,11 @@
+import type { Goal } from '@dashboard/finance';
+
 import {
     DialogTitle,
     DialogHeader,
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { Goal } from '../../helpers/finance';
 
 import { GoalContributionForm } from './goal-contribution-form';
 

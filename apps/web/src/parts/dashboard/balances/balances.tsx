@@ -1,4 +1,7 @@
 import type { Route } from 'next';
+import { getBalances } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import { DashboardButtonLink } from '@dashboard/navigation';
 
 import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
@@ -17,10 +20,6 @@ import {
     PopoverTrigger,
     PopoverDescription,
 } from '@kivo/ui/primitive/popover';
-
-import { getBalances } from '../helpers/finance';
-import { DashboardButtonLink } from '../navigation';
-import type { DashboardData } from '../helpers/finance';
 
 import { MemberBalance } from './components/member-balance';
 

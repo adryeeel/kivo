@@ -1,8 +1,7 @@
 import { it, expect } from 'vitest';
-
-import { getBalances } from '../../helpers/finance';
-import { mockDashboard } from '../../preview/mock-data';
-import { mockIncome, mockTaxNotices } from '../const/mock-data';
+import { getBalances } from '@dashboard/finance';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { mockIncome, mockTaxNotices } from '@dashboard/income/const/mock-data';
 import {
     taxStatus,
     outstandingTax,
@@ -10,7 +9,7 @@ import {
     validBusinessDate,
     incomeAfterWithholding,
     parseNonnegativeAmount,
-} from '../helpers/income';
+} from '@dashboard/income/helpers/income';
 
 it('uses recorded salary and self-employed withholding without applying a universal tax rate', () => {
     expect(incomeAfterWithholding(mockIncome[0])).toBe(209900);

@@ -1,9 +1,9 @@
+import { categories } from '@dashboard/finance';
+import type { Category } from '@dashboard/finance';
+
 import { SearchIcon } from '@kivo/ui/icons/symbols';
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { InputGroup, InputGroupInput, InputGroupAddon } from '@kivo/ui/primitive/input-group';
-
-import { categories } from '../../helpers/finance';
-import type { Category } from '../../helpers/finance';
 
 interface Props {
     query: string;

@@ -1,4 +1,4 @@
-import type { useDebtPlan } from '../hooks/use-debt-plan';
+import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;

@@ -1,12 +1,11 @@
 import { render } from 'vitest-browser-react';
+import { dashboardHref } from '@dashboard/routes';
+import { Overview } from '@dashboard/overview/overview';
+import type { DashboardData } from '@dashboard/finance';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { getHouseholdShares } from '@dashboard/preview/household-shares';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
-
-import { Overview } from '../../overview';
-import { dashboardHref } from '../../../routes';
-import { mockDashboard } from '../../../preview/mock-data';
-import type { DashboardData } from '../../../helpers/finance';
-import { getHouseholdShares } from '../../../preview/household-shares';
 
 interface Props {
     month?: string;

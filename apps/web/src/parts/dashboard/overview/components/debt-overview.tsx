@@ -1,4 +1,8 @@
 import type { Route } from 'next';
+import type { DashboardData } from '@dashboard/finance';
+import { DashboardButtonLink } from '@dashboard/navigation';
+import { formatMoney, formatMonth } from '@dashboard/finance';
+import { debtMonth, projectDebt } from '@dashboard/debts/helpers/debt';
 
 import {
     Card,
@@ -8,11 +12,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { DashboardButtonLink } from '../../navigation';
-import type { DashboardData } from '../../helpers/finance';
-import { formatMoney, formatMonth } from '../../helpers/finance';
-import { debtMonth, projectDebt } from '../../debts/helpers/debt';
 
 export function DebtOverview({ data, viewHref }: { data: DashboardData; viewHref: Route }) {
     const total = data.debts.reduce((sum, debt) => sum + debt.balanceMinor, 0);

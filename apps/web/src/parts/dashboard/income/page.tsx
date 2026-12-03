@@ -1,9 +1,9 @@
 'use client';
 
-import { ViewHeader } from '../shell/view-header';
-import type { DashboardPageProps } from '../route-page';
-import { useContributionActions } from '../contributions';
-import { usePreviewSpace, usePreviewHouseholdContributions } from '../preview/provider';
+import { ViewHeader } from '@dashboard/shell/view-header';
+import type { DashboardPageProps } from '@dashboard/route-page';
+import { useContributionActions } from '@dashboard/contributions';
+import { usePreviewSpace, usePreviewHouseholdContributions } from '@dashboard/preview';
 
 import { useIncomeActions } from './actions';
 import { AddIncome } from './components/add-income';

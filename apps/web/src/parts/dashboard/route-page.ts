@@ -1,7 +1,7 @@
 import { notFound, redirect, RedirectType } from 'next/navigation';
 
+import type { Hub, Category } from './finance';
 import { getPreviewPeriod } from './preview/load';
-import type { Hub, Category } from './helpers/finance';
 import { isHub, type View, navigationByHub } from './routes';
 import { type DashboardQuery, readDashboardFilters } from './filters';
 

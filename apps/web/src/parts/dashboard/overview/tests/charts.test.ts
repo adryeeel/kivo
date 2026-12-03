@@ -1,7 +1,6 @@
 import { it, expect } from 'vitest';
 import { userEvent } from 'vitest/browser';
-
-import { mockPersonalDashboard } from '../../preview/personal-data';
+import { mockPersonalDashboard } from '@dashboard/preview/personal-data';
 
 import { renderOverview } from './utils/page';
 

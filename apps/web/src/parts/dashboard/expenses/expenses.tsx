@@ -1,4 +1,6 @@
 import type { Route } from 'next';
+import { DashboardButtonLink } from '@dashboard/navigation';
+import type { Expense, Category, DashboardData } from '@dashboard/finance';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { SearchIcon } from '@kivo/ui/icons/symbols';
@@ -18,9 +20,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { DashboardButtonLink } from '../navigation';
-import type { Expense, Category, DashboardData } from '../helpers/finance';
 
 import { useExpenses } from './hooks/use-expenses';
 import { ExpenseRow } from './components/expense-row';

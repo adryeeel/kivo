@@ -1,4 +1,8 @@
 import type { Route } from 'next';
+import type { DashboardData } from '@dashboard/finance';
+import { DashboardButtonLink } from '@dashboard/navigation';
+import { formatMoney, formatMonth } from '@dashboard/finance';
+import { outstandingTax, incomeAfterWithholding } from '@dashboard/income/helpers/income';
 
 import {
     Card,
@@ -8,11 +12,6 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
-
-import { DashboardButtonLink } from '../../navigation';
-import type { DashboardData } from '../../helpers/finance';
-import { formatMoney, formatMonth } from '../../helpers/finance';
-import { outstandingTax, incomeAfterWithholding } from '../../income/helpers/income';
 
 export function IncomeOverview({
     data,

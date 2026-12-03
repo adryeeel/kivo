@@ -1,7 +1,11 @@
 import { it, expect } from 'vitest';
-
-import type { Debt } from '../helpers/debt';
-import { debtMonth, projectDebt, paymentForTerm, parseInterestRate } from '../helpers/debt';
+import type { Debt } from '@dashboard/debts/helpers/debt';
+import {
+    debtMonth,
+    projectDebt,
+    paymentForTerm,
+    parseInterestRate,
+} from '@dashboard/debts/helpers/debt';
 
 const loan: Debt = {
     id: 'loan',

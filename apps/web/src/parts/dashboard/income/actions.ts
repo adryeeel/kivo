@@ -1,7 +1,7 @@
-import { upsert } from '../preview/upsert';
-import type { Hub } from '../helpers/finance';
-import { usePreviewSpace } from '../preview/provider';
-import { useDashboardNavigation } from '../navigation';
+import type { Hub } from '@dashboard/finance';
+import { upsert } from '@dashboard/preview/upsert';
+import { usePreviewSpace } from '@dashboard/preview';
+import { useDashboardNavigation } from '@dashboard/navigation';
 
 import { type Income, type TaxNotice, type TaxPayment, recordTaxPayment } from './helpers/income';
 

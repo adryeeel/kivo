@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import type { Goal } from '@dashboard/finance';
+import { parseAmount } from '@dashboard/finance';
+import { AmountField } from '@dashboard/components/amount-field';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { PlusIcon } from '@kivo/ui/icons/symbols';
@@ -14,10 +17,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { Goal } from '../../helpers/finance';
-import { parseAmount } from '../../helpers/finance';
-import { AmountField } from '../../components/amount-field';
 
 interface Props {
     currency: string;

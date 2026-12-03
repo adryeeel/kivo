@@ -1,11 +1,10 @@
 import type { Route } from 'next';
-
-import { Expenses } from '../expenses';
-import { Balances } from '../balances';
-import { GoalCard, GoalHistory } from '../goals';
-import { getMonthlySpending } from '../helpers/monthly-spending';
-import { getContributionSummary, HouseholdContributions } from '../contributions';
-import type { Category, DashboardData, HouseholdShares } from '../helpers/finance';
+import { Expenses } from '@dashboard/expenses';
+import { Balances } from '@dashboard/balances';
+import { GoalCard, GoalHistory } from '@dashboard/goals';
+import { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
+import type { Category, DashboardData, HouseholdShares } from '@dashboard/finance';
+import { getContributionSummary, HouseholdContributions } from '@dashboard/contributions';
 
 import { DebtOverview } from './components/debt-overview';
 import { IncomeOverview } from './components/income-overview';

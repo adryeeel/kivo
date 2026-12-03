@@ -1,9 +1,8 @@
 import type { CSSProperties } from 'react';
+import { categoryIcons } from '@dashboard/routes';
+import type { Category } from '@dashboard/finance';
 
 import { Badge } from '@kivo/ui/primitive/badge';
-
-import { categoryIcons } from '../../routes';
-import type { Category } from '../../helpers/finance';
 
 const categoryColors = {
     Home: 'var(--category-home)',

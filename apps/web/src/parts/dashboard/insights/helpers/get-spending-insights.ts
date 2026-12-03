@@ -1,6 +1,6 @@
-import type { DashboardData } from '../../helpers/finance';
-import { categories, formatMonth } from '../../helpers/finance';
-import { getMonthExpenses, getPreviousMonth } from '../../helpers/monthly-spending';
+import type { DashboardData } from '@dashboard/finance';
+import { categories, formatMonth } from '@dashboard/finance';
+import { getMonthExpenses, getPreviousMonth } from '@dashboard/helpers/monthly-spending';
 
 export function getSpendingInsights(data: DashboardData, month: string) {
     const previousMonth = getPreviousMonth(month);

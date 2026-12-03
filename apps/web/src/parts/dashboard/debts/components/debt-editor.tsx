@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import { parseAmount } from '@dashboard/finance';
+import type { Debt } from '@dashboard/debts/helpers/debt';
+import { AmountField } from '@dashboard/components/amount-field';
+import { parseInterestRate } from '@dashboard/debts/helpers/debt';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
@@ -18,11 +22,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { Debt } from '../helpers/debt';
-import { parseInterestRate } from '../helpers/debt';
-import { parseAmount } from '../../helpers/finance';
-import { AmountField } from '../../components/amount-field';
 
 interface Props {
     debt?: Debt;

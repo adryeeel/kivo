@@ -1,10 +1,10 @@
+import { formatMoney } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/finance';
+import type { TaxNotice } from '@dashboard/income/helpers/income';
+import { taxStatus, outstandingTax } from '@dashboard/income/helpers/income';
+
 import { cn } from '@kivo/ui/lib/utils';
 import { Button } from '@kivo/ui/primitive/button';
-
-import type { TaxNotice } from '../helpers/income';
-import { formatMoney } from '../../helpers/finance';
-import type { DashboardData } from '../../helpers/finance';
-import { taxStatus, outstandingTax } from '../helpers/income';
 
 interface Props {
     data: DashboardData;

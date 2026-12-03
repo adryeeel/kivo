@@ -1,5 +1,5 @@
-import type { Hub } from '../helpers/finance';
-import { usePreviewSpace } from '../preview/provider';
+import type { Hub } from '@dashboard/finance';
+import { usePreviewSpace } from '@dashboard/preview';
 
 export function useContributionActions(hub: Hub, month: string) {
     const { update } = usePreviewSpace('family');

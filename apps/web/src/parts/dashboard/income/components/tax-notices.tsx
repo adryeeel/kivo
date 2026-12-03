@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react';
+import type { DashboardData } from '@dashboard/finance';
+import type { TaxNotice, TaxPayment } from '@dashboard/income/helpers/income';
 
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
-
-import type { DashboardData } from '../../helpers/finance';
-import type { TaxNotice, TaxPayment } from '../helpers/income';
 
 import { TaxNoticeRow } from './tax-notice';
 import { AddTaxNotice } from './add-tax-notice';

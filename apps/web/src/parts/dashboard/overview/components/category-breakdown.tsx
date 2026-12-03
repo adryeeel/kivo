@@ -1,11 +1,10 @@
 import type { Route } from 'next';
+import { formatMoney } from '@dashboard/finance';
+import { categoryIcons } from '@dashboard/routes';
+import { DashboardLink } from '@dashboard/navigation';
+import type { Category, DashboardData } from '@dashboard/finance';
 
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
-
-import { categoryIcons } from '../../routes';
-import { DashboardLink } from '../../navigation';
-import { formatMoney } from '../../helpers/finance';
-import type { Category, DashboardData } from '../../helpers/finance';
 
 interface Props {
     data: DashboardData;

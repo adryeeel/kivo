@@ -1,5 +1,7 @@
 import type { RefObject } from 'react';
 import { useId, useRef, useState } from 'react';
+import type { Debt } from '@dashboard/debts/helpers/debt';
+import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 import { Button } from '@kivo/ui/primitive/button';
@@ -14,9 +16,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import type { Debt } from '../helpers/debt';
-import type { useDebtPlan } from '../hooks/use-debt-plan';
 
 interface Props {
     open: boolean;

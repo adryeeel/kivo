@@ -1,3 +1,8 @@
+import type { View } from '@dashboard/routes';
+import { navigationByHub } from '@dashboard/routes';
+import type { Hub, Member } from '@dashboard/finance';
+import { DashboardLink, useDashboardNavigation } from '@dashboard/navigation';
+
 import { SettingsIcon, CircleHelpIcon } from '@kivo/ui/icons/symbols';
 import {
     SidebarMenu,
@@ -7,11 +12,6 @@ import {
     SidebarMenuButton,
     SidebarContent as SidebarScroll,
 } from '@kivo/ui/primitive/sidebar';
-
-import type { View } from '../../../routes';
-import { navigationByHub } from '../../../routes';
-import type { Hub, Member } from '../../../helpers/finance';
-import { DashboardLink, useDashboardNavigation } from '../../../navigation';
 
 import { AccountMenu } from './account-menu';
 

@@ -1,3 +1,6 @@
+import { AmountField } from '@dashboard/components/amount-field';
+import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
+
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { ChevronDownIcon } from '@kivo/ui/icons/symbols';
@@ -14,9 +17,6 @@ import {
     FieldError,
     FieldDescription,
 } from '@kivo/ui/primitive/field';
-
-import type { useDebtPlan } from '../hooks/use-debt-plan';
-import { AmountField } from '../../components/amount-field';
 
 interface Props {
     currency: string;
