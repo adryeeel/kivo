@@ -16,4 +16,6 @@ Use the [everyday commands](../getting-started.md#everyday-commands) to run or w
 
 Run targeted tests during iteration, then checks appropriate to the combined change. Inspect selected Turbo tasks; a cached pass is not a new execution. Tests should protect behavior and errors, without duplicating implementation or testing a trivial wrapper.
 
+For the dashboard route smoke suite, build and start the web app with `pnpm --filter web build` and `pnpm --filter web start`. With Chromium installed, run `pnpm --filter web exec node --test tests/dashboard-routes.mjs`. Set `KIVO_TEST_URL` when the server uses a different address. The suite exercises real Next.js routes and browser history.
+
 Read [Structure](structure.md), [Assertions](assertions.md) and [Browser pitfalls](browser.md) when authoring suites.

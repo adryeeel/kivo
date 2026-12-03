@@ -1,5 +1,5 @@
-import { shiftMonth, daysInMonth } from './finance';
-import type { DashboardData, RecurringBill } from './finance';
+import { shiftMonth, daysInMonth } from '@dashboard/finance';
+import type { DashboardData, RecurringBill } from '@dashboard/finance';
 
 export function isBillActive(bill: RecurringBill, month: string) {
     return bill.startMonth <= month && (!bill.endMonth || month < bill.endMonth);

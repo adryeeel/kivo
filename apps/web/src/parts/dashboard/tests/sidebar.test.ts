@@ -69,7 +69,7 @@ it('collapses and expands the desktop sidebar from the breadcrumb toolbar withou
     await setViewport(1440, 900);
     const screen = await renderDashboard();
     const navigation = screen.getByRole('navigation', { exact: true, name: 'Family dashboard' });
-    const expenses = navigation.getByRole('button', { exact: true, name: 'Expenses' });
+    const expenses = navigation.getByRole('link', { exact: true, name: 'Expenses' });
     const brand = screen.getByRole('link', { name: 'Kivo home' });
     const wordmark = brand.getByText('kivo');
     const inset = screen.getByRole('main').element();
@@ -98,12 +98,12 @@ it('collapses and expands the desktop sidebar from the breadcrumb toolbar withou
         .element(page.getByRole('menuitemradio', { exact: true, name: 'Family' }))
         .toBeVisible();
     await userEvent.keyboard('{Escape}');
-    await navigation.getByRole('button', { exact: true, name: 'Goals' }).click();
+    await navigation.getByRole('link', { exact: true, name: 'Goals' }).click();
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Goals' })).toBeVisible();
     await screen.getByRole('button', { name: 'Expand sidebar' }).click();
     await expect.poll(() => getComputedStyle(wordmark.element()).opacity).toBe('1');
     await expect
-        .element(navigation.getByRole('button', { exact: true, name: 'Goals' }))
+        .element(navigation.getByRole('link', { exact: true, name: 'Goals' }))
         .toHaveAttribute('aria-current', 'page');
 });
 

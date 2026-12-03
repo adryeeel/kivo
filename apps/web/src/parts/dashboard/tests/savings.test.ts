@@ -13,7 +13,7 @@ it('creates and funds a personal savings goal without changing family goals or p
     };
 
     await switchSpace('Personal');
-    await personal.getByRole('button', { name: 'Savings' }).click();
+    await personal.getByRole('link', { name: 'Savings' }).click();
     await expect.element(screen.getByText('€1,490', { exact: true })).toBeVisible();
     await expect
         .element(screen.getByRole('combobox', { name: 'Select month' }))
@@ -31,16 +31,16 @@ it('creates and funds a personal savings goal without changing family goals or p
     await expect.element(screen.getByText('€1,740', { exact: true })).toBeVisible();
     await expect.element(screen.getByText('1 of 3 goals reached', { exact: true })).toBeVisible();
 
-    await personal.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await personal.getByRole('link', { exact: true, name: 'Expenses' }).click();
     await expect.element(screen.getByText('€594.08 spent', { exact: true })).toBeVisible();
 
     await switchSpace('Family');
-    await family.getByRole('button', { exact: true, name: 'Goals' }).click();
+    await family.getByRole('link', { exact: true, name: 'Goals' }).click();
     await expect
         .element(screen.getByRole('heading', { name: 'Professional course' }))
         .not.toBeInTheDocument();
 
     await switchSpace('Personal');
-    await personal.getByRole('button', { name: 'Savings' }).click();
+    await personal.getByRole('link', { name: 'Savings' }).click();
     await expect.element(screen.getByText('€1,740', { exact: true })).toBeVisible();
 });

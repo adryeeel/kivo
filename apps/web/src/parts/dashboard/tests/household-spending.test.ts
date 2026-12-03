@@ -6,7 +6,7 @@ import { renderDashboard } from './utils/page';
 it('plans recurring bills, records one payment, and carries the bill into the next month', async () => {
     const screen = await renderDashboard();
     const family = screen.getByRole('navigation', { name: 'Family dashboard' });
-    await family.getByRole('button', { name: 'Expenses' }).click();
+    await family.getByRole('link', { name: 'Expenses' }).click();
     await expect.element(screen.getByRole('heading', { name: 'Monthly summary' })).toBeVisible();
     await expect.element(screen.getByRole('heading', { name: 'Home contributions' })).toBeVisible();
     await expect.element(screen.getByText('Recurring bill plan')).toBeVisible();
@@ -74,11 +74,11 @@ it('counts a one-off expense before splitting it and updates balances after conf
     const row = screen.getByRole('row').filter({ hasText: 'Emergency repair' });
     await expect.element(row).toMatchTextContent('Split pending');
     await expect.element(screen.getByText('€358', { exact: true })).toBeVisible();
-    await family.getByRole('button', { name: 'Balances' }).click();
+    await family.getByRole('link', { name: 'Balances' }).click();
     const alex = screen.getByRole('listitem').filter({ hasText: 'Alex (you)' });
     await expect.element(alex).toMatchTextContent('€60');
 
-    await family.getByRole('button', { name: 'Expenses' }).click();
+    await family.getByRole('link', { name: 'Expenses' }).click();
     await row.getByRole('button', { name: 'View Emergency repair' }).click();
     dialog = page.getByRole('dialog');
     await dialog.getByRole('checkbox', { exact: true, name: 'Alex' }).click();
@@ -86,14 +86,14 @@ it('counts a one-off expense before splitting it and updates balances after conf
     await dialog.getByRole('button', { name: 'Confirm split' }).click();
     await expect.element(dialog).toMatchTextContent('Split equally');
     await dialog.getByRole('button', { name: 'Close' }).click();
-    await family.getByRole('button', { name: 'Balances' }).click();
+    await family.getByRole('link', { name: 'Balances' }).click();
     await expect.element(alex).toMatchTextContent('€150');
 });
 
 it('edits and ends a paid bill prospectively while keeping its original receipt', async () => {
     const screen = await renderDashboard();
     const family = screen.getByRole('navigation', { name: 'Family dashboard' });
-    await family.getByRole('button', { name: 'Expenses' }).click();
+    await family.getByRole('link', { name: 'Expenses' }).click();
 
     const rent = screen.getByRole('listitem').filter({ hasText: 'Rent' });
     const rentActions = rent.getByRole('button', { name: 'Actions for Rent' });

@@ -11,7 +11,7 @@ it('separates personal spending from family expenses and counts only your family
     const family = screen.getByRole('navigation', { name: 'Family dashboard' });
     expect(
         family
-            .getByRole('button')
+            .getByRole('link')
             .elements()
             .map((button) => button.textContent?.trim()),
     ).toEqual(['Overview', 'Expenses', 'Balances', 'Goals', 'Insights']);
@@ -42,11 +42,11 @@ it('separates personal spending from family expenses and counts only your family
     const personal = screen.getByRole('navigation', { name: 'Personal dashboard' });
     expect(
         personal
-            .getByRole('button')
+            .getByRole('link')
             .elements()
             .map((button) => button.textContent?.trim()),
     ).toEqual(['Overview', 'Expenses', 'Savings', 'Income & taxes', 'Debts', 'Insights']);
-    await screen.getByRole('button', { exact: true, name: 'View budget' }).click();
+    await screen.getByRole('link', { exact: true, name: 'View budget' }).click();
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
     await expect.element(breadcrumb.getByText('Personal')).toBeVisible();
     await expect
@@ -77,7 +77,7 @@ it('adds a personal expense without a family payer or split and preserves it acr
 
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-    await personal.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await personal.getByRole('link', { exact: true, name: 'Expenses' }).click();
     await screen.getByRole('button', { exact: true, name: 'Add expense' }).click();
     const dialog = page.getByRole('dialog');
 
@@ -97,14 +97,14 @@ it('adds a personal expense without a family payer or split and preserves it acr
 
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Family' }).click();
-    await family.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await family.getByRole('link', { exact: true, name: 'Expenses' }).click();
 
     await expect
         .element(screen.getByRole('button', { name: /A private lunch/ }))
         .not.toBeInTheDocument();
     await expect.element(screen.getByRole('button', { name: /The weekly shop/ })).toBeVisible();
 
-    await family.getByRole('button', { exact: true, name: 'Overview' }).click();
+    await family.getByRole('link', { exact: true, name: 'Overview' }).click();
 
     await expect
         .element(
@@ -116,7 +116,7 @@ it('adds a personal expense without a family payer or split and preserves it acr
 
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-    await personal.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await personal.getByRole('link', { exact: true, name: 'Expenses' }).click();
 
     await expect.element(screen.getByRole('button', { name: /A private lunch/ })).toBeVisible();
     await screen.getByRole('button', { name: /A private lunch/ }).click();
@@ -147,12 +147,12 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
     await expect.element(sidebar).not.toBeInTheDocument();
     await screen.getByRole('button', { name: 'Open sidebar' }).click();
     await expect
-        .element(sidebar.getByRole('button', { exact: true, name: 'Balances' }))
+        .element(sidebar.getByRole('link', { exact: true, name: 'Balances' }))
         .not.toBeInTheDocument();
     await expect
-        .element(sidebar.getByRole('button', { exact: true, name: 'Goals' }))
+        .element(sidebar.getByRole('link', { exact: true, name: 'Goals' }))
         .not.toBeInTheDocument();
-    await sidebar.getByRole('button', { exact: true, name: 'Overview' }).click();
+    await sidebar.getByRole('link', { exact: true, name: 'Overview' }).click();
 
     await expect.element(sidebar).not.toBeInTheDocument();
     await expect
@@ -163,16 +163,16 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
     const navigation = screen.getByRole('navigation', { name: 'Mobile dashboard' });
 
     await expect
-        .element(navigation.getByRole('button', { exact: true, name: 'Savings' }))
+        .element(navigation.getByRole('link', { exact: true, name: 'Savings' }))
         .toBeVisible();
     await expect
-        .element(navigation.getByRole('button', { exact: true, name: 'Goals' }))
+        .element(navigation.getByRole('link', { exact: true, name: 'Goals' }))
         .not.toBeInTheDocument();
-    await navigation.getByRole('button', { exact: true, name: 'Savings' }).click();
+    await navigation.getByRole('link', { exact: true, name: 'Savings' }).click();
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Savings' })).toBeVisible();
     await expect.element(screen.getByRole('heading', { name: 'Emergency fund' })).toBeVisible();
     expect(document.documentElement.scrollWidth).toBe(320);
-    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await navigation.getByRole('link', { exact: true, name: 'Expenses' }).click();
 
     await expect.element(screen.getByRole('heading', { name: 'Personal expenses' })).toBeVisible();
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
@@ -189,19 +189,19 @@ it('opens all family destinations from the mobile sidebar and restores focus on 
     await expect
         .element(dock.getByRole('button', { name: 'Open sidebar' }))
         .not.toBeInTheDocument();
-    await expect.element(dock.getByRole('button', { name: 'Insights' })).toBeVisible();
+    await expect.element(dock.getByRole('link', { name: 'Insights' })).toBeVisible();
 
     await trigger.click();
     const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
 
     await expect
-        .element(sidebar.getByRole('button', { exact: true, name: 'Balances' }))
+        .element(sidebar.getByRole('link', { exact: true, name: 'Balances' }))
         .toBeVisible();
     await expect
-        .element(sidebar.getByRole('button', { exact: true, name: 'Expenses' }))
+        .element(sidebar.getByRole('link', { exact: true, name: 'Expenses' }))
         .toBeVisible();
     await expect.element(sidebar.getByRole('button', { name: 'Help & preview' })).toBeVisible();
-    await sidebar.getByRole('button', { exact: true, name: 'Balances' }).click();
+    await sidebar.getByRole('link', { exact: true, name: 'Balances' }).click();
 
     await expect.element(sidebar).not.toBeInTheDocument();
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Balances' })).toBeVisible();
@@ -209,7 +209,7 @@ it('opens all family destinations from the mobile sidebar and restores focus on 
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
     await expect.element(breadcrumb.getByText('Family')).toBeVisible();
     await expect.element(breadcrumb.getByText('Balances')).toBeVisible();
-    await dock.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await dock.getByRole('link', { exact: true, name: 'Expenses' }).click();
     await expect.element(breadcrumb.getByText('Expenses')).toBeVisible();
     await trigger.click();
     await userEvent.keyboard('{Escape}');

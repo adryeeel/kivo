@@ -1,10 +1,9 @@
 import { it, vi, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { mockDashboard } from '@dashboard/preview/mock-data';
+import { getDashboardNotifications } from '@dashboard/helpers/dashboard-notifications';
 
 import { setViewport } from '@/tests/helpers/browser';
-
-import { mockDashboard } from '@/parts/dashboard/const/mock-data';
-import { getDashboardNotifications } from '@/parts/dashboard/helpers/dashboard-notifications';
 
 import { renderDashboard } from './utils/page';
 

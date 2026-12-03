@@ -1,0 +1,28 @@
+import { useState } from 'react';
+import type { Debt } from '@dashboard/debts/helpers/debt';
+
+import { PlusIcon } from '@kivo/ui/icons/symbols';
+import { Button } from '@kivo/ui/primitive/button';
+
+import { DebtEditor } from './debt-editor';
+
+interface Props {
+    disabled: boolean;
+    currency: string;
+    onSave: (debt: Debt) => void;
+}
+
+export function AddDebt({ onSave, disabled, currency }: Props) {
+    const [open, setOpen] = useState(false);
+    const openEditor = () => setOpen(true);
+
+    return (
+        <>
+            <Button disabled={disabled} aria-haspopup='dialog' onClick={openEditor}>
+                <PlusIcon data-icon='inline-start' aria-hidden='true' />
+                Add debt
+            </Button>
+            <DebtEditor currency={currency} open={open} onOpenChange={setOpen} onSave={onSave} />
+        </>
+    );
+}

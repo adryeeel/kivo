@@ -49,7 +49,7 @@ it('keeps navigation usable with enlarged text on a narrow screen', async () => 
 
     expect(document.documentElement.scrollWidth).toBe(320);
     const dock = screen.getByRole('navigation', { name: 'Mobile dashboard' });
-    const expenses = dock.getByRole('button', { exact: true, name: 'Expenses' });
+    const expenses = dock.getByRole('link', { exact: true, name: 'Expenses' });
     await expenses.click();
 
     await expect.element(expenses).toHaveAttribute('aria-current', 'page');
@@ -71,7 +71,7 @@ it.for([390, 768, 1440])(
         const space = scope.getByRole('button', { name: 'Switch space: Family' });
         const overview = scope
             .getByRole('navigation', { name: 'Family dashboard' })
-            .getByRole('button', { exact: true, name: 'Overview' });
+            .getByRole('link', { exact: true, name: 'Overview' });
 
         await expect.element(space).toBeVisible();
         const settings = scope.getByRole('button', { exact: true, name: 'Settings' });
@@ -114,7 +114,7 @@ it('puts the family balance and recent expenses ahead of the history on phones',
     const screen = await renderDashboard();
     const dock = screen.getByRole('navigation', { name: 'Mobile dashboard' });
     await expect
-        .element(dock.getByRole('button', { name: 'Overview' }))
+        .element(dock.getByRole('link', { name: 'Overview' }))
         .toHaveTextContent('Overview');
     const balance = screen.getByRole('heading', { name: 'Family balances' }).element();
     const expenses = screen.getByRole('heading', { name: 'Recent expenses' }).element();
@@ -129,7 +129,7 @@ it.for([390, 1440, 2195])('arranges family expenses for a %s px viewport', async
     const navigation = screen.getByRole('navigation', {
         name: width < 768 ? 'Mobile dashboard' : 'Family dashboard',
     });
-    await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
+    await navigation.getByRole('link', { exact: true, name: 'Expenses' }).click();
 
     const summary = screen
         .getByRole('heading', { name: 'Monthly summary' })

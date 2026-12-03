@@ -40,7 +40,7 @@ Keep the existing Kivo tokens, compact pill buttons, touch targets, blurred moda
 
 ## Production boundary and delivery
 
-`apps/web/src/parts/dashboard/features/income/helpers/income.ts` owns the preview types, integer arithmetic, date validation and notice-payment checks. `DashboardData` adds private `income` and `taxNotices` arrays plus shared `contributions`; Family sample arrays contain no income or tax records. `saveIncome`, `saveTaxNotice`, `saveTaxPayment` and `saveContribution` are the current client-state boundaries. Replace them with authenticated, validated, versioned API operations and refresh authoritative data after success. Do not trust a hidden navigation item as authorization, or ship other members’ private snapshots to a Family client.
+`apps/web/src/parts/dashboard/income/helpers/income.ts` owns the preview types, integer arithmetic, date validation and notice-payment checks. `DashboardData` adds private `income` and `taxNotices` arrays plus shared `contributions`; Family sample arrays contain no income or tax records. `saveIncome`, `saveTaxNotice`, `saveTaxPayment` and `saveContribution` are the current client-state boundaries. Replace them with authenticated, validated, versioned API operations and refresh authoritative data after success. Do not trust a hidden navigation item as authorization, or ship other members’ private snapshots to a Family client.
 
 Planned routes under `/api/workspaces/:wid`:
 
