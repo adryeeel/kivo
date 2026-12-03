@@ -11,13 +11,6 @@ export default mergeConfig(
             fileParallelism: false,
             setupFiles: ['./src/tests/setup.browser.ts'],
         },
-        optimizeDeps: {
-            include: [
-                '@kivo/ui > @base-ui/react/collapsible',
-                '@kivo/ui > @base-ui/react/drawer',
-                '@kivo/ui > @base-ui/react/tooltip',
-            ],
-        },
         resolve: {
             alias: {
                 'next/link': fileURLToPath(new URL('./src/tests/mocks/link.tsx', import.meta.url)),
@@ -25,6 +18,15 @@ export default mergeConfig(
                     new URL('./src/tests/mocks/image.tsx', import.meta.url),
                 ),
             },
+        },
+        optimizeDeps: {
+            include: [
+                '@kivo/ui > @base-ui/react/accordion',
+                '@kivo/ui > @base-ui/react/checkbox',
+                '@kivo/ui > @base-ui/react/collapsible',
+                '@kivo/ui > @base-ui/react/drawer',
+                '@kivo/ui > @base-ui/react/tooltip',
+            ],
         },
     }),
 );

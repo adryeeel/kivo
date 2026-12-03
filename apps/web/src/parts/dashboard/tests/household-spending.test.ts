@@ -22,8 +22,22 @@ it('plans recurring bills, records one payment, and carries the bill into the ne
 
     const bill = screen.getByRole('listitem').filter({ hasText: 'Building fees' });
     await expect.element(bill).toMatchTextContent('Due 30 Nov');
-    await expect.element(screen.getByText('€1,078', { exact: true })).toBeVisible();
-    await bill.getByRole('button', { name: 'Record payment for Building fees' }).click();
+    await expect.element(screen.getByText('€1,078', { exact: true }).first()).toBeVisible();
+    const billActions = bill.getByRole('button', { name: 'Actions for Building fees' });
+    await billActions.click();
+    await page.getByRole('menuitem', { name: 'Details' }).click();
+    await expect
+        .element(page.getByRole('dialog', { name: 'Building fees' }))
+        .toMatchTextContent('Expected amount');
+    await expect.element(page.getByRole('dialog')).toMatchTextContent('Utilities');
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+    await expect.element(billActions).toHaveFocus();
+    await billActions.click();
+    await page.getByRole('menuitem', { name: 'Details' }).click();
+    await page
+        .getByRole('dialog', { name: 'Building fees' })
+        .getByRole('button', { name: 'Record payment' })
+        .click();
     dialog = page.getByRole('dialog');
     await dialog.getByLabelText('Amount paid (EUR)').fill('60.01');
     await dialog.getByRole('combobox', { name: 'Who paid?' }).click();
@@ -31,10 +45,11 @@ it('plans recurring bills, records one payment, and carries the bill into the ne
     await dialog.getByRole('button', { name: 'Save payment' }).click();
     await expect.element(bill).toMatchTextContent('Paid by Ana');
     await expect.element(screen.getByText('€1,072.01', { exact: true })).toBeVisible();
+    await billActions.click();
     await expect
-        .element(bill.getByRole('button', { name: /Record payment/ }))
+        .element(page.getByRole('menuitem', { name: 'Record payment' }))
         .not.toBeInTheDocument();
-    await bill.getByRole('button', { name: 'View Building fees payment' }).click();
+    await page.getByRole('menuitem', { name: 'Details' }).click();
     await expect.element(page.getByRole('dialog')).toMatchTextContent('€20.01');
     await expect.element(page.getByRole('dialog')).toMatchTextContent('Split equally');
     await expect.element(page.getByRole('dialog')).toMatchTextContent('Utilities');
@@ -81,16 +96,19 @@ it('edits and ends a paid bill prospectively while keeping its original receipt'
     await family.getByRole('link', { name: 'Expenses' }).click();
 
     const rent = screen.getByRole('listitem').filter({ hasText: 'Rent' });
-    await rent.getByRole('button', { exact: true, name: 'Edit Rent' }).click();
+    const rentActions = rent.getByRole('button', { name: 'Actions for Rent' });
+    await rentActions.click();
+    await page.getByRole('menuitem', { name: 'Edit' }).click();
     let dialog = page.getByRole('dialog', { name: 'Edit Rent' });
     await expect.element(dialog).toMatchTextContent('Changes apply from December 2026');
     await dialog.getByLabelText('Expected amount (EUR)').fill('950');
     await dialog.getByLabelText('Due day of the month').fill('4');
     await dialog.getByRole('button', { name: 'Save recurring bill' }).click();
-    await expect.element(rent.getByRole('button', { name: 'Edit Rent' })).toHaveFocus();
+    await expect.element(rentActions).toHaveFocus();
 
     await expect.element(rent).toMatchTextContent('€900');
-    await rent.getByRole('button', { name: 'View Rent payment' }).click();
+    await rentActions.click();
+    await page.getByRole('menuitem', { name: 'Details' }).click();
     await expect.element(page.getByRole('dialog')).toMatchTextContent('November rent');
     await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
 
@@ -99,7 +117,8 @@ it('edits and ends a paid bill prospectively while keeping its original receipt'
     await page.getByRole('option', { name: 'December 2026' }).click();
     await expect.element(rent).toMatchTextContent('Due 4 Dec');
     await expect.element(rent).toMatchTextContent('€950');
-    await rent.getByRole('button', { exact: true, name: 'Edit Rent' }).click();
+    await rentActions.click();
+    await page.getByRole('menuitem', { name: 'Edit' }).click();
     dialog = page.getByRole('dialog');
     await dialog.getByRole('button', { exact: true, name: 'End bill' }).click();
     await expect.element(dialog).toMatchTextContent('stop appearing from December 2026');
@@ -110,5 +129,7 @@ it('edits and ends a paid bill prospectively while keeping its original receipt'
     await period.click();
     await page.getByRole('option', { name: 'November 2026' }).click();
     await expect.element(rent).toMatchTextContent('€900');
-    await expect.element(rent.getByRole('button', { name: 'View Rent payment' })).toBeVisible();
+    await rentActions.click();
+    await expect.element(page.getByRole('menuitem', { name: 'Details' })).toBeVisible();
+    await expect.element(page.getByRole('menuitem', { name: 'Edit' })).not.toBeInTheDocument();
 });

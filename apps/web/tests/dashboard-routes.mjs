@@ -22,7 +22,7 @@ async function withPage(run, options) {
     }
 }
 
-test('loads every allowed dashboard route and rejects unknown destinations', async () => {
+void test('loads every allowed dashboard route and rejects unknown destinations', async () => {
     const common = { '/expenses': 'Expenses', '/insights': 'Insights' };
     const destinations = {
         family: { '': 'Family overview', ...common, '/goals': 'Goals', '/balances': 'Balances' },
@@ -30,7 +30,7 @@ test('loads every allowed dashboard route and rejects unknown destinations', asy
             '': 'Personal overview',
             ...common,
             '/debts': 'Debts',
-            '/budget': 'Budget',
+            '/savings': 'Savings',
             '/income': 'Income & taxes',
         },
     };
@@ -51,6 +51,9 @@ test('loads every allowed dashboard route and rejects unknown destinations', asy
             }
         }
 
+        await page.goto('/dashboard/personal/budget?month=2026-10');
+        await page.waitForURL('/dashboard/personal/expenses?month=2026-10');
+
         for (const path of ['missing', 'family/budget', 'personal/goals', 'family/unknown']) {
             const response = await page.goto(`/dashboard/${path}`);
             assert.equal(response.status(), 404, path);
@@ -58,7 +61,7 @@ test('loads every allowed dashboard route and rejects unknown destinations', asy
     });
 });
 
-test('normalizes direct filters and restores category drilldowns on reload and history navigation', async () => {
+void test('normalizes direct filters and restores category drilldowns on reload and history navigation', async () => {
     await withPage(async (page) => {
         await page.goto('/dashboard/family/expenses?month=2026-11&category=invalid&search=text');
         await page.waitForURL('/dashboard/family/expenses');
@@ -85,7 +88,7 @@ test('normalizes direct filters and restores category drilldowns on reload and h
     });
 });
 
-test('switches spaces from the mobile drawer and restores focus on dismissal', async () => {
+void test('switches spaces from the mobile drawer and restores focus on dismissal', async () => {
     await withPage(
         async (page) => {
             await page.goto('/dashboard/family/expenses?month=2026-10');
@@ -106,7 +109,7 @@ test('switches spaces from the mobile drawer and restores focus on dismissal', a
     );
 });
 
-test('keeps sample edits across in-app routes and resets them on hard reload', async () => {
+void test('keeps sample edits across in-app routes and resets them on hard reload', async () => {
     await withPage(async (page) => {
         await page.goto('/dashboard/personal');
         await page.getByRole('button', { exact: true, name: 'Add expense' }).click();
@@ -117,13 +120,38 @@ test('keeps sample edits across in-app routes and resets them on hard reload', a
         await page.waitForURL('/dashboard/personal/expenses');
 
         const nav = page.getByRole('navigation', { name: 'Personal dashboard' });
-        await nav.getByRole('link', { exact: true, name: 'Budget' }).click();
-        await page.waitForURL('/dashboard/personal/budget');
+        await nav.getByRole('link', { exact: true, name: 'Savings' }).click();
+        await page.waitForURL('/dashboard/personal/savings');
         await nav.getByRole('link', { exact: true, name: 'Expenses' }).click();
         const receipt = page.getByRole('button', { name: 'View Route smoke expense' });
         await receipt.waitFor();
         await page.reload();
         await page.getByRole('heading', { name: 'Personal expenses' }).waitFor();
         assert.equal(await receipt.count(), 0);
+    });
+});
+
+void test('opens the payment review from notifications on its own route', async () => {
+    await withPage(async (page) => {
+        await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
+        await page.goto('/dashboard/personal');
+
+        const notifications = page.getByRole('button', { name: /Notifications, .* pending/ });
+        await notifications.click();
+        await page
+            .getByRole('dialog', { name: 'Notifications' })
+            .getByRole('button', { name: /Review debt payments/ })
+            .click();
+        await page.waitForURL('/dashboard/personal/debts');
+        const breakdown = page.getByRole('button', { name: 'Payment breakdown for December 2026' });
+        await page.waitForFunction(
+            () =>
+                document.activeElement?.getAttribute('aria-label') ===
+                'Payment breakdown for December 2026',
+        );
+        assert.equal(
+            await breakdown.evaluate((element) => element === document.activeElement),
+            true,
+        );
     });
 });

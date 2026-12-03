@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { render } from 'vitest-browser-react';
-import { dashboardHref } from '@dashboard/routes';
 import { Expenses } from '@dashboard/expenses/expenses';
 import { mockDashboard } from '@dashboard/preview/mock-data';
 import { AddExpense } from '@dashboard/expenses/components/add-expense';
+import { getHouseholdShares } from '@dashboard/preview/household-shares';
+import { PersonalExpenses } from '@dashboard/expenses/personal-expenses';
 import type { Expense, Category, DashboardData } from '@dashboard/finance';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
@@ -25,7 +26,6 @@ function ExpenseSubject({ expanded = true, onSave = () => {}, data = mockDashboa
                 expanded={expanded}
                 category={category}
                 onCategoryChange={setCategory}
-                viewAllHref={dashboardHref('family', 'expenses')}
             />
         </>
     );
@@ -33,4 +33,17 @@ function ExpenseSubject({ expanded = true, onSave = () => {}, data = mockDashboa
 
 export function renderExpenses(props: Props = {}) {
     return render(<ExpenseSubject {...props} />, { wrapper: ThemeProvider });
+}
+
+export function renderPersonalExpenses(data: DashboardData, family = mockDashboard) {
+    return render(
+        <PersonalExpenses
+            data={data}
+            shares={getHouseholdShares(family.expenses, data.currentMemberId)}
+            month='2026-11'
+            category='all'
+            onCategoryChange={() => {}}
+        />,
+        { wrapper: ThemeProvider },
+    );
 }

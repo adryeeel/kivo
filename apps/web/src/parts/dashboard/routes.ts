@@ -52,9 +52,9 @@ export const navigation = [
         icon: TargetIcon,
     },
     {
-        month: true,
-        id: 'budget',
-        label: 'Budget',
+        month: false,
+        id: 'savings',
+        label: 'Savings',
         dock: 'personal',
         space: 'personal',
         icon: PiggyBankIcon,
@@ -104,6 +104,17 @@ export function destinations(hub: Hub) {
     return navigation.filter(({ space }) => space === 'both' || space === hub);
 }
 
+export const navigationGroupsByHub = {
+    family: [
+        [destination('overview'), destination('expenses'), destination('balances')],
+        [destination('goals'), destination('insights')],
+    ],
+    personal: [
+        [destination('overview'), destination('expenses'), destination('savings')],
+        [destination('income'), destination('debts'), destination('insights')],
+    ],
+};
+
 export const navigationByHub = {
     family: destinations('family'),
     personal: destinations('personal'),
@@ -132,3 +143,5 @@ export function matchDashboardPath(path: string) {
     const item = navigationByHub[hub].find(({ id }) => id === (segment ?? 'overview'));
     return item ? { hub, view: item.id } : null;
 }
+
+export type PaymentReview = { view: 'debts'; month: string } | { view: 'income'; noticeId: string };

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { View } from '@dashboard/routes';
 import { dashboardHref } from '@dashboard/routes';
 import type { Hub, Member } from '@dashboard/finance';
@@ -20,28 +21,31 @@ interface Props {
     view: View;
     familyName: string;
     account?: Member;
+    children: ReactNode;
     onSpaceChange: () => void;
     onHelp: (trigger: HTMLButtonElement) => void;
     onSettings: (trigger: HTMLButtonElement) => void;
-    onAccount: (trigger: HTMLButtonElement) => void;
+    onManageSpaces: (trigger: HTMLButtonElement) => void;
 }
 
-export function DashboardSidebar(props: Props) {
+export function DashboardSidebar({ children, onManageSpaces, ...props }: Props) {
     const { open, isMobile, setOpenMobile } = useSidebar();
     const collapsed = !isMobile && !open;
     const closeSidebar = () => setOpenMobile(false);
+
     const { push } = useDashboardNavigation();
-    const changeSpace = (next: Hub) => {
-        if (next === props.hub) return;
+    const changeSpace = (hub: Hub) => {
+        if (hub !== props.hub) {
+            props.onSpaceChange();
+            push(dashboardHref(hub, 'overview'));
+        }
         closeSidebar();
-        props.onSpaceChange();
-        push(dashboardHref(next, 'overview'));
     };
 
     return (
         <>
             <Sidebar variant='inset' collapsible='icon' className='top-8 h-[calc(100svh-2rem)]'>
-                <SidebarHeader className='shrink-0 gap-4'>
+                <SidebarHeader className='shrink-0 gap-3'>
                     <div className='flex min-h-10 flex-wrap items-center justify-between gap-2'>
                         <Tooltip disabled={!collapsed}>
                             <TooltipTrigger
@@ -62,13 +66,20 @@ export function DashboardSidebar(props: Props) {
                             <XIcon aria-hidden='true' />
                         </Button>
                     </div>
-                    <SpaceSwitcher
-                        hub={props.hub}
-                        familyName={props.familyName}
-                        onChange={changeSpace}
-                    />
+                    <div className='flex flex-col gap-1'>
+                        <p className='text-muted-foreground truncate px-2 text-xs font-medium group-data-[collapsible=icon]:invisible'>
+                            Spaces
+                        </p>
+                        <SpaceSwitcher
+                            hub={props.hub}
+                            familyName={props.familyName}
+                            onChange={changeSpace}
+                            onManage={onManageSpaces}
+                        />
+                    </div>
                 </SidebarHeader>
                 <SidebarContent {...props} onClose={closeSidebar} />
+                {children}
             </Sidebar>
             <MobileNavigation hub={props.hub} view={props.view} />
         </>

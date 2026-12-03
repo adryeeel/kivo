@@ -1,5 +1,5 @@
-import type { Debt, DebtPlan } from '@dashboard/debts/helpers/debt';
-import type { Income, TaxNotice, HouseholdContribution } from '@dashboard/income/helpers/income';
+import type { Debt, DebtPlan } from './debts/helpers/debt';
+import type { Income, TaxNotice, HouseholdContribution } from './income/helpers/income';
 
 export interface Member {
     id: string;
@@ -160,17 +160,23 @@ export function equalShares(amountMinor: number, memberIds: string[]) {
     }));
 }
 
+export function getBalanceActivity(data: DashboardData) {
+    return {
+        expenses: data.expenses.filter((expense) => !expense.splitPending),
+        settlements: data.settlements.filter((settlement) => settlement.status === 'confirmed'),
+    };
+}
+
 export function getBalances(data: DashboardData) {
     const balances = Object.fromEntries(data.members.map((member) => [member.id, 0]));
 
-    for (const expense of data.expenses) {
-        if (expense.splitPending) continue;
+    const { expenses, settlements } = getBalanceActivity(data);
+    for (const expense of expenses) {
         balances[expense.payerId] += expense.amountMinor;
         for (const share of expense.shares) balances[share.memberId] -= share.amountMinor;
     }
 
-    for (const settlement of data.settlements) {
-        if (settlement.status !== 'confirmed') continue;
+    for (const settlement of settlements) {
         balances[settlement.senderId] += settlement.amountMinor;
         balances[settlement.recipientId] -= settlement.amountMinor;
     }

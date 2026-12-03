@@ -1,9 +1,10 @@
 import { it, expect } from 'vitest';
-import type { Debt } from '@dashboard/debts/helpers/debt';
+import type { Debt, DebtPlan } from '@dashboard/debts/helpers/debt';
 import {
     debtMonth,
     projectDebt,
     paymentForTerm,
+    recordDebtPayment,
     parseInterestRate,
 } from '@dashboard/debts/helpers/debt';
 
@@ -122,4 +123,26 @@ it('handles empty and fully paid trackers without interest or required payments'
         totalInterestMinor: 0,
     });
     expect(paymentForTerm([{ ...loan, balanceMinor: 0 }], 12, 'avalanche')).toBe(0);
+});
+
+it('changes one payment without losing other payments or legacy paid months', () => {
+    const month = '2026-12';
+    const original: DebtPlan = {
+        strategy: 'avalanche',
+        monthlyBudgetMinor: 6000,
+        paidMonths: [month, '2027-01'],
+    };
+    const otherDebt = { ...loan, id: 'card' };
+    const scheduled = projectDebt([loan, otherDebt], original).months[0].payments;
+    const updated = recordDebtPayment(original, month, scheduled, 'loan', false);
+
+    expect(updated.paidPayments?.[month]).toEqual(['card']);
+    expect(updated.paidMonths).toEqual([month, '2027-01']);
+    expect(original.paidPayments).toBeUndefined();
+
+    const cleared = recordDebtPayment(updated, month, scheduled, 'card', false);
+    expect(cleared.paidPayments?.[month]).toEqual([]);
+    const marked = recordDebtPayment(cleared, month, scheduled, 'loan', true);
+    expect(marked.paidPayments?.[month]).toEqual(['loan']);
+    expect(recordDebtPayment(marked, month, scheduled, 'loan', true)).toEqual(marked);
 });

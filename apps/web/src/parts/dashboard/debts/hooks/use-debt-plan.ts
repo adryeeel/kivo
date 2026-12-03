@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import type { DashboardData } from '@dashboard/finance';
-import type { DebtPlan } from '@dashboard/debts/helpers/debt';
 import { formatMoney, formatMonth, parseAmount } from '@dashboard/finance';
+import type { DebtMonth, DebtPlanUpdate } from '@dashboard/debts/helpers/debt';
 import {
     debtMonth,
     projectDebt,
     paymentForTerm,
     monthlyInterest,
+    recordDebtPayment,
     maxProjectionMonths,
+    nextUnpaidDebtMonth,
 } from '@dashboard/debts/helpers/debt';
 
-export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) => void) {
-    const [schedulePage, setSchedulePage] = useState(0);
+export function useDebtPlan(data: DashboardData, onPlanChange: (update: DebtPlanUpdate) => void) {
     const [targetMonths, setTargetMonths] = useState(24);
     const [budgetInput, setBudgetInput] = useState(
         (data.debtPlan.monthlyBudgetMinor / 100).toFixed(2),
@@ -36,7 +37,13 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
     const monthLabel = (number: number, monthStyle?: 'short' | 'long') =>
         formatMonth(debtMonth(data.asOf, number), data.workspace.locale, monthStyle);
     const payoff = ready ? monthLabel(projection.months.length) : 'Review your plan';
-    const firstMonth = projection?.months[0];
+    const nextUnpaid = ready ? nextUnpaidDebtMonth(projection.months, data.asOf, plan) : undefined;
+    const setPaymentPaid = (
+        month: string,
+        debtId: string,
+        checked: boolean,
+        scheduled: DebtMonth['payments'],
+    ) => onPlanChange((plan) => recordDebtPayment(plan, month, scheduled, debtId, checked));
     const planMessage =
         budget === null
             ? 'Enter a monthly amount using a decimal point.'
@@ -49,22 +56,19 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
                   : '';
     const updateBudget = (amount: number) => {
         setBudgetInput((amount / 100).toFixed(2));
-        onPlanChange({ ...data.debtPlan, monthlyBudgetMinor: amount });
-        setSchedulePage(0);
+        onPlanChange((plan) => ({ ...plan, monthlyBudgetMinor: amount }));
     };
     const changeBudget = (value: string) => {
         setBudgetInput(value);
-        setSchedulePage(0);
 
         const amount = parseAmount(value);
         if (amount !== null) {
-            onPlanChange({ ...data.debtPlan, monthlyBudgetMinor: amount });
+            onPlanChange((plan) => ({ ...plan, monthlyBudgetMinor: amount }));
         }
     };
     const changeStrategy = (value: string | null) => {
         if (value === 'avalanche' || value === 'snowball') {
-            onPlanChange({ ...data.debtPlan, strategy: value });
-            setSchedulePage(0);
+            onPlanChange((plan) => ({ ...plan, strategy: value }));
         }
     };
 
@@ -80,15 +84,14 @@ export function useDebtPlan(data: DashboardData, onPlanChange: (plan: DebtPlan) 
         required,
         projection,
         monthLabel,
-        firstMonth,
+        nextUnpaid,
         budgetInput,
         planMessage,
-        schedulePage,
         targetMonths,
         updateBudget,
         changeBudget,
+        setPaymentPaid,
         changeStrategy,
-        setSchedulePage,
         setTargetMonths,
     };
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { ViewHeader } from '@dashboard/shell/view-header';
+import { usePreviewPaymentReview } from '@dashboard/preview';
 import type { DashboardPageProps } from '@dashboard/route-page';
 import { useContributionActions } from '@dashboard/contributions';
 import { usePreviewSpace, usePreviewHouseholdContributions } from '@dashboard/preview';
@@ -10,6 +11,7 @@ import { AddIncome } from './components/add-income';
 import { IncomeAndTaxes } from './income-and-taxes';
 
 export function IncomePage({ hub, month }: DashboardPageProps) {
+    const review = usePreviewPaymentReview()?.paymentReview;
     const { data } = usePreviewSpace(hub);
     const contributions = usePreviewHouseholdContributions(month);
     const { saveIncome, saveTaxNotice, saveTaxPayment } = useIncomeActions(hub);
@@ -32,6 +34,8 @@ export function IncomePage({ hub, month }: DashboardPageProps) {
                 }
             />
             <IncomeAndTaxes
+                key={review?.view === 'income' ? review.revision : 0}
+                reviewNoticeId={review?.view === 'income' ? review.noticeId : undefined}
                 data={data}
                 contributions={contributions}
                 month={month}

@@ -49,7 +49,6 @@ export function ViewHeader({
                             label: formatMonth(value, data.workspace.locale),
                         }))}
                         trigger={{
-                            size: 'sm',
                             className: 'max-w-full',
                             'aria-label': 'Select month',
                         }}

@@ -88,7 +88,7 @@ Shared spending = sum of household expenses, counted once. Your family share = s
 
 V1 uses a fixed, shared set of category keys in contracts (including uncategorized). Personal and household entries use those same keys, so a personal category budget can include a member's family shares without guessing a mapping. Custom categories are deferred. Separate personal income categories must not accidentally become expense-budget categories.
 
-Shared budgets compare the household category limit with full shared expense amounts. Personal budgets compare limits with private expense shares plus that member's shared expense shares. Settlements, goal contributions, and income are excluded from expense budgets. Remaining budget may be negative; do not clamp overspending to zero or present it as an available bank balance.
+The household recurring bill plan compares payments assigned to a bill month with expected recurring amounts for that same month. One-off expenses and total recorded spending follow transaction dates. Category limits are a separate post-pilot capability. Personal monthly budgets compare the limit with private expense shares plus that member's shared expense shares. Settlements, goal contributions, and income are excluded from expense budgets. Remaining budget may be negative; do not clamp overspending to zero or present it as an available bank balance.
 
 Use a workspace-local `YYYY-MM-DD` business date, distinct from UTC creation time, for month grouping. Personal combined views use the user's chosen calendar month against the recorded business dates; reject cross-currency aggregation. Never rename a persisted category key in place; preserve historical attribution if the category catalog later evolves.
 

@@ -1,9 +1,9 @@
 import type { Route } from 'next';
 import { formatMoney } from '@dashboard/finance';
 import type { DashboardData } from '@dashboard/finance';
-import { SpendingChangeBadge } from '@dashboard/insights';
 import { DashboardButtonLink } from '@dashboard/navigation';
 import type { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
+import { SpendingChangeBadge } from '@dashboard/insights/components/spending-change-badge';
 
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
 import {
@@ -41,7 +41,6 @@ export function SpendingSummary({ data, spending, budgetHref }: Props) {
                     </div>
                     <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                         <DashboardButtonLink
-                            size='sm'
                             variant='ghost'
                             className='max-w-full whitespace-normal'
                             href={budgetHref}
@@ -91,7 +90,7 @@ export function SpendingSummary({ data, spending, budgetHref }: Props) {
                             )}
                         </div>
                     </dl>
-                    {budget > 0 && (
+                    {!householdPlan && budget > 0 && (
                         <Progress value={Math.min(budgetSpent, budget)} max={budget}>
                             <ProgressLabel>Monthly budget</ProgressLabel>
                             <ProgressValue>
@@ -100,6 +99,27 @@ export function SpendingSummary({ data, spending, budgetHref }: Props) {
                         </Progress>
                     )}
                     <dl className='flex flex-col gap-3 border-t pt-4 text-sm'>
+                        {householdPlan && (
+                            <>
+                                <div className='flex flex-wrap justify-between gap-2'>
+                                    <dt className='text-muted-foreground'>Bills paid</dt>
+                                    <dd className='flex flex-col items-end gap-0.5 text-right tabular-nums'>
+                                        <span className='font-semibold'>
+                                            {money(householdPlan.paid)}
+                                        </span>
+                                        <span className='text-muted-foreground text-xs'>
+                                            {money(householdPlan.planned)} planned
+                                        </span>
+                                    </dd>
+                                </div>
+                                <div className='flex flex-wrap justify-between gap-2'>
+                                    <dt className='text-muted-foreground'>One-off expenses</dt>
+                                    <dd className='font-medium tabular-nums'>
+                                        {money(householdPlan.oneOff)}
+                                    </dd>
+                                </div>
+                            </>
+                        )}
                         {isPersonal && (
                             <div className='flex flex-wrap justify-between gap-2'>
                                 <dt className='text-muted-foreground'>Private spending</dt>

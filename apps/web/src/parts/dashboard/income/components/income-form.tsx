@@ -107,7 +107,6 @@ export function IncomeForm({
                             { value: 'self-employed', label: 'Self-employed' },
                         ]}
                         trigger={{
-                            size: 'sm',
                             id: `${fieldPrefix}-income-kind`,
                             className: 'w-full *:data-[slot=select-value]:whitespace-normal',
                         }}
@@ -190,9 +189,7 @@ export function IncomeForm({
                 )}
                 {error && <FieldError>{error}</FieldError>}
                 <DialogFooter>
-                    <Button size='sm' type='submit'>
-                        Save sample income
-                    </Button>
+                    <Button type='submit'>Save sample income</Button>
                 </DialogFooter>
             </FieldGroup>
         </form>

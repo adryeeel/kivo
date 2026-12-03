@@ -1,16 +1,8 @@
 import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
 import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
 
-import { Button } from '@kivo/ui/primitive/button';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
-import {
-    Card,
-    CardTitle,
-    CardHeader,
-    CardFooter,
-    CardContent,
-    CardDescription,
-} from '@kivo/ui/primitive/card';
+import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
     Area,
     XAxis,
@@ -23,10 +15,9 @@ import {
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;
-    onSchedule: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-export function PayoffChart({ planState, onSchedule }: Props) {
+export function PayoffChart({ planState }: Props) {
     const { plan, total, money, budget, payoff, projection, monthLabel } = planState;
     const ready = projection?.status === 'paid-off';
     const formatTooltip = (value: unknown) => (
@@ -119,18 +110,6 @@ export function PayoffChart({ planState, onSchedule }: Props) {
                     </Empty>
                 )}
             </CardContent>
-            <CardFooter className='flex flex-wrap gap-2'>
-                <Button
-                    size='sm'
-                    variant='outline'
-                    className='pointer-coarse:min-h-11'
-                    disabled={!ready}
-                    aria-haspopup='dialog'
-                    onClick={onSchedule}
-                >
-                    View monthly schedule
-                </Button>
-            </CardFooter>
         </Card>
     );
 }

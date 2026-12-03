@@ -8,10 +8,13 @@ it('keeps the personal debt planner and editor usable at 320px with enlarged tex
     await setViewport(320, 844);
     enlargeText();
     const screen = await renderDebts();
-    await expect
-        .element(screen.getByRole('heading', { name: 'Build your payoff plan' }))
-        .toBeVisible();
+    await screen.getByRole('button', { name: 'Edit payoff plan' }).click();
+    const planner = page.getByRole('dialog', { name: 'Build your payoff plan' });
+    await expect.element(planner.getByLabelText('Monthly debt budget (EUR)')).toBeVisible();
     expect(document.documentElement.scrollWidth).toBe(320);
+    const planPopup = planner.element();
+    expect(planPopup.scrollWidth).toBeLessThanOrEqual(planPopup.clientWidth);
+    await planner.getByRole('button', { name: 'Done' }).click();
     await screen.getByRole('button', { exact: true, name: 'Add debt' }).click();
     const dialog = page.getByRole('dialog', { name: 'Add a debt' });
     const popup = dialog.element();

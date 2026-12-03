@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { DebtsPage } from '@dashboard/debts';
 import { GoalsPage } from '@dashboard/goals';
 import { render } from 'vitest-browser-react';
-import { BudgetPage } from '@dashboard/budget';
 import { IncomePage } from '@dashboard/income';
+import { SavingsPage } from '@dashboard/savings';
 import { BalancesPage } from '@dashboard/balances';
 import { ExpensesPage } from '@dashboard/expenses';
 import { InsightsPage } from '@dashboard/insights';
@@ -21,8 +21,8 @@ import { ThemeProvider } from '@kivo/ui/providers/theme';
 const pages = {
     debts: DebtsPage,
     goals: GoalsPage,
-    budget: BudgetPage,
     income: IncomePage,
+    savings: SavingsPage,
     balances: BalancesPage,
     expenses: ExpensesPage,
     insights: InsightsPage,

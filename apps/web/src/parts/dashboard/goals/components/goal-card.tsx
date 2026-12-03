@@ -45,7 +45,6 @@ export function GoalCard({ goal, children, workspace, viewAllHref, onContribute 
                     {viewAllHref && (
                         <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                             <DashboardButtonLink
-                                size='sm'
                                 variant='ghost'
                                 className='max-w-full whitespace-normal'
                                 href={viewAllHref}
@@ -87,11 +86,7 @@ export function GoalCard({ goal, children, workspace, viewAllHref, onContribute 
                     </p>
                     <DialogTrigger
                         render={
-                            <Button
-                                size='sm'
-                                variant='outline'
-                                className='max-w-full whitespace-normal'
-                            />
+                            <Button variant='outline' className='max-w-full whitespace-normal' />
                         }
                     >
                         <PlusIcon data-icon='inline-start' aria-hidden='true' />

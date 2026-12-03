@@ -1,6 +1,7 @@
 import type { View } from '@dashboard/routes';
 import type { ReactNode, CSSProperties } from 'react';
 import type { Hub, Member, DashboardData } from '@dashboard/finance';
+import type { DashboardNotification } from '@dashboard/helpers/dashboard-notifications';
 
 import { SidebarInset, SidebarProvider } from '@kivo/ui/primitive/sidebar';
 
@@ -19,6 +20,7 @@ interface Props {
     space: Pick<DashboardData, 'workspace' | 'members'>;
     familyName: string;
     account?: Member;
+    notifications: DashboardNotification[];
     children: ReactNode;
     onSpaceChange: () => void;
     onReset: () => void;
@@ -33,6 +35,7 @@ export function DashboardLayout({
     children,
     familyName,
     onSpaceChange,
+    notifications,
 }: Props) {
     return (
         <>
@@ -49,11 +52,12 @@ export function DashboardLayout({
                 <DashboardFrame
                     hub={hub}
                     view={view}
+                    space={space}
                     familyName={familyName}
                     account={account}
-                    onSpaceChange={onSpaceChange}
+                    notifications={notifications}
                     onReset={onReset}
-                    space={space}
+                    onSpaceChange={onSpaceChange}
                 >
                     {children}
                 </DashboardFrame>
@@ -71,6 +75,7 @@ function DashboardFrame({
     children,
     familyName,
     onSpaceChange,
+    notifications,
 }: Props) {
     const layout = useDashboardLayout();
 
@@ -87,11 +92,30 @@ function DashboardFrame({
                 view={view}
                 familyName={familyName}
                 account={account}
-                onSettings={layout.openSettings}
-                onAccount={layout.openAccount}
                 onSpaceChange={onSpaceChange}
+                onSettings={layout.openSettings}
+                onManageSpaces={layout.openManageSpaces}
                 onHelp={layout.openHelp}
-            />
+            >
+                <DashboardSettings
+                    data={space}
+                    open={layout.panelOpen && layout.panel === 'settings'}
+                    onOpenChange={layout.setPanelOpen}
+                    finalFocus={layout.finalFocus}
+                />
+                <DashboardSignIn
+                    open={layout.panelOpen && layout.panel === 'spaces'}
+                    anchor={layout.panelTrigger}
+                    onOpenChange={layout.setPanelOpen}
+                    finalFocus={layout.finalFocus}
+                />
+                <PreviewHelp
+                    open={layout.panelOpen && layout.panel === 'help'}
+                    onOpenChange={layout.setPanelOpen}
+                    onReset={onReset}
+                    finalFocus={layout.finalFocus}
+                />
+            </DashboardSidebar>
             <SidebarInset
                 id='dashboard-main'
                 className='min-w-0 overflow-hidden md:rounded-xl md:border md:shadow-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0'
@@ -100,6 +124,7 @@ function DashboardFrame({
                     data={space}
                     hub={hub}
                     view={view}
+                    notifications={notifications}
                     sidebarTrigger={layout.sidebarTrigger}
                 />
                 <div
@@ -109,23 +134,6 @@ function DashboardFrame({
                     <div className='flex min-w-0 flex-col gap-6'>{children}</div>
                 </div>
             </SidebarInset>
-            <DashboardSettings
-                data={space}
-                open={layout.panelOpen && layout.panel === 'settings'}
-                onOpenChange={layout.setPanelOpen}
-                finalFocus={layout.finalFocus}
-            />
-            <DashboardSignIn
-                open={layout.panelOpen && layout.panel === 'sign-in'}
-                onOpenChange={layout.setPanelOpen}
-                finalFocus={layout.finalFocus}
-            />
-            <PreviewHelp
-                open={layout.panelOpen && layout.panel === 'help'}
-                onOpenChange={layout.setPanelOpen}
-                onReset={onReset}
-                finalFocus={layout.finalFocus}
-            />
         </>
     );
 }

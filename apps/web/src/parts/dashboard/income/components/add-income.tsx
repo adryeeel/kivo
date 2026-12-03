@@ -20,7 +20,7 @@ export function AddIncome(props: Props) {
 
     return (
         <>
-            <Button size='sm' aria-haspopup='dialog' onClick={openEditor}>
+            <Button aria-haspopup='dialog' onClick={openEditor}>
                 <PlusIcon data-icon='inline-start' aria-hidden='true' />
                 Add income
             </Button>

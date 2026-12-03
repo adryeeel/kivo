@@ -22,23 +22,29 @@ it('reads income and combined spending with the keyboard without presenting them
     await expect.element(figure).toMatchTextContent('Before debt and tax payments.');
 });
 
-it('keeps household spending, budgets and monthly savings in separate charts', async () => {
+it('compares total spending and agreed contributions with a monthly breakdown', async () => {
     const screen = await renderOverview();
-    await expect.element(screen.getByText('Last 30 days', { exact: true })).toBeVisible();
-    await expect.element(screen.getByText('€1,325', { exact: true })).toBeVisible();
-    await expect
-        .element(screen.getByText('1.1% higher compared with the previous 30 days'))
-        .toBeVisible();
-    await expect.element(screen.getByText(/Recorded through/)).not.toBeInTheDocument();
-    const spending = screen.getByRole('figure', { name: 'Monthly family expenses and budget' });
+    const spending = screen.getByRole('figure', {
+        name: 'Monthly spending and agreed contributions',
+    });
     const spendingChart = spending.getByRole('application', { name: 'Family expense history' });
     await expect.element(spendingChart).toBeVisible();
-    spendingChart.element().focus();
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect.element(spendingChart.getByText('Jun', { exact: true })).not.toBeInTheDocument();
+    await expect.element(spendingChart.getByText('Sept', { exact: true })).toBeVisible();
+    await expect.element(spendingChart.getByText('Nov', { exact: true })).toBeVisible();
     const spendingTooltip = spending.getByRole('status');
     await expect.element(spendingTooltip).toMatchTextContent('November 2026');
+    spendingChart.element().focus();
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    await expect.element(spendingTooltip).toMatchTextContent('September 2026');
+    await expect.element(spendingTooltip).toMatchTextContent('€1,260');
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect.element(spendingTooltip).toMatchTextContent('November 2026');
+    await expect.element(spendingTooltip).toMatchTextContent('€1,012');
     await expect.element(spendingTooltip).toMatchTextContent('€1,280');
-    await expect.element(spendingTooltip).toMatchTextContent('€1,018');
+    await expect.element(spendingTooltip).toMatchTextContent('€1,800');
+
+    await expect.element(spendingTooltip).toMatchTextContent('€268');
 
     const savings = screen.getByRole('figure', { name: 'Monthly savings for A summer together' });
     const chart = savings.getByRole('application', { name: 'Goal savings history' });
@@ -53,5 +59,7 @@ it('keeps household spending, budgets and monthly savings in separate charts', a
     await expect.element(tooltip).toMatchTextContent('€740');
     await expect
         .element(spending)
-        .toMatchTextContent('November 2026: spending €1,280; budget €1,018.');
+        .toMatchTextContent(
+            'November 2026: total spent €1,280, recurring bills €1,012, one-off expenses €268, agreed contributions €1,800.',
+        );
 });

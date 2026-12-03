@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { formatMoney, formatMonth } from '@dashboard/finance';
 
+import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
-import { InfoIcon, ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import {
     Collapsible,
     CollapsibleContent,
@@ -36,8 +36,12 @@ interface Props {
 export function HouseholdContributions({ summary, onChange }: Props) {
     const [open, setOpen] = useState(false);
     const editTrigger = useRef<HTMLButtonElement>(null);
-    const { month, target, members, workspace, contributions, currentMemberId } = summary;
+    const { month, target, members, workspace, contributions, currentMemberId, comparisonLabel } =
+        summary;
     const agreed = contributions.reduce((sum, item) => sum + item.amountMinor, 0);
+    const difference = agreed - target;
+    const differenceLabel =
+        difference === 0 ? 'Difference' : difference < 0 ? 'Below plan' : 'Above plan';
     const yours = contributions.find((item) => item.memberId === currentMemberId)?.amountMinor;
     const money = (amount: number) => formatMoney(amount, workspace);
     const closeContribution = () => {
@@ -54,7 +58,9 @@ export function HouseholdContributions({ summary, onChange }: Props) {
             <Card size='sm' variant='outline'>
                 <CardHeader>
                     <CardTitle as='h2'>Home contributions</CardTitle>
-                    <CardDescription>{formatMonth(month, workspace.locale)}</CardDescription>
+                    <CardDescription>
+                        Agreed amounts · {formatMonth(month, workspace.locale)}
+                    </CardDescription>
                     <CardAction className='-mt-1.5 -mr-2'>
                         <Popover>
                             <PopoverTrigger
@@ -64,6 +70,7 @@ export function HouseholdContributions({ summary, onChange }: Props) {
                                         size='icon-sm'
                                         variant='ghost'
                                         aria-label='About home contributions'
+                                        className='pointer-coarse:size-11'
                                     />
                                 }
                             >
@@ -75,14 +82,6 @@ export function HouseholdContributions({ summary, onChange }: Props) {
                                     Agreed amounts, not payments. Expenses you pay still count
                                     toward balances.
                                 </PopoverDescription>
-                                <p>
-                                    {agreed < target
-                                        ? `${money(target - agreed)} below`
-                                        : agreed > target
-                                          ? `${money(agreed - target)} above`
-                                          : 'Matches'}{' '}
-                                    the {money(target)} household budget.
-                                </p>
                             </PopoverContent>
                         </Popover>
                     </CardAction>
@@ -109,12 +108,26 @@ export function HouseholdContributions({ summary, onChange }: Props) {
                             );
                         })}
                     </dl>
-                    <div className='flex flex-col gap-2 border-t pt-3'>
-                        <p className='flex flex-wrap justify-between gap-2 text-sm'>
-                            <span className='text-muted-foreground'>Total agreed</span>
-                            <span className='font-medium tabular-nums'>{money(agreed)}</span>
-                        </p>
-                    </div>
+                    <dl className='grid gap-y-2 border-t pt-3 text-sm'>
+                        <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1'>
+                            <dt className='font-medium'>Total agreed</dt>
+                            <dd className='text-base font-semibold tabular-nums'>
+                                {contributions.length ? money(agreed) : 'Not set'}
+                            </dd>
+                        </div>
+                        <div className='text-muted-foreground flex flex-wrap justify-between gap-x-3 gap-y-1'>
+                            <dt>{comparisonLabel}</dt>
+                            <dd className='tabular-nums'>
+                                {target > 0 ? money(target) : 'Not set'}
+                            </dd>
+                        </div>
+                        {target > 0 && contributions.length > 0 && (
+                            <div className='text-muted-foreground flex flex-wrap justify-between gap-x-3 gap-y-1'>
+                                <dt>{differenceLabel}</dt>
+                                <dd className='tabular-nums'>{money(Math.abs(difference))}</dd>
+                            </div>
+                        )}
+                    </dl>
                 </CardContent>
                 <CardFooter>
                     <Collapsible open={open} onOpenChange={setOpen} className='w-full min-w-0'>
@@ -122,18 +135,12 @@ export function HouseholdContributions({ summary, onChange }: Props) {
                             ref={editTrigger}
                             render={
                                 <Button
-                                    size='sm'
                                     variant='outline'
-                                    className='group max-w-full whitespace-normal pointer-coarse:min-h-11'
+                                    className='max-w-full whitespace-normal'
                                 />
                             }
                         >
                             Change your contribution
-                            <ChevronDownIcon
-                                aria-hidden='true'
-                                data-icon='inline-end'
-                                className='group-aria-expanded:rotate-180'
-                            />
                         </CollapsibleTrigger>
                         <CollapsibleContent>
                             <ContributionForm

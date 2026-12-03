@@ -17,7 +17,7 @@ it('switches spaces with the keyboard and marks the current space in the menu', 
     await expect
         .element(page.getByRole('menuitemradio', { exact: true, name: 'Family' }))
         .toHaveFocus();
-    await userEvent.keyboard('{End}{Enter}');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
 
     const personal = screen.getByRole('button', { name: 'Switch space: Personal' });
     await expect.element(personal).toHaveFocus();
@@ -29,38 +29,40 @@ it('switches spaces with the keyboard and marks the current space in the menu', 
     await userEvent.keyboard('{Escape}');
 });
 
-it('opens the existing sign-in form from Account without repeating Settings', async () => {
+it.for([320, 1440])('offers a login link for space management at %s px', async (width) => {
+    await setViewport(width, 844);
+    const screen = await renderDashboard();
+    const mobile = width < 768;
+    if (mobile) await screen.getByRole('button', { name: 'Open sidebar' }).click();
+    const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
+    const switcher = (mobile ? sidebar : screen).getByRole('button', {
+        name: 'Switch space: Family',
+    });
+    await switcher.click();
+    await page.getByRole('menuitem', { name: 'Manage or create spaces' }).click();
+    const prompt = page.getByRole('dialog', { name: 'Manage or create spaces' });
+    const signIn = prompt.getByRole('link', { name: 'Go to sign in' });
+    await expect.element(prompt.getByText(/^Sign in to create a space/)).toBeVisible();
+    await expect.element(signIn).toHaveAttribute('href', '/login');
+    await expect.element(signIn).toHaveFocus();
+    await expect.element(prompt.getByRole('textbox')).not.toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(prompt).not.toBeInTheDocument();
+    await expect.element(switcher).toHaveFocus();
+});
+
+it('links directly to sign-in from the profile menu', async () => {
     const screen = await renderDashboard();
     const account = screen.getByRole('button', { name: 'Account menu for Alex' });
     await account.click();
     const menu = page.getByRole('menu', { name: 'Account menu for Alex' });
-
     await expect.element(menu.getByText('Alex', { exact: true })).toBeVisible();
-    await expect.element(menu.getByRole('menuitem', { name: 'Settings' })).not.toBeInTheDocument();
-    await menu.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-    const dialog = page.getByRole('dialog', { exact: true, name: 'Sign in' });
-
-    await expect.element(dialog.getByRole('form', { name: 'Sign in' })).toBeVisible();
-    await expect.element(dialog.getByLabelText('Email address')).toHaveFocus();
-    await expect.element(dialog.getByLabelText('Password', { exact: true })).toBeVisible();
+    await expect
+        .element(menu.getByRole('menuitem', { exact: true, name: 'Sign in' }))
+        .toHaveAttribute('href', '/login');
     await userEvent.keyboard('{Escape}');
-    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(menu).not.toBeInTheDocument();
     await expect.element(account).toHaveFocus();
-});
-
-it('keeps password recovery inside the sign-in dialog and restores its trigger', async () => {
-    const screen = await renderDashboard();
-    await screen.getByRole('button', { name: 'Account menu for Alex' }).click();
-    await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-    const signIn = page.getByRole('dialog', { exact: true, name: 'Sign in' });
-    const recovery = signIn.getByRole('button', { name: 'Forgot password?' });
-    await recovery.click();
-
-    const dialog = page.getByRole('dialog', { name: 'Password recovery' });
-    await expect.element(dialog).toBeVisible();
-    await userEvent.keyboard('{Escape}');
-    await expect.element(dialog).not.toBeInTheDocument();
-    await expect.element(recovery).toHaveFocus();
 });
 
 it('collapses and expands the desktop sidebar from the breadcrumb toolbar without changing the view', async () => {
@@ -121,50 +123,53 @@ it('keeps appearance changes available through Settings', async () => {
     const settings = page.getByRole('dialog', { name: 'Settings' });
 
     await expect.element(settings.getByText('EUR', { exact: true })).toBeVisible();
-    await settings.getByRole('button', { name: /^Appearance:/ }).click();
-    await page.getByRole('menuitemradio', { exact: true, name: 'Dark' }).click();
-    await expect.element(settings.getByRole('button', { name: 'Appearance: Dark' })).toHaveFocus();
+    const language = settings.getByRole('combobox', { name: 'Language' });
+    await expect.element(language).toMatchTextContent(/English/);
+    await language.click();
+    await page.getByRole('option', { exact: true, name: 'Português' }).click();
+    await expect.element(language).toMatchTextContent(/Português/);
+    await expect.element(settings.getByRole('heading', { name: 'Settings' })).toBeVisible();
+    const appearance = settings.getByRole('combobox', { name: 'Appearance' });
+    expect(appearance.element().getBoundingClientRect().width).toBe(
+        language.element().getBoundingClientRect().width,
+    );
+    await appearance.click();
+    await page.getByRole('option', { exact: true, name: 'Dark' }).click();
+    await expect.element(appearance).toMatchTextContent(/Dark/);
+    await expect.element(appearance).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await expect.element(settings).not.toBeInTheDocument();
     await expect.element(trigger).toHaveFocus();
 
     await trigger.click();
-    await expect
-        .element(
-            page
-                .getByRole('dialog', { name: 'Settings' })
-                .getByRole('button', { name: 'Appearance: Dark' }),
-        )
-        .toBeVisible();
+    await expect.element(appearance).toMatchTextContent(/Dark/);
 });
 
-it.for(['settings', 'account'] as const)(
-    'opens %s from the mobile drawer without leaving focus in a hidden sidebar',
-    async (panel) => {
-        await setViewport(320, 844);
-        enlargeText();
-        const screen = await renderDashboard();
-        const trigger = screen.getByRole('button', { name: 'Open sidebar' });
-        await trigger.click();
-        const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
-
-        if (panel === 'settings') {
-            await sidebar.getByRole('button', { exact: true, name: 'Settings' }).click();
-        } else {
-            await sidebar.getByRole('button', { name: 'Account menu for Alex' }).click();
-            await page.getByRole('menuitem', { exact: true, name: 'Account' }).click();
-        }
-        const dialog = page.getByRole('dialog', {
-            name: panel === 'settings' ? 'Settings' : 'Sign in',
-        });
-        await expect.element(dialog).toBeVisible();
-        await expect.element(sidebar).not.toBeInTheDocument();
-        expect(dialog.element().scrollWidth).toBeLessThanOrEqual(dialog.element().clientWidth);
-        await userEvent.keyboard('{Escape}');
-        await expect.element(dialog).not.toBeInTheDocument();
-        await expect.element(trigger).toHaveFocus();
-    },
-);
+it.for([
+    { name: 'Settings', trigger: 'Settings' },
+    { trigger: 'Help & preview', name: 'About this preview' },
+])('keeps the mobile drawer open while showing $name', async ({ name, trigger }) => {
+    await setViewport(320, 844);
+    enlargeText();
+    const screen = await renderDashboard();
+    const toggle = screen.getByRole('button', { name: 'Open sidebar' });
+    await toggle.click();
+    const sidebar = page.getByRole('dialog', { exact: true, name: 'Sidebar' });
+    const drawer = sidebar.element();
+    const opener = sidebar.getByRole('button', { exact: true, name: trigger });
+    const openerElement = opener.element();
+    await opener.click();
+    const panel = page.getByRole('dialog', { name, exact: true });
+    await expect.element(panel).toBeVisible();
+    expect(drawer.checkVisibility()).toBe(true);
+    const backdrop = document.querySelector('[data-slot="dialog-overlay"][data-open]');
+    expect(backdrop && getComputedStyle(backdrop).backdropFilter !== 'none').toBe(true);
+    expect(panel.element().scrollWidth).toBeLessThanOrEqual(panel.element().clientWidth);
+    await userEvent.keyboard('{Escape}');
+    await expect.element(panel).not.toBeInTheDocument();
+    await expect.element(sidebar).toBeVisible();
+    await expect.element(openerElement).toHaveFocus();
+});
 
 it.for([false, true])(
     'keeps the account menu inside a phone viewport (enlarged text: %s)',
@@ -185,7 +190,7 @@ it.for([false, true])(
             .poll(() => menu.element().getBoundingClientRect().left)
             .toBeGreaterThanOrEqual(0);
         await expect
-            .element(menu.getByRole('menuitem', { exact: true, name: 'Account' }))
+            .element(menu.getByRole('menuitem', { exact: true, name: 'Sign in' }))
             .toBeVisible();
     },
 );

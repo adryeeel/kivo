@@ -29,6 +29,10 @@ function rankCategories(totals: Partial<Record<Expense['category'], number>>) {
         .toSorted((a, b) => b.amount - a.amount);
 }
 
+export function getExpenseBreakdown(expenses: Expense[]) {
+    return rankCategories(categoryTotals(expenses, (expense) => expense.amountMinor));
+}
+
 export function getMonthlySpending(data: DashboardData, shares: HouseholdShares, month: string) {
     const isPersonal = data.workspace.kind === 'personal';
     const currentExpenses = getMonthExpenses(data.expenses, month);
@@ -74,6 +78,7 @@ export function getMonthlySpending(data: DashboardData, shares: HouseholdShares,
         budgetSpent,
         householdPlan,
         previousTotal,
+        currentExpenses,
         budgetBreakdown,
     };
 }

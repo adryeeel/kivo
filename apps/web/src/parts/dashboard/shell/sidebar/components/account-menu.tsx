@@ -1,40 +1,26 @@
-import { useRef } from 'react';
+import Link from 'next/link';
 import type { Member } from '@dashboard/finance';
 
 import { Separator } from '@kivo/ui/primitive/separator';
+import { buttonVariants } from '@kivo/ui/primitive/button';
 import { SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
-import { UserRoundIcon, EllipsisVerticalIcon } from '@kivo/ui/icons/symbols';
+import { ArrowRightIcon, EllipsisVerticalIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarFallback } from '@kivo/ui/primitive/avatar';
 import {
     DropdownMenu,
     DropdownMenuItem,
-    DropdownMenuGroup,
     DropdownMenuTrigger,
     DropdownMenuContent,
 } from '@kivo/ui/primitive/dropdown-menu';
 
 interface Props {
     member: Member;
-    onOpen: (trigger: HTMLButtonElement) => void;
 }
 
-export function AccountMenu({ member, onOpen }: Props) {
-    const trigger = useRef<HTMLButtonElement>(null);
-    const openingDialog = useRef(false);
-    const changeOpen = (open: boolean) => {
-        if (open) openingDialog.current = false;
-    };
-    const finalFocus = () => !openingDialog.current;
-    const openAccount = () => {
-        if (!trigger.current) return;
-        openingDialog.current = true;
-        onOpen(trigger.current);
-    };
-
+export function AccountMenu({ member }: Props) {
     return (
-        <DropdownMenu onOpenChange={changeOpen}>
+        <DropdownMenu>
             <DropdownMenuTrigger
-                ref={trigger}
                 aria-label={`Account menu for ${member.name}`}
                 render={
                     <SidebarMenuButton
@@ -66,7 +52,6 @@ export function AccountMenu({ member, onOpen }: Props) {
                 align='end'
                 sideOffset={8}
                 className='w-64'
-                finalFocus={finalFocus}
             >
                 <div className='flex items-center gap-3 px-3 py-2'>
                     <Avatar>
@@ -79,12 +64,21 @@ export function AccountMenu({ member, onOpen }: Props) {
                     </div>
                 </div>
                 <Separator className='my-1' />
-                <DropdownMenuGroup>
-                    <DropdownMenuItem onClick={openAccount}>
-                        <UserRoundIcon aria-hidden='true' />
-                        Account
+                <div className='flex flex-col gap-2 p-2'>
+                    <p className='text-muted-foreground text-xs leading-relaxed'>
+                        Sign in to manage your account.
+                    </p>
+                    <DropdownMenuItem
+                        render={<Link href='/login' />}
+                        className={buttonVariants({
+                            className:
+                                'min-h-9 w-full cursor-pointer justify-between whitespace-normal data-highlighted:bg-primary/85 data-highlighted:text-primary-foreground',
+                        })}
+                    >
+                        Sign in
+                        <ArrowRightIcon aria-hidden='true' />
                     </DropdownMenuItem>
-                </DropdownMenuGroup>
+                </div>
             </DropdownMenuContent>
         </DropdownMenu>
     );

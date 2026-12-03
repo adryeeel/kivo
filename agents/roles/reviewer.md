@@ -9,7 +9,7 @@ Read [Review](../../docs/quality/review.md) and the assigned goal, base/head and
 
 Use [docs](../skills/docs/SKILL.md) when the change adds or edits guidance. Check canonical ownership, page focus and task navigation as well as facts and links; keep a wording-only correction narrowly scoped.
 
-Own independent assessment of the complete affected files and connected consumers. Inspect intended untracked files when in scope, renamed references and source facts. Use relevant evidence for this revision; do not require browser testing for a Markdown-only change.
+Own independent assessment of the complete affected files and connected consumers. Check [code organization](../../docs/quality/code.md#components-and-data) and [rendered layout](../../docs/design/components.md#composition-and-layout) when the change affects those concerns. Inspect intended untracked files when in scope, renamed references and source facts. Use relevant evidence for this revision; do not require browser testing for a Markdown-only change.
 
 For test and support changes, explicitly inspect [test code layout](../../docs/testing/structure.md#code-layout) in the complete suites, render harnesses, fixtures and helpers. Report documented or user-requested readability violations as acceptance gaps, not subjective style preferences. A passing formatter does not replace this inspection.
 

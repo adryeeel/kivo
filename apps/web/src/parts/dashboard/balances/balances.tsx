@@ -1,7 +1,7 @@
 import type { Route } from 'next';
-import { getBalances } from '@dashboard/finance';
 import type { DashboardData } from '@dashboard/finance';
 import { DashboardButtonLink } from '@dashboard/navigation';
+import { getBalances, formatMoney } from '@dashboard/finance';
 
 import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
@@ -22,6 +22,8 @@ import {
 } from '@kivo/ui/primitive/popover';
 
 import { MemberBalance } from './components/member-balance';
+import { BalanceActivity } from './components/balance-activity';
+import { suggestRepayments } from './helpers/suggest-repayments';
 
 interface Props {
     data: DashboardData;
@@ -31,8 +33,9 @@ interface Props {
 
 export function Balances({ data, viewAllHref, expanded = false }: Props) {
     const balances = getBalances(data);
+    const suggestions = expanded ? suggestRepayments(data.members, balances) : [];
 
-    return (
+    const summary = (
         <Card size='sm' variant='outline'>
             <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-2'>
                 <div className='flex min-w-0 flex-col gap-1'>
@@ -62,8 +65,8 @@ export function Balances({ data, viewAllHref, expanded = false }: Props) {
                                     and who is owed. Balances cover all months.
                                 </PopoverDescription>
                                 <p>
-                                    Repayments happen outside Kivo. Recording them requires
-                                    connected accounts.
+                                    Repayments happen outside Kivo. This preview shows suggestions
+                                    and sample history.
                                 </p>
                             </PopoverContent>
                         </Popover>
@@ -72,7 +75,6 @@ export function Balances({ data, viewAllHref, expanded = false }: Props) {
                     viewAllHref && (
                         <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                             <DashboardButtonLink
-                                size='sm'
                                 variant='ghost'
                                 className='max-w-full whitespace-normal'
                                 href={viewAllHref}
@@ -83,7 +85,35 @@ export function Balances({ data, viewAllHref, expanded = false }: Props) {
                     )
                 )}
             </CardHeader>
-            <CardContent>
+            <CardContent className='grid gap-4'>
+                {expanded && (
+                    <section
+                        aria-label='Suggested repayments'
+                        className='bg-muted/45 grid gap-2 rounded-lg p-3'
+                    >
+                        <h3 className='font-medium'>Suggested repayments</h3>
+                        {suggestions.length ? (
+                            <ul className='grid gap-2'>
+                                {suggestions.map(({ id, sender, amount, recipient }) => (
+                                    <li
+                                        key={id}
+                                        className='flex flex-wrap justify-between gap-x-3 gap-y-1'
+                                    >
+                                        <span>
+                                            {sender} <span aria-hidden='true'>→</span>
+                                            <span className='sr-only'> pays </span> {recipient}
+                                        </span>
+                                        <span className='font-medium tabular-nums'>
+                                            {formatMoney(amount, data.workspace)}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className='text-muted-foreground'>Everyone is settled up.</p>
+                        )}
+                    </section>
+                )}
                 <ul className='divide-y'>
                     {data.members.map((member) => (
                         <MemberBalance
@@ -96,5 +126,14 @@ export function Balances({ data, viewAllHref, expanded = false }: Props) {
                 </ul>
             </CardContent>
         </Card>
+    );
+
+    return expanded ? (
+        <div className='grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]'>
+            {summary}
+            <BalanceActivity data={data} />
+        </div>
+    ) : (
+        summary
     );
 }

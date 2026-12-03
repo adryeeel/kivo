@@ -34,7 +34,7 @@ export function LoginForm() {
                 Welcome home.
             </h1>
             <p className='text-muted-foreground mt-2 text-base leading-7'>
-                Sign in to your family space.
+                Sign-in preview. Use sample values to try the form.
             </p>
             <form
                 noValidate
@@ -46,11 +46,7 @@ export function LoginForm() {
                 <FieldGroup className='gap-6'>
                     <EmailField control={form.control} clearErrors={form.clearErrors} />
                     <PasswordField control={form.control} clearErrors={form.clearErrors} />
-                    <Button
-                        type='submit'
-                        className='h-11 w-full'
-                        disabled={form.formState.isSubmitting}
-                    >
+                    <Button type='submit' className='w-full' disabled={form.formState.isSubmitting}>
                         Sign in
                     </Button>
                     {notice && (

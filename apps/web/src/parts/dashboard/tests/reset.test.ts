@@ -30,7 +30,13 @@ it('resets both workspaces after navigating between their expense views', async 
 
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Family' }).click();
-    await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
+    await expect
+        .element(
+            screen
+                .getByRole('region', { name: 'Monthly spending' })
+                .getByText('€1,280', { exact: true }),
+        )
+        .toBeVisible();
     await screen.getByRole('link', { name: 'View all expenses' }).click();
     await expect
         .element(screen.getByRole('button', { name: /Shared reset example/ }))

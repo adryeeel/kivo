@@ -2,7 +2,7 @@ import type { Hub } from '@dashboard/finance';
 import { upsert } from '@dashboard/preview/upsert';
 import { usePreviewSpace } from '@dashboard/preview';
 
-import type { Debt, DebtPlan } from './helpers/debt';
+import type { Debt, DebtPlanUpdate } from './helpers/debt';
 
 export function useDebtActions(hub: Hub) {
     const { update, announce } = usePreviewSpace(hub);
@@ -15,8 +15,8 @@ export function useDebtActions(hub: Hub) {
         announce(`Saved “${debt.name}”. Sample changes reset on reload.`);
     };
 
-    const saveDebtPlan = (debtPlan: DebtPlan) => {
-        update((space) => ({ ...space, debtPlan }));
+    const saveDebtPlan = (updatePlan: DebtPlanUpdate) => {
+        update((space) => ({ ...space, debtPlan: updatePlan(space.debtPlan) }));
     };
 
     return { saveDebt, saveDebtPlan };

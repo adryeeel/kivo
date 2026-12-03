@@ -38,7 +38,7 @@ function CardTitle({
     className,
     as: Heading = 'div',
     ...props
-}: React.ComponentProps<'div'> & { as?: 'div' | 'h2' | 'h3' }) {
+}: React.ComponentProps<'div'> & { as?: 'div' | 'h2' | 'h3' | 'h4' }) {
     return (
         <Heading
             data-slot='card-title'

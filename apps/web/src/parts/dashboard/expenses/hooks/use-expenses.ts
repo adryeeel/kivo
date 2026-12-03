@@ -22,5 +22,5 @@ export function useExpenses(
     );
     const visible = expanded ? filtered : filtered.slice(0, 4);
 
-    return { query, visible, setQuery, selected, filtered, setSelected };
+    return { query, visible, setQuery, selected, filtered, expenses, setSelected };
 }

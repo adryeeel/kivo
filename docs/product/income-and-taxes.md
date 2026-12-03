@@ -28,7 +28,7 @@ A contribution is `{month, member_id, amount_minor}`. A member can set their own
 
 Sharing a contribution is not recording a transfer, funding a shared account or confirming a settlement. It must not alter expense shares, paid amounts, category budgets, goals or net member balances. Someone can still pay a family expense personally and be owed money under the existing expense/share and settlement rules. Unspent planned contributions do not create a debt. A future shared-wallet/cash-contribution ledger requires a separate contract.
 
-The prototype exposes the contribution card in Family Overview, Family Budget and Personal → Income & taxes. Each caller passes shared household data, never other members’ income or tax data. Saving only replaces the current member’s record for the selected month. The existing equal expense split remains unchanged; agreed funding amounts are not substituted for those shares.
+The prototype exposes the contribution card in Family Overview, Family Expenses and Personal → Income & taxes. Each caller passes shared household data, never other members’ income or tax data. Saving only replaces the current member’s record for the selected month. The existing equal expense split remains unchanged; agreed funding amounts are not substituted for those shares.
 
 ## Screen design
 

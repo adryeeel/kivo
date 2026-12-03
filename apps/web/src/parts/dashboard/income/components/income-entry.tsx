@@ -5,6 +5,11 @@ import { incomeAfterWithholding } from '@dashboard/income/helpers/income';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { PencilIcon, BanknoteIcon } from '@kivo/ui/icons/symbols';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@kivo/ui/primitive/collapsible';
 
 interface Props {
     data: DashboardData;
@@ -52,11 +57,9 @@ export function IncomeEntry({ data, item, onEdit }: Props) {
                     <PencilIcon aria-hidden='true' />
                 </Button>
             </div>
-            <details className='text-sm'>
-                <summary className='text-muted-foreground focus-visible:outline-ring w-fit cursor-pointer rounded-sm py-2 outline-offset-2 pointer-coarse:py-3'>
-                    Gross & deductions
-                </summary>
-                <dl className='mt-2 flex flex-col gap-2 border-l pl-3'>
+            <Collapsible className='rounded-lg border px-3 text-sm'>
+                <CollapsibleTrigger>Gross & deductions</CollapsibleTrigger>
+                <CollapsibleContent render={<dl />} className='grid gap-2 border-t py-3'>
                     {(
                         [
                             ['Gross', item.grossMinor],
@@ -69,8 +72,8 @@ export function IncomeEntry({ data, item, onEdit }: Props) {
                             <dd className='tabular-nums'>{money(amount)}</dd>
                         </div>
                     ))}
-                </dl>
-            </details>
+                </CollapsibleContent>
+            </Collapsible>
         </li>
     );
 }

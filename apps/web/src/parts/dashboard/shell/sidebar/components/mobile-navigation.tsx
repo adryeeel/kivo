@@ -1,7 +1,7 @@
-import type { View } from '@dashboard/routes';
 import type { Hub } from '@dashboard/finance';
+import type { View } from '@dashboard/routes';
 import { navigationByHub } from '@dashboard/routes';
-import { DashboardLink, useDashboardNavigation } from '@dashboard/navigation';
+import { DashboardButtonLink, useDashboardNavigation } from '@dashboard/navigation';
 
 import { cn } from '@kivo/ui/lib/utils';
 
@@ -16,24 +16,36 @@ export function MobileNavigation({ hub, view }: Props) {
     return (
         <nav
             aria-label='Mobile dashboard'
-            className='bg-sidebar/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden'
+            className='bg-card/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 gap-1 border-t px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden'
         >
             {navigationByHub[hub]
                 .filter(({ dock }) => dock === 'both' || dock === hub)
                 .map(({ id, label, icon: Icon }) => {
+                    const active = view === id;
+
                     return (
-                        <DashboardLink
+                        <DashboardButtonLink
+                            variant='ghost'
                             key={id}
                             href={href(id)}
                             aria-label={label}
-                            aria-current={view === id ? 'page' : undefined}
+                            aria-current={active ? 'page' : undefined}
                             className={cn(
-                                'text-muted-foreground focus-visible:outline-ring flex min-h-11 min-w-0 items-center justify-center rounded-xl outline-offset-2',
-                                view === id && 'bg-sidebar-accent text-sidebar-accent-foreground',
+                                'text-muted-foreground hover:text-foreground h-auto min-h-12 min-w-0 flex-col gap-0.5 rounded-lg px-0.5 py-0.5 text-xs leading-tight wrap-anywhere whitespace-normal hover:bg-transparent',
+                                active && 'text-primary hover:text-primary font-semibold',
                             )}
                         >
-                            <Icon className='size-5' aria-hidden='true' />
-                        </DashboardLink>
+                            <span
+                                aria-hidden='true'
+                                className={cn(
+                                    'flex size-8 shrink-0 items-center justify-center rounded-full',
+                                    active && 'bg-primary/10',
+                                )}
+                            >
+                                <Icon className='size-5' strokeWidth={active ? 2.4 : 1.8} />
+                            </span>
+                            {label}
+                        </DashboardButtonLink>
                     );
                 })}
         </nav>

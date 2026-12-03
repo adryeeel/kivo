@@ -1,10 +1,12 @@
+import { useRef } from 'react';
 import type { Hub } from '@dashboard/finance';
 
-import { SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
-import { UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
+import { Separator } from '@kivo/ui/primitive/separator';
+import { useSidebar, SidebarMenuButton } from '@kivo/ui/primitive/sidebar';
+import { PlusIcon, UsersIcon, LockKeyholeIcon, ChevronsUpDownIcon } from '@kivo/ui/icons/symbols';
 import {
     DropdownMenu,
-    DropdownMenuGroup,
+    DropdownMenuItem,
     DropdownMenuTrigger,
     DropdownMenuContent,
     DropdownMenuRadioItem,
@@ -15,70 +17,106 @@ interface Props {
     hub: Hub;
     familyName: string;
     onChange: (hub: Hub) => void;
+    onManage: (trigger: HTMLButtonElement) => void;
 }
 
-export function SpaceSwitcher({ hub, onChange, familyName }: Props) {
-    const isPersonal = hub === 'personal';
-    const Icon = isPersonal ? LockKeyholeIcon : UsersIcon;
-    const name = isPersonal ? 'Personal' : 'Family';
+const options = [
+    { id: 'family', label: 'Family', icon: UsersIcon, description: 'Shared expenses & goals' },
+    {
+        id: 'personal',
+        label: 'Personal',
+        icon: LockKeyholeIcon,
+        description: 'Private finances, only you',
+    },
+] as const;
 
-    const changeSpace = (value: string) => {
-        if (value === 'family' || value === 'personal') onChange(value);
+export function SpaceSwitcher({ hub, onChange, onManage, familyName }: Props) {
+    const trigger = useRef<HTMLButtonElement>(null);
+    const openingDialog = useRef(false);
+    const changeOpen = (open: boolean) => {
+        if (open) openingDialog.current = false;
+    };
+    const manageSpaces = () => {
+        if (!trigger.current) return;
+        openingDialog.current = true;
+        onManage(trigger.current);
     };
 
+    const { open, isMobile } = useSidebar();
+    const collapsed = !isMobile && !open;
+    const current = hub === 'personal' ? options[1] : options[0];
+
     return (
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={changeOpen}>
             <DropdownMenuTrigger
-                aria-label={`Switch space: ${name}`}
+                ref={trigger}
+                aria-label={`Switch space: ${current.label}`}
                 render={
                     <SidebarMenuButton
-                        tooltip={`Switch space: ${name}`}
-                        className='h-auto min-h-10 border border-transparent p-2 transition-none group-data-[collapsible=icon]:w-full! md:min-h-14'
+                        tooltip={`Switch space: ${current.label}`}
+                        className='h-auto min-h-14 gap-2 border border-transparent bg-transparent p-2 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0!'
                     />
                 }
             >
-                <span className='bg-sidebar-accent flex size-7 shrink-0 items-center justify-center rounded-lg'>
-                    <Icon aria-hidden='true' />
-                </span>
-                <span className='flex min-w-0 flex-1 flex-col gap-0.5 group-data-[collapsible=icon]:opacity-0 motion-safe:transition-opacity md:[&>span]:truncate'>
-                    <span className='text-sm font-medium'>{name}</span>
-                    <span className='text-muted-foreground text-xs font-normal'>
-                        {isPersonal ? 'Only you' : familyName}
+                <SpaceIcon Icon={current.icon} />
+                <span className='flex min-w-0 flex-1 flex-col gap-0.5 group-data-[collapsible=icon]:hidden'>
+                    <span className='font-heading text-sm font-semibold'>{current.label}</span>
+                    <span className='text-muted-foreground text-xs leading-tight'>
+                        {hub === 'personal' ? 'Only you' : familyName}
                     </span>
                 </span>
                 <ChevronsUpDownIcon
                     aria-hidden='true'
-                    className='group-data-[collapsible=icon]:opacity-0 motion-safe:transition-opacity'
+                    className='text-muted-foreground group-data-[collapsible=icon]:hidden'
                 />
             </DropdownMenuTrigger>
-            <DropdownMenuContent className='w-64' sideOffset={8}>
-                <DropdownMenuGroup>
-                    <DropdownMenuRadioGroup
-                        aria-label='Your spaces'
-                        value={hub}
-                        onValueChange={changeSpace}
-                    >
-                        <DropdownMenuRadioItem value='family' aria-label='Family' closeOnClick>
-                            <UsersIcon aria-hidden='true' />
-                            <span className='flex min-w-0 flex-col gap-0.5'>
-                                <span>Family</span>
-                                <span className='text-muted-foreground text-xs'>
-                                    Shared expenses & goals
+            <DropdownMenuContent
+                className='w-64 p-1.5'
+                side={collapsed ? 'right' : 'bottom'}
+                sideOffset={8}
+                finalFocus={() => !openingDialog.current}
+            >
+                <p className='text-muted-foreground px-2.5 pt-1.5 pb-2 text-xs font-medium'>
+                    Switch space
+                </p>
+                <DropdownMenuRadioGroup
+                    aria-label='Your spaces'
+                    value={hub}
+                    className='flex flex-col gap-1'
+                >
+                    {options.map(({ id, label, icon: Icon, description }) => (
+                        <DropdownMenuRadioItem
+                            key={id}
+                            value={id}
+                            aria-label={label}
+                            closeOnClick
+                            onClick={() => onChange(id)}
+                            className='group/space data-checked:text-primary data-highlighted:ring-primary/30 data-checked:data-highlighted:text-primary items-center gap-2.5 px-2.5 py-2 pr-8 data-highlighted:ring-1'
+                        >
+                            <SpaceIcon Icon={Icon} />
+                            <span className='flex min-w-0 flex-1 flex-col items-start gap-0.5'>
+                                <span className='font-heading font-semibold'>{label}</span>
+                                <span className='text-muted-foreground group-data-checked/space:text-primary text-xs leading-tight'>
+                                    {description}
                                 </span>
                             </span>
                         </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value='personal' aria-label='Personal' closeOnClick>
-                            <LockKeyholeIcon aria-hidden='true' />
-                            <span className='flex min-w-0 flex-col gap-0.5'>
-                                <span>Personal</span>
-                                <span className='text-muted-foreground text-xs'>
-                                    Private finances · Only you
-                                </span>
-                            </span>
-                        </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                </DropdownMenuGroup>
+                    ))}
+                </DropdownMenuRadioGroup>
+                <Separator className='my-1' />
+                <DropdownMenuItem onClick={manageSpaces}>
+                    <PlusIcon aria-hidden='true' />
+                    Manage or create spaces
+                </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
+    );
+}
+
+function SpaceIcon({ Icon }: { Icon: typeof UsersIcon }) {
+    return (
+        <span className='flex size-7 shrink-0 items-center justify-center'>
+            <Icon className='size-4' aria-hidden='true' />
+        </span>
     );
 }

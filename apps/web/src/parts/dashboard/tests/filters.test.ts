@@ -48,8 +48,8 @@ it('removes duplicates, explicit defaults, and unsupported filters', () => {
 });
 
 it('matches only routes available to the selected space', () => {
-    expect(matchDashboardPath('/dashboard/personal/budget')).toEqual({
-        view: 'budget',
+    expect(matchDashboardPath('/dashboard/personal/savings')).toEqual({
+        view: 'savings',
         hub: 'personal',
     });
     expect(matchDashboardPath('/dashboard/personal/balances')).toBeNull();

@@ -1,5 +1,6 @@
 'use client';
 
+import type { PaymentReview } from '@dashboard/routes';
 import { getContributionSummary } from '@dashboard/contributions/summary';
 import { useState, useContext, createContext, type ReactNode } from 'react';
 import type { Hub, DashboardData, DashboardSnapshot } from '@dashboard/finance';
@@ -9,6 +10,8 @@ import { getHouseholdShares } from './household-shares';
 interface PreviewState {
     spaces: DashboardSnapshot;
     revision: number;
+    paymentReview?: PaymentReview & { revision: number };
+    setPaymentReview: (review?: PaymentReview) => void;
     clearNotice: () => void;
     update: (hub: Hub, change: (data: DashboardData) => DashboardData) => void;
     announce: (hub: Hub, message: string) => void;
@@ -27,6 +30,9 @@ export function PreviewProvider({
 }) {
     const [spaces, setSpaces] = useState(initialData);
     const [revision, setRevision] = useState(0);
+    const [paymentReview, setReview] = useState<PreviewState['paymentReview']>();
+    const setPaymentReview = (review?: PaymentReview) =>
+        setReview((previous) => review && { ...review, revision: (previous?.revision ?? 0) + 1 });
     const [notice, setNotice] = useState<PreviewState['notice']>(null);
 
     const update: PreviewState['update'] = (hub, change) => {
@@ -38,6 +44,7 @@ export function PreviewProvider({
     const announce: PreviewState['announce'] = (hub, message) => setNotice({ hub, message });
     const reset: PreviewState['reset'] = (hub) => {
         setSpaces(initialData);
+        setPaymentReview();
         setRevision((value) => value + 1);
         announce(hub, 'Sample data reset.');
     };
@@ -46,7 +53,17 @@ export function PreviewProvider({
 
     return (
         <PreviewContext.Provider
-            value={{ reset, spaces, update, notice, revision, announce, clearNotice }}
+            value={{
+                reset,
+                spaces,
+                update,
+                notice,
+                revision,
+                announce,
+                clearNotice,
+                paymentReview,
+                setPaymentReview,
+            }}
         >
             {children}
         </PreviewContext.Provider>
@@ -94,4 +111,11 @@ export function usePreviewHouseholdShares(hub: Hub) {
 
 export function usePreviewHouseholdContributions(month: string) {
     return getContributionSummary(usePreview().spaces.family, month);
+}
+
+export function usePreviewPaymentReview() {
+    const state = useContext(PreviewContext);
+    return (
+        state && { paymentReview: state.paymentReview, setPaymentReview: state.setPaymentReview }
+    );
 }

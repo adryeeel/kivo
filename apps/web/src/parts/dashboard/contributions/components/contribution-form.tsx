@@ -52,17 +52,10 @@ export function ContributionForm({ month, yours, onCancel, onChange, workspace }
                     {error && <FieldError id={`${inputId}-error`}>{error}</FieldError>}
                 </AmountField>
                 <div className='flex flex-wrap justify-end gap-2'>
-                    <Button
-                        size='sm'
-                        variant='ghost'
-                        className='pointer-coarse:min-h-11'
-                        onClick={onCancel}
-                    >
+                    <Button variant='ghost' onClick={onCancel}>
                         Cancel
                     </Button>
-                    <Button size='sm' type='submit' className='pointer-coarse:min-h-11'>
-                        Share sample contribution
-                    </Button>
+                    <Button type='submit'>Share sample contribution</Button>
                 </div>
             </FieldGroup>
         </form>

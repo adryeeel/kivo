@@ -1,4 +1,3 @@
-import { ChevronDownIcon } from '@kivo/ui/icons/symbols';
 import {
     Collapsible,
     CollapsibleContent,
@@ -27,13 +26,7 @@ export function EstimateAssumptions({ compact = false }: { compact?: boolean }) 
 
     return compact ? (
         <Collapsible className='bg-card rounded-xl border px-4 xl:hidden'>
-            <CollapsibleTrigger className='group flex min-h-11 w-full items-center justify-between gap-2 py-3 text-left text-sm font-medium'>
-                How estimates work
-                <ChevronDownIcon
-                    aria-hidden='true'
-                    className='text-muted-foreground size-4 shrink-0 group-aria-expanded:rotate-180'
-                />
-            </CollapsibleTrigger>
+            <CollapsibleTrigger className='py-3'>How estimates work</CollapsibleTrigger>
             <CollapsibleContent
                 render={<section />}
                 aria-label='Debt estimate assumptions'

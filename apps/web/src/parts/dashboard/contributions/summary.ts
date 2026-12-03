@@ -7,6 +7,7 @@ export function getContributionSummary(data: DashboardData, month: string) {
         workspace: data.workspace,
         currentMemberId: data.currentMemberId,
         members: data.members.map(({ id, name }) => ({ id, name })),
+        comparisonLabel: data.recurringBills ? 'Bill plan' : 'Household budget',
         contributions: data.contributions.filter((item) => item.month === month),
         target: data.recurringBills
             ? getHouseholdPlan(data, month).planned

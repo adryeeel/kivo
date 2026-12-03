@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { Route } from 'next';
+import { usePreviewPaymentReview } from '@dashboard/preview';
 import { useContext, createContext, type ComponentProps } from 'react';
 
 import { cn } from '@kivo/ui/lib/utils';
@@ -54,11 +55,13 @@ export function DashboardLink({
     ...props
 }: Omit<ComponentProps<typeof Link>, 'href'> & { href: Route }) {
     const followLink = useContext(DashboardNavigationContext)?.followLink;
+    const preview = usePreviewPaymentReview();
     return (
         <Link
             {...props}
             href={href}
             onNavigate={(event) => {
+                preview?.setPaymentReview();
                 onNavigate?.(event);
                 if (followLink) {
                     event.preventDefault();

@@ -89,17 +89,17 @@ function Calendar({
                     'bg-muted after:bg-muted relative isolate z-0 rounded-r-(--cell-radius) after:absolute after:inset-y-0 after:left-0 after:w-4',
                     defaultClassNames.range_end,
                 ),
-                button_next: cn(
-                    buttonVariants({ variant: buttonVariant }),
-                    'size-(--cell-size) p-0 select-none aria-disabled:opacity-50',
-                    defaultClassNames.button_next,
-                ),
                 range_start: cn(
                     'bg-muted after:bg-muted relative isolate z-0 rounded-l-(--cell-radius) after:absolute after:inset-y-0 after:right-0 after:w-4',
                     defaultClassNames.range_start,
                 ),
+                button_next: cn(
+                    buttonVariants({ size: 'icon', variant: buttonVariant }),
+                    'size-(--cell-size) p-0 select-none aria-disabled:opacity-50',
+                    defaultClassNames.button_next,
+                ),
                 button_previous: cn(
-                    buttonVariants({ variant: buttonVariant }),
+                    buttonVariants({ size: 'icon', variant: buttonVariant }),
                     'size-(--cell-size) p-0 select-none aria-disabled:opacity-50',
                     defaultClassNames.button_previous,
                 ),
