@@ -14,7 +14,7 @@ interface Props {
 export function MobileNavigation({ hub, view, onNavigate }: Props) {
     const primary =
         hub === 'personal'
-            ? ['overview', 'expenses', 'budget', 'insights']
+            ? ['overview', 'expenses', 'savings', 'insights']
             : ['overview', 'expenses', 'goals', 'insights'];
 
     return (

@@ -21,10 +21,11 @@ import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     currency: string;
+    personal?: boolean;
     onSave: (goal: Goal) => void;
 }
 
-export function AddGoal({ onSave, currency }: Props) {
+export function AddGoal({ onSave, currency, personal = false }: Props) {
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<'name' | 'target' | null>(null);
 
@@ -67,7 +68,9 @@ export function AddGoal({ onSave, currency }: Props) {
                 <DialogHeader>
                     <DialogTitle>Add goal</DialogTitle>
                     <DialogDescription>
-                        Set a shared savings target for your family.
+                        {personal
+                            ? 'Set a savings target that stays in your Personal space.'
+                            : 'Set a shared savings target for your family.'}
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleSubmit}>

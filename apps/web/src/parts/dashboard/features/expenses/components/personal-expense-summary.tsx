@@ -53,8 +53,8 @@ export function PersonalExpenseSummary({
             </Card>
             <Card size='sm' variant='outline'>
                 <CardHeader>
-                    <CardTitle as='h2'>By category</CardTitle>
-                    <CardDescription>Share of monthly spending</CardDescription>
+                    <CardTitle as='h2'>Private spending by category</CardTitle>
+                    <CardDescription>Share of private spending</CardDescription>
                 </CardHeader>
                 <CardContent>
                     {breakdown.length ? (

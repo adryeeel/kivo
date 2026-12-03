@@ -25,7 +25,6 @@ import { useExpenses } from './hooks/use-expenses';
 import { ExpenseRow } from './components/expense-row';
 import { ExpenseFilters } from './components/expense-filters';
 import { ExpenseDetails } from './components/expense-details';
-import { PersonalExpenseSummary } from './components/personal-expense-summary';
 
 interface Props {
     data: DashboardData;
@@ -49,9 +48,8 @@ export function Expenses({
     oneOffOnly = false,
 }: Props) {
     const isPersonal = data.workspace.kind === 'personal';
-    const showSummary = isPersonal && expanded;
     const receiptTrigger = useRef<HTMLButtonElement>(null);
-    const { query, visible, setQuery, selected, filtered, expenses, setSelected } = useExpenses(
+    const { query, visible, setQuery, selected, filtered, setSelected } = useExpenses(
         data,
         month,
         expanded,
@@ -179,22 +177,7 @@ export function Expenses({
 
     return (
         <>
-            {showSummary ? (
-                <div className='@container min-w-0'>
-                    <div className='grid min-w-0 items-start gap-5 @min-[45rem]:grid-cols-[minmax(0,1fr)_minmax(15rem,30%)]'>
-                        {ledger}
-                        <PersonalExpenseSummary
-                            month={month}
-                            expenses={expenses}
-                            category={category}
-                            workspace={data.workspace}
-                            onCategoryChange={onCategoryChange}
-                        />
-                    </div>
-                </div>
-            ) : (
-                ledger
-            )}
+            {ledger}
             <ExpenseDetails
                 data={data}
                 expense={selected}

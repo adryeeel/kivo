@@ -69,7 +69,7 @@ From Personal → Debts, add a loan, credit card or instalment plan from a state
 
 ## Navigation and screen scope
 
-The current dashboard uses a space selector in the sidebar. Family navigation contains Overview, Expenses, Balances, Goals and Insights. Personal contains Overview, Expenses, Budget, Insights, Debts and Income & taxes. Contribution agreements are visible in Family Overview and Expenses. The header opens the mobile sidebar; the dock keeps Overview, Expenses and Goals in Family, or Overview, Expenses and Budget in Personal. Both docks include Insights. Debts is also reachable from the Personal Overview payoff card. Future membership/export/settings destinations belong in the sidebar when implemented. Personal mode has no family-balances screen.
+The current dashboard uses a space selector in the sidebar. Family navigation contains Overview, Expenses, Balances, Goals and Insights. Personal contains Overview, Expenses with the monthly budget, Savings, Insights, Debts and Income & taxes. Contribution agreements are visible in Family Overview and Expenses. The header opens the mobile sidebar; the dock keeps Overview, Expenses and Goals in Family, or Overview, Expenses and Savings in Personal. Both docks include Insights. Debts is also reachable from the Personal Overview payoff card. Future membership/export/settings destinations belong in the sidebar when implemented. Personal mode has no family-balances screen.
 
 Screens must cover first-run, loading, empty, populated, validation failure, network failure, stale-edit conflict, and access-revoked states. Empty household onboarding leads to inviting a member; empty expenses lead to Add expense.
 

@@ -42,17 +42,26 @@ it('separates personal spending from family expenses and counts only your family
             .getByRole('button')
             .elements()
             .map((button) => button.textContent?.trim()),
-    ).toEqual(['Overview', 'Expenses', 'Budget', 'Income & taxes', 'Debts', 'Insights']);
-    await personal.getByRole('button', { exact: true, name: 'Budget' }).click();
+    ).toEqual(['Overview', 'Expenses', 'Savings', 'Income & taxes', 'Debts', 'Insights']);
+    await screen.getByRole('button', { exact: true, name: 'View budget' }).click();
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
     await expect.element(breadcrumb.getByText('Personal')).toBeVisible();
     await expect
         .element(breadcrumb.getByRole('listitem').last())
         .toHaveAttribute('aria-current', 'page');
-    await expect.element(breadcrumb.getByText('Budget')).toBeVisible();
+    await expect.element(breadcrumb.getByText('Expenses')).toBeVisible();
 
     await expect.element(screen.getByText('€594.08 spent', { exact: true })).toBeVisible();
     await expect.element(screen.getByText('€309.34', { exact: true })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: 'Personal expenses' })).toBeVisible();
+    await screen.getByRole('combobox', { name: 'Select month' }).click();
+    await page.getByRole('option', { name: 'October 2026' }).click();
+    await expect
+        .element(screen.getByRole('button', { name: /A new pair of trainers/ }))
+        .toBeVisible();
+    await expect
+        .element(screen.getByRole('button', { name: /New headphones/ }))
+        .not.toBeInTheDocument();
 });
 
 it('adds a personal expense without a family payer or split and preserves it across hub switches', async () => {
@@ -148,11 +157,15 @@ it('offers separate workspaces and personal navigation on mobile with enlarged t
     const navigation = screen.getByRole('navigation', { name: 'Mobile dashboard' });
 
     await expect
-        .element(navigation.getByRole('button', { exact: true, name: 'Budget' }))
+        .element(navigation.getByRole('button', { exact: true, name: 'Savings' }))
         .toBeVisible();
     await expect
         .element(navigation.getByRole('button', { exact: true, name: 'Goals' }))
         .not.toBeInTheDocument();
+    await navigation.getByRole('button', { exact: true, name: 'Savings' }).click();
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Savings' })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: 'Emergency fund' })).toBeVisible();
+    expect(document.documentElement.scrollWidth).toBe(320);
     await navigation.getByRole('button', { exact: true, name: 'Expenses' }).click();
 
     await expect.element(screen.getByRole('heading', { name: 'Personal expenses' })).toBeVisible();

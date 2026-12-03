@@ -49,7 +49,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         setPaymentReview((previous) =>
             review ? { ...review, revision: (previous?.revision ?? 0) + 1 } : undefined,
         );
-        setView(nextHub === 'family' && nextView === 'budget' ? 'expenses' : nextView);
+        setView(nextView);
         setCategory('all');
         if (nextHub !== hub) {
             setNotice('');
@@ -161,7 +161,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         );
     };
     const saveGoal = (goal: Goal) => {
-        updateSpace('family', (space) => ({ ...space, goals: [...space.goals, goal] }));
+        updateSpace(hub, (space) => ({ ...space, goals: [...space.goals, goal] }));
         setNotice(`Added “${goal.name}”. Sample changes reset on reload.`);
     };
     const contribute = (goalId: string, amountMinor: number) => {

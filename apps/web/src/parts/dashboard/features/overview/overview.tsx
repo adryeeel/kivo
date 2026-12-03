@@ -52,7 +52,6 @@ export function Overview({
 }: Props) {
     const isPersonal = data.workspace.kind === 'personal';
     const spending = getMonthlySpending(data, family, month);
-    const viewBudget = () => onNavigate('budget');
     const viewExpenses = () => onNavigate('expenses');
     const viewDebts = () => onNavigate('debts');
     const viewIncome = () => onNavigate('income');
@@ -72,7 +71,7 @@ export function Overview({
     return (
         <div className='grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)]'>
             <div className='flex min-w-0 flex-col gap-5'>
-                <SpendingSummary data={data} spending={spending} onBudget={viewBudget} />
+                <SpendingSummary data={data} spending={spending} onBudget={viewExpenses} />
                 {!isPersonal && (
                     <Card size='sm' variant='outline' className='xl:hidden'>
                         <CardHeader>

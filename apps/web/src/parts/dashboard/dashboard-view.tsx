@@ -1,10 +1,10 @@
 import { Debts } from './features/debts';
-import { Goals } from './features/goals';
 import { Budget } from './features/budget';
 import { Overview } from './features/overview';
 import { Expenses } from './features/expenses';
 import { Insights } from './features/insights';
 import { Balances } from './features/balances';
+import { Goals, Savings } from './features/goals';
 import { IncomeAndTaxes } from './features/income';
 import type { useDashboard } from './hooks/use-dashboard';
 import { HouseholdContributions } from './features/contributions';
@@ -45,6 +45,19 @@ export function DashboardView({ dashboard }: Props) {
     const viewExpenses = () => navigate('expenses');
     const viewBalances = () => navigate('balances');
 
+    const expenseLedger = (
+        <Expenses
+            data={data}
+            month={month}
+            expanded
+            oneOffOnly={!isPersonal}
+            category={category}
+            onCategoryChange={setCategory}
+            onViewAll={viewExpenses}
+            onSplitExpense={splitExpense}
+        />
+    );
+
     return (
         <>
             {view === 'overview' && (
@@ -64,9 +77,19 @@ export function DashboardView({ dashboard }: Props) {
                     onSplitExpense={splitExpense}
                 />
             )}
-            {view === 'expenses' && (
-                <div className='grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(19rem,1fr)_minmax(0,2fr)] xl:grid-rows-[auto_1fr]'>
-                    {!isPersonal && (
+            {view === 'expenses' &&
+                (isPersonal ? (
+                    <Budget
+                        data={data}
+                        family={spaces.family}
+                        month={month}
+                        category={category}
+                        onCategoryChange={setCategory}
+                    >
+                        {expenseLedger}
+                    </Budget>
+                ) : (
+                    <div className='grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(19rem,1fr)_minmax(0,2fr)] xl:grid-rows-[auto_1fr]'>
                         <div className='flex min-w-0 flex-col gap-5'>
                             <RecurringBills
                                 key={month}
@@ -77,40 +100,20 @@ export function DashboardView({ dashboard }: Props) {
                                 onPayment={recordBillPayment}
                             />
                         </div>
-                    )}
-                    <div
-                        className={
-                            isPersonal
-                                ? 'min-w-0 xl:col-span-full'
-                                : 'min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1'
-                        }
-                    >
-                        <Expenses
-                            data={data}
-                            month={month}
-                            expanded
-                            oneOffOnly={!isPersonal}
-                            category={category}
-                            onCategoryChange={setCategory}
-                            onViewAll={viewExpenses}
-                            onSplitExpense={splitExpense}
-                        />
-                    </div>
-                    {!isPersonal && (
+                        <div className='min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1'>
+                            {expenseLedger}
+                        </div>
                         <HouseholdContributions
                             data={data}
                             month={month}
                             onChange={saveContribution}
                         />
-                    )}
-                </div>
-            )}
+                    </div>
+                ))}
             {view === 'insights' && (
                 <Insights data={data} month={month} onCategorySelect={selectCategory} />
             )}
-            {isPersonal && view === 'budget' && (
-                <Budget data={data} family={spaces.family} month={month} />
-            )}
+            {isPersonal && view === 'savings' && <Savings data={data} onContribute={contribute} />}
             {!isPersonal && view === 'balances' && (
                 <Balances data={data} expanded onViewAll={viewBalances} />
             )}

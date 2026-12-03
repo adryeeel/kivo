@@ -1,9 +1,12 @@
+import type { ReactNode } from 'react';
+
 import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
 
 import { formatMoney } from '../../helpers/finance';
-import type { DashboardData } from '../../helpers/finance';
 import { getMonthlySpending } from '../../helpers/monthly-spending';
+import type { Category, DashboardData } from '../../helpers/finance';
 import { ExpenseCategoryBadge } from '../expenses/components/expense-category';
+import { PersonalExpenseSummary } from '../expenses/components/personal-expense-summary';
 
 import { MonthlyPlan } from './components/monthly-plan';
 
@@ -11,10 +14,20 @@ interface Props {
     data: DashboardData;
     family: DashboardData;
     month: string;
+    children?: ReactNode;
+    category?: Category | 'all';
+    onCategoryChange?: (category: Category | 'all') => void;
 }
 
-export function Budget({ data, month, family }: Props) {
-    const { budget, remaining, budgetSpent, budgetBreakdown } = getMonthlySpending(
+export function Budget({
+    data,
+    month,
+    family,
+    children,
+    category = 'all',
+    onCategoryChange,
+}: Props) {
+    const { budget, remaining, budgetSpent, budgetBreakdown, currentExpenses } = getMonthlySpending(
         data,
         family,
         month,
@@ -22,16 +35,27 @@ export function Budget({ data, month, family }: Props) {
 
     return (
         <div className='@container'>
-            <div className='grid items-start gap-5 @min-[42rem]:grid-cols-2'>
+            <div
+                className={
+                    children
+                        ? 'grid min-w-0 items-start gap-5 @min-[64rem]:grid-cols-[minmax(18rem,1fr)_minmax(0,2fr)] @min-[64rem]:grid-rows-[auto_auto_1fr]'
+                        : 'grid items-start gap-5 @min-[42rem]:grid-cols-2'
+                }
+            >
                 <MonthlyPlan
                     budget={budget}
                     remaining={remaining}
                     budgetSpent={budgetSpent}
                     workspace={data.workspace}
                 />
+                {children && (
+                    <div className='min-w-0 @min-[64rem]:col-start-2 @min-[64rem]:row-span-3 @min-[64rem]:row-start-1'>
+                        {children}
+                    </div>
+                )}
                 <Card size='sm' variant='outline'>
                     <CardHeader>
-                        <CardTitle as='h2'>Spending by category</CardTitle>
+                        <CardTitle as='h2'>Budget by category</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {budgetBreakdown.length ? (
@@ -53,6 +77,15 @@ export function Budget({ data, month, family }: Props) {
                         )}
                     </CardContent>
                 </Card>
+                {onCategoryChange && (
+                    <PersonalExpenseSummary
+                        month={month}
+                        expenses={currentExpenses}
+                        category={category}
+                        workspace={data.workspace}
+                        onCategoryChange={onCategoryChange}
+                    />
+                )}
             </div>
         </div>
     );

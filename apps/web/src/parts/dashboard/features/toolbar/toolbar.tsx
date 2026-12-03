@@ -58,7 +58,7 @@ export function ViewHeader({
                             : 'Your shared money, a little clearer.'
                         : view === 'expenses'
                           ? isPersonal
-                              ? 'Private expenses, separate from the family.'
+                              ? 'Your monthly plan and private expenses.'
                               : 'Recurring bills and one-off family expenses.'
                           : view === 'income'
                             ? 'Private income. Shared home contributions.'
@@ -70,25 +70,28 @@ export function ViewHeader({
                                   ? 'Good things happen a little at a time.'
                                   : view === 'balances'
                                     ? 'A clear picture of who owes whom.'
-                                    : 'A plan for the everyday.'}
+                                    : 'Set personal savings goals and track what you’ve put aside.'}
                 </p>
             </div>
             <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2'>
-                {view !== 'goals' && view !== 'balances' && view !== 'debts' && (
-                    <SelectMenu
-                        value={month}
-                        onValueChange={changeMonth}
-                        items={data.months.map((item) => ({
-                            value: item.value,
-                            label: formatMonth(item.value, data.workspace.locale),
-                        }))}
-                        trigger={{
-                            className: 'max-w-full',
-                            'aria-label': 'Select month',
-                        }}
-                        icon={<CalendarDaysIcon aria-hidden='true' />}
-                    />
-                )}
+                {view !== 'goals' &&
+                    view !== 'savings' &&
+                    view !== 'balances' &&
+                    view !== 'debts' && (
+                        <SelectMenu
+                            value={month}
+                            onValueChange={changeMonth}
+                            items={data.months.map((item) => ({
+                                value: item.value,
+                                label: formatMonth(item.value, data.workspace.locale),
+                            }))}
+                            trigger={{
+                                className: 'max-w-full',
+                                'aria-label': 'Select month',
+                            }}
+                            icon={<CalendarDaysIcon aria-hidden='true' />}
+                        />
+                    )}
                 {isPersonal && view === 'income' && (
                     <AddIncome
                         month={month}
@@ -98,8 +101,12 @@ export function ViewHeader({
                         onSave={onSaveIncome}
                     />
                 )}
-                {!isPersonal && view === 'goals' && (
-                    <AddGoal currency={data.workspace.currency} onSave={onSaveGoal} />
+                {(view === 'goals' || view === 'savings') && (
+                    <AddGoal
+                        personal={isPersonal}
+                        currency={data.workspace.currency}
+                        onSave={onSaveGoal}
+                    />
                 )}
                 {(view === 'overview' || view === 'expenses') && month <= data.asOf.slice(0, 7) && (
                     <AddExpense data={data} month={month} onSave={onSaveExpense} />

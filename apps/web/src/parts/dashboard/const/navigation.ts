@@ -17,7 +17,7 @@ import {
 export const navigation = {
     goals: { id: 'goals', label: 'Goals', icon: TargetIcon },
     debts: { id: 'debts', label: 'Debts', icon: CreditCardIcon },
-    budget: { id: 'budget', label: 'Budget', icon: PiggyBankIcon },
+    savings: { id: 'savings', label: 'Savings', icon: PiggyBankIcon },
     balances: { id: 'balances', icon: WalletIcon, label: 'Balances' },
     income: { id: 'income', icon: BanknoteIcon, label: 'Income & taxes' },
     expenses: { id: 'expenses', label: 'Expenses', icon: ReceiptTextIcon },
@@ -33,7 +33,7 @@ export const navigationGroupsByHub = {
         [navigation.goals, navigation.insights],
     ],
     personal: [
-        [navigation.overview, navigation.expenses, navigation.budget],
+        [navigation.overview, navigation.expenses, navigation.savings],
         [navigation.income, navigation.debts, navigation.insights],
     ],
 };

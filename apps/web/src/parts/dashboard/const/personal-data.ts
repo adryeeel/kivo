@@ -61,7 +61,6 @@ const expenses: Omit<Expense, 'payerId' | 'shares'>[] = [
 ];
 
 export const mockPersonalDashboard: DashboardData = {
-    goals: [],
     settlements: [],
     contributions: [],
     income: mockIncome,
@@ -88,6 +87,22 @@ export const mockPersonalDashboard: DashboardData = {
         id: 'personal-demo',
         timezone: 'Europe/Lisbon',
     },
+    goals: [
+        {
+            savedMinor: 125000,
+            targetMinor: 300000,
+            name: 'Emergency fund',
+            id: 'personal-emergency',
+            description: 'A buffer for unexpected expenses.',
+        },
+        {
+            savedMinor: 24000,
+            targetMinor: 60000,
+            id: 'personal-bike',
+            name: 'Bike upgrade',
+            description: 'Set aside a little for a new ride.',
+        },
+    ],
     debts: [
         {
             id: 'card',
