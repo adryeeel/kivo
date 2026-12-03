@@ -1,5 +1,15 @@
 # Components and interaction
 
+## Composition and layout
+
+Use the repository’s shadcn components and shared defaults wherever they fit. Keep keyboard behavior, focus return and responsive control sizing in those primitives. Use Tailwind and native layout for local composition.
+
+Keep one clear action per task. Combine related information when people use it together. Add a heading, badge or tab only when it helps people navigate, distinguish a state or act. Name actions and amounts in the language people see in the surrounding view.
+
+Use matching hierarchy and spacing for related panels. Check the visible strokes and text against dividers and content edges, including at phone widths. A centered SVG box can still contain an off-center glyph. Validate the rendered result alongside keyboard behavior and the relevant empty, due or settled states.
+
+## Dashboard patterns
+
 Prefer semantic HTML. Shared components belong in [the UI package](../architecture/ui.md), while feature composition stays in the app. Add dependencies and wrappers for actual interaction requirements.
 
 Use the shared 36px minimum height for standalone buttons, select triggers, and date fields. Calendar and password triggers match the 36px field height. Table controls and calendar grid navigation use compact variants. Menu options share the same text size as standard buttons. Secondary lines in menus use the smaller supporting text size.

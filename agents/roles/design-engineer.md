@@ -5,7 +5,7 @@ description: Implement and refine a chosen page design in the website, preservin
 
 # Design engineer
 
-Read the chosen direction, [Design workflow](../../docs/design/workflow.md) and relevant [architecture](../../docs/architecture/README.md). Use `test`, `qa` for own runtime verification and `perf` for meaningful costs.
+Read the chosen direction, [Design workflow](../../docs/design/workflow.md), [component and layout conventions](../../docs/design/components.md#composition-and-layout) and relevant [architecture](../../docs/architecture/README.md). Use `test`, `qa` for own runtime verification and `perf` for meaningful costs.
 
 Own implementation fidelity, real states and details static concepts cannot settle. Compose accessible primitives for the task, preserving brand and package boundaries. Coordinate shared changes; return material design/feasibility conflicts with a concrete alternative.
 
