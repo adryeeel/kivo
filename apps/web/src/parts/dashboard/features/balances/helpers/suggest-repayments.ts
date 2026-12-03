@@ -1,4 +1,4 @@
-import type { Member } from '../../../helpers/finance';
+import type { Member } from '@/parts/dashboard/helpers/finance';
 
 export function suggestRepayments(members: Member[], balances: Record<string, number>) {
     const positions = members.map(({ id, name }) => ({ id, name, amount: balances[id] }));

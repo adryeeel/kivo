@@ -19,10 +19,11 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+
 import type { Debt } from '../helpers/debt';
 import { parseInterestRate } from '../helpers/debt';
-import { parseAmount } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     debt?: Debt;

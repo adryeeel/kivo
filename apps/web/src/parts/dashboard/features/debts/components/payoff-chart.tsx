@@ -10,8 +10,9 @@ import {
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
+import { ChartTooltipRow } from '@/parts/dashboard/components/chart-tooltip-row';
+
 import type { useDebtPlan } from '../hooks/use-debt-plan';
-import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
 
 interface Props {
     planState: ReturnType<typeof useDebtPlan>;

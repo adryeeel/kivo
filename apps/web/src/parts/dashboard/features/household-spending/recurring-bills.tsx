@@ -21,10 +21,14 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-import { formatMoney, formatMonth } from '../../helpers/finance';
-import { ExpenseDetails } from '../expenses/components/expense-details';
-import type { Expense, DashboardData, RecurringBill } from '../../helpers/finance';
-import { isBillActive, getHouseholdPlan, getBillChangeMonth } from '../../helpers/household-plan';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import type { Expense, DashboardData, RecurringBill } from '@/parts/dashboard/helpers/finance';
+import { ExpenseDetails } from '@/parts/dashboard/features/expenses/components/expense-details';
+import {
+    isBillActive,
+    getHouseholdPlan,
+    getBillChangeMonth,
+} from '@/parts/dashboard/helpers/household-plan';
 
 import { BillMenu } from './components/bill-menu';
 import { BillEditor } from './components/bill-editor';

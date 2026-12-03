@@ -3,11 +3,12 @@ import { render } from 'vitest-browser-react';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
+
 import { Expenses } from '../../expenses';
 import { AddExpense } from '../../components/add-expense';
 import { PersonalExpenses } from '../../personal-expenses';
-import { mockDashboard } from '../../../../const/mock-data';
-import type { Expense, Category, DashboardData } from '../../../../helpers/finance';
 
 interface Props {
     data?: DashboardData;

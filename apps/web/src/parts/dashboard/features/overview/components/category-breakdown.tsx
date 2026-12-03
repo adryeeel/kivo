@@ -1,8 +1,8 @@
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
-import { formatMoney } from '../../../helpers/finance';
-import { categoryIcons } from '../../../const/navigation';
-import type { Category, DashboardData } from '../../../helpers/finance';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import { categoryIcons } from '@/parts/dashboard/const/navigation';
+import type { Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     data: DashboardData;

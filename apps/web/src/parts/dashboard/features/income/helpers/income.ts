@@ -1,4 +1,4 @@
-import { parseAmount } from '../../../helpers/finance';
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
 
 export interface Income {
     id: string;

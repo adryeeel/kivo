@@ -3,11 +3,12 @@ import { render } from 'vitest-browser-react';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import type { Category, DashboardData } from '@/parts/dashboard/helpers/finance';
+import { getMonthlyTaxNotices } from '@/parts/dashboard/features/income/helpers/income';
+
 import { Overview } from '../../overview';
-import { mockDashboard } from '../../../../const/mock-data';
 import { getDebtOverview } from '../../helpers/get-debt-overview';
-import type { Category, DashboardData } from '../../../../helpers/finance';
-import { getMonthlyTaxNotices } from '../../../../features/income/helpers/income';
 
 interface Props {
     month?: string;

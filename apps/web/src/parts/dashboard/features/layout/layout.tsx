@@ -4,14 +4,14 @@ import { SidebarInset, SidebarProvider } from '@kivo/ui/primitive/sidebar';
 
 import { PreviewBanner } from '@/components/preview-banner';
 
-import { DashboardHeader } from '../header';
-import { DashboardSignIn } from '../sign-in';
-import { DashboardSidebar } from '../sidebar';
-import { PreviewHelp } from '../preview-help';
-import { DashboardSettings } from '../settings';
-import type { View } from '../../const/navigation';
-import type { Hub, DashboardSnapshot } from '../../helpers/finance';
-import type { DashboardNotification } from '../../helpers/dashboard-notifications';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { DashboardHeader } from '@/parts/dashboard/features/header';
+import { DashboardSignIn } from '@/parts/dashboard/features/sign-in';
+import { DashboardSidebar } from '@/parts/dashboard/features/sidebar';
+import { PreviewHelp } from '@/parts/dashboard/features/preview-help';
+import { DashboardSettings } from '@/parts/dashboard/features/settings';
+import type { Hub, DashboardSnapshot } from '@/parts/dashboard/helpers/finance';
+import type { DashboardNotification } from '@/parts/dashboard/helpers/dashboard-notifications';
 
 import { useDashboardLayout } from './hooks/use-dashboard-layout';
 

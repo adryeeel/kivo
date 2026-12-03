@@ -1,4 +1,4 @@
-import type { DashboardData } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { GoalCard } from './components/goal-card';
 

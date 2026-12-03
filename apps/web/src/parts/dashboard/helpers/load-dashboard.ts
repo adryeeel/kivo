@@ -1,5 +1,5 @@
-import { mockDashboard } from '../const/mock-data';
-import { mockPersonalDashboard } from '../const/personal-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
 
 import type { DashboardSnapshot } from './finance';
 

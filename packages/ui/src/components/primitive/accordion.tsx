@@ -3,8 +3,7 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 
 import { cn } from '@kivo/ui/lib/utils';
-
-import { DisclosureChevron, disclosureTriggerClass } from './collapsible';
+import { DisclosureChevron, disclosureTriggerClass } from '@kivo/ui/primitive/collapsible';
 
 function Accordion<Value>(props: AccordionPrimitive.Root.Props<Value>) {
     return <AccordionPrimitive.Root data-slot='accordion' {...props} />;

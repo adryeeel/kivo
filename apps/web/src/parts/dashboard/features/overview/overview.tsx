@@ -1,16 +1,16 @@
 import { Button } from '@kivo/ui/primitive/button';
 import { Card, CardTitle, CardHeader, CardAction, CardDescription } from '@kivo/ui/primitive/card';
 
-import { Expenses } from '../expenses';
-import { Balances } from '../balances';
-import { formatMoney } from '../../helpers/finance';
-import { GoalCard } from '../goals/components/goal-card';
-import { HouseholdContributions } from '../contributions';
-import { GoalHistory } from '../goals/components/goal-history';
-import type { View, PaymentReview } from '../../const/navigation';
-import { getMonthlySpending } from '../../helpers/monthly-spending';
-import type { getMonthlyTaxNotices } from '../income/helpers/income';
-import type { Category, DashboardData } from '../../helpers/finance';
+import { Expenses } from '@/parts/dashboard/features/expenses';
+import { Balances } from '@/parts/dashboard/features/balances';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { View, PaymentReview } from '@/parts/dashboard/const/navigation';
+import { getMonthlySpending } from '@/parts/dashboard/helpers/monthly-spending';
+import { GoalCard } from '@/parts/dashboard/features/goals/components/goal-card';
+import type { Category, DashboardData } from '@/parts/dashboard/helpers/finance';
+import { HouseholdContributions } from '@/parts/dashboard/features/contributions';
+import { GoalHistory } from '@/parts/dashboard/features/goals/components/goal-history';
+import type { getMonthlyTaxNotices } from '@/parts/dashboard/features/income/helpers/income';
 
 import { DebtOverview } from './components/debt-overview';
 import { IncomeOverview } from './components/income-overview';

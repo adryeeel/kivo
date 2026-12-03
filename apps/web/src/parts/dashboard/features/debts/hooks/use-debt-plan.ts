@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
-import type { DashboardData } from '../../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { formatMoney, formatMonth, parseAmount } from '@/parts/dashboard/helpers/finance';
+
 import type { DebtMonth, DebtPlanUpdate } from '../helpers/debt';
-import { formatMoney, formatMonth, parseAmount } from '../../../helpers/finance';
 import {
     debtMonth,
     projectDebt,

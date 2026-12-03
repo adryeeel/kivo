@@ -20,11 +20,12 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+
 import type { TaxNotice } from '../helpers/income';
 import { validBusinessDate } from '../helpers/income';
-import { parseAmount } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
 
 export function AddTaxNotice({
     data,

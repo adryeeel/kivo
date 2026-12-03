@@ -13,8 +13,9 @@ import {
     FieldDescription,
 } from '@kivo/ui/primitive/field';
 
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+
 import type { useDebtPlan } from '../hooks/use-debt-plan';
-import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     currency: string;

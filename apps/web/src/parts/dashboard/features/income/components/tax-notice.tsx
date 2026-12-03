@@ -6,9 +6,10 @@ import {
     CollapsibleTrigger,
 } from '@kivo/ui/primitive/collapsible';
 
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+
 import type { TaxNotice } from '../helpers/income';
-import { formatMoney } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
 import { taxStatus, outstandingTax } from '../helpers/income';
 
 interface Props {

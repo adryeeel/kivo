@@ -10,7 +10,7 @@ import {
     TriangleAlertIcon,
 } from '@kivo/ui/icons/symbols';
 
-import type { DashboardNotification } from '../../helpers/dashboard-notifications';
+import type { DashboardNotification } from '@/parts/dashboard/helpers/dashboard-notifications';
 
 export function NotificationBell({ items }: { items: DashboardNotification[] }) {
     const [open, setOpen] = useState(false);

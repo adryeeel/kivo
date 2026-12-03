@@ -13,7 +13,7 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-import type { DashboardData } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { AddDebt } from './components/add-debt';
 import { DebtList } from './components/debt-list';

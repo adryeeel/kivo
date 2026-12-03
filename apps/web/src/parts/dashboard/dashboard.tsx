@@ -1,10 +1,11 @@
 'use client';
 
-import { ViewHeader } from './features/toolbar';
+import { ViewHeader } from '@/parts/dashboard/features/toolbar';
+import { DashboardLayout } from '@/parts/dashboard/features/layout';
+import { useDashboard } from '@/parts/dashboard/hooks/use-dashboard';
+import type { DashboardSnapshot } from '@/parts/dashboard/helpers/finance';
+
 import { DashboardView } from './dashboard-view';
-import { DashboardLayout } from './features/layout';
-import { useDashboard } from './hooks/use-dashboard';
-import type { DashboardSnapshot } from './helpers/finance';
 
 interface Props {
     initialData: DashboardSnapshot;

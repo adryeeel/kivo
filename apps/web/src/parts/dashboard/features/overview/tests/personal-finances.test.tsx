@@ -1,6 +1,6 @@
 import { it, vi, expect } from 'vitest';
 
-import { mockPersonalDashboard } from '../../../const/personal-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
 
 import { renderOverview, OverviewSubject } from './utils/page';
 

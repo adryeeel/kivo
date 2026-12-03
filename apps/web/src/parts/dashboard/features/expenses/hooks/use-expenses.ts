@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import { getMonthExpenses } from '../../../helpers/monthly-spending';
-import type { Expense, Category, DashboardData } from '../../../helpers/finance';
+import { getMonthExpenses } from '@/parts/dashboard/helpers/monthly-spending';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 export function useExpenses(
     data: DashboardData,

@@ -1,9 +1,9 @@
 import { cn } from '@kivo/ui/lib/utils';
 import { Button } from '@kivo/ui/primitive/button';
 
-import type { Hub } from '../../../helpers/finance';
-import type { View } from '../../../const/navigation';
-import { navigationByHub } from '../../../const/navigation';
+import type { Hub } from '@/parts/dashboard/helpers/finance';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { navigationByHub } from '@/parts/dashboard/const/navigation';
 
 interface Props {
     hub: Hub;

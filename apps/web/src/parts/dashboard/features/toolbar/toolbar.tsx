@@ -1,14 +1,14 @@
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
 
-import type { View } from '../../const/navigation';
-import { formatMonth } from '../../helpers/finance';
-import { navigation } from '../../const/navigation';
-import type { Income } from '../income/helpers/income';
-import { AddGoal } from '../goals/components/add-goal';
-import { AddIncome } from '../income/components/add-income';
-import { AddExpense } from '../expenses/components/add-expense';
-import type { Goal, Expense, DashboardData } from '../../helpers/finance';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { formatMonth } from '@/parts/dashboard/helpers/finance';
+import { navigation } from '@/parts/dashboard/const/navigation';
+import type { Income } from '@/parts/dashboard/features/income/helpers/income';
+import { AddGoal } from '@/parts/dashboard/features/goals/components/add-goal';
+import { AddIncome } from '@/parts/dashboard/features/income/components/add-income';
+import type { Goal, Expense, DashboardData } from '@/parts/dashboard/helpers/finance';
+import { AddExpense } from '@/parts/dashboard/features/expenses/components/add-expense';
 
 interface Props {
     data: DashboardData;

@@ -4,9 +4,10 @@ import { Button } from '@kivo/ui/primitive/button';
 import { PencilIcon, LandmarkIcon, CreditCardIcon } from '@kivo/ui/icons/symbols';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+
 import type { Debt } from '../helpers/debt';
 import type { useDebtPlan } from '../hooks/use-debt-plan';
-import type { DashboardData } from '../../../helpers/finance';
 import { monthlyInterest, maxTrackedDebts } from '../helpers/debt';
 
 import { DebtEditor } from './debt-editor';

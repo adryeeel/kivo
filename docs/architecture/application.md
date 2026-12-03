@@ -17,6 +17,8 @@ Keep a page's features self-contained beneath its part. At each feature root, a 
 
 The dashboard root wires data, mutations and view selection. Its layout feature owns shell state and composes the sidebar, header, settings, preview help and sign-in features through their public exports. The toolbar owns view actions and month selection; sidebar children remain with the sidebar feature. Keep interaction state beside its UI rather than accumulating page-local controls in a root `components/` directory.
 
-Use `@/` for `src/`. Cross-part imports use the part's public API; feature components use direct imports within their owner. Add `const/`, `hooks/`, `helpers/`, `scripts/` or `tests/` only when that kind of file exists. Lazy imports may bypass a barrel when eager re-export would load deferred code. Tests can import constants or schemas directly to avoid loading unrelated modules.
+Use `@/` for imports that cross page parts, routes, features or shared source folders. Use `@kivo/*` through the package’s exports for workspace imports. Keep relative imports inside an owning module, including its private components, helpers, styles and local tests. For example, a dashboard debt component imports its own helper from `../helpers/debt` and the dashboard’s shared finance helper from `@/parts/dashboard/helpers/finance`.
+
+Cross-part imports use the part’s public API. Lazy imports may bypass a barrel when eager re-export would load deferred code. Tests can import constants or schemas directly to avoid loading unrelated modules. Add `const/`, `hooks/`, `helpers/`, `scripts/` or `tests/` only when that kind of file exists.
 
 Keep server components as the default and put client boundaries around browser behavior only. See [Code conventions](../quality/code.md) and [Test structure](../testing/structure.md).

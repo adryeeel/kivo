@@ -12,7 +12,7 @@ import {
     DropdownMenuRadioGroup,
 } from '@kivo/ui/primitive/dropdown-menu';
 
-import type { Hub, DashboardSnapshot } from '../../../helpers/finance';
+import type { Hub, DashboardSnapshot } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     hub: Hub;

@@ -1,12 +1,12 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../const/mock-data';
-import { mockPersonalDashboard } from '../const/personal-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
 import {
     getMonthExpenses,
     getPreviousMonth,
     getMonthlySpending,
-} from '../helpers/monthly-spending';
+} from '@/parts/dashboard/helpers/monthly-spending';
 
 it('compares January with December of the previous year', () => {
     expect(getPreviousMonth('2026-01')).toBe('2025-12');

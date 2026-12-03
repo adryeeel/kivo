@@ -4,8 +4,8 @@ import {
     CollapsibleTrigger,
 } from '@kivo/ui/primitive/collapsible';
 
-import { HouseholdContributions } from '../contributions';
-import type { DashboardData } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { HouseholdContributions } from '@/parts/dashboard/features/contributions';
 
 import { IncomeList } from './components/income-list';
 import { TaxNotices } from './components/tax-notices';

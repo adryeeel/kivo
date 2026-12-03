@@ -9,10 +9,10 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import { formatMoney } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
-import type { getMonthlySpending } from '../../../helpers/monthly-spending';
-import { SpendingChangeBadge } from '../../insights/components/spending-change-badge';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import type { getMonthlySpending } from '@/parts/dashboard/helpers/monthly-spending';
+import { SpendingChangeBadge } from '@/parts/dashboard/features/insights/components/spending-change-badge';
 
 interface Props {
     data: DashboardData;

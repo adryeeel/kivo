@@ -3,8 +3,8 @@ import { page, userEvent } from 'vitest/browser';
 
 import { setViewport } from '@/tests/helpers/browser';
 
-import { mockDashboard } from '../const/mock-data';
-import { getDashboardNotifications } from '../helpers/dashboard-notifications';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import { getDashboardNotifications } from '@/parts/dashboard/helpers/dashboard-notifications';
 
 import { renderDashboard } from './utils/page';
 

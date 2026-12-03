@@ -1,4 +1,4 @@
-import '../../../../../styles/global.css';
+import '@kivo/ui/styles.css';
 
 import { render } from 'vitest-browser-react';
 

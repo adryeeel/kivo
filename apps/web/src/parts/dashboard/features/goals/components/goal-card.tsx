@@ -16,8 +16,8 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import { formatMoney } from '../../../helpers/finance';
-import type { Goal, DashboardData } from '../../../helpers/finance';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { Goal, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { GoalContribution } from './goal-contribution';
 

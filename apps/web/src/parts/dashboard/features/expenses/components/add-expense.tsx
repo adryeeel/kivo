@@ -11,8 +11,9 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
+import type { Expense, DashboardData } from '@/parts/dashboard/helpers/finance';
+
 import { useAddExpense } from '../hooks/use-add-expense';
-import type { Expense, DashboardData } from '../../../helpers/finance';
 
 import { ExpenseSplit } from './expense-split';
 import { ExpenseFields } from './expense-fields';

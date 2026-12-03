@@ -12,7 +12,7 @@ import {
     DropdownMenuContent,
 } from '@kivo/ui/primitive/dropdown-menu';
 
-import type { Member } from '../../../helpers/finance';
+import type { Member } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     member: Member;

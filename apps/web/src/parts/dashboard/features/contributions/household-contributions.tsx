@@ -24,9 +24,9 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import type { DashboardData } from '../../helpers/finance';
-import { getHouseholdPlan } from '../../helpers/household-plan';
-import { formatMoney, formatMonth } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { getHouseholdPlan } from '@/parts/dashboard/helpers/household-plan';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
 
 import { ContributionForm } from './components/contribution-form';
 

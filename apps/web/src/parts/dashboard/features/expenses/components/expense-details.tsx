@@ -14,8 +14,8 @@ import {
     SheetDescription,
 } from '@kivo/ui/primitive/sheet';
 
-import { formatMoney } from '../../../helpers/finance';
-import type { Expense, DashboardData } from '../../../helpers/finance';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { Expense, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { ExpenseMemberAvatar } from './expense-people';
 import { ExpenseCategoryBadge } from './expense-category';

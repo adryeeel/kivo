@@ -1,10 +1,10 @@
-import type { DashboardData } from '../../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 import {
     debtMonth,
     projectDebt,
     paymentStatus,
     nextUnpaidDebtMonth,
-} from '../../debts/helpers/debt';
+} from '@/parts/dashboard/features/debts/helpers/debt';
 
 export function getDebtOverview(data: DashboardData, currentMonth: string) {
     const { asOf, debtPlan } = data;

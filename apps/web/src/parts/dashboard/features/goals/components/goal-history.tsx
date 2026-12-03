@@ -9,9 +9,9 @@ import {
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
-import { formatMoney, formatMonth } from '../../../helpers/finance';
-import type { Goal, DashboardData } from '../../../helpers/finance';
-import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import type { Goal, DashboardData } from '@/parts/dashboard/helpers/finance';
+import { ChartTooltipRow } from '@/parts/dashboard/components/chart-tooltip-row';
 
 interface Props {
     goal: Goal;

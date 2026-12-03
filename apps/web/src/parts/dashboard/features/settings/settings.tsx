@@ -12,7 +12,7 @@ import {
 
 import { ThemeSwitch } from '@/components/theme-switch';
 
-import type { DashboardData } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     open: boolean;

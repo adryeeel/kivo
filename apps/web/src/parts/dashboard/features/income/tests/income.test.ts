@@ -1,7 +1,8 @@
 import { it, expect } from 'vitest';
 
-import { getBalances } from '../../../helpers/finance';
-import { mockDashboard } from '../../../const/mock-data';
+import { getBalances } from '@/parts/dashboard/helpers/finance';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+
 import { mockIncome, mockTaxNotices } from '../const/mock-data';
 import {
     taxStatus,

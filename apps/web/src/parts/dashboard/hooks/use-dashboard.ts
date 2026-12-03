@@ -1,15 +1,22 @@
 import { useState } from 'react';
 
-import type { RecurringBill } from '../helpers/finance';
-import { equalShares, formatMoney } from '../helpers/finance';
-import type { View, PaymentReview } from '../const/navigation';
-import type { Debt, DebtPlanUpdate } from '../features/debts/helpers/debt';
-import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
-import { getDashboardNotifications } from '../helpers/dashboard-notifications';
-import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
-import { getDebtOverview } from '../features/overview/helpers/get-debt-overview';
-import type { Income, TaxNotice, TaxPayment } from '../features/income/helpers/income';
-import { recordTaxPayment, getMonthlyTaxNotices } from '../features/income/helpers/income';
+import type { RecurringBill } from '@/parts/dashboard/helpers/finance';
+import { equalShares, formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { View, PaymentReview } from '@/parts/dashboard/const/navigation';
+import type { Debt, DebtPlanUpdate } from '@/parts/dashboard/features/debts/helpers/debt';
+import { isBillActive, changeRecurringBill } from '@/parts/dashboard/helpers/household-plan';
+import { getDashboardNotifications } from '@/parts/dashboard/helpers/dashboard-notifications';
+import { recordGoalSaving } from '@/parts/dashboard/features/goals/helpers/record-goal-saving';
+import { getDebtOverview } from '@/parts/dashboard/features/overview/helpers/get-debt-overview';
+import type {
+    Income,
+    TaxNotice,
+    TaxPayment,
+} from '@/parts/dashboard/features/income/helpers/income';
+import {
+    recordTaxPayment,
+    getMonthlyTaxNotices,
+} from '@/parts/dashboard/features/income/helpers/income';
 import type {
     Hub,
     Goal,
@@ -17,7 +24,7 @@ import type {
     Category,
     DashboardData,
     DashboardSnapshot,
-} from '../helpers/finance';
+} from '@/parts/dashboard/helpers/finance';
 
 function upsert<T extends { id: string }>(items: T[], item: T, addAtEnd = false) {
     const index = items.findIndex(({ id }) => id === item.id);

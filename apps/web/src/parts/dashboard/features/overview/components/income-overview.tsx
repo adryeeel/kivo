@@ -9,10 +9,10 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import type { DashboardData } from '../../../helpers/finance';
-import { formatMoney, formatMonth } from '../../../helpers/finance';
-import { incomeAfterWithholding } from '../../income/helpers/income';
-import type { getMonthlyTaxNotices } from '../../income/helpers/income';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import { incomeAfterWithholding } from '@/parts/dashboard/features/income/helpers/income';
+import type { getMonthlyTaxNotices } from '@/parts/dashboard/features/income/helpers/income';
 
 import { OverviewMetrics } from './overview-metrics';
 import { PaymentReminder } from './payment-reminder';

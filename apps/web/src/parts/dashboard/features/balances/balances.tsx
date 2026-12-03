@@ -16,8 +16,8 @@ import {
     PopoverDescription,
 } from '@kivo/ui/primitive/popover';
 
-import type { DashboardData } from '../../helpers/finance';
-import { getBalances, formatMoney } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { getBalances, formatMoney } from '@/parts/dashboard/helpers/finance';
 
 import { MemberBalance } from './components/member-balance';
 import { BalanceActivity } from './components/balance-activity';

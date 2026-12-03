@@ -1,6 +1,6 @@
-import type { View, PaymentReview } from '../const/navigation';
-import type { getMonthlyTaxNotices } from '../features/income/helpers/income';
-import type { getDebtOverview } from '../features/overview/helpers/get-debt-overview';
+import type { View, PaymentReview } from '@/parts/dashboard/const/navigation';
+import type { getMonthlyTaxNotices } from '@/parts/dashboard/features/income/helpers/income';
+import type { getDebtOverview } from '@/parts/dashboard/features/overview/helpers/get-debt-overview';
 
 import type { DashboardData } from './finance';
 import { getHouseholdPlan } from './household-plan';

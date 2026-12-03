@@ -1,6 +1,6 @@
-import type { DashboardData } from '../../../helpers/finance';
-import { incomeAfterWithholding } from '../../income/helpers/income';
-import { getMonthlySpending } from '../../../helpers/monthly-spending';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { getMonthlySpending } from '@/parts/dashboard/helpers/monthly-spending';
+import { incomeAfterWithholding } from '@/parts/dashboard/features/income/helpers/income';
 
 export function getOverviewHistory(data: DashboardData, family: DashboardData, month: string) {
     const isPersonal = data.workspace.kind === 'personal';

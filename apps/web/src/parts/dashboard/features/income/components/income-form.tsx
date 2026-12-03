@@ -13,9 +13,10 @@ import {
     FieldDescription,
 } from '@kivo/ui/primitive/field';
 
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+
 import type { Income } from '../helpers/income';
-import { parseAmount } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
 import {
     validBusinessDate,
     parseNonnegativeAmount,

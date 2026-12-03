@@ -1,7 +1,8 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../../../const/mock-data';
-import { mockPersonalDashboard } from '../../../const/personal-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
+
 import { getOverviewHistory } from '../helpers/get-overview-history';
 
 it('compares after-withholding income with private expenses and cent-exact family shares', () => {

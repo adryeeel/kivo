@@ -9,9 +9,14 @@ import {
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
-import type { Expense, DashboardData } from '../../../helpers/finance';
-import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
-import { shiftMonth, formatMoney, formatMonth, cumulativeSpending } from '../../../helpers/finance';
+import type { Expense, DashboardData } from '@/parts/dashboard/helpers/finance';
+import { ChartTooltipRow } from '@/parts/dashboard/components/chart-tooltip-row';
+import {
+    shiftMonth,
+    formatMoney,
+    formatMonth,
+    cumulativeSpending,
+} from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     expenses: Expense[];

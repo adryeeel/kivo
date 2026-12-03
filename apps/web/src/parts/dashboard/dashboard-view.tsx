@@ -1,14 +1,14 @@
-import { Debts } from './features/debts';
-import { Overview } from './features/overview';
-import { Expenses } from './features/expenses';
-import { Insights } from './features/insights';
-import { Balances } from './features/balances';
-import { Goals, Savings } from './features/goals';
-import { IncomeAndTaxes } from './features/income';
-import type { useDashboard } from './hooks/use-dashboard';
-import { HouseholdContributions } from './features/contributions';
-import { PersonalExpenses } from './features/expenses/personal-expenses';
-import { RecurringBills } from './features/household-spending/recurring-bills';
+import { Debts } from '@/parts/dashboard/features/debts';
+import { Overview } from '@/parts/dashboard/features/overview';
+import { Expenses } from '@/parts/dashboard/features/expenses';
+import { Insights } from '@/parts/dashboard/features/insights';
+import { Balances } from '@/parts/dashboard/features/balances';
+import { Goals, Savings } from '@/parts/dashboard/features/goals';
+import { IncomeAndTaxes } from '@/parts/dashboard/features/income';
+import type { useDashboard } from '@/parts/dashboard/hooks/use-dashboard';
+import { HouseholdContributions } from '@/parts/dashboard/features/contributions';
+import { PersonalExpenses } from '@/parts/dashboard/features/expenses/personal-expenses';
+import { RecurringBills } from '@/parts/dashboard/features/household-spending/recurring-bills';
 
 interface Props {
     dashboard: ReturnType<typeof useDashboard>;

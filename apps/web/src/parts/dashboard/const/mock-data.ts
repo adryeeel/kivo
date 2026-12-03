@@ -1,5 +1,5 @@
-import { equalShares } from '../helpers/finance';
-import type { Expense, Category, DashboardData } from '../helpers/finance';
+import { equalShares } from '@/parts/dashboard/helpers/finance';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 const members = [
     { id: 'alex', name: 'Alex', avatar: '/avatars/alex.webp' },

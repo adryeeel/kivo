@@ -4,9 +4,9 @@ import { Button } from '@kivo/ui/primitive/button';
 import { DialogFooter } from '@kivo/ui/primitive/dialog';
 import { FieldError, FieldGroup } from '@kivo/ui/primitive/field';
 
-import type { Goal } from '../../../helpers/finance';
-import { parseAmount } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
+import type { Goal } from '@/parts/dashboard/helpers/finance';
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
 
 interface Props {
     goal: Goal;

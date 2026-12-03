@@ -15,15 +15,20 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-import { AmountField } from '../../../components/amount-field';
-import type { Expense, Category, DashboardData, RecurringBill } from '../../../helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+import type {
+    Expense,
+    Category,
+    DashboardData,
+    RecurringBill,
+} from '@/parts/dashboard/helpers/finance';
 import {
     categories,
     equalShares,
     formatMonth,
     parseAmount,
     isExpenseDate,
-} from '../../../helpers/finance';
+} from '@/parts/dashboard/helpers/finance';
 
 export type BillAction = { type: 'add' } | { type: 'pay' | 'edit'; bill: RecurringBill };
 

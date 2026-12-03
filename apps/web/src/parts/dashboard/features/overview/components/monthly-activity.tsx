@@ -16,10 +16,11 @@ import {
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
-import type { DashboardData } from '../../../helpers/finance';
-import { formatMoney, formatMonth } from '../../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import { ChartTooltipRow } from '@/parts/dashboard/components/chart-tooltip-row';
+
 import { getOverviewHistory } from '../helpers/get-overview-history';
-import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
 
 interface Props {
     data: DashboardData;

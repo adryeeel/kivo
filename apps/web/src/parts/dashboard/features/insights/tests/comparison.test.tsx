@@ -1,6 +1,6 @@
 import { it, vi, expect } from 'vitest';
 
-import type { Category } from '../../../helpers/finance';
+import type { Category } from '@/parts/dashboard/helpers/finance';
 
 import { renderInsights, InsightsSubject } from './utils/page';
 

@@ -5,10 +5,10 @@ import { useSidebar, SidebarTrigger } from '@kivo/ui/primitive/sidebar';
 import { LockKeyholeIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
 
-import type { View } from '../../const/navigation';
-import { navigation } from '../../const/navigation';
-import type { Hub, DashboardData } from '../../helpers/finance';
-import type { DashboardNotification } from '../../helpers/dashboard-notifications';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { navigation } from '@/parts/dashboard/const/navigation';
+import type { Hub, DashboardData } from '@/parts/dashboard/helpers/finance';
+import type { DashboardNotification } from '@/parts/dashboard/helpers/dashboard-notifications';
 
 import { NotificationBell } from './notification-bell';
 

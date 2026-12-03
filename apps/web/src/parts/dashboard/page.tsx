@@ -1,5 +1,6 @@
+import { loadDashboard } from '@/parts/dashboard/helpers/load-dashboard';
+
 import { Dashboard } from './dashboard';
-import { loadDashboard } from './helpers/load-dashboard';
 
 export async function DashboardPage() {
     const data = await loadDashboard();

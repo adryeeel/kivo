@@ -1,7 +1,7 @@
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
-import type { DashboardData } from '../../../helpers/finance';
-import { getMonthExpenses, getPreviousMonth } from '../../../helpers/monthly-spending';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { getMonthExpenses, getPreviousMonth } from '@/parts/dashboard/helpers/monthly-spending';
 
 import { SpendingChart } from './spending-chart';
 

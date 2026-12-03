@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../../../const/mock-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
 
 import { renderInsights } from './utils/page';
 it('shows an empty state without dividing by zero when no expenses are recorded', async () => {

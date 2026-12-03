@@ -19,7 +19,7 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import type { Expense, Category, DashboardData } from '../../helpers/finance';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { useExpenses } from './hooks/use-expenses';
 import { ExpenseRow } from './components/expense-row';

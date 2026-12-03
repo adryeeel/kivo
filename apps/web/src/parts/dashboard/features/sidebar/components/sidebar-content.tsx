@@ -9,9 +9,9 @@ import {
     SidebarContent as SidebarScroll,
 } from '@kivo/ui/primitive/sidebar';
 
-import type { View } from '../../../const/navigation';
-import { navigationGroupsByHub } from '../../../const/navigation';
-import type { Hub, DashboardSnapshot } from '../../../helpers/finance';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { navigationGroupsByHub } from '@/parts/dashboard/const/navigation';
+import type { Hub, DashboardSnapshot } from '@/parts/dashboard/helpers/finance';
 
 import { AccountMenu } from './account-menu';
 

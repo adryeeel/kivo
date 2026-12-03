@@ -3,7 +3,8 @@ import { useRef, useState, useEffect } from 'react';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
-import type { DashboardData } from '../../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+
 import type { TaxNotice, TaxPayment } from '../helpers/income';
 
 import { TaxNoticeRow } from './tax-notice';

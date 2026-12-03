@@ -1,8 +1,8 @@
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
-import { formatMoney } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     workspace: DashboardData['workspace'];

@@ -9,8 +9,8 @@ import {
     AccordionTrigger,
 } from '@kivo/ui/primitive/accordion';
 
-import type { DashboardData } from '../../../helpers/finance';
-import { formatMoney, getBalanceActivity } from '../../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { formatMoney, getBalanceActivity } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     data: DashboardData;

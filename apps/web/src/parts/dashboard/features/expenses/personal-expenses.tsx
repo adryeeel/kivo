@@ -1,8 +1,8 @@
 import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
 
-import { formatMoney } from '../../helpers/finance';
-import { getMonthlySpending } from '../../helpers/monthly-spending';
-import type { Category, DashboardData } from '../../helpers/finance';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import { getMonthlySpending } from '@/parts/dashboard/helpers/monthly-spending';
+import type { Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { Expenses } from './expenses';
 import { ExpenseCategoryBadge } from './components/expense-category';

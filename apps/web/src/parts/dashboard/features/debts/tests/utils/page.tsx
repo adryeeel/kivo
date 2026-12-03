@@ -3,8 +3,9 @@ import { render } from 'vitest-browser-react';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
+
 import { Debts } from '../../debts';
-import { mockPersonalDashboard } from '../../../../const/personal-data';
 
 function DebtSubject() {
     const [data, setData] = useState(() => structuredClone(mockPersonalDashboard));

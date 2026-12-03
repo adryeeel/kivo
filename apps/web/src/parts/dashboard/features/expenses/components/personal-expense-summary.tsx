@@ -1,9 +1,9 @@
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 
-import { categoryIcons } from '../../../const/navigation';
-import { formatMoney, formatMonth } from '../../../helpers/finance';
-import { getExpenseBreakdown } from '../../../helpers/monthly-spending';
-import type { Expense, Category, DashboardData } from '../../../helpers/finance';
+import { categoryIcons } from '@/parts/dashboard/const/navigation';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import { getExpenseBreakdown } from '@/parts/dashboard/helpers/monthly-spending';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     month: string;

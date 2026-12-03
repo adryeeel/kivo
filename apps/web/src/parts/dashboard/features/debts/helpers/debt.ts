@@ -1,4 +1,4 @@
-import { shiftMonth } from '../../../helpers/finance';
+import { shiftMonth } from '@/parts/dashboard/helpers/finance';
 
 export const maxTrackedDebts = 50;
 export const maxProjectionMonths = 600;

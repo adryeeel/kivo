@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../../../const/mock-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+
 import { recordGoalSaving } from '../helpers/record-goal-saving';
 
 it('updates the current month without rewriting earlier goal snapshots or the original goal', () => {
