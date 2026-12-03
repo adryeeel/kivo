@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import { getMonthExpenses } from '../../../helpers/monthly-spending';
-import type { Expense, Category, DashboardData } from '../../../helpers/finance';
+import { getMonthExpenses } from '@/parts/dashboard/helpers/monthly-spending';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 export function useExpenses(
     data: DashboardData,
@@ -23,5 +23,5 @@ export function useExpenses(
     );
     const visible = expanded ? filtered : filtered.slice(0, 4);
 
-    return { query, visible, setQuery, selected, filtered, setSelected };
+    return { query, visible, setQuery, selected, filtered, expenses, setSelected };
 }

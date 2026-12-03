@@ -5,18 +5,17 @@ interface Props {
 }
 
 export function DebtSummary({ planState }: Props) {
-    const { total, money, ready, active, payoff, projection, firstMonth, monthLabel } = planState;
-    const nextPayment = ready && firstMonth;
+    const { total, money, ready, active, payoff, projection, nextUnpaid, monthLabel } = planState;
     const details = [
         {
-            value: payoff,
             label: 'Estimated payoff',
+            value: total > 0 ? payoff : '—',
             note: ready && projection && `${projection.months.length} monthly payments`,
         },
         {
-            label: 'Next planned payment',
-            note: nextPayment && monthLabel(nextPayment.month),
-            value: nextPayment ? money(nextPayment.paymentMinor) : '—',
+            label: 'Next unpaid payment',
+            note: nextUnpaid && monthLabel(nextUnpaid.month),
+            value: nextUnpaid ? money(nextUnpaid.paymentMinor) : '—',
         },
         {
             label: 'Estimated interest',

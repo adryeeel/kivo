@@ -1,5 +1,11 @@
-import { HouseholdContributions } from '../contributions';
-import type { DashboardData } from '../../helpers/finance';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@kivo/ui/primitive/collapsible';
+
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { HouseholdContributions } from '@/parts/dashboard/features/contributions';
 
 import { IncomeList } from './components/income-list';
 import { TaxNotices } from './components/tax-notices';
@@ -10,6 +16,7 @@ interface Props {
     data: DashboardData;
     family: DashboardData;
     month: string;
+    reviewNoticeId?: string;
     onSave: (income: Income) => void;
     onNotice: (notice: TaxNotice) => void;
     onPayment: (noticeId: string, payment: TaxPayment) => void;
@@ -24,6 +31,7 @@ export function IncomeAndTaxes({
     onNotice,
     onPayment,
     onContribution,
+    reviewNoticeId,
 }: Props) {
     return (
         <div className='flex min-w-0 flex-col gap-5'>
@@ -31,15 +39,18 @@ export function IncomeAndTaxes({
             <div className='grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]'>
                 <div className='flex min-w-0 flex-col gap-5'>
                     <IncomeList data={data} month={month} onSave={onSave} />
-                    <TaxNotices data={data} onNotice={onNotice} onPayment={onPayment} />
+                    <TaxNotices
+                        data={data}
+                        reviewNoticeId={reviewNoticeId}
+                        onNotice={onNotice}
+                        onPayment={onPayment}
+                    />
                 </div>
                 <div className='flex min-w-0 flex-col gap-5'>
                     <HouseholdContributions data={family} month={month} onChange={onContribution} />
-                    <details className='text-muted-foreground rounded-xl border px-4 py-2 text-sm leading-6'>
-                        <summary className='text-foreground focus-visible:outline-ring cursor-pointer py-2 font-medium outline-offset-2 pointer-coarse:py-3'>
-                            About these totals
-                        </summary>
-                        <div className='mt-3 flex flex-col gap-3'>
+                    <Collapsible className='bg-card rounded-xl border px-4'>
+                        <CollapsibleTrigger>About these totals</CollapsibleTrigger>
+                        <CollapsibleContent className='text-muted-foreground flex flex-col gap-3 border-t py-3 text-sm leading-6'>
                             <p>
                                 Salary SS and IRS deducted on a payslip are already withheld.
                                 Self-employed SS contributions and IRS assessments can require
@@ -47,16 +58,16 @@ export function IncomeAndTaxes({
                             </p>
                             <p>
                                 IRS withholding is not your final annual tax liability. Amounts here
-                                come from your payslip, receipt, or notice; no universal tax rate is
-                                applied.
+                                come from your payslip, receipt, or notice. Kivo does not apply a
+                                universal tax rate.
                             </p>
                             <p>
                                 After SS/IRS is not a bank balance and excludes other payroll
                                 adjustments. These records do not add expenses or change family
                                 balances.
                             </p>
-                        </div>
-                    </details>
+                        </CollapsibleContent>
+                    </Collapsible>
                 </div>
             </div>
         </div>

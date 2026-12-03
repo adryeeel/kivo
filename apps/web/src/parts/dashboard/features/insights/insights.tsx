@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@kivo/ui/primitive/card';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
 
-import type { Category, DashboardData } from '../../helpers/finance';
+import type { Category, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import { SpendingTrend } from './components/spending-trend';
 import { LargestExpense } from './components/largest-expense';

@@ -39,7 +39,7 @@ it('provides private insights from the mobile dock without mixing family payment
     const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
     await sidebar.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-    await sidebar.getByRole('button', { exact: true, name: 'Overview' }).click();
+    await expect.element(sidebar).not.toBeInTheDocument();
     const dock = screen.getByRole('navigation', { name: 'Mobile dashboard' });
     await dock.getByRole('button', { exact: true, name: 'Insights' }).click();
     await expect.element(screen.getByRole('heading', { level: 1, name: 'Insights' })).toBeVisible();

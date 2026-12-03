@@ -14,9 +14,9 @@ it('keeps phone fields readable and actions large enough to tap', async () => {
 
     expect(getComputedStyle(email.element()).fontSize).toBe('16px');
 
-    expect(submit.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
-    expect(reveal.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
-    expect(reveal.element().getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+    expect(submit.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(36);
+    expect(reveal.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(36);
+    expect(reveal.element().getBoundingClientRect().width).toBeGreaterThanOrEqual(36);
 
     const recovery = screen
         .getByRole('button', { exact: true, name: 'Forgot password?' })

@@ -1,23 +1,51 @@
-import { Dialog, DialogTitle, DialogContent, DialogDescription } from '@kivo/ui/primitive/dialog';
+import Link from 'next/link';
+import { useRef } from 'react';
+import type { RefObject } from 'react';
 
-import { LoginForm } from '@/parts/login/form';
+import { buttonVariants } from '@kivo/ui/primitive/button';
+import {
+    Popover,
+    PopoverTitle,
+    PopoverHeader,
+    PopoverContent,
+    PopoverDescription,
+} from '@kivo/ui/primitive/popover';
 
 interface Props {
     open: boolean;
+    anchor: RefObject<HTMLButtonElement | null>;
     onOpenChange: (open: boolean) => void;
     finalFocus: () => HTMLElement | null;
 }
 
-export function DashboardSignIn({ open, finalFocus, onOpenChange }: Props) {
+export function DashboardSignIn({ open, anchor, finalFocus, onOpenChange }: Props) {
+    const link = useRef<HTMLAnchorElement>(null);
+
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent finalFocus={finalFocus} className='wrap-anywhere'>
-                <DialogTitle className='sr-only'>Sign in</DialogTitle>
-                <DialogDescription className='min-h-8 pr-10 [@media(pointer:coarse)]:min-h-11'>
-                    Preview only. Don’t enter real credentials.
-                </DialogDescription>
-                <LoginForm />
-            </DialogContent>
-        </Dialog>
+        <Popover open={open} onOpenChange={onOpenChange}>
+            <PopoverContent
+                anchor={anchor}
+                side='bottom'
+                align='start'
+                sideOffset={8}
+                initialFocus={link}
+                finalFocus={finalFocus}
+            >
+                <PopoverHeader>
+                    <PopoverTitle>Manage or create spaces</PopoverTitle>
+                    <PopoverDescription>
+                        Sign in to create a space or manage the spaces you belong to.
+                    </PopoverDescription>
+                </PopoverHeader>
+                <Link
+                    href='/login'
+                    ref={link}
+                    className={buttonVariants()}
+                    onClick={() => onOpenChange(false)}
+                >
+                    Go to sign in
+                </Link>
+            </PopoverContent>
+        </Popover>
     );
 }

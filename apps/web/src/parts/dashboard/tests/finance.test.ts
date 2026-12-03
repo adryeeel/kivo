@@ -1,13 +1,13 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../const/mock-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
 import {
     equalShares,
     parseAmount,
     getBalances,
     formatMoney,
     cumulativeSpending,
-} from '../helpers/finance';
+} from '@/parts/dashboard/helpers/finance';
 
 const invalidAmounts = [
     '',

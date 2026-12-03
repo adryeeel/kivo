@@ -1,7 +1,7 @@
 import { FieldDescription } from '@kivo/ui/primitive/field';
 
-import { formatMoney } from '../../../helpers/finance';
-import type { Expense, DashboardData } from '../../../helpers/finance';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { Expense, DashboardData } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     data: DashboardData;

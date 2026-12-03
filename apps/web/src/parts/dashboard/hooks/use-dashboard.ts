@@ -1,13 +1,22 @@
 import { useState } from 'react';
 
-import type { View } from '../const/navigation';
-import type { RecurringBill } from '../helpers/finance';
-import { equalShares, formatMoney } from '../helpers/finance';
-import { recordTaxPayment } from '../features/income/helpers/income';
-import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
-import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
-import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
-import type { Income, TaxNotice, TaxPayment } from '../features/income/helpers/income';
+import type { RecurringBill } from '@/parts/dashboard/helpers/finance';
+import { equalShares, formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { View, PaymentReview } from '@/parts/dashboard/const/navigation';
+import type { Debt, DebtPlanUpdate } from '@/parts/dashboard/features/debts/helpers/debt';
+import { isBillActive, changeRecurringBill } from '@/parts/dashboard/helpers/household-plan';
+import { getDashboardNotifications } from '@/parts/dashboard/helpers/dashboard-notifications';
+import { recordGoalSaving } from '@/parts/dashboard/features/goals/helpers/record-goal-saving';
+import { getDebtOverview } from '@/parts/dashboard/features/overview/helpers/get-debt-overview';
+import type {
+    Income,
+    TaxNotice,
+    TaxPayment,
+} from '@/parts/dashboard/features/income/helpers/income';
+import {
+    recordTaxPayment,
+    getMonthlyTaxNotices,
+} from '@/parts/dashboard/features/income/helpers/income';
 import type {
     Hub,
     Goal,
@@ -15,7 +24,7 @@ import type {
     Category,
     DashboardData,
     DashboardSnapshot,
-} from '../helpers/finance';
+} from '@/parts/dashboard/helpers/finance';
 
 function upsert<T extends { id: string }>(items: T[], item: T, addAtEnd = false) {
     const index = items.findIndex(({ id }) => id === item.id);
@@ -29,7 +38,9 @@ export function useDashboard(initialData: DashboardSnapshot) {
     const [hub, setHub] = useState<Hub>('family');
     const data = spaces[hub];
     const isPersonal = hub === 'personal';
+    const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
     const [month, setMonth] = useState(initialData.family.asOf.slice(0, 7));
+    const [paymentReview, setPaymentReview] = useState<PaymentReview & { revision: number }>();
     const [view, setView] = useState<View>('overview');
     const [category, setCategory] = useState<Category | 'all'>('all');
     const [notice, setNotice] = useState('');
@@ -40,9 +51,12 @@ export function useDashboard(initialData: DashboardSnapshot) {
             return next === current[key] ? current : { ...current, [key]: next };
         });
     };
-    const navigateHub = (nextHub: Hub, nextView: View) => {
+    const navigateHub = (nextHub: Hub, nextView: View, review?: PaymentReview) => {
         setHub(nextHub);
-        setView(nextHub === 'family' && nextView === 'budget' ? 'expenses' : nextView);
+        setPaymentReview((previous) =>
+            review ? { ...review, revision: (previous?.revision ?? 0) + 1 } : undefined,
+        );
+        setView(nextView);
         setCategory('all');
         if (nextHub !== hub) {
             setNotice('');
@@ -51,6 +65,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         window.scrollTo({ top: 0 });
     };
     const navigate = (next: View) => navigateHub(hub, next);
+    const reviewPayment = (review: PaymentReview) => navigateHub('personal', review.view, review);
     const saveExpense = (expense: Expense) => {
         updateSpace(hub, (space) => ({ ...space, expenses: [expense, ...space.expenses] }));
         setMonth(expense.date.slice(0, 7));
@@ -114,8 +129,8 @@ export function useDashboard(initialData: DashboardSnapshot) {
         }));
         setNotice(`Saved “${debt.name}”. Sample changes reset on reload.`);
     };
-    const saveDebtPlan = (debtPlan: DebtPlan) => {
-        updateSpace('personal', (space) => ({ ...space, debtPlan }));
+    const saveDebtPlan = (update: DebtPlanUpdate) => {
+        updateSpace('personal', (space) => ({ ...space, debtPlan: update(space.debtPlan) }));
     };
     const saveIncome = (income: Income) => {
         updateSpace('personal', (space) => ({ ...space, income: upsert(space.income, income) }));
@@ -153,7 +168,7 @@ export function useDashboard(initialData: DashboardSnapshot) {
         );
     };
     const saveGoal = (goal: Goal) => {
-        updateSpace('family', (space) => ({ ...space, goals: [...space.goals, goal] }));
+        updateSpace(hub, (space) => ({ ...space, goals: [...space.goals, goal] }));
         setNotice(`Added “${goal.name}”. Sample changes reset on reload.`);
     };
     const contribute = (goalId: string, amountMinor: number) => {
@@ -184,10 +199,23 @@ export function useDashboard(initialData: DashboardSnapshot) {
         setNotice('Sample data reset.');
     };
 
+    const debt = isPersonal ? getDebtOverview(data, currentMonth) : undefined;
+    const taxes = isPersonal ? getMonthlyTaxNotices(data.taxNotices, month, data.asOf) : undefined;
+    const notifications = getDashboardNotifications({
+        data,
+        debt,
+        month,
+        taxes,
+        navigate,
+        reviewPayment,
+    });
+
     return {
         hub,
+        debt,
         data,
         view,
+        taxes,
         month,
         reset,
         spaces,
@@ -207,7 +235,10 @@ export function useDashboard(initialData: DashboardSnapshot) {
         saveExpense,
         splitExpense,
         saveDebtPlan,
+        notifications,
         saveTaxNotice,
+        paymentReview,
+        reviewPayment,
         selectCategory,
         saveTaxPayment,
         saveContribution,

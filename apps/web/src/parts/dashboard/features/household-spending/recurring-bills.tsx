@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 
 import { Badge } from '@kivo/ui/primitive/badge';
+import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
-import { PlusIcon, PencilIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import {
     Card,
     CardTitle,
@@ -11,12 +11,26 @@ import {
     CardContent,
     CardDescription,
 } from '@kivo/ui/primitive/card';
+import {
+    Dialog,
+    DialogTitle,
+    DialogClose,
+    DialogFooter,
+    DialogHeader,
+    DialogContent,
+    DialogDescription,
+} from '@kivo/ui/primitive/dialog';
 
-import { formatMoney, formatMonth } from '../../helpers/finance';
-import { ExpenseDetails } from '../expenses/components/expense-details';
-import type { Expense, DashboardData, RecurringBill } from '../../helpers/finance';
-import { isBillActive, getHouseholdPlan, getBillChangeMonth } from '../../helpers/household-plan';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import type { Expense, DashboardData, RecurringBill } from '@/parts/dashboard/helpers/finance';
+import { ExpenseDetails } from '@/parts/dashboard/features/expenses/components/expense-details';
+import {
+    isBillActive,
+    getHouseholdPlan,
+    getBillChangeMonth,
+} from '@/parts/dashboard/helpers/household-plan';
 
+import { BillMenu } from './components/bill-menu';
 import { BillEditor } from './components/bill-editor';
 import type { BillAction } from './components/bill-editor';
 
@@ -32,9 +46,12 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
     const plan = getHouseholdPlan(data, month);
     const [editor, setEditor] = useState<{ action: BillAction; month: string } | null>(null);
     const [receipt, setReceipt] = useState<Expense | null>(null);
+    const [details, setDetails] = useState<{ bill: RecurringBill; dueLabel: string } | null>(null);
+    const pendingPayment = useRef<RecurringBill | null>(null);
     const receiptTrigger = useRef<HTMLButtonElement>(null);
     const addButton = useRef<HTMLButtonElement>(null);
     const editorTrigger = useRef<HTMLButtonElement>(null);
+    const upcoming = month > data.asOf.slice(0, 7);
     const money = (amount: number) => formatMoney(amount, data.workspace);
     const monthLabel = formatMonth(month, data.workspace.locale);
     const dueDateFormat = new Intl.DateTimeFormat(data.workspace.locale, {
@@ -47,15 +64,30 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
         setEditor({ action, month: effectiveMonth });
     };
 
+    const closeDetails = (open: boolean) => {
+        if (!open) setDetails(null);
+    };
+
+    const queuePayment = () => {
+        pendingPayment.current = details?.bill ?? null;
+    };
+    const afterDetailsTransition = (open: boolean) => {
+        if (open || !pendingPayment.current) return;
+
+        const bill = pendingPayment.current;
+        pendingPayment.current = null;
+        if (receiptTrigger.current) openEditor(receiptTrigger.current, { bill, type: 'pay' });
+    };
+
     return (
         <>
-            <Card size='sm' variant='outline'>
+            <Card size='sm' variant='outline' className='@container'>
                 <CardHeader>
                     <CardTitle as='h2'>Monthly summary</CardTitle>
                     <CardDescription>{monthLabel}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <dl className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
+                    <dl className='grid grid-cols-2 gap-4 @min-[40rem]:grid-cols-4'>
                         {(
                             [
                                 ['Recurring bill plan', plan.planned],
@@ -82,9 +114,7 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
                     </CardDescription>
                     <CardAction className='row-span-1 -mt-1.5 -mr-3'>
                         <Button
-                            size='sm'
                             variant='ghost'
-                            className='pointer-coarse:min-h-11'
                             ref={addButton}
                             aria-haspopup='dialog'
                             onClick={(event) => openEditor(event.currentTarget, { type: 'add' })}
@@ -106,75 +136,45 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
                                         version.id === bill.id &&
                                         isBillActive(version, effectiveMonth),
                                 );
+                                const dueLabel = dueDateFormat.format(new Date(dueDate));
+                                const showDetails = (trigger: HTMLButtonElement) => {
+                                    receiptTrigger.current = trigger;
+                                    if (payment) setReceipt(payment);
+                                    else setDetails({ bill, dueLabel });
+                                };
+                                const edit = editable
+                                    ? (trigger: HTMLButtonElement) =>
+                                          openEditor(
+                                              trigger,
+                                              { type: 'edit', bill: editable },
+                                              effectiveMonth,
+                                          )
+                                    : undefined;
                                 return (
                                     <li
                                         key={bill.id}
-                                        className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0'
+                                        className='flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0'
                                     >
-                                        <div className='min-w-0 flex-1 basis-32'>
+                                        <div className='min-w-0 flex-1'>
                                             <p className='font-medium wrap-anywhere'>{bill.name}</p>
-                                            <p className='text-muted-foreground text-sm'>
+                                            <p className='text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-sm'>
                                                 {payment
                                                     ? `Paid by ${data.members.find(({ id }) => id === payment.payerId)?.name ?? 'Unknown'}`
-                                                    : `Due ${dueDateFormat.format(new Date(dueDate))}`}
+                                                    : `Due ${dueLabel}`}
+                                                {upcoming && !payment && (
+                                                    <Badge variant='secondary'>Upcoming</Badge>
+                                                )}
                                             </p>
                                         </div>
-                                        <div className='flex min-w-0 flex-wrap items-center gap-2'>
-                                            <span className='font-semibold tabular-nums'>
+                                        <div className='flex min-w-0 items-center gap-1.5 sm:gap-2'>
+                                            <span className='text-right font-semibold wrap-anywhere tabular-nums'>
                                                 {money(payment?.amountMinor ?? bill.amountMinor)}
                                             </span>
-                                            {payment ? (
-                                                <Button
-                                                    variant='ghost'
-                                                    size='icon-sm'
-                                                    className='text-muted-foreground hover:text-foreground pointer-coarse:size-11'
-                                                    aria-label={`View ${bill.name} payment`}
-                                                    aria-haspopup='dialog'
-                                                    onClick={(event) => {
-                                                        receiptTrigger.current =
-                                                            event.currentTarget;
-                                                        setReceipt(payment);
-                                                    }}
-                                                >
-                                                    <ChevronRightIcon aria-hidden='true' />
-                                                </Button>
-                                            ) : month > data.asOf.slice(0, 7) ? (
-                                                <Badge variant='secondary'>Upcoming</Badge>
-                                            ) : (
-                                                <Button
-                                                    variant='outline'
-                                                    size='sm'
-                                                    className='pointer-coarse:min-h-11'
-                                                    aria-label={`Record payment for ${bill.name}`}
-                                                    aria-haspopup='dialog'
-                                                    onClick={(event) =>
-                                                        openEditor(event.currentTarget, {
-                                                            bill,
-                                                            type: 'pay',
-                                                        })
-                                                    }
-                                                >
-                                                    Record payment
-                                                </Button>
-                                            )}
-                                            {editable && (
-                                                <Button
-                                                    variant='ghost'
-                                                    size='icon-sm'
-                                                    className='text-muted-foreground hover:text-foreground pointer-coarse:size-11'
-                                                    aria-label={`Edit ${bill.name}`}
-                                                    aria-haspopup='dialog'
-                                                    onClick={(event) =>
-                                                        openEditor(
-                                                            event.currentTarget,
-                                                            { type: 'edit', bill: editable },
-                                                            effectiveMonth,
-                                                        )
-                                                    }
-                                                >
-                                                    <PencilIcon aria-hidden='true' />
-                                                </Button>
-                                            )}
+                                            <BillMenu
+                                                name={bill.name}
+                                                onDetails={showDetails}
+                                                onEdit={edit}
+                                            />
                                         </div>
                                     </li>
                                 );
@@ -195,6 +195,47 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
                     onChange={onChange}
                 />
             )}
+            <Dialog
+                open={details !== null}
+                onOpenChange={closeDetails}
+                onOpenChangeComplete={afterDetailsTransition}
+            >
+                <DialogContent finalFocus={receiptTrigger}>
+                    <DialogHeader>
+                        <DialogTitle>{details?.bill.name}</DialogTitle>
+                        <DialogDescription>Recurring bill · {monthLabel}</DialogDescription>
+                    </DialogHeader>
+                    {details && (
+                        <dl className='grid grid-cols-2 gap-4'>
+                            <div>
+                                <dt className='text-muted-foreground'>Expected amount</dt>
+                                <dd className='font-medium tabular-nums'>
+                                    {money(details.bill.amountMinor)}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className='text-muted-foreground'>Due date</dt>
+                                <dd className='font-medium'>{details.dueLabel}</dd>
+                            </div>
+                            <div>
+                                <dt className='text-muted-foreground'>Category</dt>
+                                <dd className='font-medium'>{details.bill.category}</dd>
+                            </div>
+                            <div>
+                                <dt className='text-muted-foreground'>Split</dt>
+                                <dd className='font-medium'>Evenly across the family</dd>
+                            </div>
+                        </dl>
+                    )}
+                    {details && !upcoming && (
+                        <DialogFooter>
+                            <DialogClose render={<Button />} onClick={queuePayment}>
+                                Record payment
+                            </DialogClose>
+                        </DialogFooter>
+                    )}
+                </DialogContent>
+            </Dialog>
             <ExpenseDetails
                 data={data}
                 expense={receipt}

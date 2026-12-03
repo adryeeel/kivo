@@ -23,7 +23,7 @@ export function PreviewHelp({ open, onReset, finalFocus, onOpenChange }: Props) 
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent finalFocus={finalFocus}>
+            <DialogContent finalFocus={finalFocus} forceBackdrop>
                 <DialogHeader>
                     <DialogTitle>About this preview</DialogTitle>
                     <DialogDescription>
@@ -33,7 +33,7 @@ export function PreviewHelp({ open, onReset, finalFocus, onOpenChange }: Props) 
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button size='sm' variant='outline' onClick={reset}>
+                    <Button variant='outline' onClick={reset}>
                         Reset sample data
                     </Button>
                 </DialogFooter>

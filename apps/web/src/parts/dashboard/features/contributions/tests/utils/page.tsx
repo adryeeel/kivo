@@ -1,6 +1,7 @@
 import { render } from 'vitest-browser-react';
 
-import { mockDashboard } from '../../../../const/mock-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+
 import { HouseholdContributions } from '../../household-contributions';
 
 export function renderContributions(onChange = (_amountMinor: number) => {}) {

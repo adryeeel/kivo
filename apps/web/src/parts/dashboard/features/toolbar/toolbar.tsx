@@ -1,17 +1,14 @@
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';
 
-import type { Debt } from '../debts/helpers/debt';
-import type { View } from '../../const/navigation';
-import { formatMonth } from '../../helpers/finance';
-import type { Income } from '../income/helpers/income';
-import { AddDebt } from '../debts/components/add-debt';
-import { AddGoal } from '../goals/components/add-goal';
-import { maxTrackedDebts } from '../debts/helpers/debt';
-import { navigationByHub } from '../../const/navigation';
-import { AddIncome } from '../income/components/add-income';
-import { AddExpense } from '../expenses/components/add-expense';
-import type { Goal, Expense, DashboardData } from '../../helpers/finance';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { formatMonth } from '@/parts/dashboard/helpers/finance';
+import { navigation } from '@/parts/dashboard/const/navigation';
+import type { Income } from '@/parts/dashboard/features/income/helpers/income';
+import { AddGoal } from '@/parts/dashboard/features/goals/components/add-goal';
+import { AddIncome } from '@/parts/dashboard/features/income/components/add-income';
+import type { Goal, Expense, DashboardData } from '@/parts/dashboard/helpers/finance';
+import { AddExpense } from '@/parts/dashboard/features/expenses/components/add-expense';
 
 interface Props {
     data: DashboardData;
@@ -19,7 +16,6 @@ interface Props {
     month: string;
     onMonthChange: (month: string) => void;
     onSaveExpense: (expense: Expense) => void;
-    onSaveDebt: (debt: Debt) => void;
     onSaveGoal: (goal: Goal) => void;
     onSaveIncome: (income: Income) => void;
 }
@@ -28,7 +24,6 @@ export function ViewHeader({
     data,
     view,
     month,
-    onSaveDebt,
     onSaveGoal,
     onSaveIncome,
     onMonthChange,
@@ -48,9 +43,7 @@ export function ViewHeader({
                         ? isPersonal
                             ? 'Personal overview'
                             : 'Family overview'
-                        : navigationByHub[isPersonal ? 'personal' : 'family'].find(
-                              (item) => item.id === view,
-                          )?.label}
+                        : navigation[view].label}
                 </h1>
                 <p
                     className={
@@ -65,7 +58,7 @@ export function ViewHeader({
                             : 'Your shared money, a little clearer.'
                         : view === 'expenses'
                           ? isPersonal
-                              ? 'Private expenses, separate from the family.'
+                              ? 'Your monthly plan and private expenses.'
                               : 'Recurring bills and one-off family expenses.'
                           : view === 'income'
                             ? 'Private income. Shared home contributions.'
@@ -77,26 +70,28 @@ export function ViewHeader({
                                   ? 'Good things happen a little at a time.'
                                   : view === 'balances'
                                     ? 'A clear picture of who owes whom.'
-                                    : 'A plan for the everyday.'}
+                                    : 'Set personal savings goals and track what you’ve put aside.'}
                 </p>
             </div>
-            <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2 pointer-coarse:[&>button[aria-haspopup=dialog]]:min-h-11'>
-                {view !== 'goals' && view !== 'balances' && view !== 'debts' && (
-                    <SelectMenu
-                        value={month}
-                        onValueChange={changeMonth}
-                        items={data.months.map((item) => ({
-                            value: item.value,
-                            label: formatMonth(item.value, data.workspace.locale),
-                        }))}
-                        trigger={{
-                            size: 'sm',
-                            className: 'max-w-full',
-                            'aria-label': 'Select month',
-                        }}
-                        icon={<CalendarDaysIcon aria-hidden='true' />}
-                    />
-                )}
+            <div className='flex max-w-full min-w-0 flex-wrap items-center gap-2'>
+                {view !== 'goals' &&
+                    view !== 'savings' &&
+                    view !== 'balances' &&
+                    view !== 'debts' && (
+                        <SelectMenu
+                            value={month}
+                            onValueChange={changeMonth}
+                            items={data.months.map((item) => ({
+                                value: item.value,
+                                label: formatMonth(item.value, data.workspace.locale),
+                            }))}
+                            trigger={{
+                                className: 'max-w-full',
+                                'aria-label': 'Select month',
+                            }}
+                            icon={<CalendarDaysIcon aria-hidden='true' />}
+                        />
+                    )}
                 {isPersonal && view === 'income' && (
                     <AddIncome
                         month={month}
@@ -106,15 +101,12 @@ export function ViewHeader({
                         onSave={onSaveIncome}
                     />
                 )}
-                {isPersonal && view === 'debts' && (
-                    <AddDebt
+                {(view === 'goals' || view === 'savings') && (
+                    <AddGoal
+                        personal={isPersonal}
                         currency={data.workspace.currency}
-                        onSave={onSaveDebt}
-                        disabled={data.debts.length >= maxTrackedDebts}
+                        onSave={onSaveGoal}
                     />
-                )}
-                {!isPersonal && view === 'goals' && (
-                    <AddGoal currency={data.workspace.currency} onSave={onSaveGoal} />
                 )}
                 {(view === 'overview' || view === 'expenses') && month <= data.asOf.slice(0, 7) && (
                     <AddExpense data={data} month={month} onSave={onSaveExpense} />

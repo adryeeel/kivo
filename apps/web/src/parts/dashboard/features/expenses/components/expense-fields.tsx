@@ -3,9 +3,9 @@ import { SelectMenu } from '@kivo/ui/primitive/select';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldDescription } from '@kivo/ui/primitive/field';
 
-import { categories } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
+import { categories } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
 
 interface Props {
     data: DashboardData;

@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import { setViewport } from '@/tests/helpers/browser';
 
@@ -47,7 +47,13 @@ it('reads the library debt chart through payoff and resets when the monthly plan
         await expect.element(tooltip).toMatchTextContent(date);
     }
     await expect.element(tooltip).toMatchTextContent('August 2028Remaining debt€0');
-    await screen.getByLabelText('Monthly debt budget (EUR)').fill('800');
+    const edit = screen.getByRole('button', { name: 'Edit payoff plan' });
+    await edit.click();
+    const planner = page.getByRole('dialog', { name: 'Build your payoff plan' });
+    await planner.getByLabelText('Monthly debt budget (EUR)').fill('800');
+    await planner.getByRole('button', { name: 'Done' }).click();
+    await expect.element(edit).toHaveFocus();
+    await screen.getByRole('heading', { name: 'Your path to zero' }).hover();
     chart.element().focus();
     await expect.element(tooltip).toMatchTextContent('NowRemaining debt€10,260');
     for (let month = 1; month <= 14; month++) {

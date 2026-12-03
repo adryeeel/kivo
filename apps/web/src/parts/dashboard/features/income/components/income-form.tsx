@@ -13,9 +13,10 @@ import {
     FieldDescription,
 } from '@kivo/ui/primitive/field';
 
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+
 import type { Income } from '../helpers/income';
-import { parseAmount } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
 import {
     validBusinessDate,
     parseNonnegativeAmount,
@@ -108,7 +109,6 @@ export function IncomeForm({
                             { value: 'self-employed', label: 'Self-employed' },
                         ]}
                         trigger={{
-                            size: 'sm',
                             id: `${fieldPrefix}-income-kind`,
                             className: 'w-full *:data-[slot=select-value]:whitespace-normal',
                         }}
@@ -191,9 +191,7 @@ export function IncomeForm({
                 )}
                 {error && <FieldError>{error}</FieldError>}
                 <DialogFooter>
-                    <Button size='sm' type='submit'>
-                        Save sample income
-                    </Button>
+                    <Button type='submit'>Save sample income</Button>
                 </DialogFooter>
             </FieldGroup>
         </form>

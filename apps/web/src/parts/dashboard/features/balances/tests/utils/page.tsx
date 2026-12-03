@@ -1,8 +1,9 @@
 import { render } from 'vitest-browser-react';
 
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+
 import { Balances } from '../../balances';
-import { mockDashboard } from '../../../../const/mock-data';
-import type { DashboardData } from '../../../../helpers/finance';
 
 export function renderBalances(
     data: DashboardData = mockDashboard,

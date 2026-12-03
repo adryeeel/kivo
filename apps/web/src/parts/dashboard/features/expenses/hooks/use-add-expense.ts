@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import type { FormEventHandler } from 'react';
 
-import type { Expense, Category, DashboardData } from '../../../helpers/finance';
-import { categories, equalShares, parseAmount, isExpenseDate } from '../../../helpers/finance';
+import type { Expense, Category, DashboardData } from '@/parts/dashboard/helpers/finance';
+import {
+    categories,
+    equalShares,
+    parseAmount,
+    isExpenseDate,
+} from '@/parts/dashboard/helpers/finance';
 
 export function useAddExpense(data: DashboardData, onSave: (expense: Expense) => void) {
     const [open, setOpen] = useState(false);

@@ -19,10 +19,11 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+
 import type { Debt } from '../helpers/debt';
 import { parseInterestRate } from '../helpers/debt';
-import { parseAmount } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
 
 interface Props {
     debt?: Debt;
@@ -113,7 +114,6 @@ export function DebtEditor({ debt, open, onSave, currency, onOpenChange }: Props
                                     { value: 'instalment', label: 'Instalment plan' },
                                 ]}
                                 trigger={{
-                                    size: 'sm',
                                     id: 'debt-kind',
                                     className:
                                         'w-full *:data-[slot=select-value]:wrap-anywhere *:data-[slot=select-value]:whitespace-normal',
@@ -164,9 +164,7 @@ export function DebtEditor({ debt, open, onSave, currency, onOpenChange }: Props
                         </AmountField>
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
-                            <Button size='sm' type='submit'>
-                                Save sample debt
-                            </Button>
+                            <Button type='submit'>Save sample debt</Button>
                         </DialogFooter>
                     </FieldGroup>
                 </form>

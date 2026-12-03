@@ -3,11 +3,12 @@ import { render } from 'vitest-browser-react';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
+
 import { IncomeAndTaxes } from '../../income-and-taxes';
 import { recordTaxPayment } from '../../helpers/income';
 import { AddIncome } from '../../components/add-income';
-import { mockDashboard } from '../../../../const/mock-data';
-import { mockPersonalDashboard } from '../../../../const/personal-data';
 
 function IncomeSubject() {
     const [data, setData] = useState(() => structuredClone(mockPersonalDashboard));

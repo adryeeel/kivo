@@ -2,7 +2,7 @@ import { it, expect } from 'vitest';
 
 import { renderHome } from './utils/page';
 
-it('explains the product and links to login', async () => {
+it('explains the product and links to the demo and sign-in preview', async () => {
     const screen = await renderHome();
 
     await expect
@@ -10,11 +10,11 @@ it('explains the product and links to login', async () => {
         .toHaveTextContent('Family money, clearer together.');
 
     await expect
-        .element(screen.getByRole('link', { name: 'Get started' }))
+        .element(screen.getByRole('link', { name: 'Sign-in preview' }))
         .toHaveAttribute('href', '/login');
 
     await expect
-        .element(screen.getByRole('link', { name: 'Explore the dashboard' }))
+        .element(screen.getByRole('link', { name: 'Explore the demo' }))
         .toHaveAttribute('href', '/dashboard');
 });
 

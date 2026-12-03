@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest';
 
-import { mockDashboard } from '../../../const/mock-data';
-import { mockPersonalDashboard } from '../../../const/personal-data';
+import { mockDashboard } from '@/parts/dashboard/const/mock-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
 
 import { renderOverview } from './utils/page';
 
@@ -43,4 +43,15 @@ it('does not present expenses as an overspend when no monthly budget exists', as
     await expect.element(summary.getByText('Not set', { exact: true })).toBeVisible();
     await expect.element(summary.getByRole('progressbar')).not.toBeInTheDocument();
     await expect.element(summary.getByText('Over budget', { exact: true })).not.toBeInTheDocument();
+});
+
+it('keeps one-off expenses outside the recurring bill plan', async () => {
+    const screen = await renderOverview();
+    const summary = screen.getByRole('region', { name: 'Monthly spending' });
+
+    await expect.element(summary.getByText('€1,280', { exact: true })).toBeVisible();
+    await expect.element(summary.getByText('€1,012', { exact: true })).toBeVisible();
+    await expect.element(summary.getByText('€268', { exact: true })).toBeVisible();
+    await expect.element(summary.getByText('Bills still due', { exact: true })).toBeVisible();
+    await expect.element(summary.getByRole('progressbar')).not.toBeInTheDocument();
 });

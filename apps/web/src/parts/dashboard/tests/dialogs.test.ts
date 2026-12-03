@@ -13,10 +13,9 @@ it.for([false, true])(
         const trigger = screen.getByRole('banner').getByRole('button', { name: 'Open sidebar' });
 
         await trigger.click();
-        await page
-            .getByRole('dialog', { name: 'Sidebar' })
-            .getByRole('button', { name: 'Help & preview' })
-            .click();
+        const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
+        const help = sidebar.getByRole('button', { name: 'Help & preview' });
+        await help.click();
         const dialog = page.getByRole('dialog', { name: 'About this preview' });
         await expect.element(dialog).toBeVisible();
         const backdrop = document.querySelector('[data-slot="dialog-overlay"]');
@@ -36,6 +35,7 @@ it.for([false, true])(
         expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
         await userEvent.keyboard('{Escape}');
         await expect.element(dialog).not.toBeInTheDocument();
-        await expect.element(trigger).toHaveFocus();
+        await expect.element(sidebar).toBeVisible();
+        await expect.element(help).toHaveFocus();
     },
 );

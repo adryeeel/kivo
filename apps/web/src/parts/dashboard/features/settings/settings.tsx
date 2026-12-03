@@ -1,3 +1,6 @@
+import { useState } from 'react';
+
+import { SelectMenu } from '@kivo/ui/primitive/select';
 import { Separator } from '@kivo/ui/primitive/separator';
 import {
     Dialog,
@@ -9,7 +12,7 @@ import {
 
 import { ThemeSwitch } from '@/components/theme-switch';
 
-import type { DashboardData } from '../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 
 interface Props {
     open: boolean;
@@ -19,9 +22,11 @@ interface Props {
 }
 
 export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Props) {
+    const [language, setLanguage] = useState('en');
+
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent finalFocus={finalFocus}>
+            <DialogContent finalFocus={finalFocus} forceBackdrop>
                 <DialogHeader>
                     <DialogTitle>Settings</DialogTitle>
                     <DialogDescription>
@@ -29,8 +34,31 @@ export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Prop
                     </DialogDescription>
                 </DialogHeader>
                 <div className='flex flex-wrap items-center justify-between gap-3'>
-                    <span className='font-medium'>Appearance</span>
-                    <ThemeSwitch />
+                    <label htmlFor='settings-appearance' className='font-medium'>
+                        Appearance
+                    </label>
+                    <ThemeSwitch selectId='settings-appearance' />
+                </div>
+                <div className='flex flex-col gap-1.5'>
+                    <div className='flex flex-wrap items-center justify-between gap-3'>
+                        <label htmlFor='settings-language' className='font-medium'>
+                            Language
+                        </label>
+                        <SelectMenu
+                            value={language}
+                            onValueChange={(value) => {
+                                if (value) setLanguage(value);
+                            }}
+                            items={[
+                                { value: 'en', label: 'English' },
+                                { value: 'pt', label: 'Português' },
+                            ]}
+                            trigger={{ className: 'w-36', id: 'settings-language' }}
+                        />
+                    </div>
+                    <p className='text-muted-foreground text-xs'>
+                        Language selection is a preview.
+                    </p>
                 </div>
                 <Separator />
                 <dl className='flex flex-col gap-4 text-sm'>

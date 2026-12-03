@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { cn } from '@kivo/ui/lib/utils';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
@@ -6,6 +8,7 @@ import {
     Line,
     XAxis,
     YAxis,
+    BarChart,
     ChartTooltip,
     ComposedChart,
     CartesianGrid,
@@ -13,11 +16,11 @@ import {
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
 
-import type { DashboardData } from '../../../helpers/finance';
-import { formatMoney, formatMonth } from '../../../helpers/finance';
-import { ChartTooltipRow } from '../../../components/chart-tooltip-row';
-import { SpendingChangeBadge } from '../../insights/components/spending-change-badge';
-import { getOverviewHistory, getRollingSpending } from '../helpers/get-overview-history';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+import { ChartTooltipRow } from '@/parts/dashboard/components/chart-tooltip-row';
+
+import { getOverviewHistory } from '../helpers/get-overview-history';
 
 interface Props {
     data: DashboardData;
@@ -26,35 +29,28 @@ interface Props {
 }
 
 export function MonthlyActivity({ data, month, family }: Props) {
+    const [readout, setReadout] = useState<HTMLDivElement | null>(null);
     const isPersonal = data.workspace.kind === 'personal';
     const points = getOverviewHistory(data, family, month);
     const selected = points.at(-1);
-    const money = (amount: number) => formatMoney(amount, data.workspace);
-    const shortMonth = (value: string) =>
-        new Intl.DateTimeFormat(data.workspace.locale, { month: 'short', timeZone: 'UTC' }).format(
-            new Date(`${value}-01T12:00:00Z`),
-        );
-    const end = new Date(`${month}-01T12:00:00Z`);
-    end.setUTCMonth(end.getUTCMonth() + 1, 0);
-    const through =
-        end.toISOString().slice(0, 10) < data.asOf ? end.toISOString().slice(0, 10) : data.asOf;
-    const rolling = getRollingSpending(data.expenses, through);
+    const { workspace } = data;
+    const money = (amount: number) => formatMoney(amount, workspace);
+    const monthFormat = new Intl.DateTimeFormat(workspace.locale, {
+        month: 'short',
+        timeZone: 'UTC',
+    });
+    const shortMonth = (value: string) => monthFormat.format(new Date(`${value}-01T12:00:00Z`));
+    const formatLabel = (value: unknown) =>
+        typeof value === 'string' ? formatMonth(value, workspace.locale) : '';
+    const Chart = isPersonal ? BarChart : ComposedChart;
     const config = {
-        budget: { label: 'Monthly budget', color: 'var(--muted-foreground)' },
+        agreed: { color: 'var(--chart-1)', label: 'Agreed contributions' },
         income: { color: 'var(--chart-1)', label: 'Income after withholding' },
         spending: {
             color: 'var(--chart-2)',
-            label: isPersonal ? 'Private + family share' : 'Family expenses',
+            label: isPersonal ? 'Private + family share' : 'Total spent',
         },
     };
-    const formatTooltip = (value: unknown, name: unknown) => (
-        <ChartTooltipRow
-            label={config[name as keyof typeof config]?.label}
-            value={typeof value === 'number' ? money(value) : 'Not recorded'}
-        />
-    );
-    const formatLabel = (value: unknown) =>
-        typeof value === 'string' ? formatMonth(value, data.workspace.locale) : '';
 
     return (
         <Card size='sm' variant='outline'>
@@ -65,52 +61,44 @@ export function MonthlyActivity({ data, month, family }: Props) {
                 <CardDescription>
                     {isPersonal
                         ? 'After withholding, with your family share included in spending.'
-                        : 'Recorded spending against the household budget.'}
+                        : 'Monthly spending and agreed contributions.'}
                 </CardDescription>
             </CardHeader>
-            <CardContent className='flex min-w-0 flex-col gap-7'>
+            <CardContent className='@container flex min-w-0 flex-col gap-5'>
                 {selected ? (
                     <>
-                        <div className='flex flex-col gap-1.5'>
-                            <p className='text-muted-foreground text-sm'>
-                                {isPersonal ? 'Income less spending' : 'Last 30 days'}
-                            </p>
-                            <div className='flex flex-wrap items-center gap-x-3 gap-y-2'>
-                                <p className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
-                                    {money(
-                                        isPersonal
-                                            ? selected.income - selected.spending
-                                            : rolling.current,
-                                    )}
+                        {isPersonal && (
+                            <div className='flex flex-col gap-1.5'>
+                                <p className='text-muted-foreground text-sm'>
+                                    Income less spending
                                 </p>
-                                {!isPersonal && (
-                                    <SpendingChangeBadge
-                                        current={rolling.current}
-                                        previous={rolling.previous}
-                                        comparisonPeriod='the previous 30 days'
-                                    />
-                                )}
+                                <p className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
+                                    {money((selected.income ?? 0) - selected.spending)}
+                                </p>
                             </div>
-                        </div>
+                        )}
                         <figure
+                            className={cn(
+                                'w-full min-w-0',
+                                isPersonal
+                                    ? 'mx-auto max-w-md'
+                                    : 'grid items-start gap-4 @min-[52rem]:grid-cols-[minmax(0,1fr)_19rem]',
+                            )}
                             aria-label={
                                 isPersonal
                                     ? 'Monthly income and spending'
-                                    : 'Monthly family expenses and budget'
+                                    : 'Monthly spending and agreed contributions'
                             }
                         >
-                            <div className='text-muted-foreground mb-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
-                                <span className='inline-flex items-center gap-2'>
-                                    <span
-                                        className={cn(
-                                            'bg-chart-2',
-                                            isPersonal ? 'size-2 rounded-sm' : 'h-0.5 w-3',
-                                        )}
-                                        aria-hidden='true'
-                                    />
-                                    Spending
-                                </span>
-                                {isPersonal ? (
+                            {isPersonal && (
+                                <div className='text-muted-foreground mb-2 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
+                                    <span className='inline-flex items-center gap-2'>
+                                        <span
+                                            className='bg-chart-2 size-2 rounded-sm'
+                                            aria-hidden='true'
+                                        />
+                                        Spending
+                                    </span>
                                     <span className='inline-flex items-center gap-2'>
                                         <span
                                             className='bg-chart-1 size-2 rounded-sm'
@@ -118,18 +106,16 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                         />
                                         Income
                                     </span>
-                                ) : (
-                                    <span className='inline-flex items-center gap-2'>
-                                        <span
-                                            className='border-muted-foreground w-3 border-t-2 border-dashed'
-                                            aria-hidden='true'
-                                        />
-                                        Budget
-                                    </span>
+                                </div>
+                            )}
+                            <ChartContainer
+                                config={config}
+                                className={cn(
+                                    'w-full min-w-0 [touch-action:pan-y_pinch-zoom]',
+                                    isPersonal ? 'h-52' : 'h-56',
                                 )}
-                            </div>
-                            <ChartContainer config={config} className='h-52 w-full'>
-                                <ComposedChart
+                            >
+                                <Chart
                                     accessibilityLayer
                                     aria-label={
                                         isPersonal
@@ -137,89 +123,146 @@ export function MonthlyActivity({ data, month, family }: Props) {
                                             : 'Family expense history'
                                     }
                                     data={points}
-                                    margin={{ top: 12, left: 16, right: 16, bottom: 8 }}
-                                    style={{ touchAction: 'pan-y pinch-zoom' }}
+                                    barGap={2}
+                                    barCategoryGap='12%'
+                                    margin={{
+                                        top: 8,
+                                        bottom: 0,
+                                        left: isPersonal ? 4 : 16,
+                                        right: isPersonal ? 4 : 16,
+                                    }}
                                 >
                                     <CartesianGrid vertical={false} strokeDasharray='3 5' />
-                                    <XAxis dataKey='month' hide />
-                                    <YAxis hide domain={[0, 'auto']} />
-                                    <ChartTooltip
-                                        isAnimationActive={false}
-                                        content={
-                                            <ChartTooltipContent
-                                                formatter={formatTooltip}
-                                                labelFormatter={formatLabel}
-                                            />
-                                        }
+                                    <XAxis
+                                        dataKey='month'
+                                        tickFormatter={shortMonth}
+                                        tick={{ fill: 'var(--muted-foreground)' }}
+                                        tickLine={false}
+                                        axisLine={false}
+                                        tickMargin={8}
+                                        interval={isPersonal ? undefined : 0}
                                     />
+                                    <YAxis hide domain={[0, 'auto']} />
                                     {isPersonal ? (
                                         <>
-                                            <Bar
-                                                dataKey='income'
-                                                fill='var(--color-income)'
-                                                radius={[4, 4, 0, 0]}
-                                                maxBarSize={40}
+                                            <ChartTooltip
                                                 isAnimationActive={false}
+                                                content={
+                                                    <ChartTooltipContent
+                                                        formatter={(value, name) => (
+                                                            <ChartTooltipRow
+                                                                label={
+                                                                    config[
+                                                                        name as keyof typeof config
+                                                                    ]?.label
+                                                                }
+                                                                value={
+                                                                    typeof value === 'number'
+                                                                        ? money(value)
+                                                                        : 'No data'
+                                                                }
+                                                            />
+                                                        )}
+                                                        labelFormatter={formatLabel}
+                                                    />
+                                                }
                                             />
-                                            <Bar
-                                                dataKey='spending'
-                                                fill='var(--color-spending)'
-                                                radius={[4, 4, 0, 0]}
-                                                maxBarSize={40}
-                                                isAnimationActive={false}
-                                            />
+                                            {(['spending', 'income'] as const).map((key) => (
+                                                <Bar
+                                                    key={key}
+                                                    dataKey={key}
+                                                    fill={`var(--color-${key})`}
+                                                    radius={[3, 3, 0, 0]}
+                                                    isAnimationActive={false}
+                                                />
+                                            ))}
                                         </>
                                     ) : (
                                         <>
+                                            {readout && (
+                                                <ChartTooltip
+                                                    active
+                                                    defaultIndex={points.length - 1}
+                                                    filterNull={false}
+                                                    isAnimationActive={false}
+                                                    portal={readout}
+                                                    wrapperStyle={{ visibility: 'visible' }}
+                                                    cursor={{
+                                                        strokeDasharray: '3 3',
+                                                        stroke: 'var(--border)',
+                                                    }}
+                                                    content={({ label }) => {
+                                                        const activeMonth =
+                                                            typeof label === 'string'
+                                                                ? label
+                                                                : selected.month;
+                                                        const point = points.find(
+                                                            (entry) => entry.month === activeMonth,
+                                                        );
+                                                        return (
+                                                            <MonthlySpendingReadout
+                                                                month={formatLabel(activeMonth)}
+                                                                point={point}
+                                                                money={money}
+                                                            />
+                                                        );
+                                                    }}
+                                                />
+                                            )}
                                             <Area
-                                                type='monotone'
                                                 dataKey='spending'
-                                                stroke='var(--color-spending)'
                                                 fill='var(--color-spending)'
-                                                fillOpacity={0.12}
+                                                fillOpacity={0.14}
+                                                stroke='var(--color-spending)'
                                                 strokeWidth={2.5}
-                                                dot={{ r: 3 }}
+                                                dot={{
+                                                    r: 3,
+                                                    strokeWidth: 0,
+                                                    fill: 'var(--color-spending)',
+                                                }}
+                                                activeDot={{ r: 5 }}
                                                 isAnimationActive={false}
                                             />
                                             <Line
-                                                type='linear'
-                                                dataKey='budget'
-                                                stroke='var(--color-budget)'
-                                                strokeDasharray='5 5'
+                                                dataKey='agreed'
+                                                stroke='var(--color-agreed)'
                                                 strokeWidth={2}
-                                                dot={points.length === 1}
+                                                strokeDasharray='5 4'
+                                                dot={{
+                                                    r: 3,
+                                                    strokeWidth: 0,
+                                                    fill: 'var(--color-agreed)',
+                                                }}
+                                                activeDot={{ r: 5 }}
                                                 isAnimationActive={false}
                                             />
                                         </>
                                     )}
-                                </ComposedChart>
+                                </Chart>
                             </ChartContainer>
-                            <div
-                                className={cn(
-                                    'text-muted-foreground mt-1 flex gap-2 text-sm',
-                                    isPersonal || points.length === 1
-                                        ? 'justify-around'
-                                        : 'justify-between',
-                                )}
-                                aria-hidden='true'
-                            >
-                                {points.map((point) => (
-                                    <span key={point.month}>{shortMonth(point.month)}</span>
-                                ))}
-                            </div>
-                            {isPersonal && (
-                                <figcaption className='text-muted-foreground mt-4 text-sm leading-6'>
-                                    Before debt and tax payments.
-                                </figcaption>
+                            {!isPersonal && (
+                                <div
+                                    ref={setReadout}
+                                    className='min-w-0 @min-[52rem]:col-start-2 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1'
+                                />
                             )}
+                            <figcaption
+                                className={cn(
+                                    'text-muted-foreground text-sm leading-6',
+                                    isPersonal && 'mt-2',
+                                )}
+                            >
+                                {isPersonal
+                                    ? 'Before debt and tax payments.'
+                                    : 'Swipe, hover, or use the arrow keys to explore months.'}
+                            </figcaption>
                             <ul className='sr-only'>
                                 {points.map((point) => (
                                     <li key={point.month}>
-                                        {formatMonth(point.month, data.workspace.locale)}: spending{' '}
-                                        {money(point.spending)};{' '}
-                                        {isPersonal
-                                            ? `income ${money(point.income)}`
-                                            : `budget ${money(point.budget)}`}
+                                        {formatLabel(point.month)}:{' '}
+                                        {point.recurring === undefined
+                                            ? `spending ${money(point.spending)}, income ${money(point.income)}`
+                                            : `total spent ${money(point.spending)}, recurring bills ${money(point.recurring)}, one-off expenses ${money(point.oneOff)}, agreed contributions ${point.agreed === null ? 'not set' : money(point.agreed)}`}
                                         .
                                     </li>
                                 ))}
@@ -233,5 +276,63 @@ export function MonthlyActivity({ data, month, family }: Props) {
                 )}
             </CardContent>
         </Card>
+    );
+}
+
+interface ReadoutProps {
+    month: string;
+    point?: ReturnType<typeof getOverviewHistory>[number];
+    money: (amount: number) => string;
+}
+
+function MonthlySpendingReadout({ month, point, money }: ReadoutProps) {
+    const agreed = point?.agreed;
+    return (
+        // Announce the full readout, which contains definition lists.
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
+        <div role='status' className='bg-muted/45 grid gap-2.5 rounded-lg border p-3 text-sm'>
+            <p className='font-medium'>{month}</p>
+            <dl className='grid grid-cols-2 gap-x-3 gap-y-1'>
+                <div className='row-span-2 grid min-w-0 grid-rows-subgrid'>
+                    <dt className='text-muted-foreground flex items-center gap-1.5'>
+                        <span
+                            className='border-chart-2 w-3 shrink-0 border-t-2'
+                            aria-hidden='true'
+                        />
+                        Total spent
+                    </dt>
+                    <dd className='font-semibold tabular-nums'>
+                        {point ? money(point.spending) : 'No data'}
+                    </dd>
+                </div>
+                <div className='row-span-2 grid min-w-0 grid-rows-subgrid'>
+                    <dt className='text-muted-foreground flex items-center gap-1.5'>
+                        <span
+                            className='border-chart-1 w-3 shrink-0 border-t-2 border-dashed'
+                            aria-hidden='true'
+                        />
+                        Agreed contributions
+                    </dt>
+                    <dd className='font-semibold tabular-nums'>
+                        {agreed === undefined ? '—' : agreed === null ? 'Not set' : money(agreed)}
+                    </dd>
+                </div>
+            </dl>
+            <dl className='grid grid-cols-2 gap-x-3 gap-y-1 border-t pt-2.5'>
+                {(
+                    [
+                        ['Recurring bills', point?.recurring],
+                        ['One-off expenses', point?.oneOff],
+                    ] as const
+                ).map(([label, amount]) => (
+                    <div className='row-span-2 grid min-w-0 grid-rows-subgrid' key={label}>
+                        <dt className='text-muted-foreground'>{label}</dt>
+                        <dd className='tabular-nums'>
+                            {amount === undefined ? '—' : money(amount)}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
     );
 }

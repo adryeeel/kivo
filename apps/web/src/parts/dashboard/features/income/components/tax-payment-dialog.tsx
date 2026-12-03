@@ -12,10 +12,11 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-import type { DashboardData } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+import { parseAmount, formatMoney } from '@/parts/dashboard/helpers/finance';
+
 import type { TaxNotice, TaxPayment } from '../helpers/income';
-import { parseAmount, formatMoney } from '../../../helpers/finance';
 import { outstandingTax, recordTaxPayment, validBusinessDate } from '../helpers/income';
 
 export function TaxPaymentDialog({
@@ -95,9 +96,7 @@ export function TaxPaymentDialog({
                         </Field>
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
-                            <Button size='sm' type='submit'>
-                                Record sample payment
-                            </Button>
+                            <Button type='submit'>Record sample payment</Button>
                         </DialogFooter>
                     </FieldGroup>
                 </form>

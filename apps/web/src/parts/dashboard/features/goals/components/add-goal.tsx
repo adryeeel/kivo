@@ -15,16 +15,17 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-import type { Goal } from '../../../helpers/finance';
-import { parseAmount } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
+import type { Goal } from '@/parts/dashboard/helpers/finance';
+import { parseAmount } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
 
 interface Props {
     currency: string;
+    personal?: boolean;
     onSave: (goal: Goal) => void;
 }
 
-export function AddGoal({ onSave, currency }: Props) {
+export function AddGoal({ onSave, currency, personal = false }: Props) {
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<'name' | 'target' | null>(null);
 
@@ -59,7 +60,7 @@ export function AddGoal({ onSave, currency }: Props) {
 
     return (
         <Dialog open={open} onOpenChange={changeOpen}>
-            <DialogTrigger render={<Button size='sm' />}>
+            <DialogTrigger render={<Button />}>
                 <PlusIcon data-icon='inline-start' aria-hidden='true' />
                 Add goal
             </DialogTrigger>
@@ -67,7 +68,9 @@ export function AddGoal({ onSave, currency }: Props) {
                 <DialogHeader>
                     <DialogTitle>Add goal</DialogTitle>
                     <DialogDescription>
-                        Set a shared savings target for your family.
+                        {personal
+                            ? 'Set a savings target that stays in your Personal space.'
+                            : 'Set a shared savings target for your family.'}
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleSubmit}>
@@ -105,9 +108,7 @@ export function AddGoal({ onSave, currency }: Props) {
                             <Textarea id='goal-description' name='description' maxLength={200} />
                         </Field>
                         <DialogFooter>
-                            <Button size='sm' type='submit'>
-                                Create goal
-                            </Button>
+                            <Button type='submit'>Create goal</Button>
                         </DialogFooter>
                     </FieldGroup>
                 </form>

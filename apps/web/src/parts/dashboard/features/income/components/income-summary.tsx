@@ -1,5 +1,6 @@
-import type { DashboardData } from '../../../helpers/finance';
-import { formatMoney, formatMonth } from '../../../helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { formatMoney, formatMonth } from '@/parts/dashboard/helpers/finance';
+
 import { outstandingTax, incomeAfterWithholding } from '../helpers/income';
 
 interface Props {

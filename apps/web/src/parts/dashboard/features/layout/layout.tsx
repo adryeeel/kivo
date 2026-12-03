@@ -4,13 +4,14 @@ import { SidebarInset, SidebarProvider } from '@kivo/ui/primitive/sidebar';
 
 import { PreviewBanner } from '@/components/preview-banner';
 
-import { DashboardHeader } from '../header';
-import { DashboardSignIn } from '../sign-in';
-import { DashboardSidebar } from '../sidebar';
-import { PreviewHelp } from '../preview-help';
-import { DashboardSettings } from '../settings';
-import type { View } from '../../const/navigation';
-import type { Hub, DashboardSnapshot } from '../../helpers/finance';
+import type { View } from '@/parts/dashboard/const/navigation';
+import { DashboardHeader } from '@/parts/dashboard/features/header';
+import { DashboardSignIn } from '@/parts/dashboard/features/sign-in';
+import { DashboardSidebar } from '@/parts/dashboard/features/sidebar';
+import { PreviewHelp } from '@/parts/dashboard/features/preview-help';
+import { DashboardSettings } from '@/parts/dashboard/features/settings';
+import type { Hub, DashboardSnapshot } from '@/parts/dashboard/helpers/finance';
+import type { DashboardNotification } from '@/parts/dashboard/helpers/dashboard-notifications';
 
 import { useDashboardLayout } from './hooks/use-dashboard-layout';
 
@@ -18,12 +19,21 @@ interface Props {
     hub: Hub;
     view: View;
     spaces: DashboardSnapshot;
+    notifications: DashboardNotification[];
     children: ReactNode;
     onNavigate: (hub: Hub, view: View) => void;
     onReset: () => void;
 }
 
-export function DashboardLayout({ hub, view, spaces, onReset, children, onNavigate }: Props) {
+export function DashboardLayout({
+    hub,
+    view,
+    spaces,
+    onReset,
+    children,
+    onNavigate,
+    notifications,
+}: Props) {
     return (
         <>
             <PreviewBanner subtle />
@@ -40,6 +50,7 @@ export function DashboardLayout({ hub, view, spaces, onReset, children, onNaviga
                     hub={hub}
                     view={view}
                     spaces={spaces}
+                    notifications={notifications}
                     onReset={onReset}
                     onNavigate={onNavigate}
                 >
@@ -50,7 +61,15 @@ export function DashboardLayout({ hub, view, spaces, onReset, children, onNaviga
     );
 }
 
-function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Props) {
+function DashboardFrame({
+    hub,
+    view,
+    spaces,
+    onReset,
+    children,
+    onNavigate,
+    notifications,
+}: Props) {
     const layout = useDashboardLayout();
 
     return (
@@ -67,9 +86,28 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                 spaces={spaces}
                 onNavigate={onNavigate}
                 onSettings={layout.openSettings}
-                onAccount={layout.openAccount}
+                onManageSpaces={layout.openManageSpaces}
                 onHelp={layout.openHelp}
-            />
+            >
+                <DashboardSettings
+                    data={spaces[hub]}
+                    open={layout.panelOpen && layout.panel === 'settings'}
+                    onOpenChange={layout.setPanelOpen}
+                    finalFocus={layout.finalFocus}
+                />
+                <DashboardSignIn
+                    open={layout.panelOpen && layout.panel === 'spaces'}
+                    anchor={layout.panelTrigger}
+                    onOpenChange={layout.setPanelOpen}
+                    finalFocus={layout.finalFocus}
+                />
+                <PreviewHelp
+                    open={layout.panelOpen && layout.panel === 'help'}
+                    onOpenChange={layout.setPanelOpen}
+                    onReset={onReset}
+                    finalFocus={layout.finalFocus}
+                />
+            </DashboardSidebar>
             <SidebarInset
                 id='dashboard-main'
                 className='min-w-0 overflow-hidden md:rounded-xl md:border md:shadow-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0'
@@ -78,6 +116,7 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                     data={spaces[hub]}
                     hub={hub}
                     view={view}
+                    notifications={notifications}
                     sidebarTrigger={layout.sidebarTrigger}
                 />
                 <div
@@ -87,23 +126,6 @@ function DashboardFrame({ hub, view, spaces, onReset, children, onNavigate }: Pr
                     <div className='flex min-w-0 flex-col gap-6'>{children}</div>
                 </div>
             </SidebarInset>
-            <DashboardSettings
-                data={spaces[hub]}
-                open={layout.panelOpen && layout.panel === 'settings'}
-                onOpenChange={layout.setPanelOpen}
-                finalFocus={layout.finalFocus}
-            />
-            <DashboardSignIn
-                open={layout.panelOpen && layout.panel === 'sign-in'}
-                onOpenChange={layout.setPanelOpen}
-                finalFocus={layout.finalFocus}
-            />
-            <PreviewHelp
-                open={layout.panelOpen && layout.panel === 'help'}
-                onOpenChange={layout.setPanelOpen}
-                onReset={onReset}
-                finalFocus={layout.finalFocus}
-            />
         </>
     );
 }

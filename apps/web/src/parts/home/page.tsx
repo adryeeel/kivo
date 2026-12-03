@@ -24,23 +24,23 @@ export function HomePage() {
                         </p>
                         <div className='flex max-w-full flex-wrap items-center gap-3'>
                             <Link
-                                href='/login'
+                                href='/dashboard'
                                 className={buttonVariants({
                                     className: 'max-w-full whitespace-normal',
                                 })}
                             >
-                                Get started{' '}
+                                Explore the demo{' '}
                                 <ArrowRightIcon aria-hidden='true' data-icon='inline-end' />
                             </Link>
                             <Link
-                                href='/dashboard'
+                                href='/login'
                                 className={buttonVariants({
                                     variant: 'outline',
                                     className:
-                                        'h-auto min-h-11 max-w-full py-2.5 text-center whitespace-normal wrap-anywhere',
+                                        'max-w-full text-center whitespace-normal wrap-anywhere',
                                 })}
                             >
-                                Explore the dashboard
+                                Sign-in preview
                             </Link>
                         </div>
                     </div>

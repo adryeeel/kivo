@@ -14,24 +14,33 @@ import {
     ChartNoAxesCombinedIcon,
 } from '@kivo/ui/icons/symbols';
 
-export const navigation = [
-    { id: 'overview', label: 'Overview', icon: LayoutDashboardIcon },
-    { id: 'expenses', label: 'Expenses', icon: ReceiptTextIcon },
-    { id: 'balances', icon: WalletIcon, label: 'Balances' },
-    { id: 'goals', label: 'Goals', icon: TargetIcon },
-    { id: 'budget', label: 'Budget', icon: PiggyBankIcon },
-    { id: 'insights', label: 'Insights', icon: ChartNoAxesCombinedIcon },
-    { id: 'debts', label: 'Debts', icon: CreditCardIcon },
-    { id: 'income', icon: BanknoteIcon, label: 'Income & taxes' },
-] as const;
+export const navigation = {
+    goals: { id: 'goals', label: 'Goals', icon: TargetIcon },
+    debts: { id: 'debts', label: 'Debts', icon: CreditCardIcon },
+    savings: { id: 'savings', label: 'Savings', icon: PiggyBankIcon },
+    balances: { id: 'balances', icon: WalletIcon, label: 'Balances' },
+    income: { id: 'income', icon: BanknoteIcon, label: 'Income & taxes' },
+    expenses: { id: 'expenses', label: 'Expenses', icon: ReceiptTextIcon },
+    overview: { id: 'overview', label: 'Overview', icon: LayoutDashboardIcon },
+    insights: { id: 'insights', label: 'Insights', icon: ChartNoAxesCombinedIcon },
+} as const;
 
-export type View = (typeof navigation)[number]['id'];
+export type View = keyof typeof navigation;
+
+export const navigationGroupsByHub = {
+    family: [
+        [navigation.overview, navigation.expenses, navigation.balances],
+        [navigation.goals, navigation.insights],
+    ],
+    personal: [
+        [navigation.overview, navigation.expenses, navigation.savings],
+        [navigation.income, navigation.debts, navigation.insights],
+    ],
+};
 
 export const navigationByHub = {
-    personal: navigation.filter((item) => item.id !== 'balances' && item.id !== 'goals'),
-    family: navigation.filter(
-        (item) => item.id !== 'debts' && item.id !== 'income' && item.id !== 'budget',
-    ),
+    family: navigationGroupsByHub.family.flat(),
+    personal: navigationGroupsByHub.personal.flat(),
 };
 
 export const categoryIcons = {
@@ -42,3 +51,5 @@ export const categoryIcons = {
     Transport: TrainFrontIcon,
     Groceries: ShoppingBasketIcon,
 };
+
+export type PaymentReview = { view: 'debts'; month: string } | { view: 'income'; noticeId: string };

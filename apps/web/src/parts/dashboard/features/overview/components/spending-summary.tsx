@@ -9,10 +9,10 @@ import {
     CardDescription,
 } from '@kivo/ui/primitive/card';
 
-import { formatMoney } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
-import type { getMonthlySpending } from '../../../helpers/monthly-spending';
-import { SpendingChangeBadge } from '../../insights/components/spending-change-badge';
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import type { getMonthlySpending } from '@/parts/dashboard/helpers/monthly-spending';
+import { SpendingChangeBadge } from '@/parts/dashboard/features/insights/components/spending-change-badge';
 
 interface Props {
     data: DashboardData;
@@ -40,7 +40,6 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                     </div>
                     <CardAction className='-mt-1.5 -mr-3 max-w-full'>
                         <Button
-                            size='sm'
                             variant='ghost'
                             className='max-w-full whitespace-normal'
                             onClick={onBudget}
@@ -90,7 +89,7 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                             )}
                         </div>
                     </dl>
-                    {budget > 0 && (
+                    {!householdPlan && budget > 0 && (
                         <Progress value={Math.min(budgetSpent, budget)} max={budget}>
                             <ProgressLabel>Monthly budget</ProgressLabel>
                             <ProgressValue>
@@ -99,6 +98,27 @@ export function SpendingSummary({ data, spending, onBudget }: Props) {
                         </Progress>
                     )}
                     <dl className='flex flex-col gap-3 border-t pt-4 text-sm'>
+                        {householdPlan && (
+                            <>
+                                <div className='flex flex-wrap justify-between gap-2'>
+                                    <dt className='text-muted-foreground'>Bills paid</dt>
+                                    <dd className='flex flex-col items-end gap-0.5 text-right tabular-nums'>
+                                        <span className='font-semibold'>
+                                            {money(householdPlan.paid)}
+                                        </span>
+                                        <span className='text-muted-foreground text-xs'>
+                                            {money(householdPlan.planned)} planned
+                                        </span>
+                                    </dd>
+                                </div>
+                                <div className='flex flex-wrap justify-between gap-2'>
+                                    <dt className='text-muted-foreground'>One-off expenses</dt>
+                                    <dd className='font-medium tabular-nums'>
+                                        {money(householdPlan.oneOff)}
+                                    </dd>
+                                </div>
+                            </>
+                        )}
                         {isPersonal && (
                             <div className='flex flex-wrap justify-between gap-2'>
                                 <dt className='text-muted-foreground'>Private spending</dt>

@@ -6,6 +6,10 @@ Read [Application structure](../architecture/application.md) for placement and [
 
 Give components one recognizable responsibility. Extract a part when its markup, state or behavior makes the parent harder to follow. Do not extract a prop-forwarding wrapper or split a file to satisfy a line count. Prefer existing code, native HTML/CSS and installed dependencies before adding new code or libraries.
 
+Keep page composition, domain calculations and state updates in their owning features. Put shared calculations in one place when two views depend on the same result. Keep state near the interaction and derive display values from the records already available. When an update depends on the previous value, apply it to the latest state at the write boundary.
+
+Keep the production path easy to trace from its normal entry point. Remove obsolete routes, adapters and test-only component modes when a feature moves. Add an abstraction or dependency when it eliminates a concrete problem in the current change.
+
 Use named function components and local `interface Props`; default exports are for framework entry points. Top-level helpers and hooks use function declarations. Use arrow functions for nested callbacks and handlers; keep nested function declarations only when their behavior requires them. Review this convention when changing code. Keep server components as the default and mark the smallest browser boundary with `'use client'`.
 
 Define event handlers before their owning JSX return or in a feature hook. Pass an existing callback directly when it already matches the component contract; keep validation and multi-step interaction logic out of JSX props.

@@ -1,10 +1,11 @@
 'use client';
 
-import { ViewHeader } from './features/toolbar';
+import { ViewHeader } from '@/parts/dashboard/features/toolbar';
+import { DashboardLayout } from '@/parts/dashboard/features/layout';
+import { useDashboard } from '@/parts/dashboard/hooks/use-dashboard';
+import type { DashboardSnapshot } from '@/parts/dashboard/helpers/finance';
+
 import { DashboardView } from './dashboard-view';
-import { DashboardLayout } from './features/layout';
-import { useDashboard } from './hooks/use-dashboard';
-import type { DashboardSnapshot } from './helpers/finance';
 
 interface Props {
     initialData: DashboardSnapshot;
@@ -18,6 +19,7 @@ export function Dashboard({ initialData }: Props) {
             hub={dashboard.hub}
             view={dashboard.view}
             spaces={dashboard.spaces}
+            notifications={dashboard.notifications}
             onNavigate={dashboard.navigateHub}
             onReset={dashboard.reset}
         >
@@ -27,7 +29,6 @@ export function Dashboard({ initialData }: Props) {
                 month={dashboard.month}
                 onMonthChange={dashboard.changeMonth}
                 onSaveExpense={dashboard.saveExpense}
-                onSaveDebt={dashboard.saveDebt}
                 onSaveGoal={dashboard.saveGoal}
                 onSaveIncome={dashboard.saveIncome}
             />

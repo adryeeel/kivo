@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 
 import { setViewport } from '@/tests/helpers/browser';
 
-import type { Expense } from '../../../helpers/finance';
+import type { Expense } from '@/parts/dashboard/helpers/finance';
 
 import { renderExpenses } from './utils/page';
 

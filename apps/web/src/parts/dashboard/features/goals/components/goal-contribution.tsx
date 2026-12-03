@@ -5,7 +5,7 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-import type { Goal } from '../../../helpers/finance';
+import type { Goal } from '@/parts/dashboard/helpers/finance';
 
 import { GoalContributionForm } from './goal-contribution-form';
 

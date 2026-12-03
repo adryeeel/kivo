@@ -20,6 +20,8 @@ Read [site constants](apps/web/src/const/site.ts) for site preferences. `apps/we
 
 ## Working rules
 
+For implementation and review, follow [Code conventions](docs/quality/code.md#components-and-data) and [Design components](docs/design/components.md#composition-and-layout).
+
 Run commands from the repository root unless stated otherwise. Follow `.node-version` and the pinned package manager. Read the touched code and its callers before changing it. Preserve unrelated work, prefer existing patterns, and add only the structure the task needs. Keep server components as the default.
 
 Facts belong in configuration or `docs/`; portable roles and procedures live in `agents/`. Update references and guidance made inaccurate by a change. Use the [docs skill](agents/skills/docs/SKILL.md) when changing documentation or instructions. Use the `agents` commit scope for this file and the agent kit.

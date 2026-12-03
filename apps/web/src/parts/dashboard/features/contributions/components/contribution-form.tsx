@@ -3,10 +3,10 @@ import { useId, useState } from 'react';
 import { Button } from '@kivo/ui/primitive/button';
 import { FieldGroup, FieldError } from '@kivo/ui/primitive/field';
 
-import { formatMonth } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
-import { AmountField } from '../../../components/amount-field';
-import { parseNonnegativeAmount } from '../../income/helpers/income';
+import { formatMonth } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
+import { AmountField } from '@/parts/dashboard/components/amount-field';
+import { parseNonnegativeAmount } from '@/parts/dashboard/features/income/helpers/income';
 
 interface Props {
     data: DashboardData;
@@ -53,17 +53,10 @@ export function ContributionForm({ data, month, yours, onCancel, onChange }: Pro
                     {error && <FieldError id={`${inputId}-error`}>{error}</FieldError>}
                 </AmountField>
                 <div className='flex flex-wrap justify-end gap-2'>
-                    <Button
-                        size='sm'
-                        variant='ghost'
-                        className='pointer-coarse:min-h-11'
-                        onClick={onCancel}
-                    >
+                    <Button variant='ghost' onClick={onCancel}>
                         Cancel
                     </Button>
-                    <Button size='sm' type='submit' className='pointer-coarse:min-h-11'>
-                        Share sample contribution
-                    </Button>
+                    <Button type='submit'>Share sample contribution</Button>
                 </div>
             </FieldGroup>
         </form>

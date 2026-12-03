@@ -3,7 +3,7 @@ import { page } from 'vitest/browser';
 
 import { setViewport } from '@/tests/helpers/browser';
 
-import { mockPersonalDashboard } from '../../../const/personal-data';
+import { mockPersonalDashboard } from '@/parts/dashboard/const/personal-data';
 
 import { renderExpenses } from './utils/page';
 

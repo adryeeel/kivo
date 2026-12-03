@@ -1,9 +1,15 @@
 import { cn } from '@kivo/ui/lib/utils';
 import { Button } from '@kivo/ui/primitive/button';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@kivo/ui/primitive/collapsible';
+
+import { formatMoney } from '@/parts/dashboard/helpers/finance';
+import type { DashboardData } from '@/parts/dashboard/helpers/finance';
 
 import type { TaxNotice } from '../helpers/income';
-import { formatMoney } from '../../../helpers/finance';
-import type { DashboardData } from '../../../helpers/finance';
 import { taxStatus, outstandingTax } from '../helpers/income';
 
 interface Props {
@@ -34,7 +40,7 @@ export function TaxNoticeRow({ data, notice, onPayment }: Props) {
                     <h3
                         id={`tax-notice-${notice.id}`}
                         tabIndex={-1}
-                        className='focus-visible:outline-ring text-sm font-medium outline-offset-2 focus-visible:outline-2'
+                        className='focus-visible:outline-ring scroll-mt-24 text-sm font-medium outline-offset-2 focus-visible:outline-2'
                     >
                         {notice.description}
                     </h3>
@@ -70,11 +76,9 @@ export function TaxNoticeRow({ data, notice, onPayment }: Props) {
                     </dd>
                 </div>
             </dl>
-            <details className='text-sm'>
-                <summary className='text-muted-foreground focus-visible:outline-ring w-fit cursor-pointer rounded-sm py-2 outline-offset-2 pointer-coarse:py-3'>
-                    Notice & payment history
-                </summary>
-                <div className='mt-2 flex flex-col gap-3'>
+            <Collapsible className='rounded-lg border px-3 text-sm'>
+                <CollapsibleTrigger>Notice & payment history</CollapsibleTrigger>
+                <CollapsibleContent className='grid gap-3 border-t py-3'>
                     <p className='text-muted-foreground text-sm'>
                         Related income: {linked?.description ?? 'General or annual assessment'}.
                     </p>
@@ -96,11 +100,10 @@ export function TaxNoticeRow({ data, notice, onPayment }: Props) {
                             ))}
                         </ul>
                     )}
-                </div>
-            </details>
+                </CollapsibleContent>
+            </Collapsible>
             {remaining > 0 && (
                 <Button
-                    size='sm'
                     variant='outline'
                     className='w-fit max-w-full whitespace-normal'
                     aria-label={`Record payment for ${notice.description}`}
