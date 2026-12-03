@@ -17,6 +17,9 @@ it('separates personal spending from family expenses and counts only your family
     ).toEqual(['Overview', 'Expenses', 'Balances', 'Goals', 'Insights']);
     await screen.getByRole('button', { name: /^Switch space:/ }).click();
     await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+    await expect
+        .element(screen.getByRole('button', { name: 'Switch space: Personal' }))
+        .toHaveFocus();
 
     await expect
         .element(screen.getByRole('navigation', { name: 'Family dashboard' }))
@@ -54,7 +57,10 @@ it('separates personal spending from family expenses and counts only your family
     await expect.element(screen.getByText('€594.08 spent', { exact: true })).toBeVisible();
     await expect.element(screen.getByText('€309.34', { exact: true })).toBeVisible();
     await expect.element(screen.getByRole('heading', { name: 'Personal expenses' })).toBeVisible();
-    await screen.getByRole('combobox', { name: 'Select month' }).click();
+    const monthPicker = screen.getByRole('combobox', { name: 'Select month' });
+    monthPicker.element().focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(monthPicker).toHaveAttribute('aria-expanded', 'true');
     await page.getByRole('option', { name: 'October 2026' }).click();
     await expect
         .element(screen.getByRole('button', { name: /A new pair of trainers/ }))
