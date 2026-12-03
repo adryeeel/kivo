@@ -13,6 +13,7 @@ import { formatMoney, formatMonth } from '../../../helpers/finance';
 import type { getDebtOverview } from '../helpers/get-debt-overview';
 import { DebtPaymentBadge } from '../../debts/components/debt-payment-badge';
 
+import { OverviewMetrics } from './overview-metrics';
 import { PaymentReminder } from './payment-reminder';
 
 export function DebtOverview({
@@ -55,6 +56,21 @@ export function DebtOverview({
                             {money(total)}
                         </p>
                     </div>
+                    {payoffMonth ? (
+                        <OverviewMetrics
+                            metrics={[
+                                { label: 'Estimated payoff', value: monthLabel(payoffMonth) },
+                                {
+                                    label: 'Monthly budget',
+                                    value: money(debtPlan.monthlyBudgetMinor),
+                                },
+                            ]}
+                        />
+                    ) : total > 0 ? (
+                        <p className='text-muted-foreground'>
+                            Adjust your payoff plan to see payment and payoff estimates.
+                        </p>
+                    ) : null}
                     {settled && (
                         <div className='border-primary/20 bg-primary/8 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2'>
                             <p className='text-primary font-medium'>All settled for the month</p>
@@ -79,24 +95,6 @@ export function DebtOverview({
                             }}
                         />
                     )}
-                    {payoffMonth ? (
-                        <dl className='flex flex-wrap justify-between gap-x-3 gap-y-2 text-xs tabular-nums [&>div]:flex [&>div]:flex-wrap [&>div]:gap-x-1.5'>
-                            <div>
-                                <dt className='text-muted-foreground'>Estimated payoff</dt>
-                                <dd className='font-medium'>{monthLabel(payoffMonth)}</dd>
-                            </div>
-                            <div>
-                                <dt className='text-muted-foreground'>Plan budget</dt>
-                                <dd className='font-medium'>
-                                    {money(debtPlan.monthlyBudgetMinor)}/mo
-                                </dd>
-                            </div>
-                        </dl>
-                    ) : total > 0 ? (
-                        <p className='text-muted-foreground'>
-                            Adjust your payoff plan to see payment and payoff estimates.
-                        </p>
-                    ) : null}
                 </CardContent>
             </Card>
         </section>

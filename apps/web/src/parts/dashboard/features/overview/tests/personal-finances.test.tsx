@@ -13,8 +13,9 @@ it('separates the selected month’s take-home, withholding and unpaid tax notic
     await expect.element(income.getByText('€719.50', { exact: true })).toBeVisible();
     await expect.element(income.getByRole('note').getByText('€394.58')).toBeVisible();
     await expect
-        .element(income.getByRole('note').getByText('SS contribution notice +1 more · Overdue'))
+        .element(income.getByRole('button', { name: /Review tax notice: SS contribution notice/ }))
         .toBeVisible();
+    await expect.element(income.getByRole('note').getByText('2 notices · 1 overdue')).toBeVisible();
     await expect
         .element(income.getByRole('button', { name: 'View family expenses' }))
         .not.toBeInTheDocument();
@@ -36,6 +37,8 @@ it('shows only the still-unpaid debt amounts and confirms when the month is sett
         await expect.element(debts.getByRole('note').getByText('Payment due')).toBeVisible();
         await expect.element(debts.getByText('December 2026 · 2 debts')).toBeVisible();
         await expect.element(debts.getByText('€290', { exact: true })).toBeVisible();
+        await expect.element(debts.getByText('August 2028', { exact: true })).toBeVisible();
+        await expect.element(debts.getByText('Monthly budget', { exact: true })).toBeVisible();
 
         await screen.rerender(
             <OverviewSubject

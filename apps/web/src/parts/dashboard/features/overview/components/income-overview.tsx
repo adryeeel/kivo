@@ -14,6 +14,7 @@ import { formatMoney, formatMonth } from '../../../helpers/finance';
 import { incomeAfterWithholding } from '../../income/helpers/income';
 import type { getMonthlyTaxNotices } from '../../income/helpers/income';
 
+import { OverviewMetrics } from './overview-metrics';
 import { PaymentReminder } from './payment-reminder';
 
 export function IncomeOverview({
@@ -33,8 +34,8 @@ export function IncomeOverview({
     const income = data.income.filter((item) => item.date.startsWith(`${month}-`));
     const received = income.reduce((sum, item) => sum + incomeAfterWithholding(item), 0);
     const gross = income.reduce((sum, item) => sum + item.grossMinor, 0);
-    const { due, count, overdue, firstOutstanding, outstandingCount } = taxNotices;
-    const otherNotices = outstandingCount - 1;
+    const { due, count, overdue, overdueCount, firstOutstanding, outstandingCount } = taxNotices;
+    const singleNotice = outstandingCount === 1;
 
     return (
         <section aria-label='Income & taxes'>
@@ -64,20 +65,18 @@ export function IncomeOverview({
                                     aria-label='Share of gross income after SS and IRS withholding'
                                     aria-valuetext={`${formatMoney(received, workspace)} of ${formatMoney(gross, workspace)}`}
                                 />
-                                <dl className='flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs tabular-nums [&>div]:flex [&>div]:flex-wrap [&>div]:gap-x-1.5'>
-                                    <div>
-                                        <dt className='text-muted-foreground'>Gross</dt>
-                                        <dd className='font-medium'>
-                                            {formatMoney(gross, workspace)}
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt className='text-muted-foreground'>SS/IRS withheld</dt>
-                                        <dd className='font-medium'>
-                                            {formatMoney(gross - received, workspace)}
-                                        </dd>
-                                    </div>
-                                </dl>
+                                <OverviewMetrics
+                                    metrics={[
+                                        {
+                                            label: 'Gross income',
+                                            value: formatMoney(gross, workspace),
+                                        },
+                                        {
+                                            label: 'SS/IRS withheld',
+                                            value: formatMoney(gross - received, workspace),
+                                        },
+                                    ]}
+                                />
                             </div>
                         </>
                     ) : (
@@ -86,8 +85,14 @@ export function IncomeOverview({
                     {firstOutstanding ? (
                         <PaymentReminder
                             status={overdue ? 'overdue' : 'due'}
-                            title='Tax payments due'
-                            detail={`${firstOutstanding.description}${otherNotices > 0 ? ` +${otherNotices} more` : ''}${overdue ? ' · Overdue' : ''}`}
+                            title={
+                                singleNotice && overdue ? 'Tax notice overdue' : 'Tax payments due'
+                            }
+                            detail={
+                                singleNotice
+                                    ? firstOutstanding.description
+                                    : `${outstandingCount} notices${overdue ? ` · ${overdueCount} overdue` : ''}`
+                            }
                             review={{
                                 onClick: () => onReview(firstOutstanding.id),
                                 label: `Review tax notice: ${firstOutstanding.description}`,
