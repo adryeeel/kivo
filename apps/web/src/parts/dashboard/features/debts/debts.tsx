@@ -23,13 +23,13 @@ import { PayoffChart } from './components/payoff-chart';
 import { PlanControls } from './components/plan-controls';
 import { RepaymentSchedule } from './components/repayment-schedule';
 import { EstimateAssumptions } from './components/estimate-assumptions';
-import { type Debt, type DebtPlan, maxTrackedDebts } from './helpers/debt';
+import { type Debt, maxTrackedDebts, type DebtPlanUpdate } from './helpers/debt';
 
 interface Props {
     data: DashboardData;
     reviewMonth?: string;
     onSave: (debt: Debt) => void;
-    onPlanChange: (plan: DebtPlan) => void;
+    onPlanChange: (update: DebtPlanUpdate) => void;
 }
 
 export function Debts({ data, onSave, reviewMonth, onPlanChange }: Props) {

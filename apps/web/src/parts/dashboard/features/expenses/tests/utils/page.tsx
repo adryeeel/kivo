@@ -5,6 +5,7 @@ import { ThemeProvider } from '@kivo/ui/providers/theme';
 
 import { Expenses } from '../../expenses';
 import { AddExpense } from '../../components/add-expense';
+import { PersonalExpenses } from '../../personal-expenses';
 import { mockDashboard } from '../../../../const/mock-data';
 import type { Expense, Category, DashboardData } from '../../../../helpers/finance';
 
@@ -33,4 +34,17 @@ function ExpenseSubject({ expanded = true, onSave = () => {}, data = mockDashboa
 
 export function renderExpenses(props: Props = {}) {
     return render(<ExpenseSubject {...props} />, { wrapper: ThemeProvider });
+}
+
+export function renderPersonalExpenses(data: DashboardData, family = mockDashboard) {
+    return render(
+        <PersonalExpenses
+            data={data}
+            family={family}
+            month='2026-11'
+            category='all'
+            onCategoryChange={() => {}}
+        />,
+        { wrapper: ThemeProvider },
+    );
 }

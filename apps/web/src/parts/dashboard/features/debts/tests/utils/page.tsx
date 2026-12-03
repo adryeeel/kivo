@@ -20,7 +20,9 @@ function DebtSubject() {
                         : [...current.debts, debt],
                 }))
             }
-            onPlanChange={(debtPlan) => setData((current) => ({ ...current, debtPlan }))}
+            onPlanChange={(update) =>
+                setData((current) => ({ ...current, debtPlan: update(current.debtPlan) }))
+            }
         />
     );
 }

@@ -33,7 +33,7 @@ interface Props {
     oneOffOnly?: boolean;
     category: Category | 'all';
     onCategoryChange: (category: Category | 'all') => void;
-    onViewAll: () => void;
+    onViewAll?: () => void;
     onSplitExpense?: (id: string, members: string[]) => void;
 }
 
@@ -78,7 +78,7 @@ export function Expenses({
                               : 'Matching expenses'
                         : 'Recent expenses'}
                 </CardTitle>
-                {!expanded && (
+                {!expanded && onViewAll && (
                     <CardAction className='row-span-1 -mt-1.5 -mr-3 max-w-[45cqw]'>
                         <Button
                             size='sm'

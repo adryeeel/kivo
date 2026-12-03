@@ -19,6 +19,8 @@ export interface DebtPlan {
     paidPayments?: Record<string, string[]>;
 }
 
+export type DebtPlanUpdate = (plan: DebtPlan) => DebtPlan;
+
 interface DebtPayment {
     debtId: string;
     paymentMinor: number;
@@ -193,6 +195,20 @@ export function paidDebtIds(plan: DebtPlan, month: string, payments: DebtPayment
         plan.paidPayments?.[month] ??
         (plan.paidMonths?.includes(month) ? payments.map(({ debtId }) => debtId) : [])
     );
+}
+
+export function recordDebtPayment(
+    plan: DebtPlan,
+    month: string,
+    payments: DebtPayment[],
+    debtId: string,
+    checked: boolean,
+): DebtPlan {
+    const paid = new Set(paidDebtIds(plan, month, payments));
+    if (checked) paid.add(debtId);
+    else paid.delete(debtId);
+
+    return { ...plan, paidPayments: { ...plan.paidPayments, [month]: [...paid] } };
 }
 
 export function paymentStatus(

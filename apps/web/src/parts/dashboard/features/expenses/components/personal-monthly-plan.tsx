@@ -11,38 +11,35 @@ interface Props {
     budgetSpent: number;
 }
 
-export function MonthlyPlan({ budget, workspace, remaining, budgetSpent }: Props) {
-    const isPersonal = workspace.kind === 'personal';
+export function PersonalMonthlyPlan({ budget, workspace, remaining, budgetSpent }: Props) {
     const money = (amount: number) => formatMoney(amount, workspace);
     const remainingLabel = `${money(Math.abs(remaining))} ${remaining < 0 ? 'over budget' : 'left'}`;
 
     return (
         <Card size='sm' variant='outline'>
             <CardHeader>
-                <CardTitle as='h2'>
-                    {isPersonal ? 'Your monthly plan' : 'Our monthly plan'}
-                </CardTitle>
-                <CardDescription>
-                    {isPersonal
-                        ? 'Your private expenses and your own family shares.'
-                        : 'Your shared household spending limit.'}
-                </CardDescription>
+                <CardTitle as='h2'>Your monthly plan</CardTitle>
+                <CardDescription>Your private expenses and your own family shares.</CardDescription>
             </CardHeader>
             <CardContent className='flex flex-col gap-5'>
                 <dl className='flex flex-col gap-1'>
                     <dt className='text-muted-foreground text-sm'>Monthly budget</dt>
                     <dd className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
-                        {money(budget)}
+                        {budget > 0 ? money(budget) : 'Not set'}
                     </dd>
                 </dl>
-                <Progress
-                    value={Math.min(budgetSpent, budget)}
-                    max={budget || 1}
-                    aria-valuetext={remainingLabel}
-                >
-                    <ProgressLabel>{money(budgetSpent)} spent</ProgressLabel>
-                    <ProgressValue>{() => remainingLabel}</ProgressValue>
-                </Progress>
+                {budget > 0 ? (
+                    <Progress
+                        value={Math.min(budgetSpent, budget)}
+                        max={budget}
+                        aria-valuetext={remainingLabel}
+                    >
+                        <ProgressLabel>{money(budgetSpent)} spent</ProgressLabel>
+                        <ProgressValue>{() => remainingLabel}</ProgressValue>
+                    </Progress>
+                ) : (
+                    <p className='text-muted-foreground text-sm'>{money(budgetSpent)} spent</p>
+                )}
             </CardContent>
         </Card>
     );

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { RecurringBill } from '../helpers/finance';
 import { equalShares, formatMoney } from '../helpers/finance';
 import type { View, PaymentReview } from '../const/navigation';
-import type { Debt, DebtPlan } from '../features/debts/helpers/debt';
+import type { Debt, DebtPlanUpdate } from '../features/debts/helpers/debt';
 import { isBillActive, changeRecurringBill } from '../helpers/household-plan';
 import { getDashboardNotifications } from '../helpers/dashboard-notifications';
 import { recordGoalSaving } from '../features/goals/helpers/record-goal-saving';
@@ -122,8 +122,8 @@ export function useDashboard(initialData: DashboardSnapshot) {
         }));
         setNotice(`Saved “${debt.name}”. Sample changes reset on reload.`);
     };
-    const saveDebtPlan = (debtPlan: DebtPlan) => {
-        updateSpace('personal', (space) => ({ ...space, debtPlan }));
+    const saveDebtPlan = (update: DebtPlanUpdate) => {
+        updateSpace('personal', (space) => ({ ...space, debtPlan: update(space.debtPlan) }));
     };
     const saveIncome = (income: Income) => {
         updateSpace('personal', (space) => ({ ...space, income: upsert(space.income, income) }));

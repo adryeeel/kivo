@@ -3,7 +3,7 @@ import { it, expect } from 'vitest';
 import { mockDashboard } from '../../../const/mock-data';
 import { mockPersonalDashboard } from '../../../const/personal-data';
 
-import { renderBudget } from './utils/page';
+import { renderPersonalExpenses } from './utils/page';
 
 it('counts private spending and only the current member’s family share in the personal plan', async () => {
     const data = structuredClone(mockPersonalDashboard);
@@ -24,13 +24,25 @@ it('counts private spending and only the current member’s family share in the 
             ],
         },
     ];
-    const screen = await renderBudget(data, family);
+    const screen = await renderPersonalExpenses(data, family);
 
     await expect.element(screen.getByRole('heading', { name: 'Your monthly plan' })).toBeVisible();
     await expect.element(screen.getByText('€55 spent', { exact: true })).toBeVisible();
     await expect.element(screen.getByText('€45 left', { exact: true })).toBeVisible();
-    await expect.element(screen.getByRole('list')).toMatchTextContent('Home€30');
+    await expect
+        .element(screen.getByRole('region', { name: 'Budget by category' }).getByRole('list'))
+        .toMatchTextContent('Home€30');
     await expect
         .element(screen.getByRole('heading', { name: 'Home contributions' }))
         .not.toBeInTheDocument();
+});
+
+it('shows recorded spending for a month with no budget without an overspend indicator', async () => {
+    const data = structuredClone(mockPersonalDashboard);
+    data.months = [{ budgetMinor: 0, value: '2026-11' }];
+    const screen = await renderPersonalExpenses(data);
+
+    await expect.element(screen.getByText('Not set', { exact: true })).toBeVisible();
+    await expect.element(screen.getByText('€594.08 spent', { exact: true })).toBeVisible();
+    await expect.element(screen.getByRole('progressbar')).not.toBeInTheDocument();
 });

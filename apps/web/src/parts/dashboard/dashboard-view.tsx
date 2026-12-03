@@ -1,5 +1,4 @@
 import { Debts } from './features/debts';
-import { Budget } from './features/budget';
 import { Overview } from './features/overview';
 import { Expenses } from './features/expenses';
 import { Insights } from './features/insights';
@@ -8,6 +7,7 @@ import { Goals, Savings } from './features/goals';
 import { IncomeAndTaxes } from './features/income';
 import type { useDashboard } from './hooks/use-dashboard';
 import { HouseholdContributions } from './features/contributions';
+import { PersonalExpenses } from './features/expenses/personal-expenses';
 import { RecurringBills } from './features/household-spending/recurring-bills';
 
 interface Props {
@@ -42,21 +42,7 @@ export function DashboardView({ dashboard }: Props) {
         recordBillPayment,
     } = dashboard;
 
-    const viewExpenses = () => navigate('expenses');
     const viewBalances = () => navigate('balances');
-
-    const expenseLedger = (
-        <Expenses
-            data={data}
-            month={month}
-            expanded
-            oneOffOnly={!isPersonal}
-            category={category}
-            onCategoryChange={setCategory}
-            onViewAll={viewExpenses}
-            onSplitExpense={splitExpense}
-        />
-    );
 
     return (
         <>
@@ -79,15 +65,13 @@ export function DashboardView({ dashboard }: Props) {
             )}
             {view === 'expenses' &&
                 (isPersonal ? (
-                    <Budget
+                    <PersonalExpenses
                         data={data}
                         family={spaces.family}
                         month={month}
                         category={category}
                         onCategoryChange={setCategory}
-                    >
-                        {expenseLedger}
-                    </Budget>
+                    />
                 ) : (
                     <div className='grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(19rem,1fr)_minmax(0,2fr)] xl:grid-rows-[auto_1fr]'>
                         <div className='flex min-w-0 flex-col gap-5'>
@@ -101,7 +85,15 @@ export function DashboardView({ dashboard }: Props) {
                             />
                         </div>
                         <div className='min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1'>
-                            {expenseLedger}
+                            <Expenses
+                                data={data}
+                                month={month}
+                                expanded
+                                oneOffOnly
+                                category={category}
+                                onCategoryChange={setCategory}
+                                onSplitExpense={splitExpense}
+                            />
                         </div>
                         <HouseholdContributions
                             data={data}
