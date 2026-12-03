@@ -52,20 +52,25 @@ export function PaymentReminder({
     );
 
     return (
-        <div role='note' className='border-t pt-2'>
+        <div role='note' className='flex flex-col border-t pt-2'>
             {review ? (
                 <Button
                     variant='ghost'
-                    className='w-full justify-start gap-2 px-1 py-2 text-left whitespace-normal'
+                    className='-mx-2 justify-start gap-2 border-0 px-2 py-2 text-left whitespace-normal'
                     aria-label={`${title}. ${review.label}${amount ? `. ${amount}` : ''}`}
                     aria-describedby={detailId}
                     onClick={review.onClick}
                 >
                     {content}
-                    <ChevronRightIcon className='text-muted-foreground size-4' aria-hidden='true' />
+                    {/* Crop the empty space around the chevron so its stroke aligns with the divider. */}
+                    <ChevronRightIcon
+                        className='text-muted-foreground size-4 w-1.5'
+                        viewBox='8 0 9 24'
+                        aria-hidden='true'
+                    />
                 </Button>
             ) : (
-                <div className='flex items-center gap-2 px-1 py-2'>{content}</div>
+                <div className='flex items-center gap-2 py-2'>{content}</div>
             )}
         </div>
     );
