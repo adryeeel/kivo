@@ -1,7 +1,7 @@
 import { expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
-import { enlargeText, setViewport } from '@/tests/helpers/browser';
+import { enlargeText, setViewport } from '@kivo/vitest/helpers';
 
 import { it } from './utils/context';
 

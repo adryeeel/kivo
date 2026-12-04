@@ -1,0 +1,13 @@
+@reference '@kivo/ui/styles.css';
+
+.frame {
+    @apply grid min-h-svh w-full grid-rows-[auto_auto_1fr];
+}
+
+.header {
+    @apply flex min-w-0 flex-wrap items-center justify-between gap-4 border-b px-6 py-4 lg:px-12 xl:px-16;
+}
+
+.homeLink {
+    @apply inline-flex min-h-11 items-center rounded-md;
+}

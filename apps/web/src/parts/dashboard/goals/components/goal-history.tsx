@@ -1,7 +1,7 @@
 import { formatMoney, formatMonth } from '@dashboard/finance';
 import type { Goal, DashboardData } from '@dashboard/finance';
-import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
 
+import { ChartTooltipRow } from '@kivo/ui/internal/chart';
 import {
     Area,
     XAxis,

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { formatMoney, formatMonth } from '@dashboard/finance';
 import type { DashboardData, HouseholdShares } from '@dashboard/finance';
-import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
 import { getOverviewHistory } from '@dashboard/overview/helpers/get-overview-history';
 
 import { cn } from '@kivo/ui/lib/utils';
+import { ChartTooltipRow } from '@kivo/ui/internal/chart';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {
     Bar,

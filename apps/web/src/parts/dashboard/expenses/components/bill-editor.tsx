@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
-import { AmountField } from '@dashboard/components/amount-field';
 import type { Expense, Category, DashboardData, RecurringBill } from '@dashboard/finance';
 import {
     categories,
@@ -13,6 +12,7 @@ import {
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@kivo/ui/primitive/field';
 import {

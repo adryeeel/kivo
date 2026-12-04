@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import type { DashboardNotification } from '@dashboard/helpers/dashboard-notifications';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { Popover, PopoverTitle, PopoverContent, PopoverTrigger } from '@kivo/ui/primitive/popover';
@@ -10,6 +9,8 @@ import {
     ChevronRightIcon,
     TriangleAlertIcon,
 } from '@kivo/ui/icons/symbols';
+
+import type { DashboardNotification } from './items';
 
 export function NotificationBell({ items }: { items: DashboardNotification[] }) {
     const [open, setOpen] = useState(false);

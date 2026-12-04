@@ -1,7 +1,7 @@
 import type { Expense, DashboardData } from '@dashboard/finance';
-import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
 import { shiftMonth, formatMoney, formatMonth, cumulativeSpending } from '@dashboard/finance';
 
+import { ChartTooltipRow } from '@kivo/ui/internal/chart';
 import {
     Area,
     XAxis,

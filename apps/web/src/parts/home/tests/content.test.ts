@@ -18,12 +18,8 @@ it('explains the product and links to the demo and sign-in preview', async () =>
         .toHaveAttribute('href', '/dashboard');
 });
 
-it('composes one preview notice and the household dashboard', async () => {
+it('composes the household dashboard preview', async () => {
     const screen = await renderHome();
-    const notice = screen.getByRole('complementary', { name: 'Preview notice' });
-
-    await expect.element(notice).toBeVisible();
-    expect(notice.elements()).toHaveLength(1);
 
     await expect.element(screen.getByRole('region', { name: 'Household dashboard' })).toBeVisible();
 

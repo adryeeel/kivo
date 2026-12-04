@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
 import { formatMonth } from '@dashboard/finance';
 import type { DashboardData } from '@dashboard/finance';
-import { AmountField } from '@dashboard/components/amount-field';
 import { parseNonnegativeAmount } from '@dashboard/income/helpers/income';
 
 import { Button } from '@kivo/ui/primitive/button';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { FieldGroup, FieldError } from '@kivo/ui/primitive/field';
 
 interface Props {

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { parseAmount } from '@dashboard/finance';
 import type { Income } from '@dashboard/income/helpers/income';
-import { AmountField } from '@dashboard/components/amount-field';
 import {
     validBusinessDate,
     parseNonnegativeAmount,
@@ -11,6 +10,7 @@ import {
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { DialogFooter } from '@kivo/ui/primitive/dialog';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import {

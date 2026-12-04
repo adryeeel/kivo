@@ -1,10 +1,9 @@
 import type { DashboardData } from '@dashboard/finance';
 import type { View, PaymentReview } from '@dashboard/routes';
 import { formatMoney, formatMonth } from '@dashboard/finance';
+import { getHouseholdPlan } from '@dashboard/helpers/household-plan';
 import type { getMonthlyTaxNotices } from '@dashboard/income/helpers/income';
 import type { getDebtOverview } from '@dashboard/overview/helpers/get-debt-overview';
-
-import { getHouseholdPlan } from './household-plan';
 
 export interface DashboardNotification {
     title: string;

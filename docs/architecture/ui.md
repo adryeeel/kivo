@@ -4,7 +4,7 @@
 
 Before using or extending the package, inspect its [manifest](../../packages/ui/package.json) for current exports, dependencies and scripts. Follow the export targets to inspect available APIs and defaults, including icons and providers.
 
-Consume shared UI through declared package exports. Public paths can differ from the source layout and TypeScript aliases. Add shared components under `src/components/` when needed, and use an existing wildcard export when it covers the new module; otherwise declare a suitable public path in the manifest.
+Consume shared UI through declared package exports. Base primitives live in `src/components/primitive/`. Put composed shared components in `src/components/internal/<name>/`, with a public `index.ts` and colocated `tests/`. Import them as `@kivo/ui/internal/<name>`. Pass application copy, links and data through props from the web app.
 
 Keep shared third-party UI dependencies in this package. Declare runtime dependencies here and consumer contracts in peer dependencies where appropriate. Follow [Code conventions](../quality/code.md) when deciding whether a dependency or wrapper is needed.
 
