@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
+import { type Debt, maxTrackedDebts, type DebtPlanUpdate } from '@dashboard/debts/model';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { Card, CardContent } from '@kivo/ui/primitive/card';
@@ -22,7 +23,6 @@ import { PayoffChart } from './components/payoff-chart';
 import { PlanControls } from './components/plan-controls';
 import { RepaymentSchedule } from './components/repayment-schedule';
 import { EstimateAssumptions } from './components/estimate-assumptions';
-import { type Debt, maxTrackedDebts, type DebtPlanUpdate } from './helpers/debt';
 
 interface Props {
     data: DashboardData;

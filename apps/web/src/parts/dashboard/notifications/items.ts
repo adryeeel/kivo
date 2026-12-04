@@ -1,9 +1,10 @@
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
+import type { DashboardData } from '@dashboard/model';
 import type { View, PaymentReview } from '@dashboard/routes';
-import { formatMoney, formatMonth } from '@dashboard/finance';
+import type { getDebtSummary } from '@dashboard/debts/summary';
 import { getHouseholdPlan } from '@dashboard/helpers/household-plan';
 import type { getMonthlyTaxNotices } from '@dashboard/income/helpers/income';
-import type { getDebtOverview } from '@dashboard/overview/helpers/get-debt-overview';
 
 export interface DashboardNotification {
     title: string;
@@ -23,7 +24,7 @@ export function getDashboardNotifications({
 }: {
     data: DashboardData;
     month: string;
-    debt?: ReturnType<typeof getDebtOverview>;
+    debt?: ReturnType<typeof getDebtSummary>;
     taxes?: ReturnType<typeof getMonthlyTaxNotices>;
     navigate: (view: View) => void;
     reviewPayment: (review: PaymentReview) => void;

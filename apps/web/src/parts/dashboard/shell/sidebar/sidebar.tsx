@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { View } from '@dashboard/routes';
-import { dashboardHref } from '@dashboard/routes';
-import type { Hub, Member } from '@dashboard/finance';
+import type { Hub, Member } from '@dashboard/model';
+import { type View, dashboardHref } from '@dashboard/routes';
 import { useDashboardNavigation } from '@dashboard/navigation';
 
 import { XIcon } from '@kivo/ui/icons/symbols';

@@ -1,12 +1,14 @@
-import type { DashboardData } from '@dashboard/finance';
-import {
-    debtMonth,
-    projectDebt,
-    paymentStatus,
-    nextUnpaidDebtMonth,
-} from '@dashboard/debts/helpers/debt';
+import { projectDebt } from './projection';
+import type { Debt, DebtPlan } from './model';
+import { debtMonth, paymentStatus, nextUnpaidDebtMonth } from './payments';
 
-export function getDebtOverview(data: DashboardData, currentMonth: string) {
+interface DebtSummaryInput {
+    asOf: string;
+    debts: Debt[];
+    debtPlan: DebtPlan;
+}
+
+export function getDebtSummary(data: DebtSummaryInput, currentMonth: string) {
     const { asOf, debtPlan } = data;
     const active = data.debts.filter((debt) => debt.balanceMinor > 0);
     const total = active.reduce((sum, debt) => sum + debt.balanceMinor, 0);

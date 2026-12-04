@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 
 import { ThemeSwitch } from '@kivo/ui/internal/theme';
 import { SelectMenu } from '@kivo/ui/primitive/select';

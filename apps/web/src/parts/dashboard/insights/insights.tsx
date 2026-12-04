@@ -1,5 +1,5 @@
 import type { Route } from 'next';
-import type { Category, DashboardData } from '@dashboard/finance';
+import type { Category, DashboardData } from '@dashboard/model';
 
 import { Card, CardContent } from '@kivo/ui/primitive/card';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';

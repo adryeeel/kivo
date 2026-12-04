@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import type { Hub } from '@dashboard/finance';
+import type { Hub } from '@dashboard/model';
 
 import { Separator } from '@kivo/ui/primitive/separator';
 import { useSidebar, SidebarMenuButton } from '@kivo/ui/primitive/sidebar';

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { Route } from 'next';
 import { DashboardButtonLink } from '@dashboard/navigation';
-import type { Expense, Category, DashboardData } from '@dashboard/finance';
+import type { Expense, Category, DashboardData } from '@dashboard/model';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { SearchIcon } from '@kivo/ui/icons/symbols';

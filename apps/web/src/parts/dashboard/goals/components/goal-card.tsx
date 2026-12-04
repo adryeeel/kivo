@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { Route } from 'next';
 import type { ReactNode } from 'react';
-import { formatMoney } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
 import { DashboardButtonLink } from '@dashboard/navigation';
-import type { Goal, DashboardData } from '@dashboard/finance';
+import type { Goal, DashboardData } from '@dashboard/model';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 import { PlusIcon } from '@kivo/ui/icons/symbols';

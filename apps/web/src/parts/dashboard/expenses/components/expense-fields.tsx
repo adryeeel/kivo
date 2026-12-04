@@ -1,5 +1,4 @@
-import { categories } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { categories, type DashboardData } from '@dashboard/model';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { SelectMenu } from '@kivo/ui/primitive/select';

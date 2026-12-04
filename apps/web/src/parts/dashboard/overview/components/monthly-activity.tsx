@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { formatMoney, formatMonth } from '@dashboard/finance';
-import type { DashboardData, HouseholdShares } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
+import type { DashboardData, HouseholdShares } from '@dashboard/model';
 import { getOverviewHistory } from '@dashboard/overview/helpers/get-overview-history';
 
 import { cn } from '@kivo/ui/lib/utils';

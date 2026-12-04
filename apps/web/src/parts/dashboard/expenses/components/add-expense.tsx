@@ -1,4 +1,4 @@
-import type { Expense, DashboardData } from '@dashboard/finance';
+import type { Expense, DashboardData } from '@dashboard/model';
 import { useAddExpense } from '@dashboard/expenses/hooks/use-add-expense';
 
 import { PlusIcon } from '@kivo/ui/icons/symbols';

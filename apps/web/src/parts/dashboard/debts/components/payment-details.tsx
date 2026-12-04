@@ -1,4 +1,4 @@
-import type { DebtMonth } from '@dashboard/debts/helpers/debt';
+import type { DebtMonth } from '@dashboard/debts/model';
 
 import { Label } from '@kivo/ui/primitive/label';
 import { Checkbox } from '@kivo/ui/primitive/checkbox';

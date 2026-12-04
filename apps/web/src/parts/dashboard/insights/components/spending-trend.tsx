@@ -1,4 +1,4 @@
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 import { getMonthExpenses, getPreviousMonth } from '@dashboard/helpers/monthly-spending';
 
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';

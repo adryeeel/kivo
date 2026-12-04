@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { parseAmount } from '@dashboard/finance';
-import type { Income } from '@dashboard/income/helpers/income';
+import { parseAmount } from '@dashboard/utils/money';
 import {
+    type Income,
     validBusinessDate,
     parseNonnegativeAmount,
     incomeAfterWithholding,

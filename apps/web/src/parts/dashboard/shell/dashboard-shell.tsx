@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { Hub } from '@dashboard/finance';
+import type { Hub } from '@dashboard/model';
 import { matchDashboardPath } from '@dashboard/routes';
 import { DashboardNavigationContext } from '@dashboard/navigation';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';

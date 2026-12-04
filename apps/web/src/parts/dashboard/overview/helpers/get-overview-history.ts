@@ -1,4 +1,4 @@
-import type { DashboardData, HouseholdShares } from '@dashboard/finance';
+import type { DashboardData, HouseholdShares } from '@dashboard/model';
 import { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
 import { incomeAfterWithholding } from '@dashboard/income/helpers/income';
 

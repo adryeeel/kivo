@@ -1,12 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import type { Expense } from '@dashboard/finance';
-import { usePreviewSpace } from '@dashboard/preview';
+import type { Expense } from '@dashboard/model';
 import { ViewHeader } from '@dashboard/shell/view-header';
 import { useDashboardNavigation } from '@dashboard/navigation';
-import { usePreviewHouseholdShares } from '@dashboard/preview';
 import type { DashboardPageProps } from '@dashboard/route-page';
+import { usePreviewSpace, usePreviewHouseholdShares } from '@dashboard/preview';
 import {
     HouseholdContributions,
     getContributionSummary,

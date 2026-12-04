@@ -1,4 +1,4 @@
-import type { Debt } from '@dashboard/debts/helpers/debt';
+import type { Debt } from '@dashboard/debts/model';
 import { useId, useRef, Fragment, useState, useEffect } from 'react';
 import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
 import {
@@ -6,7 +6,7 @@ import {
     paidDebtIds,
     paymentStatus,
     scheduledDebtPayments,
-} from '@dashboard/debts/helpers/debt';
+} from '@dashboard/debts/payments';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';

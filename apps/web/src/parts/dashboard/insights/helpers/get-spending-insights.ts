@@ -1,5 +1,5 @@
-import type { DashboardData } from '@dashboard/finance';
-import { categories, formatMonth } from '@dashboard/finance';
+import { formatMonth } from '@dashboard/utils/month';
+import { categories, type DashboardData } from '@dashboard/model';
 import { getMonthExpenses, getPreviousMonth } from '@dashboard/helpers/monthly-spending';
 
 export function getSpendingInsights(data: DashboardData, month: string) {

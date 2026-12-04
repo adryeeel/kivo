@@ -1,5 +1,6 @@
 import { usePreviewSpace } from '@dashboard/preview';
-import { type Hub, type Goal, formatMoney } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { type Hub, type Goal } from '@dashboard/model';
 
 import { recordGoalSaving } from './helpers/record-goal-saving';
 

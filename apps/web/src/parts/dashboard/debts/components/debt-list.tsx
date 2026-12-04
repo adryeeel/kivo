@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
-import type { Debt } from '@dashboard/debts/helpers/debt';
+import type { DashboardData } from '@dashboard/model';
+import { monthlyInterest } from '@dashboard/debts/projection';
+import { type Debt, maxTrackedDebts } from '@dashboard/debts/model';
 import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
-import { monthlyInterest, maxTrackedDebts } from '@dashboard/debts/helpers/debt';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { PencilIcon, LandmarkIcon, CreditCardIcon } from '@kivo/ui/icons/symbols';

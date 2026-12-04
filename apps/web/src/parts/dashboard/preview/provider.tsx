@@ -1,10 +1,11 @@
 'use client';
 
 import type { PaymentReview } from '@dashboard/routes';
+import type { Hub, DashboardData } from '@dashboard/model';
 import { getContributionSummary } from '@dashboard/contributions/summary';
 import { useState, useContext, createContext, type ReactNode } from 'react';
-import type { Hub, DashboardData, DashboardSnapshot } from '@dashboard/finance';
 
+import type { DashboardSnapshot } from './snapshot';
 import { getHouseholdShares } from './household-shares';
 
 interface PreviewState {

@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 import type { View } from '@dashboard/routes';
 import { destination } from '@dashboard/routes';
+import type { Hub, DashboardData } from '@dashboard/model';
 import { NotificationBell } from '@dashboard/notifications';
-import type { Hub, DashboardData } from '@dashboard/finance';
 import type { DashboardNotification } from '@dashboard/notifications';
 
 import { Separator } from '@kivo/ui/primitive/separator';

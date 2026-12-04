@@ -1,5 +1,5 @@
-import { formatMoney } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
 import type { getSpendingInsights } from '@dashboard/insights/helpers/get-spending-insights';
 
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';

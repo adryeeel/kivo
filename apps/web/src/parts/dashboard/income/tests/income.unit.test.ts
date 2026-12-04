@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { getBalances } from '@dashboard/finance';
+import { getBalances } from '@dashboard/balances/activity';
 import { mockDashboard } from '@dashboard/preview/mock-data';
 import { mockIncome, mockTaxNotices } from '@dashboard/income/const/mock-data';
 import {

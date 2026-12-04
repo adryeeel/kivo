@@ -1,7 +1,7 @@
 import { render } from 'vitest-browser-react';
 import { dashboardHref } from '@dashboard/routes';
+import type { DashboardData } from '@dashboard/model';
 import { Insights } from '@dashboard/insights/insights';
-import type { DashboardData } from '@dashboard/finance';
 import { mockDashboard } from '@dashboard/preview/mock-data';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';

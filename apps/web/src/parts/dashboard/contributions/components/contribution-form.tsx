@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { formatMonth } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMonth } from '@dashboard/utils/month';
+import type { DashboardData } from '@dashboard/model';
 import { parseNonnegativeAmount } from '@dashboard/income/helpers/income';
 
 import { Button } from '@kivo/ui/primitive/button';

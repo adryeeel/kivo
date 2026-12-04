@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Debt } from '@dashboard/debts/helpers/debt';
+import type { Debt } from '@dashboard/debts/model';
 
 import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';

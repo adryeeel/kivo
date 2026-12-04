@@ -1,5 +1,5 @@
-import { formatMoney } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
 
 import { CheckIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarFallback } from '@kivo/ui/primitive/avatar';

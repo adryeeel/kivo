@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import type { Route } from 'next';
+import type { Hub, Category } from '@dashboard/model';
 import { usePreviewPaymentReview } from '@dashboard/preview';
 import { useContext, createContext, type ComponentProps } from 'react';
 
 import { cn } from '@kivo/ui/lib/utils';
 import { buttonVariants } from '@kivo/ui/primitive/button';
 
-import type { Hub, Category } from './finance';
 import { type View, dashboardHref } from './routes';
 
 interface DashboardNavigation {

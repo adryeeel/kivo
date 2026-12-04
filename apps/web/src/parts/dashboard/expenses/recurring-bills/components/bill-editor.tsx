@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
-import type { Expense, Category, DashboardData, RecurringBill } from '@dashboard/finance';
+import { formatMonth } from '@dashboard/utils/month';
+import { parseAmount } from '@dashboard/utils/money';
+import { equalShares, isExpenseDate } from '@dashboard/expenses/rules';
 import {
     categories,
-    equalShares,
-    formatMonth,
-    parseAmount,
-    isExpenseDate,
-} from '@dashboard/finance';
+    type Expense,
+    type Category,
+    type DashboardData,
+    type RecurringBill,
+} from '@dashboard/model';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';

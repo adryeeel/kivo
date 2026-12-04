@@ -1,5 +1,4 @@
-import { categories } from '@dashboard/finance';
-import type { Category } from '@dashboard/finance';
+import { categories, type Category } from '@dashboard/model';
 
 import { SearchIcon } from '@kivo/ui/icons/symbols';
 import { SelectMenu } from '@kivo/ui/primitive/select';

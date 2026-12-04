@@ -1,6 +1,6 @@
 import type { View } from '@dashboard/routes';
 import type { ReactNode, CSSProperties } from 'react';
-import type { Hub, Member, DashboardData } from '@dashboard/finance';
+import type { Hub, Member, DashboardData } from '@dashboard/model';
 import type { DashboardNotification } from '@dashboard/notifications';
 
 import { PreviewBanner } from '@kivo/ui/internal/preview';

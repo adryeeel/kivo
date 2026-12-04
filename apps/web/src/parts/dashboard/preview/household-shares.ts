@@ -1,4 +1,4 @@
-import type { Expense, HouseholdShares } from '@dashboard/finance';
+import type { Expense, HouseholdShares } from '@dashboard/model';
 
 export function getHouseholdShares(expenses: Expense[], memberId: string): HouseholdShares {
     const months: HouseholdShares = {};

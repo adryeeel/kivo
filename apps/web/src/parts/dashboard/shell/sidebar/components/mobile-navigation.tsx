@@ -1,6 +1,5 @@
-import type { Hub } from '@dashboard/finance';
-import type { View } from '@dashboard/routes';
-import { navigationByHub } from '@dashboard/routes';
+import type { Hub } from '@dashboard/model';
+import { type View, navigationByHub } from '@dashboard/routes';
 import { DashboardButtonLink, useDashboardNavigation } from '@dashboard/navigation';
 
 import { cn } from '@kivo/ui/lib/utils';

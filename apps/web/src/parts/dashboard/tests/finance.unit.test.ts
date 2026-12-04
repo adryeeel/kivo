@@ -1,12 +1,9 @@
 import { it, expect } from 'vitest';
+import { equalShares } from '@dashboard/expenses/rules';
+import { getBalances } from '@dashboard/balances/activity';
 import { mockDashboard } from '@dashboard/preview/mock-data';
-import {
-    equalShares,
-    parseAmount,
-    getBalances,
-    formatMoney,
-    cumulativeSpending,
-} from '@dashboard/finance';
+import { parseAmount, formatMoney } from '@dashboard/utils/money';
+import { cumulativeSpending } from '@dashboard/insights/helpers/cumulative-spending';
 
 const invalidAmounts = [
     '',

@@ -1,47 +1,10 @@
-import { shiftMonth } from '@dashboard/finance';
-
-export const maxTrackedDebts = 50;
-export const maxProjectionMonths = 600;
-
-export interface Debt {
-    id: string;
-    name: string;
-    kind: 'credit-card' | 'loan' | 'instalment';
-    balanceMinor: number;
-    annualRateBps: number;
-    minimumPaymentMinor: number;
-}
-
-export interface DebtPlan {
-    monthlyBudgetMinor: number;
-    strategy: 'avalanche' | 'snowball';
-    paidMonths?: string[];
-    paidPayments?: Record<string, string[]>;
-}
-
-export type DebtPlanUpdate = (plan: DebtPlan) => DebtPlan;
-
-interface DebtPayment {
-    debtId: string;
-    paymentMinor: number;
-    interestMinor: number;
-    balanceMinor: number;
-}
-
-export interface DebtMonth {
-    month: number;
-    balanceMinor: number;
-    paymentMinor: number;
-    interestMinor: number;
-    payments: DebtPayment[];
-}
-
-export interface DebtProjection {
-    status: 'paid-off' | 'below-minimum' | 'not-decreasing' | 'over-horizon';
-    months: DebtMonth[];
-    totalInterestMinor: number;
-    totalPaidMinor: number;
-}
+import {
+    type Debt,
+    type DebtPlan,
+    maxTrackedDebts,
+    maxProjectionMonths,
+    type DebtProjection,
+} from './model';
 
 export function parseInterestRate(value: unknown) {
     if (typeof value !== 'string' || !/^\d{1,3}(\.\d{1,2})?$/.test(value)) return null;
@@ -180,60 +143,4 @@ export function paymentForTerm(debts: Debt[], months: number, strategy: DebtPlan
     }
 
     return lower;
-}
-
-export function debtMonth(asOf: string, number: number) {
-    return shiftMonth(asOf.slice(0, 7), number);
-}
-
-export function scheduledDebtPayments(month: DebtMonth) {
-    return month.payments.filter(({ paymentMinor }) => paymentMinor > 0);
-}
-
-export function paidDebtIds(plan: DebtPlan, month: string, payments: DebtPayment[]) {
-    return (
-        plan.paidPayments?.[month] ??
-        (plan.paidMonths?.includes(month) ? payments.map(({ debtId }) => debtId) : [])
-    );
-}
-
-export function recordDebtPayment(
-    plan: DebtPlan,
-    month: string,
-    payments: DebtPayment[],
-    debtId: string,
-    checked: boolean,
-): DebtPlan {
-    const paid = new Set(paidDebtIds(plan, month, payments));
-    if (checked) paid.add(debtId);
-    else paid.delete(debtId);
-
-    return { ...plan, paidPayments: { ...plan.paidPayments, [month]: [...paid] } };
-}
-
-export function paymentStatus(
-    month: string,
-    currentMonth: string,
-    settled: boolean,
-): 'paid' | 'overdue' | 'due' | 'upcoming' {
-    if (settled) return 'paid';
-    if (month < currentMonth) return 'overdue';
-    return month === currentMonth ? 'due' : 'upcoming';
-}
-
-export function nextUnpaidDebtMonth(months: DebtMonth[], asOf: string, plan: DebtPlan) {
-    for (const month of months) {
-        const scheduled = scheduledDebtPayments(month);
-        const paid = paidDebtIds(plan, debtMonth(asOf, month.month), scheduled);
-        const payments = scheduled.filter(({ debtId }) => !paid.includes(debtId));
-        if (payments.length > 0) {
-            return {
-                payments,
-                month: month.month,
-                paymentMinor: payments.reduce((sum, item) => sum + item.paymentMinor, 0),
-            };
-        }
-    }
-
-    return undefined;
 }

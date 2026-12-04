@@ -1,4 +1,4 @@
-import type { Hub } from '@dashboard/finance';
+import type { Hub } from '@dashboard/model';
 import { upsert } from '@dashboard/preview/upsert';
 import { usePreviewSpace } from '@dashboard/preview';
 import { useDashboardNavigation } from '@dashboard/navigation';

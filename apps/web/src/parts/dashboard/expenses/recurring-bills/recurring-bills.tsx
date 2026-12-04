@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { formatMoney, formatMonth } from '@dashboard/finance';
-import type { Expense, DashboardData, RecurringBill } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
+import type { Expense, DashboardData, RecurringBill } from '@dashboard/model';
 import {
     isBillActive,
     getHouseholdPlan,
@@ -28,10 +29,11 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
+import { ExpenseDetails } from '../components/expense-details';
+
 import { BillMenu } from './components/bill-menu';
 import { BillEditor } from './components/bill-editor';
 import type { BillAction } from './components/bill-editor';
-import { ExpenseDetails } from './components/expense-details';
 
 interface Props {
     data: DashboardData;

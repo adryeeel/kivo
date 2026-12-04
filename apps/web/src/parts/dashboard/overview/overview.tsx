@@ -1,16 +1,15 @@
 import type { Route } from 'next';
 import { Expenses } from '@dashboard/expenses';
 import { Balances } from '@dashboard/balances';
-import { getBalances } from '@dashboard/finance';
-import { formatMoney } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
 import type { PaymentReview } from '@dashboard/routes';
-import type { HouseholdShares } from '@dashboard/finance';
+import { GoalCard, GoalHistory } from '@dashboard/goals';
+import { getBalances } from '@dashboard/balances/activity';
 import { DashboardButtonLink } from '@dashboard/navigation';
-import { GoalCard } from '@dashboard/goals/components/goal-card';
-import type { Category, DashboardData } from '@dashboard/finance';
-import { GoalHistory } from '@dashboard/goals/components/goal-history';
+import type { getDebtSummary } from '@dashboard/debts/summary';
 import { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
 import type { getMonthlyTaxNotices } from '@dashboard/income/helpers/income';
+import type { Category, DashboardData, HouseholdShares } from '@dashboard/model';
 import { getContributionSummary, HouseholdContributions } from '@dashboard/contributions';
 
 import { Card, CardTitle, CardHeader, CardAction, CardDescription } from '@kivo/ui/primitive/card';
@@ -19,7 +18,6 @@ import { DebtOverview } from './components/debt-overview';
 import { IncomeOverview } from './components/income-overview';
 import { MonthlyActivity } from './components/monthly-activity';
 import { SpendingSummary } from './components/spending-summary';
-import type { getDebtOverview } from './helpers/get-debt-overview';
 import { CategoryBreakdown } from './components/category-breakdown';
 
 interface OverviewLinks {
@@ -33,7 +31,7 @@ interface OverviewLinks {
 
 interface Props {
     data: DashboardData;
-    debt?: ReturnType<typeof getDebtOverview>;
+    debt?: ReturnType<typeof getDebtSummary>;
     taxes?: ReturnType<typeof getMonthlyTaxNotices>;
     shares: HouseholdShares;
     links: OverviewLinks;

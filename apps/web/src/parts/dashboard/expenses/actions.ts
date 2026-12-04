@@ -1,7 +1,8 @@
 import { usePreviewSpace } from '@dashboard/preview';
+import { equalShares } from '@dashboard/expenses/rules';
 import { useDashboardNavigation } from '@dashboard/navigation';
+import { type Hub, type Expense, type RecurringBill } from '@dashboard/model';
 import { isBillActive, changeRecurringBill } from '@dashboard/helpers/household-plan';
-import { type Hub, equalShares, type Expense, type RecurringBill } from '@dashboard/finance';
 
 export function useExpenseActions(hub: Hub) {
     const { update, announce } = usePreviewSpace(hub);

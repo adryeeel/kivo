@@ -1,7 +1,8 @@
 import { categoryIcons } from '@dashboard/routes';
-import { formatMoney, formatMonth } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
+import type { Expense, Category, DashboardData } from '@dashboard/model';
 import { getExpenseBreakdown } from '@dashboard/helpers/monthly-spending';
-import type { Expense, Category, DashboardData } from '@dashboard/finance';
 
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 

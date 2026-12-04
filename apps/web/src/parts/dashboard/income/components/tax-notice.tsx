@@ -1,7 +1,6 @@
-import { formatMoney } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
-import type { TaxNotice } from '@dashboard/income/helpers/income';
-import { taxStatus, outstandingTax } from '@dashboard/income/helpers/income';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
+import { taxStatus, type TaxNotice, outstandingTax } from '@dashboard/income/helpers/income';
 
 import { cn } from '@kivo/ui/lib/utils';
 import { Button } from '@kivo/ui/primitive/button';

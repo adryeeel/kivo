@@ -1,6 +1,10 @@
-import type { HouseholdShares } from '@dashboard/finance';
-import { categories, shiftMonth } from '@dashboard/finance';
-import type { Expense, DashboardData } from '@dashboard/finance';
+import { shiftMonth } from '@dashboard/utils/month';
+import {
+    categories,
+    type Expense,
+    type DashboardData,
+    type HouseholdShares,
+} from '@dashboard/model';
 
 import { getHouseholdPlan } from './household-plan';
 
