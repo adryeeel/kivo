@@ -1,6 +1,7 @@
-import type { Hub, DashboardSnapshot } from '@dashboard/finance';
+import type { Hub } from '@dashboard/model';
 
 import { mockDashboard } from './mock-data';
+import type { DashboardSnapshot } from './snapshot';
 import { mockPersonalDashboard } from './personal-data';
 
 export async function loadDashboard(): Promise<DashboardSnapshot> {

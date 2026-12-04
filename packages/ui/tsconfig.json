@@ -4,6 +4,7 @@
         "moduleResolution": "bundler",
         "paths": {
             "@kivo/ui/*": ["./src/*"],
+            "@kivo/ui/internal/*": ["./src/components/internal/*/index.ts"],
             "@kivo/ui/primitive/*": ["./src/components/primitive/*"]
         }
     },

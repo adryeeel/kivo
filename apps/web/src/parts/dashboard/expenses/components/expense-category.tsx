@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
+import type { Category } from '@dashboard/model';
 import { categoryIcons } from '@dashboard/routes';
-import type { Category } from '@dashboard/finance';
 
 import { Badge } from '@kivo/ui/primitive/badge';
 

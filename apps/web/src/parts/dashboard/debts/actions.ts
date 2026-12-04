@@ -1,8 +1,7 @@
-import type { Hub } from '@dashboard/finance';
+import type { Hub } from '@dashboard/model';
 import { upsert } from '@dashboard/preview/upsert';
 import { usePreviewSpace } from '@dashboard/preview';
-
-import type { Debt, DebtPlanUpdate } from './helpers/debt';
+import type { Debt, DebtPlanUpdate } from '@dashboard/debts/model';
 
 export function useDebtActions(hub: Hub) {
     const { update, announce } = usePreviewSpace(hub);

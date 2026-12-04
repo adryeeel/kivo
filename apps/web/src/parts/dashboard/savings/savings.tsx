@@ -1,6 +1,6 @@
 import { GoalCard } from '@dashboard/goals';
-import { formatMoney } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
 
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';

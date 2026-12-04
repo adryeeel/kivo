@@ -1,9 +1,8 @@
-import { categories } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
-import { AmountField } from '@dashboard/components/amount-field';
+import { categories, type DashboardData } from '@dashboard/model';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { SelectMenu } from '@kivo/ui/primitive/select';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldDescription } from '@kivo/ui/primitive/field';
 

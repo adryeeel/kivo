@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { formatMoney, formatMonth } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
 
 import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';

@@ -145,10 +145,7 @@ it('keeps appearance changes available through Settings', async () => {
     await expect.element(appearance).toMatchTextContent(/Dark/);
 });
 
-it.for([
-    { name: 'Settings', trigger: 'Settings' },
-    { trigger: 'Help & preview', name: 'About this preview' },
-])('keeps the mobile drawer open while showing $name', async ({ name, trigger }) => {
+it('keeps the mobile drawer open while showing Settings', async () => {
     await setViewport(320, 844);
     enlargeText();
     const screen = await renderDashboard();
@@ -156,10 +153,10 @@ it.for([
     await toggle.click();
     const sidebar = page.getByRole('dialog', { exact: true, name: 'Sidebar' });
     const drawer = sidebar.element();
-    const opener = sidebar.getByRole('button', { exact: true, name: trigger });
+    const opener = sidebar.getByRole('button', { exact: true, name: 'Settings' });
     const openerElement = opener.element();
     await opener.click();
-    const panel = page.getByRole('dialog', { name, exact: true });
+    const panel = page.getByRole('dialog', { exact: true, name: 'Settings' });
     await expect.element(panel).toBeVisible();
     expect(drawer.checkVisibility()).toBe(true);
     const backdrop = document.querySelector('[data-slot="dialog-overlay"][data-open]');

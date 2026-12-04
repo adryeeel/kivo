@@ -1,6 +1,6 @@
 import { it, vi, expect } from 'vitest';
+import type { Expense } from '@dashboard/model';
 import { page, userEvent } from 'vitest/browser';
-import type { Expense } from '@dashboard/finance';
 
 import { renderExpenses } from './utils/page';
 

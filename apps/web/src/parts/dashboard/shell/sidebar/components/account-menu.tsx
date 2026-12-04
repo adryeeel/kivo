@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { Member } from '@dashboard/finance';
+import type { Member } from '@dashboard/model';
 
 import { Separator } from '@kivo/ui/primitive/separator';
 import { buttonVariants } from '@kivo/ui/primitive/button';

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
-import { formatMoney } from '@dashboard/finance';
-import type { Expense, DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { Expense, DashboardData } from '@dashboard/model';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { AvatarGroup } from '@kivo/ui/primitive/avatar';

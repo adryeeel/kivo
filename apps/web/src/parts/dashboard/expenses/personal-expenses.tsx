@@ -1,6 +1,6 @@
-import { formatMoney } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
 import { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
-import type { Category, DashboardData, HouseholdShares } from '@dashboard/finance';
+import type { Category, DashboardData, HouseholdShares } from '@dashboard/model';
 
 import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';
 

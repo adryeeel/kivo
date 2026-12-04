@@ -1,9 +1,12 @@
 import type { Route } from 'next';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
+import type { DashboardData } from '@dashboard/model';
 import { DashboardButtonLink } from '@dashboard/navigation';
-import { formatMoney, formatMonth } from '@dashboard/finance';
-import { incomeAfterWithholding } from '@dashboard/income/helpers/income';
-import type { getMonthlyTaxNotices } from '@dashboard/income/helpers/income';
+import {
+    incomeAfterWithholding,
+    type getMonthlyTaxNotices,
+} from '@dashboard/income/helpers/income';
 
 import { Progress } from '@kivo/ui/primitive/progress';
 import {

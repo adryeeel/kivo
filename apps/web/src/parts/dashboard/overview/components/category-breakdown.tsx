@@ -1,8 +1,8 @@
 import type { Route } from 'next';
-import { formatMoney } from '@dashboard/finance';
 import { categoryIcons } from '@dashboard/routes';
+import { formatMoney } from '@dashboard/utils/money';
 import { DashboardLink } from '@dashboard/navigation';
-import type { Category, DashboardData } from '@dashboard/finance';
+import type { Category, DashboardData } from '@dashboard/model';
 
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 

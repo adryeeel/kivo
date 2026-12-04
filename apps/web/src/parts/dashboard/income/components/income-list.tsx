@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 import type { Income } from '@dashboard/income/helpers/income';
 
 import { Card, CardTitle, CardHeader, CardContent } from '@kivo/ui/primitive/card';

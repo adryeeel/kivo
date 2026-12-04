@@ -1,7 +1,8 @@
-import type { Expense, DashboardData } from '@dashboard/finance';
-import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
-import { shiftMonth, formatMoney, formatMonth, cumulativeSpending } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { Expense, DashboardData } from '@dashboard/model';
+import { shiftMonth, formatMonth } from '@dashboard/utils/month';
 
+import { ChartTooltipRow } from '@kivo/ui/internal/chart';
 import {
     Area,
     XAxis,
@@ -12,6 +13,8 @@ import {
     ChartContainer,
     ChartTooltipContent,
 } from '@kivo/ui/primitive/chart';
+
+import { cumulativeSpending } from '../helpers/cumulative-spending';
 
 interface Props {
     expenses: Expense[];

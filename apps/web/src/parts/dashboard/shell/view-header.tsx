@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { destination } from '@dashboard/routes';
+import { formatMonth } from '@dashboard/utils/month';
+import { type DashboardData } from '@dashboard/model';
 import { useDashboardNavigation } from '@dashboard/navigation';
-import { formatMonth, type DashboardData } from '@dashboard/finance';
 
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { CalendarDaysIcon } from '@kivo/ui/icons/symbols';

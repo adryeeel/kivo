@@ -1,9 +1,10 @@
 import type { Route } from 'next';
-import type { DashboardData } from '@dashboard/finance';
+import { DebtPaymentBadge } from '@dashboard/debts';
+import { formatMoney } from '@dashboard/utils/money';
+import { formatMonth } from '@dashboard/utils/month';
+import type { DashboardData } from '@dashboard/model';
 import { DashboardButtonLink } from '@dashboard/navigation';
-import { formatMoney, formatMonth } from '@dashboard/finance';
-import { DebtPaymentBadge } from '@dashboard/debts/components/debt-payment-badge';
-import type { getDebtOverview } from '@dashboard/overview/helpers/get-debt-overview';
+import type { getDebtSummary } from '@dashboard/debts/summary';
 
 import {
     Card,
@@ -24,7 +25,7 @@ export function DebtOverview({
     onReview,
 }: {
     data: DashboardData;
-    summary: ReturnType<typeof getDebtOverview>;
+    summary: ReturnType<typeof getDebtSummary>;
     viewHref: Route;
     onReview: (month: string) => void;
 }) {

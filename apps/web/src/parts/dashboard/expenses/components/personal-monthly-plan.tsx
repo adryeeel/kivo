@@ -1,5 +1,5 @@
-import { formatMoney } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
 
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';

@@ -1,6 +1,5 @@
-import type { View } from '@dashboard/routes';
-import type { Hub, Member } from '@dashboard/finance';
-import { navigationGroupsByHub } from '@dashboard/routes';
+import type { Hub, Member } from '@dashboard/model';
+import { type View, navigationGroupsByHub } from '@dashboard/routes';
 import { DashboardLink, useDashboardNavigation } from '@dashboard/navigation';
 
 import { Separator } from '@kivo/ui/primitive/separator';

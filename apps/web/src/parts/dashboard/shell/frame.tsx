@@ -3,8 +3,8 @@ import { dashboardHref } from '@dashboard/routes';
 import { usePreviewShell } from '@dashboard/preview';
 import { useDashboardNavigation } from '@dashboard/navigation';
 import { usePreviewReminders } from '@dashboard/preview/reminders';
+import { getDashboardNotifications } from '@dashboard/notifications';
 import { usePreviewSpace, usePreviewPaymentReview } from '@dashboard/preview';
-import { getDashboardNotifications } from '@dashboard/helpers/dashboard-notifications';
 
 import { DashboardLayout } from './layout';
 

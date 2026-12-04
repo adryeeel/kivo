@@ -1,16 +1,10 @@
 import { useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
-import { formatMoney, formatMonth, parseAmount } from '@dashboard/finance';
-import type { DebtMonth, DebtPlanUpdate } from '@dashboard/debts/helpers/debt';
-import {
-    debtMonth,
-    projectDebt,
-    paymentForTerm,
-    monthlyInterest,
-    recordDebtPayment,
-    maxProjectionMonths,
-    nextUnpaidDebtMonth,
-} from '@dashboard/debts/helpers/debt';
+import { formatMonth } from '@dashboard/utils/month';
+import type { DashboardData } from '@dashboard/model';
+import { formatMoney, parseAmount } from '@dashboard/utils/money';
+import { projectDebt, paymentForTerm, monthlyInterest } from '@dashboard/debts/projection';
+import { debtMonth, recordDebtPayment, nextUnpaidDebtMonth } from '@dashboard/debts/payments';
+import { type DebtMonth, type DebtPlanUpdate, maxProjectionMonths } from '@dashboard/debts/model';
 
 export function useDebtPlan(data: DashboardData, onPlanChange: (update: DebtPlanUpdate) => void) {
     const [targetMonths, setTargetMonths] = useState(24);

@@ -1,11 +1,10 @@
 import type { View } from '@dashboard/routes';
 import type { ReactNode, CSSProperties } from 'react';
-import type { Hub, Member, DashboardData } from '@dashboard/finance';
-import type { DashboardNotification } from '@dashboard/helpers/dashboard-notifications';
+import type { Hub, Member, DashboardData } from '@dashboard/model';
+import type { DashboardNotification } from '@dashboard/notifications';
 
+import { PreviewBanner } from '@kivo/ui/internal/preview';
 import { SidebarInset, SidebarProvider } from '@kivo/ui/primitive/sidebar';
-
-import { PreviewBanner } from '@/components/preview-banner';
 
 import { DashboardHeader } from './header';
 import { DashboardSignIn } from './sign-in';
@@ -39,7 +38,7 @@ export function DashboardLayout({
 }: Props) {
     return (
         <>
-            <PreviewBanner subtle />
+            <PreviewBanner subtle>Sample data only. Resets on reload.</PreviewBanner>
             <SidebarProvider
                 className='min-h-[calc(100svh-2rem)] wrap-anywhere'
                 style={

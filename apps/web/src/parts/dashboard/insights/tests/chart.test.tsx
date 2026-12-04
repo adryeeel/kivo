@@ -5,6 +5,7 @@ import { setViewport, enlargeText } from '@/tests/helpers/browser';
 
 import { renderInsights, InsightsSubject } from './utils/page';
 it('reads calendar-day spending with Recharts keys and distinguishes future days and shorter months', async () => {
+    await userEvent.hover(document.body, { position: { x: 0, y: 0 } });
     const screen = await renderInsights();
     const figure = screen.getByRole('figure', { name: /Cumulative household spending/ });
     const chart = figure.getByRole('application', { name: 'Daily spending' });
@@ -37,6 +38,7 @@ it('reads calendar-day spending with Recharts keys and distinguishes future days
 it('fits the Recharts tooltip at 320px with enlarged text and keeps the comparison readable', async () => {
     await setViewport(320, 844);
     enlargeText();
+    await userEvent.hover(document.body, { position: { x: 0, y: 0 } });
     const screen = await renderInsights();
     const figure = screen.getByRole('figure', { name: /Cumulative household spending/ });
     const chart = figure.getByRole('application', { name: 'Daily spending' });

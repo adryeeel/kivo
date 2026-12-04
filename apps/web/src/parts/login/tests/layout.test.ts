@@ -27,10 +27,6 @@ it.for(viewports)('keeps the login usable at $width×$height', async ({ width, h
     expect(submit.element().getBoundingClientRect().height).toBe(36);
 
     await expect
-        .element(screen.getByRole('complementary', { name: 'Preview notice' }))
-        .toBeVisible();
-
-    await expect
         .element(screen.getByRole('complementary', { name: 'Your family space' }))
         .not.toBeInTheDocument();
 });

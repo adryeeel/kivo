@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { parseAmount } from '@dashboard/finance';
-import type { Debt } from '@dashboard/debts/helpers/debt';
-import { AmountField } from '@dashboard/components/amount-field';
-import { parseInterestRate } from '@dashboard/debts/helpers/debt';
+import type { Debt } from '@dashboard/debts/model';
+import { parseAmount } from '@dashboard/utils/money';
+import { parseInterestRate } from '@dashboard/debts/projection';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
+import { AmountField } from '@kivo/ui/internal/amount';
 import {
     Field,
     FieldLabel,

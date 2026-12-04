@@ -9,6 +9,7 @@
         "./styles.css": "./src/styles/global.css",
         "./lib/*": "./src/lib/*.ts",
         "./hooks/*": "./src/hooks/*.ts",
+        "./internal/*": "./src/components/internal/*/index.ts",
         "./primitive/*": "./src/components/primitive/*.tsx"
     },
     "scripts": {

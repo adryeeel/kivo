@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { View } from '@dashboard/routes';
-import { dashboardHref } from '@dashboard/routes';
-import type { Hub, Member } from '@dashboard/finance';
+import type { Hub, Member } from '@dashboard/model';
+import { type View, dashboardHref } from '@dashboard/routes';
 import { useDashboardNavigation } from '@dashboard/navigation';
 
 import { XIcon } from '@kivo/ui/icons/symbols';
+import { Brand } from '@kivo/ui/internal/brand';
 import { Button } from '@kivo/ui/primitive/button';
 import { Sidebar, useSidebar, SidebarHeader } from '@kivo/ui/primitive/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@kivo/ui/primitive/tooltip';
 
-import { Brand } from '@/components/brand';
+import { SITE } from '@/const/site';
 
 import { SpaceSwitcher } from './components/space-switcher';
 import { SidebarContent } from './components/sidebar-content';
@@ -52,7 +52,11 @@ export function DashboardSidebar({ children, onManageSpaces, ...props }: Props) 
                                 render={<Link href='/' aria-label='Kivo home' />}
                                 className='focus-visible:outline-ring flex min-h-10 max-w-full min-w-0 items-center overflow-hidden rounded-lg border border-transparent px-2'
                             >
-                                <Brand className='shrink-0 group-data-[collapsible=icon]:[&>span]:opacity-0 motion-safe:[&>span]:transition-opacity' />
+                                <Brand
+                                    name={SITE.wordmark}
+                                    markSrc={SITE.brandMark}
+                                    className='shrink-0 group-data-[collapsible=icon]:[&>span]:opacity-0 motion-safe:[&>span]:transition-opacity'
+                                />
                             </TooltipTrigger>
                             <TooltipContent side='right'>Kivo home</TooltipContent>
                         </Tooltip>

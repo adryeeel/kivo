@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
-import { formatMoney, getBalanceActivity } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
@@ -10,6 +10,8 @@ import {
     AccordionContent,
     AccordionTrigger,
 } from '@kivo/ui/primitive/accordion';
+
+import { getBalanceActivity } from '../activity';
 
 interface Props {
     data: DashboardData;

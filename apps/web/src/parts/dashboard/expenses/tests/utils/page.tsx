@@ -5,7 +5,7 @@ import { mockDashboard } from '@dashboard/preview/mock-data';
 import { AddExpense } from '@dashboard/expenses/components/add-expense';
 import { getHouseholdShares } from '@dashboard/preview/household-shares';
 import { PersonalExpenses } from '@dashboard/expenses/personal-expenses';
-import type { Expense, Category, DashboardData } from '@dashboard/finance';
+import type { Expense, Category, DashboardData } from '@dashboard/model';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 

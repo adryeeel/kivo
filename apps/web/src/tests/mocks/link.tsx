@@ -4,7 +4,7 @@ type Props = ComponentProps<'a'> & {
     onNavigate?: (event: { preventDefault: () => void }) => void;
 };
 
-function Link({ href, onClick, children, onNavigate, ...props }: Props) {
+export function LinkMock({ href, onClick, children, onNavigate, ...props }: Props) {
     return (
         <a
             href={href}
@@ -26,5 +26,3 @@ function Link({ href, onClick, children, onNavigate, ...props }: Props) {
         </a>
     );
 }
-
-export { Link as default };

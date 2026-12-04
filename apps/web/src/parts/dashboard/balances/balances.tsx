@@ -1,7 +1,7 @@
 import type { Route } from 'next';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
 import { DashboardButtonLink } from '@dashboard/navigation';
-import { getBalances, formatMoney } from '@dashboard/finance';
 
 import { InfoIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
@@ -21,6 +21,7 @@ import {
     PopoverDescription,
 } from '@kivo/ui/primitive/popover';
 
+import { getBalances } from './activity';
 import { MemberBalance } from './components/member-balance';
 import { BalanceActivity } from './components/balance-activity';
 import { suggestRepayments } from './helpers/suggest-repayments';

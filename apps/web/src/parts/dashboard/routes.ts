@@ -1,4 +1,5 @@
 import type { Route } from 'next';
+import type { Hub, Category } from '@dashboard/model';
 
 import {
     ZapIcon,
@@ -15,8 +16,6 @@ import {
     LayoutDashboardIcon,
     ChartNoAxesCombinedIcon,
 } from '@kivo/ui/icons/symbols';
-
-import type { Hub, Category } from './finance';
 
 export const navigation = [
     {

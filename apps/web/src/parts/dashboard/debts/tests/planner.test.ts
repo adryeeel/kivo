@@ -97,7 +97,8 @@ it('filters payment rows and confirms the month is settled only when past and cu
 
     await status.click();
     const overdue = page.getByRole('menuitemradio', { exact: true, name: 'Overdue' });
-    expect(overdue.element().querySelector('span > svg')).not.toBeNull();
+    await expect.element(overdue).toBeVisible();
+    expect(overdue.element().querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     await overdue.click();
     await expect.element(paymentDetails('January 2027')).not.toBeInTheDocument();
     await paymentDetails('December 2026').click();

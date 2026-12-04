@@ -1,4 +1,4 @@
-import type { Goal } from '@dashboard/finance';
+import type { Goal } from '@dashboard/model';
 
 import {
     DialogTitle,

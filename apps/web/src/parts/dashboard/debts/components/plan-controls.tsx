@@ -1,8 +1,8 @@
-import { AmountField } from '@dashboard/components/amount-field';
 import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
+import { AmountField } from '@kivo/ui/internal/amount';
 import {
     Collapsible,
     CollapsibleTrigger,

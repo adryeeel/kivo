@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
-import { parseAmount, formatMoney } from '@dashboard/finance';
-import { AmountField } from '@dashboard/components/amount-field';
-import type { TaxNotice, TaxPayment } from '@dashboard/income/helpers/income';
+import type { DashboardData } from '@dashboard/model';
+import { parseAmount, formatMoney } from '@dashboard/utils/money';
 import {
+    type TaxNotice,
     outstandingTax,
+    type TaxPayment,
     recordTaxPayment,
     validBusinessDate,
 } from '@dashboard/income/helpers/income';
 
 import { Button } from '@kivo/ui/primitive/button';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { DatePicker } from '@kivo/ui/primitive/date-picker';
 import { Field, FieldLabel, FieldGroup, FieldError } from '@kivo/ui/primitive/field';
 import {

@@ -1,4 +1,4 @@
-import { parseAmount } from '@dashboard/finance';
+import { parseAmount } from '@dashboard/utils/money';
 
 export interface Income {
     id: string;

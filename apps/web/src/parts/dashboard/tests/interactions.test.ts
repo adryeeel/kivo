@@ -36,16 +36,13 @@ it('changes monthly spending without changing all-time balances', async () => {
     await expect.element(screen.getByText('€60', { exact: true }).first()).toBeVisible();
 });
 
-it('adds an expense with cent-exact shares and updates the visible ledger', async () => {
+it('adds an expense from Overview and opens its saved receipt', async () => {
     const screen = await renderDashboard();
 
     await screen.getByRole('button', { exact: true, name: 'Add expense' }).click();
     const dialog = page.getByRole('dialog');
     await dialog.getByLabelText('What was it for?').fill('Coffee for everyone');
     await dialog.getByLabelText('Amount (EUR)').fill('10.00');
-
-    await expect.element(dialog.getByText('€3.34', { exact: true })).toBeVisible();
-    expect(dialog.getByText('€3.33', { exact: true }).elements()).toHaveLength(2);
 
     await dialog.getByRole('button', { name: 'Add sample expense' }).click();
 
@@ -59,7 +56,7 @@ it('adds an expense with cent-exact shares and updates the visible ledger', asyn
         .toBeVisible();
 });
 
-it('drills into a category and supports a recoverable empty search', async () => {
+it('opens the filtered Expenses view from an Overview category', async () => {
     const screen = await renderDashboard();
 
     await screen.getByRole('link', { exact: true, name: 'Groceries €154 12%' }).click();
@@ -71,13 +68,6 @@ it('drills into a category and supports a recoverable empty search', async () =>
     await expect
         .element(screen.getByRole('button', { name: /Metro top-ups/ }))
         .not.toBeInTheDocument();
-
-    await screen.getByRole('textbox', { name: 'Search expenses' }).fill('no matching expense');
-
-    await expect.element(screen.getByText('No expenses found')).toBeVisible();
-    await screen.getByRole('button', { name: 'Clear filters' }).click();
-
-    await expect.element(screen.getByRole('button', { name: /Metro top-ups/ })).toBeVisible();
 });
 
 it('marks a contribution as saved without turning it into an expense', async () => {

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { FormEventHandler } from 'react';
-import type { Expense, Category, DashboardData } from '@dashboard/finance';
-import { categories, equalShares, parseAmount, isExpenseDate } from '@dashboard/finance';
+import { parseAmount } from '@dashboard/utils/money';
+import { equalShares, isExpenseDate } from '@dashboard/expenses/rules';
+import { categories, type Expense, type Category, type DashboardData } from '@dashboard/model';
 
 export function useAddExpense(data: DashboardData, onSave: (expense: Expense) => void) {
     const [open, setOpen] = useState(false);

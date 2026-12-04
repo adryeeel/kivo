@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 import type { TaxNotice, TaxPayment } from '@dashboard/income/helpers/income';
 
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';

@@ -15,6 +15,8 @@ Review the intended behavior and connected code at the assigned base/head or exp
 
 Skip unrelated areas. A Markdown-only cleanup needs reference and factual checks, not application browser tests. Inspect renamed paths across the repository. Check package boundaries and delivery filters when they are affected.
 
+For dashboard changes, check imports and file placement against [Dashboard ownership](../architecture/application.md#dashboard-ownership). Flag cross-destination imports of private components and feature rules placed in shared utilities.
+
 Use the [docs skill](../../agents/skills/docs/SKILL.md) for changed guidance, including roles and skills. Report its ownership, focus, accuracy and navigation findings alongside mechanical results; formatting and valid links alone are insufficient. A single reviewer can cover this without a separate documentation agent.
 
 Reuse checks covering the current revision; run targeted read-only checks for gaps. Do not install tools, benchmark, deploy or publish issues as a review side effect. Report a missing optional skill only when it leaves a material gap. Apply available specialist review skills when appropriate to the assignment.

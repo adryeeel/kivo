@@ -1,4 +1,4 @@
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 import { HouseholdContributions, type ContributionSummary } from '@dashboard/contributions';
 
 import {

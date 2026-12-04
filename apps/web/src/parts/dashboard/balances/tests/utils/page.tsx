@@ -1,6 +1,6 @@
 import { render } from 'vitest-browser-react';
 import { dashboardHref } from '@dashboard/routes';
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 import { Balances } from '@dashboard/balances/balances';
 import { mockDashboard } from '@dashboard/preview/mock-data';
 

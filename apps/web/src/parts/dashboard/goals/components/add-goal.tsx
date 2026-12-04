@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import type { Goal } from '@dashboard/finance';
-import { parseAmount } from '@dashboard/finance';
-import { AmountField } from '@dashboard/components/amount-field';
+import type { Goal } from '@dashboard/model';
+import { parseAmount } from '@dashboard/utils/money';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { PlusIcon } from '@kivo/ui/icons/symbols';
 import { Button } from '@kivo/ui/primitive/button';
 import { Textarea } from '@kivo/ui/primitive/textarea';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@kivo/ui/primitive/field';
 import {
     Dialog,

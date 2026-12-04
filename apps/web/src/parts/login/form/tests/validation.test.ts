@@ -35,7 +35,7 @@ it('shows required errors and focuses the first invalid field on submit', async 
     await expect.element(invalid.getByText('Enter your password.')).toBeVisible();
 });
 
-it('clears only the edited email error until resubmission', async ({ invalid }) => {
+it('clears only the edited field’s error and revalidates it on submit', async ({ invalid }) => {
     const email = invalid.getByLabelText('Email address');
 
     await email.fill('invalid');
@@ -51,20 +51,11 @@ it('clears only the edited email error until resubmission', async ({ invalid }) 
 
     await expect.element(email).toHaveFocus();
     await expect.element(invalid.getByText('Enter a valid email address.')).toBeVisible();
-});
-
-it('clears a malformed email error as soon as the address is edited', async ({ form }) => {
-    const email = form.getByLabelText('Email address');
-
-    await email.fill('invalid');
-    await form.getByRole('button', { exact: true, name: 'Sign in' }).click();
-
-    await expect.element(form.getByText('Enter a valid email address.')).toBeVisible();
 
     await email.fill('ana@example.com');
 
     await expect.element(email).toHaveAttribute('aria-invalid', 'false');
-    await expect.element(form.getByText('Enter a valid email address.')).not.toBeInTheDocument();
+    await expect.element(invalid.getByText('Enter a valid email address.')).not.toBeInTheDocument();
 });
 
 it('focuses the remaining invalid password after email is corrected', async ({ invalid }) => {

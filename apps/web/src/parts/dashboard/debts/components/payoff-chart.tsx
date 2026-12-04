@@ -1,6 +1,6 @@
 import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
-import { ChartTooltipRow } from '@dashboard/components/chart-tooltip-row';
 
+import { ChartTooltipRow } from '@kivo/ui/internal/chart';
 import { Empty, EmptyTitle, EmptyHeader, EmptyDescription } from '@kivo/ui/primitive/empty';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
 import {

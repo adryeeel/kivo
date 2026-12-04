@@ -1,5 +1,5 @@
-import { formatMoney } from '@dashboard/finance';
-import type { Expense, DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { Expense, DashboardData } from '@dashboard/model';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { ChevronRightIcon } from '@kivo/ui/icons/symbols';

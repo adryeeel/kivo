@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type { DashboardData } from '@dashboard/finance';
+import type { DashboardData } from '@dashboard/model';
 
+import { ThemeSwitch } from '@kivo/ui/internal/theme';
 import { SelectMenu } from '@kivo/ui/primitive/select';
 import { Separator } from '@kivo/ui/primitive/separator';
 import {
@@ -10,8 +11,6 @@ import {
     DialogContent,
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
-
-import { ThemeSwitch } from '@/components/theme-switch';
 
 interface Props {
     open: boolean;

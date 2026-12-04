@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { PaymentReview } from '@dashboard/routes';
+import { getDebtSummary } from '@dashboard/debts/summary';
 import { useDashboardNavigation } from '@dashboard/navigation';
 import { getMonthlyTaxNotices } from '@dashboard/income/helpers/income';
 import { usePreviewSpace, usePreviewPaymentReview } from '@dashboard/preview';
-import { getDebtOverview } from '@dashboard/overview/helpers/get-debt-overview';
 
 export function usePreviewReminders() {
     const { hub, href, push, month } = useDashboardNavigation();
@@ -11,7 +11,7 @@ export function usePreviewReminders() {
     const preview = usePreviewPaymentReview();
     const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
     return {
-        debt: hub === 'personal' ? getDebtOverview(data, currentMonth) : undefined,
+        debt: hub === 'personal' ? getDebtSummary(data, currentMonth) : undefined,
         taxes:
             hub === 'personal'
                 ? getMonthlyTaxNotices(data.taxNotices, month, data.asOf)

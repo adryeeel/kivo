@@ -1,6 +1,6 @@
+import type { Hub, Category } from '@dashboard/model';
 import { notFound, redirect, RedirectType } from 'next/navigation';
 
-import type { Hub, Category } from './finance';
 import { getPreviewPeriod } from './preview/load';
 import { isHub, type View, navigationByHub } from './routes';
 import { type DashboardQuery, readDashboardFilters } from './filters';

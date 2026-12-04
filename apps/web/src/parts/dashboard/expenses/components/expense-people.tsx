@@ -1,4 +1,4 @@
-import type { Member, Expense } from '@dashboard/finance';
+import type { Member, Expense } from '@dashboard/model';
 
 import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
 

@@ -1,15 +1,14 @@
 import type { RefObject } from 'react';
 import type { View } from '@dashboard/routes';
 import { destination } from '@dashboard/routes';
-import type { Hub, DashboardData } from '@dashboard/finance';
-import type { DashboardNotification } from '@dashboard/helpers/dashboard-notifications';
+import type { Hub, DashboardData } from '@dashboard/model';
+import { NotificationBell } from '@dashboard/notifications';
+import type { DashboardNotification } from '@dashboard/notifications';
 
 import { Separator } from '@kivo/ui/primitive/separator';
 import { useSidebar, SidebarTrigger } from '@kivo/ui/primitive/sidebar';
 import { LockKeyholeIcon, ChevronRightIcon } from '@kivo/ui/icons/symbols';
 import { Avatar, AvatarImage, AvatarGroup, AvatarFallback } from '@kivo/ui/primitive/avatar';
-
-import { NotificationBell } from './notification-bell';
 
 interface Props {
     hub: Hub;

@@ -8,7 +8,7 @@ Test each contract at its owner. Shared primitive behavior and contrast belong i
 
 A file covers one concern, such as validation, keyboard behavior, layout or motion. Each test protects one behavioral outcome; several assertions can describe that outcome. Split independent journeys rather than chaining them into a long test. Keep states, themes and viewport cases for the same concern together. Do not split files or tests merely to meet a line count.
 
-Use `.test.ts` unless JSX needs `.tsx`. Describe the subject and behavior with readable test names. Filesystem tests use disposable directories and clean up their own output.
+In `apps/web`, use `.unit.test.ts` for tests that only need Node. Use `.test.ts` or `.test.tsx` for tests that need real browser behavior. Describe the subject and behavior with readable test names. Filesystem tests use disposable directories and clean up their own output.
 
 ## Harnesses, fixtures and helpers
 

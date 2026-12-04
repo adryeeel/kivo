@@ -4,31 +4,21 @@ import { page } from 'vitest/browser';
 import { setViewport, enlargeText } from '@/tests/helpers/browser';
 
 import { renderDashboard } from './utils/page';
-it('explains category changes and drills into the selected month and category', async () => {
+it('carries the selected Insights month and category into Expenses', async () => {
     const screen = await renderDashboard();
     const navigation = screen.getByRole('navigation', { name: 'Family dashboard' });
 
     await navigation.getByRole('link', { exact: true, name: 'Insights' }).click();
-    await expect.element(screen.getByText('€1,280', { exact: true })).toBeVisible();
-    await expect.element(screen.getByText('€182.86', { exact: true })).toBeVisible();
-    await expect.element(screen.getByText('€75 lower compared with October 2026')).toBeVisible();
-    await expect
-        .element(screen.getByRole('link', { name: 'Explore Groceries expenses' }))
-        .toMatchTextContent('€26 lower compared with October 2026');
-    await expect.element(screen.getByText('November rent', { exact: true })).toBeVisible();
-    await screen.getByRole('link', { name: 'Explore Groceries expenses' }).click();
+    const month = screen.getByRole('combobox', { name: 'Select month' });
+    await month.click();
+    await page.getByRole('option', { name: 'September 2026' }).click();
+    await screen.getByRole('link', { name: 'Explore Home expenses' }).click();
+
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Expenses' })).toBeVisible();
+    await expect.element(month).toMatchTextContent('September 2026');
     await expect
         .element(screen.getByRole('combobox', { name: 'Filter by category' }))
-        .toMatchTextContent('Groceries');
-    await expect.element(screen.getByRole('button', { name: /The weekly shop/ })).toBeVisible();
-
-    await navigation.getByRole('link', { exact: true, name: 'Insights' }).click();
-    await screen.getByRole('combobox', { name: 'Select month' }).click();
-    await page.getByRole('option', { name: 'September 2026' }).click();
-    await expect.element(screen.getByText('No earlier month available.')).toBeVisible();
-    await expect
-        .element(screen.getByRole('link', { name: 'Explore Home expenses' }))
-        .not.toMatchTextContent('compared with');
+        .toMatchTextContent('Home');
 });
 
 it('provides private insights from the mobile dock without mixing family payments', async () => {

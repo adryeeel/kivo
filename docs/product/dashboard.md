@@ -52,7 +52,7 @@ The Personal Overview income card shows recorded take-home pay, withholding and 
 
 ## Data and API connection
 
-`apps/web/src/parts/dashboard/finance.ts` owns the preview's typed `DashboardData` workspace shape and `DashboardSnapshot` with separate Family and Personal snapshots and presentation calculations. Monetary amounts use integer minor units; expense records carry explicit participant shares. Business dates use `YYYY-MM-DD`, and the workspace supplies currency, locale and timezone. The fixed `asOf` date identifies the sample period rather than implying live data.
+[The dashboard model](../../apps/web/src/parts/dashboard/model.ts) defines the typed `DashboardData` workspace shape. The [preview snapshot type](../../apps/web/src/parts/dashboard/preview/snapshot.ts) describes the separate Family and Personal samples held by the preview provider. Monetary amounts use integer minor units; expense records carry explicit participant shares. Business dates use `YYYY-MM-DD`, and the workspace supplies currency, locale and timezone. The fixed `asOf` date identifies the sample period rather than implying live data.
 
 The dashboard layout loads both public samples through `preview/load.ts`. The client preview provider keeps edits in memory across routes. Each destination reads its selected workspace. Personal Overview and Expenses receive just the member's household share totals by month and category. Personal Income receives the permitted household contribution summary. Production reads belong at each page boundary and must use authenticated, validated, uncached API responses. The complete sample ledger supports local all-time balance calculations. Production uses authoritative balances and summary aggregates from the API.
 

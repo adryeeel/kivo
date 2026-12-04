@@ -14,10 +14,12 @@ it.for([false, true])(
 
         await trigger.click();
         const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
+        const drawer = sidebar.element();
         const help = sidebar.getByRole('button', { name: 'Help & preview' });
         await help.click();
         const dialog = page.getByRole('dialog', { name: 'About this preview' });
         await expect.element(dialog).toBeVisible();
+        expect(drawer.checkVisibility()).toBe(true);
         const backdrop = document.querySelector('[data-slot="dialog-overlay"]');
         expect(backdrop).not.toBeNull();
         expect(getComputedStyle(backdrop!).backdropFilter).toMatch(/blur\([1-9]/);
@@ -27,11 +29,14 @@ it.for([false, true])(
             .element()
             .getBoundingClientRect();
         const title = document.createRange();
-        title.selectNodeContents(popup.querySelector('[data-slot="dialog-title"]')!);
+        title.selectNodeContents(
+            dialog.getByRole('heading', { name: 'About this preview' }).element(),
+        );
         expect(title.getBoundingClientRect().right).toBeLessThanOrEqual(close.left);
-        expect(
-            popup.querySelector('[data-slot="dialog-description"]')!.getBoundingClientRect().top,
-        ).toBeGreaterThanOrEqual(close.bottom);
+        const description = dialog.getByText(/^Try Family and Personal spaces/);
+        expect(description.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(
+            close.bottom,
+        );
         expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
         await userEvent.keyboard('{Escape}');
         await expect.element(dialog).not.toBeInTheDocument();

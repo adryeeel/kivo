@@ -1,4 +1,4 @@
-import type { Hub } from '@dashboard/finance';
+import type { Hub } from '@dashboard/model';
 import { usePreviewSpace } from '@dashboard/preview';
 
 export function useContributionActions(hub: Hub, month: string) {

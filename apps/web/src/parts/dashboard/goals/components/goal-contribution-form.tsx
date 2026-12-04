@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import type { Goal } from '@dashboard/finance';
-import { parseAmount } from '@dashboard/finance';
-import { AmountField } from '@dashboard/components/amount-field';
+import type { Goal } from '@dashboard/model';
+import { parseAmount } from '@dashboard/utils/money';
 
 import { Button } from '@kivo/ui/primitive/button';
+import { AmountField } from '@kivo/ui/internal/amount';
 import { DialogFooter } from '@kivo/ui/primitive/dialog';
 import { FieldError, FieldGroup } from '@kivo/ui/primitive/field';
 

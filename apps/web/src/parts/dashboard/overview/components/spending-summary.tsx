@@ -1,9 +1,9 @@
 import type { Route } from 'next';
-import { formatMoney } from '@dashboard/finance';
-import type { DashboardData } from '@dashboard/finance';
+import { formatMoney } from '@dashboard/utils/money';
+import type { DashboardData } from '@dashboard/model';
+import { SpendingChangeBadge } from '@dashboard/insights';
 import { DashboardButtonLink } from '@dashboard/navigation';
 import type { getMonthlySpending } from '@dashboard/helpers/monthly-spending';
-import { SpendingChangeBadge } from '@dashboard/insights/components/spending-change-badge';
 
 import { Progress, ProgressLabel, ProgressValue } from '@kivo/ui/primitive/progress';
 import {

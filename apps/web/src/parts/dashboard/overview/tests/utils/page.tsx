@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { render } from 'vitest-browser-react';
 import { dashboardHref } from '@dashboard/routes';
+import type { DashboardData } from '@dashboard/model';
 import { Overview } from '@dashboard/overview/overview';
-import type { DashboardData } from '@dashboard/finance';
+import { getDebtSummary } from '@dashboard/debts/summary';
 import { mockDashboard } from '@dashboard/preview/mock-data';
 import { getMonthlyTaxNotices } from '@dashboard/income/helpers/income';
 import { getHouseholdShares } from '@dashboard/preview/household-shares';
-import { getDebtOverview } from '@dashboard/overview/helpers/get-debt-overview';
 
 import { ThemeProvider } from '@kivo/ui/providers/theme';
 
@@ -23,7 +23,7 @@ export function OverviewSubject({ month = '2026-11', data = mockDashboard }: Pro
     return (
         <Overview
             data={data}
-            debt={hub === 'personal' ? getDebtOverview(data, currentMonth) : undefined}
+            debt={hub === 'personal' ? getDebtSummary(data, currentMonth) : undefined}
             taxes={
                 hub === 'personal'
                     ? getMonthlyTaxNotices(data.taxNotices, month, data.asOf)
