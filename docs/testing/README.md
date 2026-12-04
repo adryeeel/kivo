@@ -10,11 +10,11 @@ Choose checks by what can break.
 | Container packaging               | Docker smoke check                                             |
 | Documentation                     | Formatting, local links and source accuracy                    |
 
-`pnpm turbo run test:check` runs package tests. Both `apps/web` and `packages/ui` use the shared browser configuration. Tests stay at their owning boundary: app suites cover feature behavior and page composition; UI suites cover shared primitives. The shared configuration permits packages without tests.
+`pnpm turbo run test:check` runs package tests. `apps/web` runs pure logic in a Node project and interactions in a Browser Mode project. `packages/ui` uses Browser Mode for component and presentation tests. Tests stay at their owning boundary: app suites cover feature behavior and page composition; UI suites cover shared primitives. The shared configuration permits packages without tests.
 
 Use the [everyday commands](../getting-started.md#everyday-commands) to run or watch tests and install Chromium.
 
-Run targeted tests during iteration, then checks appropriate to the combined change. Inspect selected Turbo tasks; a cached pass is not a new execution. Tests should protect behavior and errors, without duplicating implementation or testing a trivial wrapper.
+Run targeted tests during iteration, then checks appropriate to the combined change. Use `pnpm --filter web test:check --project unit` for pure logic and `pnpm --filter web test:check --project "browser*"` for Browser Mode. Inspect selected Turbo tasks; a cached pass is not a new execution. Tests should protect behavior and errors, without duplicating implementation or testing a trivial wrapper.
 
 For the dashboard route smoke suite, build and start the web app with `pnpm --filter web build` and `pnpm --filter web start`. With Chromium installed, run `pnpm --filter web exec node --test tests/dashboard-routes.mjs`. Set `KIVO_TEST_URL` when the server uses a different address. The suite exercises real Next.js routes and browser history.
 

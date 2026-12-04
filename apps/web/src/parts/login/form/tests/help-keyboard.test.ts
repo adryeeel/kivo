@@ -11,12 +11,16 @@ it('keeps help keyboard-operable with reduced motion', async () => {
     const screen = await renderForm();
     const trigger = screen.getByRole('button', { exact: true, name: 'Forgot password?' });
 
-    await trigger.click();
+    await screen.getByRole('textbox', { name: 'Email address' }).fill('ana@example.com');
+    await userEvent.keyboard('{Tab}');
+    await expect.element(trigger).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
 
-    await expect.element(page.getByRole('dialog')).toBeVisible();
+    const dialog = page.getByRole('dialog', { name: 'Password recovery' });
+    await expect.element(dialog).toBeVisible();
 
     await userEvent.keyboard('{Escape}');
 
-    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+    await expect.element(dialog).not.toBeInTheDocument();
     await expect.element(trigger).toHaveFocus();
 });
