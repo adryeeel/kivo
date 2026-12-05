@@ -43,7 +43,7 @@ it.for([320, 1440])('offers a login link for space management at %s px', async (
     const prompt = page.getByRole('dialog', { name: 'Manage or create spaces' });
     const signIn = prompt.getByRole('link', { name: 'Go to sign in' });
     await expect.element(prompt.getByText(/^Sign in to create a space/)).toBeVisible();
-    await expect.element(signIn).toHaveAttribute('href', '/login');
+    await expect.element(signIn).toHaveAttribute('href', '/auth/signin');
     await expect.element(signIn).toHaveFocus();
     await expect.element(prompt.getByRole('textbox')).not.toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
@@ -59,7 +59,7 @@ it('links directly to sign-in from the profile menu', async () => {
     await expect.element(menu.getByText('Alex', { exact: true })).toBeVisible();
     await expect
         .element(menu.getByRole('menuitem', { exact: true, name: 'Sign in' }))
-        .toHaveAttribute('href', '/login');
+        .toHaveAttribute('href', '/auth/signin');
     await userEvent.keyboard('{Escape}');
     await expect.element(menu).not.toBeInTheDocument();
     await expect.element(account).toHaveFocus();

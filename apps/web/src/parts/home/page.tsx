@@ -30,7 +30,7 @@ export function HomePage() {
                             <ArrowRightIcon aria-hidden='true' data-icon='inline-end' />
                         </Link>
                         <Link
-                            href='/login'
+                            href='/auth/signin'
                             className={buttonVariants({
                                 variant: 'outline',
                                 className: 'max-w-full text-center whitespace-normal wrap-anywhere',

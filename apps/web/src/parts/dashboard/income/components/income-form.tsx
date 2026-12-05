@@ -1,12 +1,3 @@
-import { useState } from 'react';
-import { parseAmount } from '@dashboard/utils/money';
-import {
-    type Income,
-    validBusinessDate,
-    parseNonnegativeAmount,
-    incomeAfterWithholding,
-} from '@dashboard/income/helpers/income';
-
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
 import { SelectMenu } from '@kivo/ui/primitive/select';
@@ -21,78 +12,17 @@ import {
     FieldDescription,
 } from '@kivo/ui/primitive/field';
 
-interface Props {
-    income?: Income;
-    open: boolean;
+import { useIncomeForm, type IncomeFormOptions } from '../hooks/use-income-form';
+
+interface Props extends IncomeFormOptions {
     month: string;
-    asOf: string;
     currency: string;
-    months: string[];
-    onOpenChange: (open: boolean) => void;
-    onSave: (income: Income) => void;
 }
 
-export function IncomeForm({
-    open,
-    asOf,
-    month,
-    income,
-    months,
-    onSave,
-    currency,
-    onOpenChange,
-}: Props) {
-    // Draft state ends with the popup, so canceling cannot affect the next edit.
-    const [kind, setKind] = useState<Income['kind']>(income?.kind ?? 'salary');
-    const [error, setError] = useState('');
+export function IncomeForm(props: Props) {
+    const { asOf, month, income, months, currency } = props;
+    const { kind, error, handleSubmit, handleKindChange } = useIncomeForm(props);
     const fieldPrefix = income?.id ?? 'new-income';
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (!open) return;
-        const fields = new FormData(event.currentTarget);
-        const description = fields.get('description');
-        const date = fields.get('date');
-        const grossMinor = parseAmount(fields.get('gross'));
-        const ssWithheldMinor = kind === 'salary' ? parseNonnegativeAmount(fields.get('ss')) : 0;
-        const irsWithheldMinor = parseNonnegativeAmount(fields.get('irs'));
-        if (
-            typeof description !== 'string' ||
-            !description.trim() ||
-            description.trim().length > 80 ||
-            !validBusinessDate(date) ||
-            date > asOf ||
-            !months.some((value) => date.startsWith(`${value}-`)) ||
-            grossMinor === null ||
-            ssWithheldMinor === null ||
-            irsWithheldMinor === null
-        ) {
-            setError(
-                'Check the amounts and date. Use a decimal point and an available sample month.',
-            );
-            return;
-        }
-        const record: Income = {
-            kind,
-            date,
-            grossMinor,
-            ssWithheldMinor,
-            irsWithheldMinor,
-            description: description.trim(),
-            id: income?.id ?? crypto.randomUUID(),
-        };
-        try {
-            incomeAfterWithholding(record);
-        } catch {
-            setError('Recorded SS and IRS cannot exceed gross income.');
-            return;
-        }
-        setError('');
-        onSave(record);
-        onOpenChange(false);
-    };
-    const handleKindChange = (value: string | null) => {
-        if (value === 'salary' || value === 'self-employed') setKind(value);
-    };
 
     return (
         <form onSubmit={handleSubmit}>

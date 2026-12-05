@@ -47,7 +47,9 @@ export function validBusinessDate(value: unknown): value is string {
     );
 }
 
-export function incomeAfterWithholding(income: Income) {
+export function incomeAfterWithholding(
+    income: Pick<Income, 'kind' | 'grossMinor' | 'ssWithheldMinor' | 'irsWithheldMinor'>,
+) {
     const amounts = [income.grossMinor, income.ssWithheldMinor, income.irsWithheldMinor];
     if (
         !['salary', 'self-employed'].includes(income.kind) ||

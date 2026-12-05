@@ -33,7 +33,7 @@ import { ExpenseDetails } from '../components/expense-details';
 
 import { BillMenu } from './components/bill-menu';
 import { BillEditor } from './components/bill-editor';
-import type { BillAction } from './components/bill-editor';
+import type { BillAction } from './helpers/submission';
 
 interface Props {
     data: DashboardData;

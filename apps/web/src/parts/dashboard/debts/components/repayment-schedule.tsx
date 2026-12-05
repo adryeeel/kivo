@@ -1,12 +1,6 @@
+import { Fragment } from 'react';
 import type { Debt } from '@dashboard/debts/model';
-import { useId, useRef, Fragment, useState, useEffect } from 'react';
 import type { useDebtPlan } from '@dashboard/debts/hooks/use-debt-plan';
-import {
-    debtMonth,
-    paidDebtIds,
-    paymentStatus,
-    scheduledDebtPayments,
-} from '@dashboard/debts/payments';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from '@kivo/ui/primitive/card';
@@ -33,6 +27,8 @@ import {
     DropdownMenuRadioGroup,
 } from '@kivo/ui/primitive/dropdown-menu';
 
+import { useRepaymentSchedule } from '../hooks/use-repayment-schedule';
+
 import { PaymentDetails } from './payment-details';
 import { DebtPaymentBadge, debtPaymentStatuses } from './debt-payment-badge';
 
@@ -44,7 +40,6 @@ const statusOptions = [
         return { tone, value, label, icon: icon ?? ClockIcon };
     }),
 ];
-const pageSize = 6;
 
 interface Props {
     asOf: string;
@@ -55,37 +50,25 @@ interface Props {
 }
 
 export function RepaymentSchedule({ asOf, debts, planState, onEditPlan, reviewMonth }: Props) {
-    const { plan, total, money, projection, monthLabel, planMessage, setPaymentPaid } = planState;
-    const [selectedYear, setYear] = useState('all');
-    const [statusFilter, setStatusFilter] = useState('all');
-    const reviewIndex =
-        reviewMonth && projection?.status === 'paid-off'
-            ? projection.months.findIndex(({ month }) => debtMonth(asOf, month) === reviewMonth)
-            : -1;
-    const [page, setPage] = useState(() => Math.floor(Math.max(0, reviewIndex) / pageSize));
-    const [expanded, setExpanded] = useState(() => projection?.months[reviewIndex]?.month);
-    const reviewTrigger = useRef<HTMLButtonElement>(null);
-
-    useEffect(() => {
-        reviewTrigger.current?.focus();
-    }, []);
-    const [notice, setNotice] = useState('');
-    const [currentMonth] = useState(() => new Date().toISOString().slice(0, 7));
-    const heading = useRef<HTMLHeadingElement>(null);
-    const id = useId();
-
-    const resetRows = () => {
-        setPage(0);
-        setExpanded(undefined);
-    };
-    const changeYear = (value: string) => {
-        setYear(value);
-        resetRows();
-    };
-    const changeStatus = (value: string) => {
-        setStatusFilter(value);
-        resetRows();
-    };
+    const { total, money, projection, monthLabel, planMessage } = planState;
+    const {
+        id,
+        notice,
+        heading,
+        expanded,
+        nextPage,
+        debtNames,
+        changeYear,
+        paymentPage,
+        statusFilter,
+        changeStatus,
+        previousPage,
+        reviewTrigger,
+        togglePayment,
+        changePayment,
+        settledPayment,
+    } = useRepaymentSchedule({ asOf, debts, planState, reviewMonth });
+    const { end, rows, year, count, years, start, lastPage, shownPage } = paymentPage;
 
     if (projection?.status !== 'paid-off' || total === 0) {
         return (
@@ -109,39 +92,9 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan, reviewMo
         );
     }
 
-    const payments = projection.months.map((payment) => {
-        const month = debtMonth(asOf, payment.month);
-        const scheduled = scheduledDebtPayments(payment);
-        const paid = paidDebtIds(plan, month, scheduled);
-        const paidCount = scheduled.filter(({ debtId }) => paid.includes(debtId)).length;
-
-        return {
-            paid,
-            month,
-            payment,
-            scheduled,
-            paidCount,
-            status: paymentStatus(month, currentMonth, paidCount === scheduled.length),
-        };
-    });
-    const monthlyPayment = payments.find(({ month }) => month === currentMonth);
-    const settled =
-        monthlyPayment?.status === 'paid' && !payments.some(({ status }) => status === 'overdue');
-    const years = [...new Set(payments.map(({ month }) => month.slice(0, 4)))];
-    const year = years.includes(selectedYear) ? selectedYear : 'all';
-    const filtered = payments.filter(
-        ({ month, status }) =>
-            (year === 'all' || month.startsWith(year)) &&
-            (statusFilter === 'all' || statusFilter === status),
-    );
-    const lastPage = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
-    const shownPage = Math.min(page, lastPage);
-    const start = shownPage * pageSize;
-    const debtNames = new Map(debts.map(({ id, name }) => [id, name]));
-
     return (
         <section aria-labelledby={id} className='@container flex min-w-0 flex-col gap-3'>
-            {settled && (
+            {settledPayment && (
                 <div
                     className={`border-primary/20 flex items-start gap-3 rounded-xl border p-4 ${successTone}`}
                 >
@@ -154,7 +107,7 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan, reviewMo
                         </p>
                         <p className='text-foreground/80 text-sm'>
                             All scheduled payments through{' '}
-                            {monthLabel(monthlyPayment.payment.month)} are marked paid.
+                            {monthLabel(settledPayment.payment.month)} are marked paid.
                         </p>
                     </div>
                 </div>
@@ -249,7 +202,7 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan, reviewMo
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {filtered.length === 0 && (
+                            {count === 0 && (
                                 <TableRow>
                                     <TableCell
                                         colSpan={7}
@@ -259,154 +212,111 @@ export function RepaymentSchedule({ asOf, debts, planState, onEditPlan, reviewMo
                                     </TableCell>
                                 </TableRow>
                             )}
-                            {filtered
-                                .slice(start, start + pageSize)
-                                .map(({ paid, month, status, payment, scheduled, paidCount }) => {
-                                    const label = monthLabel(payment.month);
-                                    const open = expanded === payment.month;
-                                    const detailsId = `${id}-${payment.month}`;
-                                    return (
-                                        <Fragment key={month}>
-                                            <TableRow className='bg-card has-aria-expanded:bg-card'>
-                                                <TableHead
-                                                    scope='row'
-                                                    className='h-auto px-2 py-2 whitespace-normal sm:pl-4'
+                            {rows.map((row) => {
+                                const { paid, month, status, payment, scheduled, paidCount } = row;
+                                const label = monthLabel(payment.month);
+                                const open = expanded === payment.month;
+                                const detailsId = `${id}-${payment.month}`;
+                                return (
+                                    <Fragment key={month}>
+                                        <TableRow className='bg-card has-aria-expanded:bg-card'>
+                                            <TableHead
+                                                scope='row'
+                                                className='h-auto px-2 py-2 whitespace-normal sm:pl-4'
+                                            >
+                                                <span className='sm:hidden'>
+                                                    {monthLabel(payment.month, 'short')}
+                                                </span>
+                                                <span className='hidden sm:inline'>{label}</span>
+                                            </TableHead>
+                                            <TableCell className='px-2 py-2'>
+                                                <DebtPaymentBadge status={status} />
+                                                {paidCount > 0 && paidCount < scheduled.length && (
+                                                    <span className='text-muted-foreground mt-1 block text-xs whitespace-normal'>
+                                                        {paidCount} of {scheduled.length} paid
+                                                    </span>
+                                                )}
+                                            </TableCell>
+                                            <TableCell className='px-2 py-2 text-right font-medium wrap-anywhere whitespace-normal'>
+                                                {money(payment.paymentMinor)}
+                                            </TableCell>
+                                            <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
+                                                {money(
+                                                    payment.paymentMinor - payment.interestMinor,
+                                                )}
+                                            </TableCell>
+                                            <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
+                                                {money(payment.interestMinor)}
+                                            </TableCell>
+                                            <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
+                                                {money(payment.balanceMinor)}
+                                            </TableCell>
+                                            <TableCell className='px-1 py-1 text-right'>
+                                                <Button
+                                                    ref={
+                                                        month === reviewMonth
+                                                            ? reviewTrigger
+                                                            : undefined
+                                                    }
+                                                    size='icon-sm'
+                                                    variant='ghost'
+                                                    className='aria-expanded:bg-muted scroll-mt-24 pointer-coarse:size-10'
+                                                    aria-label={`Payment breakdown for ${label}`}
+                                                    aria-expanded={open}
+                                                    aria-controls={open ? detailsId : undefined}
+                                                    onClick={() => togglePayment(payment.month)}
                                                 >
-                                                    <span className='sm:hidden'>
-                                                        {monthLabel(payment.month, 'short')}
-                                                    </span>
-                                                    <span className='hidden sm:inline'>
-                                                        {label}
-                                                    </span>
-                                                </TableHead>
-                                                <TableCell className='px-2 py-2'>
-                                                    <DebtPaymentBadge status={status} />
-                                                    {paidCount > 0 &&
-                                                        paidCount < scheduled.length && (
-                                                            <span className='text-muted-foreground mt-1 block text-xs whitespace-normal'>
-                                                                {paidCount} of {scheduled.length}{' '}
-                                                                paid
-                                                            </span>
-                                                        )}
-                                                </TableCell>
-                                                <TableCell className='px-2 py-2 text-right font-medium wrap-anywhere whitespace-normal'>
-                                                    {money(payment.paymentMinor)}
-                                                </TableCell>
-                                                <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
-                                                    {money(
-                                                        payment.paymentMinor -
-                                                            payment.interestMinor,
-                                                    )}
-                                                </TableCell>
-                                                <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
-                                                    {money(payment.interestMinor)}
-                                                </TableCell>
-                                                <TableCell className='invisible overflow-hidden px-0 text-right @3xl:visible @3xl:px-3'>
-                                                    {money(payment.balanceMinor)}
-                                                </TableCell>
-                                                <TableCell className='px-1 py-1 text-right'>
-                                                    <Button
-                                                        ref={
-                                                            month === reviewMonth
-                                                                ? reviewTrigger
-                                                                : undefined
+                                                    <ChevronDownIcon
+                                                        className={open ? 'rotate-180' : undefined}
+                                                        aria-hidden='true'
+                                                    />
+                                                </Button>
+                                            </TableCell>
+                                        </TableRow>
+                                        {open && (
+                                            <TableRow className='bg-background'>
+                                                <TableCell
+                                                    id={detailsId}
+                                                    colSpan={7}
+                                                    className='border-l-primary/25 border-l-2 px-3 py-3 whitespace-normal sm:px-4 [&:has([role=checkbox])]:pr-3 sm:[&:has([role=checkbox])]:pr-4'
+                                                >
+                                                    <PaymentDetails
+                                                        id={detailsId}
+                                                        paid={paid}
+                                                        paidCount={paidCount}
+                                                        money={money}
+                                                        payment={payment}
+                                                        scheduled={scheduled}
+                                                        debtNames={debtNames}
+                                                        onChange={(debtId, checked) =>
+                                                            changePayment(row, debtId, checked)
                                                         }
-                                                        size='icon-sm'
-                                                        variant='ghost'
-                                                        className='aria-expanded:bg-muted scroll-mt-24 pointer-coarse:size-10'
-                                                        aria-label={`Payment breakdown for ${label}`}
-                                                        aria-expanded={open}
-                                                        aria-controls={open ? detailsId : undefined}
-                                                        onClick={() =>
-                                                            setExpanded(
-                                                                open ? undefined : payment.month,
-                                                            )
-                                                        }
-                                                    >
-                                                        <ChevronDownIcon
-                                                            className={
-                                                                open ? 'rotate-180' : undefined
-                                                            }
-                                                            aria-hidden='true'
-                                                        />
-                                                    </Button>
+                                                    />
                                                 </TableCell>
                                             </TableRow>
-                                            {open && (
-                                                <TableRow className='bg-background'>
-                                                    <TableCell
-                                                        id={detailsId}
-                                                        colSpan={7}
-                                                        className='border-l-primary/25 border-l-2 px-3 py-3 whitespace-normal sm:px-4 [&:has([role=checkbox])]:pr-3 sm:[&:has([role=checkbox])]:pr-4'
-                                                    >
-                                                        <PaymentDetails
-                                                            id={detailsId}
-                                                            paid={paid}
-                                                            paidCount={paidCount}
-                                                            money={money}
-                                                            payment={payment}
-                                                            scheduled={scheduled}
-                                                            debtNames={debtNames}
-                                                            onChange={(debtId, checked) => {
-                                                                const count =
-                                                                    paidCount + (checked ? 1 : -1);
-                                                                const nextStatus = paymentStatus(
-                                                                    month,
-                                                                    currentMonth,
-                                                                    count === scheduled.length,
-                                                                );
-                                                                if (
-                                                                    statusFilter !== 'all' &&
-                                                                    nextStatus !== status
-                                                                ) {
-                                                                    heading.current?.focus();
-                                                                    setExpanded(undefined);
-                                                                    setPage(shownPage);
-                                                                }
-                                                                setPaymentPaid(
-                                                                    month,
-                                                                    debtId,
-                                                                    checked,
-                                                                    scheduled,
-                                                                );
-                                                                setNotice(
-                                                                    `${debtNames.get(debtId)}, ${label}, marked ${checked ? 'paid' : 'unpaid'}.`,
-                                                                );
-                                                            }}
-                                                        />
-                                                    </TableCell>
-                                                </TableRow>
-                                            )}
-                                        </Fragment>
-                                    );
-                                })}
+                                        )}
+                                    </Fragment>
+                                );
+                            })}
                         </TableBody>
                     </Table>
                     <div className='flex flex-wrap items-center justify-between gap-2 px-4 pt-3'>
                         <p className='text-muted-foreground text-sm' aria-live='polite'>
-                            {filtered.length
-                                ? `${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} payments`
-                                : '0 payments'}
+                            {count ? `${start + 1}–${end} of ${count} payments` : '0 payments'}
                         </p>
                         {lastPage > 0 && (
                             <div className='flex flex-wrap gap-2'>
                                 <Button
                                     variant='outline'
                                     disabled={shownPage === 0}
-                                    onClick={() => {
-                                        setPage(shownPage - 1);
-                                        setExpanded(undefined);
-                                    }}
+                                    onClick={previousPage}
                                 >
                                     Previous
                                 </Button>
                                 <Button
                                     variant='outline'
                                     disabled={shownPage === lastPage}
-                                    onClick={() => {
-                                        setPage(shownPage + 1);
-                                        setExpanded(undefined);
-                                    }}
+                                    onClick={nextPage}
                                 >
                                     Next
                                 </Button>
