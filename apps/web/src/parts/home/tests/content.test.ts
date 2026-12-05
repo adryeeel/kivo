@@ -11,7 +11,7 @@ it('explains the product and links to the demo and sign-in preview', async () =>
 
     await expect
         .element(screen.getByRole('link', { name: 'Sign-in preview' }))
-        .toHaveAttribute('href', '/login');
+        .toHaveAttribute('href', '/auth/signin');
 
     await expect
         .element(screen.getByRole('link', { name: 'Explore the demo' }))
