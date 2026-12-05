@@ -1,4 +1,3 @@
-import { cn } from '@kivo/ui/lib/utils';
 import { Button } from '@kivo/ui/primitive/button';
 import {
     Dialog,
@@ -11,33 +10,24 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-interface Props {
-    kind: 'reset' | 'signup';
-    className?: string;
-}
-
-export function LoginHelp({ kind, className }: Props) {
+export function LoginHelp() {
     return (
         <Dialog>
             <DialogTrigger
-                render={<Button variant='link' />}
-                className={cn('h-auto min-h-11 max-w-full px-0 whitespace-normal', className)}
+                render={<Button variant="link" />}
+                className="-my-2 h-auto min-h-11 max-w-full px-0 whitespace-normal"
             >
-                {kind === 'reset' ? 'Forgot password?' : 'Create an account'}
+                Forgot password?
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>
-                        {kind === 'reset' ? 'Password recovery' : 'Join your family on Kivo'}
-                    </DialogTitle>
+                    <DialogTitle>Password recovery</DialogTitle>
                     <DialogDescription>
-                        {kind === 'reset'
-                            ? 'Password recovery is unavailable right now.'
-                            : 'Account creation is unavailable right now.'}
+                        Password recovery is unavailable right now.
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <DialogClose render={<Button />} className='w-full'>
+                    <DialogClose render={<Button />} className="w-full">
                         Got it
                     </DialogClose>
                 </DialogFooter>

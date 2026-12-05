@@ -24,11 +24,14 @@ it.for(viewports)('keeps the login usable at $width×$height', async ({ width, h
 
     expect(document.documentElement.scrollWidth).toBe(width);
     const submit = screen.getByRole('button', { exact: true, name: 'Sign in' });
-    expect(submit.element().getBoundingClientRect().height).toBe(36);
+    expect(submit.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
 
     await expect
-        .element(screen.getByRole('complementary', { name: 'Your family space' }))
-        .not.toBeInTheDocument();
+        .element(screen.getByRole('complementary', { name: 'Preview notice' }))
+        .toBeVisible();
+
+    const preview = screen.getByText('Sample savings goal').element();
+    expect(preview.getBoundingClientRect().width > 0).toBe(width >= 1024);
 });
 
 it.for(phones)(
@@ -46,8 +49,9 @@ it.for(phones)(
             screen.getByLabelText('Password', { exact: true }),
             screen.getByRole('button', { exact: true, name: 'Sign in' }),
             screen.getByRole('button', { exact: true, name: 'Forgot password?' }),
-            screen.getByRole('button', { exact: true, name: 'Create an account' }),
+            screen.getByRole('link', { exact: true, name: 'Create an account' }),
         ]) {
+            control.element().scrollIntoView({ block: 'center' });
             control.element().focus();
 
             await expect.element(control).toHaveFocus();

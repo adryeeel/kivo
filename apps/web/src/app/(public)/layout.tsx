@@ -12,10 +12,7 @@ import styles from './layout.module.css';
 export default function PublicLayout({ children }: { children: ReactNode }) {
     return (
         <div className={styles.frame}>
-            <PreviewBanner>
-                Preview: sample data only. Account actions aren’t connected yet. Don’t enter real
-                credentials.
-            </PreviewBanner>
+            <PreviewBanner>{SITE.previewNotice}</PreviewBanner>
             <header className={styles.header}>
                 <Link href='/' aria-label='Kivo home' className={styles.homeLink}>
                     <Brand name={SITE.wordmark} markSrc={SITE.brandMark} />

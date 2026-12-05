@@ -1,0 +1,8 @@
+.panel {
+    background-color: #16382c;
+    background-image:
+        linear-gradient(155deg, rgb(9 28 21 / 92%) 2%, rgb(9 28 21 / 58%) 35%, transparent 65%),
+        linear-gradient(0deg, rgb(7 22 17 / 55%), transparent 48%), url('/brand/kivo-auth.webp');
+    background-position: center;
+    background-size: cover;
+}

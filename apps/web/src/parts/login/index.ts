@@ -1,1 +1,1 @@
-export { LoginPage } from '@/parts/login/page';
+export { AuthPage } from '@/parts/login/page';

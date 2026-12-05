@@ -6,11 +6,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Button } from '@kivo/ui/primitive/button';
 import { FieldGroup } from '@kivo/ui/primitive/field';
+import { ArrowRightIcon } from '@kivo/ui/icons/symbols';
 
-import { LoginHelp } from '@/parts/login/form/components/help-dialog';
-import { loginSchema } from '@/parts/login/form/helpers/login-schema';
-import { EmailField } from '@/parts/login/form/components/email-field';
-import { PasswordField } from '@/parts/login/form/components/password-field';
+import { AuthField } from './components/auth-field';
+import { loginSchema } from './helpers/login-schema';
 
 export function LoginForm() {
     const [notice, setNotice] = useState(false);
@@ -22,43 +21,38 @@ export function LoginForm() {
     });
 
     const clearNotice = () => setNotice(false);
-    const showNotice = () => {
-        // shortcut: no auth API exists; connect Better Auth before accepting sign-ins.
-        setNotice(true);
-    };
+    const showNotice = () => setNotice(true);
     const submit = form.handleSubmit(showNotice, clearNotice);
 
     return (
-        <div className='w-full max-w-sm'>
-            <h1 className='font-heading text-3xl leading-tight font-semibold tracking-tight'>
-                Welcome home.
-            </h1>
-            <p className='text-muted-foreground mt-2 text-base leading-7'>
-                Sign-in preview. Use sample values to try the form.
-            </p>
-            <form
-                noValidate
-                aria-label='Sign in'
-                className='mt-8'
-                onChange={clearNotice}
-                onSubmit={submit}
-            >
-                <FieldGroup className='gap-6'>
-                    <EmailField control={form.control} clearErrors={form.clearErrors} />
-                    <PasswordField control={form.control} clearErrors={form.clearErrors} />
-                    <Button type='submit' className='w-full' disabled={form.formState.isSubmitting}>
-                        Sign in
-                    </Button>
-                    {notice && (
-                        <output className='text-muted-foreground text-sm leading-6'>
-                            Sign-in is unavailable right now.
-                        </output>
-                    )}
-                </FieldGroup>
-            </form>
-            <div className='text-muted-foreground mt-4 flex flex-wrap items-center justify-center gap-2 text-sm'>
-                New to Kivo? <LoginHelp kind='signup' />
-            </div>
-        </div>
+        <form noValidate aria-label="Sign in" onChange={clearNotice} onSubmit={submit}>
+            <FieldGroup className="gap-5">
+                <AuthField
+                    name="email"
+                    autoComplete="username"
+                    control={form.control}
+                    clearErrors={form.clearErrors}
+                />
+                <AuthField
+                    name="password"
+                    autoComplete="current-password"
+                    control={form.control}
+                    clearErrors={form.clearErrors}
+                />
+                <Button
+                    type="submit"
+                    className="mt-1 min-h-12 w-full"
+                    disabled={form.formState.isSubmitting}
+                >
+                    Sign in
+                    <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
+                </Button>
+                {notice && (
+                    <output className="bg-muted text-muted-foreground rounded-lg px-4 py-3 text-sm leading-6">
+                        Sign-in is unavailable right now. You can explore Kivo using the demo below.
+                    </output>
+                )}
+            </FieldGroup>
+        </form>
     );
 }
