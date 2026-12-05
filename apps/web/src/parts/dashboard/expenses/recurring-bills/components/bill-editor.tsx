@@ -1,15 +1,5 @@
-import { useState } from 'react';
-import type { RefObject } from 'react';
+import { categories } from '@dashboard/model';
 import { formatMonth } from '@dashboard/utils/month';
-import { parseAmount } from '@dashboard/utils/money';
-import { equalShares, isExpenseDate } from '@dashboard/expenses/rules';
-import {
-    categories,
-    type Expense,
-    type Category,
-    type DashboardData,
-    type RecurringBill,
-} from '@dashboard/model';
 
 import { Input } from '@kivo/ui/primitive/input';
 import { Button } from '@kivo/ui/primitive/button';
@@ -26,115 +16,30 @@ import {
     DialogDescription,
 } from '@kivo/ui/primitive/dialog';
 
-export type BillAction = { type: 'add' } | { type: 'pay' | 'edit'; bill: RecurringBill };
-
-interface Props {
-    action: BillAction;
-    data: DashboardData;
-    month: string;
-    returnFocus: RefObject<HTMLButtonElement | null>;
-    fallbackFocus: RefObject<HTMLButtonElement | null>;
-    onClose: () => void;
-    onSave: (bill: RecurringBill) => void;
-    onPayment: (expense: Expense) => void;
-    onChange: (id: string, month: string, replacement?: RecurringBill) => void;
-}
+import { useBillEditor, type BillEditorOptions } from '../hooks/use-bill-editor';
 
 const categoryOptions = categories.map((value) => ({ value, label: value }));
 
-export function BillEditor({
-    data,
-    month,
-    action,
-    onSave,
-    onClose,
-    onChange,
-    onPayment,
-    returnFocus,
-    fallbackFocus,
-}: Props) {
-    const [open, setOpen] = useState(true);
-    const [error, setError] = useState('');
-    const [ending, setEnding] = useState(false);
+export function BillEditor(props: BillEditorOptions) {
+    const { data, month, action } = props;
+    const {
+        open,
+        error,
+        ending,
+        submit,
+        editing,
+        setOpen,
+        confirmEnd,
+        finalFocus,
+        startEnding,
+        cancelEnding,
+        closeOnDismiss,
+    } = useBillEditor(props);
     const bill = action.type === 'add' ? undefined : action.bill;
     const paying = action.type === 'pay' ? action.bill : undefined;
-    const editing = action.type === 'edit' ? action.bill : undefined;
     const monthLabel = formatMonth(month, data.workspace.locale);
     const memberOptions = data.members.map(({ id, name }) => ({ value: id, label: name }));
     const oldestMonth = data.months.at(-1)?.value;
-
-    const submit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const fields = new FormData(event.currentTarget);
-        const amountMinor = parseAmount(fields.get('amount'));
-        if (!amountMinor) {
-            setError('Enter a positive amount, such as 24.50.');
-            return;
-        }
-
-        if (paying) {
-            const date = fields.get('date');
-            const payerId = fields.get('payer');
-            if (
-                typeof date !== 'string' ||
-                typeof payerId !== 'string' ||
-                !isExpenseDate(date, data) ||
-                !memberOptions.some(({ value }) => value === payerId)
-            ) {
-                setError('Choose a household member and a valid payment date.');
-                return;
-            }
-            onPayment({
-                date,
-                payerId,
-                amountMinor,
-                id: crypto.randomUUID(),
-                description: paying.name,
-                category: paying.category,
-                bill: { month, id: paying.id },
-                shares: equalShares(
-                    amountMinor,
-                    memberOptions.map(({ value }) => value),
-                ),
-            });
-        } else {
-            const enteredName = fields.get('name');
-            const name = typeof enteredName === 'string' ? enteredName.trim() : '';
-            const category = fields.get('category') as Category;
-            const dueDay = Number(fields.get('dueDay'));
-            if (
-                !name ||
-                name.length > 100 ||
-                !categories.includes(category) ||
-                !Number.isInteger(dueDay) ||
-                dueDay < 1 ||
-                dueDay > 31
-            ) {
-                setError('Enter a name, category and a due day from 1 to 31.');
-                return;
-            }
-            const version = {
-                name,
-                dueDay,
-                category,
-                amountMinor,
-                startMonth: month,
-                id: editing?.id ?? crypto.randomUUID(),
-            };
-            if (editing) onChange(editing.id, month, version);
-            else onSave(version);
-        }
-        setOpen(false);
-    };
-    const confirmEnd = () => {
-        if (editing) onChange(editing.id, month);
-        setOpen(false);
-    };
-    const closeOnDismiss = (open: boolean) => {
-        if (!open) onClose();
-    };
-    const finalFocus = () =>
-        returnFocus.current?.isConnected ? returnFocus.current : fallbackFocus.current;
 
     const title = ending
         ? `End ${editing?.name}?`
@@ -160,7 +65,7 @@ export function BillEditor({
                 </DialogHeader>
                 {ending && (
                     <DialogFooter>
-                        <Button variant='outline' onClick={() => setEnding(false)}>
+                        <Button variant='outline' onClick={cancelEnding}>
                             Back to editing
                         </Button>
                         <Button variant='destructive' onClick={confirmEnd}>
@@ -241,7 +146,7 @@ export function BillEditor({
                         {error && <FieldError>{error}</FieldError>}
                         <DialogFooter>
                             {editing && (
-                                <Button variant='outline' onClick={() => setEnding(true)}>
+                                <Button variant='outline' onClick={startEnding}>
                                     End bill
                                 </Button>
                             )}
