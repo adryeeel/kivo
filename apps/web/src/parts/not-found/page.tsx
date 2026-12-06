@@ -10,7 +10,7 @@ import { SITE } from '@/const/site';
 export function NotFoundPage() {
     return (
         <div className='bg-background flex min-h-svh min-w-0 flex-col'>
-            <header className='mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-10'>
+            <header className='mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-10'>
                 <Link
                     href='/'
                     aria-label='Kivo home'
