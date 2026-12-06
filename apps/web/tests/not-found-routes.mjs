@@ -11,6 +11,7 @@ void test('missing routes offer a working way home', async () => {
         const response = await page.goto('/missing/page');
         assert.equal(response.status(), 404);
         await page.getByRole('heading', { level: 1, name: 'Page not found.' }).waitFor();
+        assert.equal(await page.getByRole('complementary', { name: 'Preview notice' }).count(), 0);
 
         await page.getByRole('link', { exact: true, name: 'Go to home' }).focus();
         await page.keyboard.press('Enter');
@@ -37,6 +38,10 @@ void test('invalid spaces and unavailable views use the same not-found page', as
                 '/',
             );
             assert.equal(await page.getByRole('main').count(), 1);
+            assert.equal(
+                await page.getByRole('complementary', { name: 'Preview notice' }).count(),
+                0,
+            );
         }
     } finally {
         await browser.close();
