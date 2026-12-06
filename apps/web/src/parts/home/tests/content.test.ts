@@ -11,11 +11,11 @@ it('explains the product and links to the demo and sign-in preview', async () =>
 
     await expect
         .element(screen.getByRole('link', { name: 'Sign-in preview' }))
-        .toHaveAttribute('href', '/auth/signin');
+        .toHaveAttribute('href', '/signin');
 
     await expect
         .element(screen.getByRole('link', { name: 'Explore the demo' }))
-        .toHaveAttribute('href', '/dashboard');
+        .toHaveAttribute('href', '/family');
 });
 
 it('composes the household dashboard preview', async () => {

@@ -36,12 +36,9 @@ void test('loads every allowed dashboard route and rejects unknown destinations'
     };
 
     await withPage(async (page) => {
-        await page.goto('/dashboard');
-        await page.waitForURL('/dashboard/family');
-
         for (const [hub, views] of Object.entries(destinations)) {
             for (const [path, title] of Object.entries(views)) {
-                const response = await page.goto(`/dashboard/${hub}${path}`);
+                const response = await page.goto(`/${hub}${path}`);
                 assert.equal(response.status(), 200);
                 await page.getByRole('heading', { level: 1, name: title }).waitFor();
                 const nav = page.getByRole('navigation', {
@@ -51,11 +48,19 @@ void test('loads every allowed dashboard route and rejects unknown destinations'
             }
         }
 
-        await page.goto('/dashboard/personal/budget?month=2026-10');
-        await page.waitForURL('/dashboard/personal/expenses?month=2026-10');
+        await page.goto('/personal/budget?month=2026-10');
+        await page.waitForURL('/personal/expenses?month=2026-10');
 
-        for (const path of ['missing', 'family/budget', 'personal/goals', 'family/unknown']) {
-            const response = await page.goto(`/dashboard/${path}`);
+        for (const path of [
+            'missing',
+            'family/budget',
+            'personal/goals',
+            'family/unknown',
+            'dashboard',
+            'dashboard/family',
+            'dashboard/personal/expenses',
+        ]) {
+            const response = await page.goto(`/${path}`);
             assert.equal(response.status(), 404, path);
         }
     });
@@ -63,13 +68,13 @@ void test('loads every allowed dashboard route and rejects unknown destinations'
 
 void test('normalizes direct filters and restores category drilldowns on reload and history navigation', async () => {
     await withPage(async (page) => {
-        await page.goto('/dashboard/family/expenses?month=2026-11&category=invalid&search=text');
-        await page.waitForURL('/dashboard/family/expenses');
+        await page.goto('/family/expenses?month=2026-11&category=invalid&search=text');
+        await page.waitForURL('/family/expenses');
 
-        await page.goto('/dashboard/family/insights?month=2026-10');
+        await page.goto('/family/insights?month=2026-10');
         const drilldown = page.getByRole('link', { name: 'Explore Home expenses' });
         await drilldown.click();
-        await page.waitForURL('/dashboard/family/expenses?month=2026-10&category=Home');
+        await page.waitForURL('/family/expenses?month=2026-10&category=Home');
         await page.getByRole('heading', { name: 'Matching expenses' }).waitFor();
         await page.getByRole('button', { exact: true, name: 'View October rent' }).waitFor();
         await page.getByRole('textbox', { name: /search expenses/i }).fill('local search');
@@ -81,9 +86,9 @@ void test('normalizes direct filters and restores category drilldowns on reload 
             '',
         );
         await page.goBack();
-        await page.waitForURL('/dashboard/family/insights?month=2026-10');
+        await page.waitForURL('/family/insights?month=2026-10');
         await page.goForward();
-        await page.waitForURL('/dashboard/family/expenses?month=2026-10&category=Home');
+        await page.waitForURL('/family/expenses?month=2026-10&category=Home');
         await page.getByRole('heading', { name: 'Matching expenses' }).waitFor();
     });
 });
@@ -91,13 +96,13 @@ void test('normalizes direct filters and restores category drilldowns on reload 
 void test('switches spaces from the mobile drawer and restores focus on dismissal', async () => {
     await withPage(
         async (page) => {
-            await page.goto('/dashboard/family/expenses?month=2026-10');
+            await page.goto('/family/expenses?month=2026-10');
             const trigger = page.getByRole('button', { name: 'Open sidebar' });
             const drawer = page.getByRole('dialog', { name: 'Sidebar' });
             await trigger.click();
             await drawer.getByRole('button', { name: 'Switch space: Family' }).click();
             await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
-            await page.waitForURL('/dashboard/personal');
+            await page.waitForURL('/personal');
             await drawer.waitFor({ state: 'hidden' });
             await page.getByRole('heading', { level: 1, name: 'Personal overview' }).waitFor();
             assert.equal(
@@ -111,22 +116,32 @@ void test('switches spaces from the mobile drawer and restores focus on dismissa
 
 void test('keeps sample edits across in-app routes and resets them on hard reload', async () => {
     await withPage(async (page) => {
-        await page.goto('/dashboard/personal');
+        await page.goto('/personal');
         await page.getByRole('button', { exact: true, name: 'Add expense' }).click();
         const dialog = page.getByRole('dialog');
         await dialog.getByLabel('What was it for?').fill('Route smoke expense');
         await dialog.getByLabel('Amount (EUR)').fill('12.34');
         await dialog.getByRole('button', { name: 'Add sample expense' }).click();
-        await page.waitForURL('/dashboard/personal/expenses');
+        await page.waitForURL('/personal/expenses');
 
         const nav = page.getByRole('navigation', { name: 'Personal dashboard' });
         await nav.getByRole('link', { exact: true, name: 'Savings' }).click();
-        await page.waitForURL('/dashboard/personal/savings');
+        await page.waitForURL('/personal/savings');
         await nav.getByRole('link', { exact: true, name: 'Expenses' }).click();
+        await page.waitForURL('/personal/expenses');
         const receipt = page.getByRole('button', { name: 'View Route smoke expense' });
         await receipt.waitFor();
+        await page.getByRole('button', { name: 'Switch space: Personal' }).click();
+        await page.getByRole('menuitemradio', { exact: true, name: 'Family' }).click();
+        await page.waitForURL('/family');
+        await page.getByRole('button', { name: 'Switch space: Family' }).click();
+        await page.getByRole('menuitemradio', { exact: true, name: 'Personal' }).click();
+        await page.waitForURL('/personal');
+        await nav.getByRole('link', { exact: true, name: 'Expenses' }).click();
+        await page.waitForURL('/personal/expenses');
+        await receipt.waitFor();
         await page.reload();
-        await page.getByRole('heading', { name: 'Personal expenses' }).waitFor();
+        await page.getByRole('heading', { level: 1, exact: true, name: 'Expenses' }).waitFor();
         assert.equal(await receipt.count(), 0);
     });
 });
@@ -134,7 +149,7 @@ void test('keeps sample edits across in-app routes and resets them on hard reloa
 void test('opens the payment review from notifications on its own route', async () => {
     await withPage(async (page) => {
         await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
-        await page.goto('/dashboard/personal');
+        await page.goto('/personal');
 
         const notifications = page.getByRole('button', { name: /Notifications, .* pending/ });
         await notifications.click();
@@ -142,7 +157,7 @@ void test('opens the payment review from notifications on its own route', async 
             .getByRole('dialog', { name: 'Notifications' })
             .getByRole('button', { name: /Review debt payments/ })
             .click();
-        await page.waitForURL('/dashboard/personal/debts');
+        await page.waitForURL('/personal/debts');
         const breakdown = page.getByRole('button', { name: 'Payment breakdown for December 2026' });
         await page.waitForFunction(
             () =>

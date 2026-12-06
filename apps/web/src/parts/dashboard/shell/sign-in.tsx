@@ -38,7 +38,7 @@ export function DashboardSignIn({ open, anchor, finalFocus, onOpenChange }: Prop
                     </PopoverDescription>
                 </PopoverHeader>
                 <Link
-                    href='/auth/signin'
+                    href='/signin'
                     ref={link}
                     className={buttonVariants()}
                     onClick={() => onOpenChange(false)}

@@ -49,7 +49,7 @@ export function AuthPage({ mode = 'signin' }: Props) {
                         <p className='text-muted-foreground border-border/70 border-t pt-5 text-sm leading-6'>
                             {isSignin ? 'New to Kivo? ' : 'Already have an account? '}
                             <Link
-                                href={isSignin ? '/auth/signup' : '/auth/signin'}
+                                href={isSignin ? '/signup' : '/signin'}
                                 className='text-primary focus-visible:outline-ring rounded-sm font-semibold underline decoration-current/40 underline-offset-4 outline-offset-4 hover:decoration-current'
                             >
                                 {isSignin ? 'Create an account' : 'Sign in'}
@@ -58,7 +58,7 @@ export function AuthPage({ mode = 'signin' }: Props) {
                     </main>
                     <footer className='px-6 pb-5 sm:px-10 lg:px-11 lg:pb-7'>
                         <Link
-                            href='/dashboard'
+                            href='/family'
                             className='text-muted-foreground hover:text-foreground focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium underline-offset-4 hover:underline'
                         >
                             Explore the demo
