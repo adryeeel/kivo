@@ -16,7 +16,7 @@
         "type:check": "next typegen && tsc --noEmit"
     },
     "dependencies": {
-        "@hookform/resolvers": "^7.0.9",
+        "@hookform/resolvers": "^7.0.10",
         "@kivo/ui": "workspace:*",
         "next": "catalog:",
         "react": "catalog:",
