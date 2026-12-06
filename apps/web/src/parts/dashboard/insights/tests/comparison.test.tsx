@@ -15,7 +15,7 @@ it('explains spending changes and reports the category selected', async () => {
 
     await expect
         .element(screen.getByRole('link', { name: 'Explore Groceries expenses' }))
-        .toHaveAttribute('href', '/dashboard/family/expenses?month=2026-11&category=Groceries');
+        .toHaveAttribute('href', '/family/expenses?month=2026-11&category=Groceries');
 });
 
 it('does not claim a comparison when the earlier month is unavailable', async () => {

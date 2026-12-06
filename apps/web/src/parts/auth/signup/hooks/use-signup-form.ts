@@ -13,7 +13,7 @@ export function useSignupForm() {
 
     const submit = form.handleSubmit(() => {
         form.reset();
-        router.push('/dashboard');
+        router.push('/family');
     });
 
     return { submit, control: form.control, isSubmitting: form.formState.isSubmitting };

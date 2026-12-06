@@ -13,7 +13,7 @@ it('shows amounts owed and opens the expanded view on request', async () => {
     await expect.element(screen.getByText('€60', { exact: true }).first()).toBeVisible();
     await expect
         .element(screen.getByRole('link', { name: 'View balances' }))
-        .toHaveAttribute('href', '/dashboard/family/balances');
+        .toHaveAttribute('href', '/family/balances');
 });
 
 it('shows settled members and explains the expanded balance calculation', async () => {

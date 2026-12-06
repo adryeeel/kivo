@@ -32,7 +32,7 @@ it.for(viewports)('keeps the login usable at $width×$height', async ({ width, h
 
     await expect
         .element(screen.getByRole('link', { name: 'Create an account' }))
-        .toHaveAttribute('href', '/auth/signup');
+        .toHaveAttribute('href', '/signup');
 
     const preview = screen.getByText('Sample savings goal').element();
     expect(preview.getBoundingClientRect().width > 0).toBe(width >= 1024);

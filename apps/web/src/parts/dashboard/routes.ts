@@ -132,13 +132,13 @@ export function dashboardHref(
     const query = new URLSearchParams();
     if (month && destination(view).month) query.set('month', month);
     if (view === 'expenses' && category !== 'all') query.set('category', category);
-    const path = `/dashboard/${hub}${view === 'overview' ? '' : `/${view}`}`;
+    const path = `/${hub}${view === 'overview' ? '' : `/${view}`}`;
     return (query.size ? `${path}?${query}` : path) as Route;
 }
 
 export function matchDashboardPath(path: string) {
-    const [, root, hub, segment, ...rest] = path.split('/');
-    if (root !== 'dashboard' || !isHub(hub) || segment === 'overview' || rest.length) return null;
+    const [, hub, segment, ...rest] = path.split('/');
+    if (!isHub(hub) || segment === 'overview' || rest.length) return null;
     const item = navigationByHub[hub].find(({ id }) => id === (segment ?? 'overview'));
     return item ? { hub, view: item.id } : null;
 }

@@ -84,7 +84,7 @@ it('validates credentials before opening the dashboard demo', async () => {
     expect(push).not.toHaveBeenCalled();
     await signupButton.click();
 
-    await expect.poll(() => push.mock.calls).toEqual([['/dashboard']]);
+    await expect.poll(() => push.mock.calls).toEqual([['/family']]);
     await expect.element(password).toHaveValue('');
     await expect.element(screen.getByLabelText('Name', { exact: true })).not.toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
@@ -102,8 +102,8 @@ it('fits a narrow screen at enlarged text and shows the preview notice above the
         .toBeVisible();
     await expect
         .element(screen.getByRole('link', { name: 'Sign in' }))
-        .toHaveAttribute('href', '/auth/signin');
+        .toHaveAttribute('href', '/signin');
     await expect
         .element(screen.getByRole('link', { name: 'Explore the demo' }))
-        .toHaveAttribute('href', '/dashboard');
+        .toHaveAttribute('href', '/family');
 });

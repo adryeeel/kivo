@@ -21,7 +21,7 @@ export function HomePage() {
                     </p>
                     <div className='flex max-w-full flex-wrap items-center gap-3'>
                         <Link
-                            href='/dashboard'
+                            href='/family'
                             className={buttonVariants({
                                 className: 'max-w-full whitespace-normal',
                             })}
@@ -30,7 +30,7 @@ export function HomePage() {
                             <ArrowRightIcon aria-hidden='true' data-icon='inline-end' />
                         </Link>
                         <Link
-                            href='/auth/signin'
+                            href='/signin'
                             className={buttonVariants({
                                 variant: 'outline',
                                 className: 'max-w-full text-center whitespace-normal wrap-anywhere',

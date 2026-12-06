@@ -69,7 +69,7 @@ export function AccountMenu({ member }: Props) {
                         Sign in to manage your account.
                     </p>
                     <DropdownMenuItem
-                        render={<Link href='/auth/signin' />}
+                        render={<Link href='/signin' />}
                         className={buttonVariants({
                             className:
                                 'min-h-9 w-full cursor-pointer justify-between whitespace-normal data-highlighted:bg-primary/85 data-highlighted:text-primary-foreground',

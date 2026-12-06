@@ -1,10 +1,10 @@
 # Dashboard preview
 
-The dashboard is available at `/dashboard` through **Explore the demo** on the home page. The sign-in preview remains available separately. It contains public sample Family and Personal workspaces: it does not authenticate users, fetch private financial records, persist changes, or move money.
+The dashboard is available at `/family` through **Explore the demo** on the home page. The sign-in preview remains available separately. It contains public sample Family and Personal workspaces: it does not authenticate users, fetch private financial records, persist changes, or move money.
 
 ## Routes and filters
 
-`/dashboard` redirects to `/dashboard/family`. Family and Personal use `/dashboard/family` and `/dashboard/personal` for Overview. Both offer `/expenses` and `/insights` under their space. The former Personal Budget URL redirects to Personal Expenses, which contains the budget. Family also offers `/balances` and `/goals`. Personal also offers `/savings`, `/debts` and `/income`.
+Family and Personal use `/family` and `/personal` for Overview. Both offer `/expenses` and `/insights` under their space. The former Personal Budget URL redirects to Personal Expenses, which contains the budget. Family also offers `/balances` and `/goals`. Personal also offers `/savings`, `/debts` and `/income`.
 
 Overview, Expenses, Insights and Income accept `month=YYYY-MM` for a month offered by the space. The default comes from the sample date. Expenses also accepts `category` using the category label. Navigation carries the month between routes that support it. Category drilldowns include matching bill payments as well as one-off expenses. Search text stays in the Expenses page. Reloading retains URL filters and restores sample data. Switching spaces opens the target Overview with default filters.
 

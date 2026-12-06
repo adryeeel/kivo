@@ -17,7 +17,7 @@ it('restores a supported month and category from an expenses URL', () => {
         canonical: true,
         month: '2026-12',
         category: 'Home',
-        href: '/dashboard/family/expenses?month=2026-12&category=Home',
+        href: '/family/expenses?month=2026-12&category=Home',
     });
 });
 
@@ -32,28 +32,32 @@ it('removes duplicates, explicit defaults, and unsupported filters', () => {
         category: 'all',
         month: '2026-11',
         canonical: false,
-        href: '/dashboard/family/expenses',
+        href: '/family/expenses',
     });
     expect(
         readDashboardFilters('personal', 'insights', period, {
             month: '2026-13',
             category: 'Home',
         }).href,
-    ).toBe('/dashboard/personal/insights');
+    ).toBe('/personal/insights');
     expect(
         readDashboardFilters('family', 'balances', period, {
             month: '2026-10',
         }).href,
-    ).toBe('/dashboard/family/balances');
+    ).toBe('/family/balances');
 });
 
 it('matches only routes available to the selected space', () => {
-    expect(matchDashboardPath('/dashboard/personal/savings')).toEqual({
+    expect(matchDashboardPath('/family')).toEqual({ hub: 'family', view: 'overview' });
+    expect(matchDashboardPath('/personal')).toEqual({ hub: 'personal', view: 'overview' });
+    expect(matchDashboardPath('/family/expenses/extra')).toBeNull();
+    expect(matchDashboardPath('/dashboard/family')).toBeNull();
+    expect(matchDashboardPath('/personal/savings')).toEqual({
         view: 'savings',
         hub: 'personal',
     });
-    expect(matchDashboardPath('/dashboard/personal/balances')).toBeNull();
-    expect(matchDashboardPath('/dashboard/family/budget')).toBeNull();
-    expect(matchDashboardPath('/dashboard/family/overview')).toBeNull();
-    expect(matchDashboardPath('/dashboard/unknown')).toBeNull();
+    expect(matchDashboardPath('/personal/balances')).toBeNull();
+    expect(matchDashboardPath('/family/budget')).toBeNull();
+    expect(matchDashboardPath('/family/overview')).toBeNull();
+    expect(matchDashboardPath('/unknown')).toBeNull();
 });
