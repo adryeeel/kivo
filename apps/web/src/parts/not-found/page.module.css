@@ -1,0 +1,107 @@
+@reference '@kivo/ui/styles.css';
+
+.scene {
+    @apply relative isolate grid place-items-center overflow-hidden rounded-3xl;
+    background:
+        linear-gradient(155deg, rgb(9 28 21 / 75%), rgb(9 28 21 / 15%)),
+        url('/brand/kivo-auth.webp') center / cover;
+}
+
+.full {
+    min-height: 36rem;
+}
+
+.compact {
+    height: 15rem;
+}
+
+.receipt {
+    position: relative;
+    width: 19rem;
+    padding: 2rem 1.75rem 2.5rem;
+    background: #fafaf7;
+    color: #202024;
+    text-align: center;
+    transform: rotate(-8deg);
+    filter: drop-shadow(0 1.5rem 1.5rem rgb(0 0 0 / 20%));
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 97%,
+        95% 100%,
+        90% 97%,
+        85% 100%,
+        80% 97%,
+        75% 100%,
+        70% 97%,
+        65% 100%,
+        60% 97%,
+        55% 100%,
+        50% 97%,
+        45% 100%,
+        40% 97%,
+        35% 100%,
+        30% 97%,
+        25% 100%,
+        20% 97%,
+        15% 100%,
+        10% 97%,
+        5% 100%,
+        0 97%
+    );
+}
+
+.receiptBrand {
+    @apply font-heading pb-6 text-2xl font-bold tracking-tight;
+}
+
+.rule {
+    border-top: 1px dashed #b6b6b9;
+}
+
+.number {
+    @apply font-heading;
+    margin: 1rem 0 0;
+    font-size: 7rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.07em;
+}
+
+.caption {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+}
+
+.lines {
+    display: grid;
+    gap: 0.75rem;
+    padding: 2rem 0;
+}
+
+.lines span {
+    height: 0.375rem;
+    border-radius: 1rem;
+    background: #e4e4e2;
+}
+
+.lines span:nth-child(2) {
+    width: 75%;
+}
+
+.lines span:last-child {
+    width: 45%;
+}
+
+.note {
+    margin-top: 1.25rem;
+    color: #62626c;
+    font-size: 0.875rem;
+}
+
+.compact .receipt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.46);
+}
