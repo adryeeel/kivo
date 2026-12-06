@@ -11,16 +11,16 @@
         "ci": "pnpm fmt:check && pnpm lint:check && turbo run lint:check type:check test:check && turbo run build --filter=web"
     },
     "devDependencies": {
-        "@commitlint/cli": "^21.2.4",
-        "@commitlint/config-conventional": "^21.2.4",
-        "@commitlint/types": "^21.2.3",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@commitlint/types": "^21.3.0",
         "@kivo/oxfmt": "workspace:*",
         "@kivo/oxlint": "workspace:*",
         "husky": "^9.1.7",
-        "lint-staged": "^17.6.2",
-        "oxfmt": "^0.80.0",
-        "oxlint": "^1.95.0",
-        "oxlint-tsgolint": "^7.0.2008",
+        "lint-staged": "^17.6.3",
+        "oxfmt": "^0.81.0",
+        "oxlint": "^1.96.0",
+        "oxlint-tsgolint": "^7.0.2009",
         "turbo": "^2.11.13"
     },
     "packageManager": "pnpm@12.6.0"
