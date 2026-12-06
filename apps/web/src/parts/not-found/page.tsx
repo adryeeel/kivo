@@ -7,9 +7,11 @@ import { buttonVariants } from '@kivo/ui/primitive/button';
 
 import { SITE } from '@/const/site';
 
+import styles from './page.module.css';
+
 export function NotFoundPage() {
     return (
-        <div className='bg-background flex min-h-svh min-w-0 flex-col'>
+        <div className={`${styles.page} bg-background flex min-h-svh min-w-0 flex-col`}>
             <header className='mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-10'>
                 <Link
                     href='/'
