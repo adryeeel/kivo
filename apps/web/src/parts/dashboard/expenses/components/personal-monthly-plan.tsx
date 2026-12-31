@@ -16,7 +16,11 @@ export function PersonalMonthlyPlan({ budget, workspace, remaining, budgetSpent 
     const remainingLabel = `${money(Math.abs(remaining))} ${remaining < 0 ? 'over budget' : 'left'}`;
 
     return (
-        <Card size='sm' variant='outline'>
+        <Card
+            size='sm'
+            variant='outline'
+            className='from-primary/8 bg-linear-to-r to-transparent to-75%'
+        >
             <CardHeader>
                 <CardTitle as='h2'>Your monthly plan</CardTitle>
                 <CardDescription>Your private expenses and your own family shares.</CardDescription>

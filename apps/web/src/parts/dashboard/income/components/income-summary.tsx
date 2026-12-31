@@ -16,7 +16,7 @@ export function IncomeSummary({ data, month }: Props) {
     const money = (amount: number) => formatMoney(amount, data.workspace);
 
     return (
-        <dl className='bg-card grid gap-x-6 gap-y-4 rounded-xl border p-5 sm:grid-cols-3'>
+        <dl className='bg-card from-primary/8 grid gap-x-6 gap-y-4 rounded-xl border bg-linear-to-r to-transparent to-65% p-5 shadow-xs sm:grid-cols-3'>
             <div className='flex flex-col gap-2 border-b pb-4 sm:border-0 sm:pb-0'>
                 <dt className='text-muted-foreground text-sm'>After SS/IRS</dt>
                 <dd className='font-heading text-[clamp(1.5rem,8vw,2.25rem)] font-semibold tracking-tight tabular-nums sm:text-3xl'>
@@ -34,7 +34,7 @@ export function IncomeSummary({ data, month }: Props) {
             ).map(([label, amount, note]) => (
                 <div
                     key={label}
-                    className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:items-start sm:justify-start sm:gap-2'
+                    className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:items-start sm:justify-start sm:gap-2 sm:border-l sm:pl-5'
                 >
                     <dt className='text-muted-foreground text-sm'>{label}</dt>
                     <dd className='font-heading text-lg font-semibold tabular-nums sm:text-2xl'>

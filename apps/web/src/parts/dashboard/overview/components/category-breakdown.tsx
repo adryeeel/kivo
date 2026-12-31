@@ -1,5 +1,6 @@
 import type { Route } from 'next';
 import { categoryIcons } from '@dashboard/routes';
+import { categoryStyle } from '@dashboard/expenses';
 import { formatMoney } from '@dashboard/utils/money';
 import { DashboardLink } from '@dashboard/navigation';
 import type { Category, DashboardData } from '@dashboard/model';
@@ -23,7 +24,7 @@ export function CategoryBreakdown({ data, total, breakdown, categoryHref }: Prop
                 <CardDescription>Share of recorded spending. Choose to explore.</CardDescription>
             </CardHeader>
             <CardContent>
-                <div className='flex flex-col gap-1'>
+                <div className='flex flex-col gap-2'>
                     {breakdown.map(({ name, amount }) => {
                         const Icon = categoryIcons[name];
 
@@ -31,13 +32,14 @@ export function CategoryBreakdown({ data, total, breakdown, categoryHref }: Prop
                             <DashboardLink
                                 href={categoryHref(name)}
                                 key={name}
+                                style={categoryStyle(name)}
                                 className='hover:bg-muted focus-visible:outline-ring flex min-w-0 items-center gap-3 rounded-lg px-2 py-1.5 text-left outline-offset-2 [@media(pointer:coarse)]:min-h-11'
                             >
                                 <Icon
-                                    className='text-muted-foreground size-5 shrink-0'
+                                    className='size-8 shrink-0 rounded-lg bg-current/10 p-1.5 text-(color:--expense-category)'
                                     aria-hidden='true'
                                 />
-                                <span className='flex min-w-0 flex-1 flex-col gap-1'>
+                                <span className='flex min-w-0 flex-1 flex-col gap-2'>
                                     <span className='flex flex-wrap justify-between gap-3 text-sm'>
                                         <span>{name}</span>
                                         <span className='flex gap-3 font-medium tabular-nums'>
@@ -50,7 +52,7 @@ export function CategoryBreakdown({ data, total, breakdown, categoryHref }: Prop
                                     </span>
                                     <span className='bg-muted h-1.5 w-full overflow-hidden rounded-full'>
                                         <span
-                                            className='bg-muted-foreground block h-full rounded-full'
+                                            className='block h-full rounded-full bg-(--expense-category)'
                                             style={{
                                                 width: `${total > 0 ? (amount / total) * 100 : 0}%`,
                                             }}

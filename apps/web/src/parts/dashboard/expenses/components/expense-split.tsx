@@ -19,7 +19,7 @@ export function ExpenseSplit({ data, shares }: Props) {
                     ledger.
                 </FieldDescription>
             ) : (
-                <fieldset className='bg-muted flex min-w-0 flex-col gap-3 rounded-2xl p-4'>
+                <fieldset className='bg-primary/5 flex min-w-0 flex-col gap-3 rounded-2xl p-4'>
                     <legend className='sr-only'>Equal split between all family members</legend>
                     <p className='text-sm font-medium'>Split equally with everyone</p>
                     <dl className='flex flex-col gap-2 text-sm'>

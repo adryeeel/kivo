@@ -15,7 +15,7 @@ export function MobileNavigation({ hub, view }: Props) {
     return (
         <nav
             aria-label='Mobile dashboard'
-            className='bg-card/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 gap-1 border-t px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden'
+            className='bg-card/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 gap-1 border-t px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_#102d2510] backdrop-blur-lg md:hidden'
         >
             {navigationByHub[hub]
                 .filter(({ dock }) => dock === 'both' || dock === hub)
@@ -37,8 +37,8 @@ export function MobileNavigation({ hub, view }: Props) {
                             <span
                                 aria-hidden='true'
                                 className={cn(
-                                    'flex size-8 shrink-0 items-center justify-center rounded-full',
-                                    active && 'bg-primary/10',
+                                    'flex h-8 w-12 max-w-full shrink-0 items-center justify-center rounded-full',
+                                    active && 'bg-primary/15',
                                 )}
                             >
                                 <Icon className='size-5' strokeWidth={active ? 2.4 : 1.8} />

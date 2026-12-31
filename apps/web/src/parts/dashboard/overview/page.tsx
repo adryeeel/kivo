@@ -29,8 +29,8 @@ export function OverviewPage({ hub, month }: DashboardPageProps) {
                 title={personal ? 'Personal overview' : 'Family overview'}
                 description={
                     personal
-                        ? 'Your own expenses, in your own space.'
-                        : 'Your shared money, a little clearer.'
+                        ? 'Your private spending and share of family costs.'
+                        : 'Shared expenses, balances and goals.'
                 }
                 actions={
                     month <= data.asOf.slice(0, 7) && (

@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Control, FieldValues, FieldPathByValue, UseFormClearErrors } from 'react-hook-form';
 
-import { EyeIcon, EyeOffIcon } from '@kivo/ui/icons/symbols';
+import { EyeIcon, MailIcon, EyeOffIcon, LockKeyholeIcon } from '@kivo/ui/icons/symbols';
 import { Field, FieldLabel, FieldError, FieldDescription } from '@kivo/ui/primitive/field';
 import {
     InputGroup,
@@ -62,7 +62,14 @@ export function AuthField<T extends FieldValues>({
                 <FieldLabel htmlFor={id}>{label}</FieldLabel>
                 {labelAction}
             </div>
-            <InputGroup className='h-12'>
+            <InputGroup className='bg-background/50 h-12'>
+                <InputGroupAddon>
+                    {isPassword ? (
+                        <LockKeyholeIcon aria-hidden='true' />
+                    ) : (
+                        <MailIcon aria-hidden='true' />
+                    )}
+                </InputGroupAddon>
                 {/* Nameless inputs keep sample values out of native submissions before hydration. */}
                 <InputGroupInput
                     id={id}

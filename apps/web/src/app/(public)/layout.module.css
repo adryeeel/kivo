@@ -1,11 +1,15 @@
 @reference '@kivo/ui/styles.css';
 
 .frame {
-    @apply grid min-h-svh w-full grid-rows-[auto_auto_1fr];
+    @apply relative isolate grid min-h-svh w-full grid-rows-[auto_auto_1fr] bg-[#fffaf0];
+}
+
+:global(.dark) .frame {
+    background-color: var(--background);
 }
 
 .header {
-    @apply flex min-w-0 flex-wrap items-center justify-between gap-4 border-b px-6 py-4 lg:px-12 xl:px-16;
+    @apply mx-auto flex w-full max-w-[86rem] min-w-0 flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-10 lg:px-16 lg:py-6;
 }
 
 .homeLink {

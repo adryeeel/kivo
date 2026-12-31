@@ -20,7 +20,7 @@ interface Props {
 }
 
 export function InviteForm({ onAccepted }: Props) {
-    const { code, input, error, submit, activeSlot, updateCode, updateCursor } =
+    const { code, input, error, submit, activeSlot, updateCode, fillPreview, updateCursor } =
         useInviteForm(onAccepted);
 
     return (
@@ -64,10 +64,16 @@ export function InviteForm({ onAccepted }: Props) {
                     </div>
                     {error && <FieldError id='invite-code-error'>{error}</FieldError>}
                     <FieldDescription id='invite-code-hint'>
-                        Use{' '}
-                        <span className='text-foreground font-mono font-medium tracking-wide'>
-                            {previewCode}
-                        </span>{' '}
+                        <button
+                            type='button'
+                            className='text-primary font-semibold underline underline-offset-4'
+                            onClick={fillPreview}
+                        >
+                            Use{' '}
+                            <span className='text-foreground font-mono font-medium tracking-wide'>
+                                {previewCode}
+                            </span>
+                        </button>{' '}
                         to try the preview.
                     </FieldDescription>
                 </Field>

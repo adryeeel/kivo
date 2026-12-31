@@ -4,4 +4,5 @@ export { Expenses } from './expenses';
 export { ExpensesPage } from './page';
 export { useExpenseActions } from './actions';
 export { AddExpense } from './components/add-expense';
-export { ExpenseCategoryBadge } from './components/expense-category';
+export { Receipt } from './components/expense-details';
+export { categoryStyle, ExpenseCategoryBadge } from './components/expense-category';

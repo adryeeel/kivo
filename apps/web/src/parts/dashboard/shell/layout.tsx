@@ -43,7 +43,7 @@ export function DashboardLayout({
                 className='min-h-[calc(100svh-2rem)] wrap-anywhere'
                 style={
                     {
-                        '--sidebar-width': '15rem',
+                        '--sidebar-width': '15.5rem',
                         '--sidebar-width-icon': '3.75rem',
                     } as CSSProperties
                 }
@@ -115,10 +115,7 @@ function DashboardFrame({
                     finalFocus={layout.finalFocus}
                 />
             </DashboardSidebar>
-            <SidebarInset
-                id='dashboard-main'
-                className='min-w-0 overflow-hidden md:rounded-xl md:border md:shadow-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0'
-            >
+            <SidebarInset id='dashboard-main' className='min-w-0 overflow-hidden'>
                 <DashboardHeader
                     data={space}
                     hub={hub}
@@ -128,9 +125,9 @@ function DashboardFrame({
                 />
                 <div
                     key={`${hub}/${view}`}
-                    className='bg-background min-h-[calc(100svh-5.5rem)] px-4 pt-8 pb-28 sm:px-6 md:min-h-0 md:flex-1 md:pb-8 xl:px-8'
+                    className='bg-background min-h-[calc(100svh-5.5rem)] px-4 pt-5 pb-28 sm:px-6 sm:pt-7 md:min-h-0 md:flex-1 md:pb-8 xl:px-8'
                 >
-                    <div className='flex min-w-0 flex-col gap-6'>{children}</div>
+                    <div className='flex min-w-0 flex-col gap-5 sm:gap-6'>{children}</div>
                 </div>
             </SidebarInset>
         </>

@@ -36,3 +36,20 @@ it('limits the recent-expenses block to four rows', async () => {
         .element(screen.getByRole('textbox', { name: 'Search expenses' }))
         .not.toBeInTheDocument();
 });
+
+it('sorts matching expenses and updates the total after filtering', async () => {
+    const screen = await renderExpenses();
+    await screen.getByRole('combobox', { name: 'Sort expenses' }).click();
+    await page.getByRole('option', { name: 'Highest amount' }).click();
+
+    const rows = screen.getByRole('table', { name: 'Expenses' }).getByRole('button');
+    await expect.element(rows.first()).toHaveAccessibleName('View November rent');
+
+    await screen.getByRole('combobox', { name: 'Filter by category' }).click();
+    await page.getByRole('option', { name: 'Groceries' }).click();
+    await expect.element(screen.getByText(/€154 total/)).toBeVisible();
+
+    await screen.getByRole('combobox', { name: 'Sort expenses' }).click();
+    await page.getByRole('option', { name: 'Lowest amount' }).click();
+    await expect.element(rows.first()).toHaveAccessibleName('View Groceries for the weekend');
+});

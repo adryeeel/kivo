@@ -90,9 +90,9 @@ export function Balances({ data, viewAllHref, expanded = false }: Props) {
                 {expanded && (
                     <section
                         aria-label='Suggested repayments'
-                        className='bg-muted/45 grid gap-2 rounded-lg p-3'
+                        className='bg-primary/10 text-primary grid gap-2 rounded-xl p-4'
                     >
-                        <h3 className='font-medium'>Suggested repayments</h3>
+                        <h3 className='font-semibold'>Suggested repayments</h3>
                         {suggestions.length ? (
                             <ul className='grid gap-2'>
                                 {suggestions.map(({ id, sender, amount, recipient }) => (
@@ -104,7 +104,7 @@ export function Balances({ data, viewAllHref, expanded = false }: Props) {
                                             {sender} <span aria-hidden='true'>→</span>
                                             <span className='sr-only'> pays </span> {recipient}
                                         </span>
-                                        <span className='font-medium tabular-nums'>
+                                        <span className='font-heading text-xl font-bold tabular-nums'>
                                             {formatMoney(amount, data.workspace)}
                                         </span>
                                     </li>

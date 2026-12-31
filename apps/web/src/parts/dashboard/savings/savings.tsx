@@ -18,10 +18,17 @@ export function Savings({
 
     return (
         <div className='flex min-w-0 flex-col gap-5'>
-            <Card size='sm' variant='outline'>
+            <Card
+                size='sm'
+                variant='outline'
+                className='from-primary/8 bg-linear-to-r to-transparent to-75%'
+            >
                 <CardHeader>
                     <CardTitle as='h2'>Total marked saved</CardTitle>
-                    <CardDescription>Across your personal savings goals.</CardDescription>
+                    <CardDescription>
+                        Across your personal savings goals. Monthly estimates round up to the
+                        nearest cent.
+                    </CardDescription>
                 </CardHeader>
                 <CardContent className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
                     <p className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>

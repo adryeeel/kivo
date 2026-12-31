@@ -11,9 +11,7 @@ export function BalancesPage({ hub, month }: DashboardPageProps) {
     return (
         <>
             <ViewHeader data={data} month={month} description='A clear picture of who owes whom.' />
-            <div className='max-w-xl'>
-                <Balances data={data} expanded />
-            </div>
+            <Balances data={data} expanded />
         </>
     );
 }

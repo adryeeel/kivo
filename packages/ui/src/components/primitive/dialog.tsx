@@ -28,7 +28,7 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
         <DialogPrimitive.Backdrop
             data-slot='dialog-overlay'
             className={cn(
-                'fixed inset-0 isolate z-50 bg-black/30 transition-opacity duration-200 ease-(--ease-out) data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-sm motion-reduce:duration-150',
+                'fixed inset-0 isolate z-50 bg-[#081e19]/45 transition-opacity duration-200 ease-(--ease-out) data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-sm motion-reduce:duration-150',
                 className,
             )}
             {...props}
@@ -52,7 +52,7 @@ function DialogContent({
             <DialogPrimitive.Popup
                 data-slot='dialog-content'
                 className={cn(
-                    'bg-popover text-popover-foreground ring-border fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 grid-cols-[minmax(0,1fr)] gap-5 overflow-y-auto rounded-xl p-5 text-sm shadow-xl ring-1 transition-[opacity,scale] duration-200 ease-(--ease-out) outline-none data-ending-style:scale-96 data-ending-style:opacity-0 data-starting-style:scale-96 data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100 sm:max-w-sm',
+                    'bg-popover text-popover-foreground ring-border fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 grid-cols-[minmax(0,1fr)] gap-5 overflow-y-auto rounded-xl p-5 text-sm shadow-xl ring-1 transition-[opacity,scale] duration-200 ease-(--ease-out) outline-none data-ending-style:scale-96 data-ending-style:opacity-0 data-starting-style:scale-96 data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100 sm:max-w-md sm:p-6',
                     className,
                 )}
                 {...props}
@@ -64,7 +64,7 @@ function DialogContent({
                         render={
                             <Button
                                 variant='ghost'
-                                className='bg-secondary absolute top-3 right-3'
+                                className='bg-muted absolute top-3 right-3'
                                 size='icon-sm'
                             />
                         }
@@ -120,7 +120,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
         <DialogPrimitive.Title
             data-slot='dialog-title'
             className={cn(
-                'font-heading flex min-h-8 min-w-0 items-center pr-10 text-base leading-tight font-medium wrap-anywhere [@media(pointer:coarse)]:min-h-11',
+                'font-heading flex min-h-8 min-w-0 items-center pr-10 text-xl leading-tight font-bold tracking-tight wrap-anywhere [@media(pointer:coarse)]:min-h-11',
                 className,
             )}
             {...props}

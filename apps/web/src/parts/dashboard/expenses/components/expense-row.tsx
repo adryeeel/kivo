@@ -23,7 +23,7 @@ export function ExpenseRow({ data, expense, onSelect }: Props) {
     const selectExpense = (event: React.MouseEvent<HTMLButtonElement>) =>
         onSelect(expense, event.currentTarget);
     return (
-        <TableRow className='even:bg-muted/35'>
+        <TableRow className='even:bg-muted/20 hover:bg-primary/5'>
             <TableCell className='px-2.5 py-2.5 whitespace-normal @min-[32rem]:px-4 @min-[36rem]:py-3'>
                 <div className='flex min-w-0 items-center gap-3'>
                     <ExpenseCategoryIcon category={expense.category} />
@@ -49,7 +49,7 @@ export function ExpenseRow({ data, expense, onSelect }: Props) {
             <TableCell className='hidden px-4 @min-[36rem]:table-cell'>
                 <ExpensePeople expense={expense} members={data.members} />
             </TableCell>
-            <TableCell className='px-1 text-center font-medium wrap-anywhere whitespace-normal tabular-nums @min-[36rem]:px-4'>
+            <TableCell className='px-1 text-center font-semibold wrap-anywhere whitespace-normal tabular-nums @min-[36rem]:px-4'>
                 {formatMoney(expense.amountMinor, data.workspace)}
             </TableCell>
             <TableCell className='px-1 text-center'>

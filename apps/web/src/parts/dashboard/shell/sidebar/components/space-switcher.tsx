@@ -54,7 +54,7 @@ export function SpaceSwitcher({ hub, onChange, onManage, familyName }: Props) {
                 render={
                     <SidebarMenuButton
                         tooltip={`Switch space: ${current.label}`}
-                        className='h-auto min-h-14 gap-2 border border-transparent bg-transparent p-2 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0!'
+                        className='border-border bg-background/70 h-auto min-h-14 gap-2 border p-2 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0!'
                     />
                 }
             >
@@ -115,7 +115,7 @@ export function SpaceSwitcher({ hub, onChange, onManage, familyName }: Props) {
 
 function SpaceIcon({ Icon }: { Icon: typeof UsersIcon }) {
     return (
-        <span className='flex size-7 shrink-0 items-center justify-center'>
+        <span className='bg-primary/10 text-primary flex size-7 shrink-0 items-center justify-center rounded-lg'>
             <Icon className='size-4' aria-hidden='true' />
         </span>
     );

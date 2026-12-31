@@ -10,7 +10,7 @@ import { SITE } from '@/const/site';
 export function NotFoundPage() {
     return (
         <div className='bg-background flex min-h-svh min-w-0 flex-col'>
-            <header className='mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-10'>
+            <header className='mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-10'>
                 <Link
                     href='/'
                     aria-label='Kivo home'
@@ -20,7 +20,7 @@ export function NotFoundPage() {
                 </Link>
                 <ThemeSwitch compact />
             </header>
-            <main className='mx-auto flex w-full max-w-4xl flex-1 items-center px-4 pt-3 pb-12 sm:px-10 sm:pt-8'>
+            <main className='mx-auto flex w-full max-w-5xl flex-1 items-center px-4 pt-3 pb-12 sm:px-10 sm:pt-8'>
                 <div className='dark text-foreground w-full overflow-hidden rounded-3xl bg-[#203628] text-center'>
                     <div className='relative z-10 flex flex-col items-center gap-4 px-5 pt-10 pb-3 sm:px-10 sm:pt-14'>
                         <p className='text-sm font-medium text-[#c5d8ca]'>Error 404</p>
@@ -30,9 +30,20 @@ export function NotFoundPage() {
                         <p className='max-w-sm text-base leading-7 text-pretty text-[#dce7df]'>
                             The page may have moved. Check the address and try again.
                         </p>
-                        <Link href='/' className={buttonVariants({ className: 'mt-2 min-h-11' })}>
-                            Go to home
-                        </Link>
+                        <div className='mt-2 flex flex-wrap justify-center gap-3'>
+                            <Link href='/' className={buttonVariants({ className: 'min-h-11' })}>
+                                Go to home
+                            </Link>
+                            <Link
+                                href='/family'
+                                className={buttonVariants({
+                                    variant: 'outline',
+                                    className: 'min-h-11 border-white/40',
+                                })}
+                            >
+                                Explore the demo
+                            </Link>
+                        </div>
                     </div>
                     <div className='relative -mt-2 aspect-[5/2] w-full sm:-mt-8'>
                         <Image

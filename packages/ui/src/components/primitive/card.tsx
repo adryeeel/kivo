@@ -13,7 +13,7 @@ function Card({
             data-size={size}
             data-variant={variant}
             className={cn(
-                'group/card bg-card text-card-foreground ring-border flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm shadow-none ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl',
+                'group/card bg-card text-card-foreground ring-border flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm shadow-[0_2px_5px_#16372e08] ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] sm:data-[size=sm]:[--card-spacing:--spacing(5)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl',
                 className,
             )}
             {...props}
@@ -42,7 +42,10 @@ function CardTitle({
     return (
         <Heading
             data-slot='card-title'
-            className={cn('font-heading text-base font-semibold tracking-tight', className)}
+            className={cn(
+                'font-heading text-[1.0625rem] leading-6 font-bold tracking-tight',
+                className,
+            )}
             {...props}
         />
     );
@@ -63,7 +66,7 @@ function CardAction({ className, ...props }: React.ComponentProps<'div'>) {
         <div
             data-slot='card-action'
             className={cn(
-                'col-start-2 row-span-2 row-start-1 self-start justify-self-end',
+                '[&>a]:text-primary col-start-2 row-span-2 row-start-1 self-start justify-self-end [&>a]:font-semibold',
                 className,
             )}
             {...props}

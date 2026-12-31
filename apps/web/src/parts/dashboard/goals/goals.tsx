@@ -21,7 +21,8 @@ export function Goals({ data, onContribute }: Props) {
                 ))}
             </div>
             <p className='text-muted-foreground text-sm leading-6'>
-                Goal amounts are money you’ve marked as saved, separate from expenses and balances.
+                Monthly estimates divide the amount left by the months selected, rounded up to the
+                nearest cent. Savings stay separate from expenses and balances.
             </p>
         </div>
     );

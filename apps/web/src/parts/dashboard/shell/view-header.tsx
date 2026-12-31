@@ -23,9 +23,9 @@ export function ViewHeader({
     const { view, href, push } = useDashboardNavigation();
 
     return (
-        <div className='flex flex-wrap items-center justify-between gap-5'>
+        <div className='flex flex-wrap items-center justify-between gap-3'>
             <div className='flex flex-col gap-1.5'>
-                <h1 className='font-heading text-2xl font-semibold tracking-tight'>
+                <h1 className='font-heading text-2xl font-bold tracking-[-0.04em] sm:text-3xl'>
                     {title ?? destination(view).label}
                 </h1>
                 <p
@@ -50,8 +50,8 @@ export function ViewHeader({
                             label: formatMonth(value, data.workspace.locale),
                         }))}
                         trigger={{
-                            className: 'max-w-full',
                             'aria-label': 'Select month',
+                            className: 'max-w-full shadow-xs pointer-coarse:min-h-11',
                         }}
                         icon={<CalendarDaysIcon aria-hidden='true' />}
                     />
