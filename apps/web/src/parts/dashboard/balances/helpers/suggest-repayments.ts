@@ -1,15 +1,18 @@
 import type { Member } from '@dashboard/model';
 
-export function suggestRepayments(members: Member[], balances: Record<string, number>) {
-    const positions = members.map(({ id, name }) => ({ id, name, amount: balances[id] }));
+import type { BalanceDetail } from '../activity';
+
+export interface Repayment {
+    sender: Member;
+    recipient: Member;
+    amount: number;
+}
+
+export function suggestRepayments(members: Member[], details: Record<string, BalanceDetail>) {
+    const positions = members.map((member) => ({ member, amount: details[member.id].balance }));
     const senders = positions.filter(({ amount }) => amount < 0);
     const recipients = positions.filter(({ amount }) => amount > 0);
-    const suggestions: {
-        sender: Member['name'];
-        recipient: Member['name'];
-        amount: number;
-        id: string;
-    }[] = [];
+    const suggestions: Repayment[] = [];
     let senderIndex = 0;
     let recipientIndex = 0;
 
@@ -17,12 +20,7 @@ export function suggestRepayments(members: Member[], balances: Record<string, nu
         const sender = senders[senderIndex];
         const recipient = recipients[recipientIndex];
         const amount = Math.min(-sender.amount, recipient.amount);
-        suggestions.push({
-            amount,
-            sender: sender.name,
-            recipient: recipient.name,
-            id: `${sender.id}:${recipient.id}`,
-        });
+        suggestions.push({ amount, sender: sender.member, recipient: recipient.member });
         sender.amount += amount;
         recipient.amount -= amount;
         if (sender.amount === 0) senderIndex += 1;

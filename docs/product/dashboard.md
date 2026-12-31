@@ -26,7 +26,9 @@ Insights contains the cumulative daily spending comparison and compares recorded
 
 On phones, the header names the active space while the page heading names the view. Family Overview shows monthly spending, an all-time balance summary and recent expenses before the history chart. Desktop retains separate main and supporting columns. Personal Expenses places its monthly budget and category totals beside the private ledger on wide screens. On phones the monthly budget appears above the ledger and category totals follow it. Spending and debt charts use Recharts through the shared shadcn Chart component. Tooltips support touch and left/right keyboard navigation and expose values through a live output. Vertical touch scrolling and pinch zoom remain available. The daily spending chart compares matching calendar days, clamping the previous month to its last day when needed. Future days in the current sample month are marked unrecorded. Income rows show amounts after SS/IRS and reveal deductions or payment history on request.
 
-Family Balances shows each member’s net position and suggested repayments. The suggestions settle net positions across the group. The **Balance activity** card lists all-time split expenses and confirmed sample repayments. Expand an expense to see each participant’s share. Settlement recording is outside the preview.
+Family Balances shows how much you owe or will get back across all months. Open **View repayment plan** to see or copy the suggested payments for the whole family. Select a member to check the calculation. Their balance equals what they paid for shared expenses minus their share, plus repayments sent and minus repayments received.
+
+In **Balance activity**, switch between split expenses and confirmed repayments. Each expense shows its effect on your balance. Expand it to see each participant’s share. Expenses waiting for a split appear separately and only affect balances once you confirm who shared them. Copying a plan does not send money or record a payment.
 
 ## Which numbers go where
 

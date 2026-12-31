@@ -1,0 +1,24 @@
+.summary {
+    container-type: inline-size;
+    justify-content: space-between;
+    padding: clamp(1.25rem, 3cqi, 1.75rem);
+    color: white;
+    background:
+        linear-gradient(90deg, #07483d 0%, #07483df5 30%, #07483daf 53%, #07483d10 94%),
+        url('/brand/coast.webp') center 62% / cover,
+        #07483d;
+}
+.summary > div {
+    max-width: 64%;
+}
+
+.summary[data-long] {
+    background-image:
+        linear-gradient(90deg, #07483d 0%, #07483ddd 60%, #07483d80), url('/brand/coast.webp');
+}
+.summary[data-long] > div {
+    max-width: 100%;
+}
+.summary[data-long] > div > p:first-of-type {
+    font-size: clamp(1.25rem, 11cqi, 3rem);
+}
