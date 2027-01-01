@@ -17,7 +17,11 @@ export function SpendingSummary({ data, insights }: Props) {
     if (!leadingCategory) return null;
 
     return (
-        <Card size='sm' variant='outline'>
+        <Card
+            size='sm'
+            variant='outline'
+            className='from-primary/8 bg-linear-to-r to-transparent to-75%'
+        >
             <CardHeader>
                 <CardDescription>
                     {data.workspace.kind === 'personal'
@@ -31,7 +35,7 @@ export function SpendingSummary({ data, insights }: Props) {
                     <div className='col-span-full flex flex-col gap-1.5 sm:col-span-1'>
                         <dt className='text-muted-foreground text-sm'>Spent</dt>
                         <dd className='flex flex-wrap items-center gap-x-3 gap-y-2'>
-                            <span className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
+                            <span className='font-heading text-3xl font-bold tracking-tight tabular-nums'>
                                 {money(total)}
                             </span>
                             {hasPrevious && (
@@ -44,14 +48,14 @@ export function SpendingSummary({ data, insights }: Props) {
                             )}
                         </dd>
                     </div>
-                    <div className='flex flex-col gap-1.5'>
+                    <div className='flex flex-col gap-1.5 sm:border-l sm:pl-5'>
                         <dt className='text-muted-foreground text-sm'>Average expense</dt>
                         <dd className='font-heading text-xl font-semibold tracking-tight tabular-nums'>
                             {money(Math.round(total / count))}
                         </dd>
                         <dd className='text-muted-foreground text-sm'>{count} expenses</dd>
                     </div>
-                    <div className='flex flex-col gap-1.5'>
+                    <div className='flex flex-col gap-1.5 sm:border-l sm:pl-5'>
                         <dt className='text-muted-foreground text-sm'>Largest category</dt>
                         <dd className='font-heading text-xl font-semibold tracking-tight'>
                             {leadingCategory.name}

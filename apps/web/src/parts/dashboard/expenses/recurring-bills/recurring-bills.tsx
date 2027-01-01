@@ -82,7 +82,11 @@ export function RecurringBills({ data, month, onSave, onChange, onPayment }: Pro
 
     return (
         <>
-            <Card size='sm' variant='outline' className='@container'>
+            <Card
+                size='sm'
+                variant='outline'
+                className='from-primary/10 @container bg-linear-to-br to-transparent to-90%'
+            >
                 <CardHeader>
                     <CardTitle as='h2'>Monthly summary</CardTitle>
                     <CardDescription>{monthLabel}</CardDescription>

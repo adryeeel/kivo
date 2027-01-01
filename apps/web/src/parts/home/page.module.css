@@ -19,3 +19,21 @@
         }
     }
 }
+
+.coast {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('/brand/coast.webp') center bottom / 100% 78% no-repeat;
+    mask-image: linear-gradient(transparent 25%, #0002 50%, black 74%);
+}
+:global(.dark) .coast {
+    filter: brightness(0.52) saturate(0.78);
+}
+@media (width < 64rem) {
+    .coast {
+        background-size: auto max(68%, 70vw);
+        background-position: 60% 12%;
+        mask-image: linear-gradient(transparent 26%, black 42%, black 58%, transparent 69%);
+    }
+}

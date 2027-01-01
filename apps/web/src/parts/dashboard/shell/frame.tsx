@@ -40,7 +40,11 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
         >
             <output
                 aria-live='polite'
-                className={preview.notice ? 'text-primary text-sm leading-6' : 'sr-only'}
+                className={
+                    preview.notice
+                        ? 'bg-primary/10 text-primary rounded-lg px-4 py-3 text-sm leading-6'
+                        : 'sr-only'
+                }
             >
                 {preview.notice}
             </output>

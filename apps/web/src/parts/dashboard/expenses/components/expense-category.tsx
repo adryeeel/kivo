@@ -17,7 +17,7 @@ interface Props {
     category: Category;
 }
 
-function categoryStyle(category: Category) {
+export function categoryStyle(category: Category) {
     return { '--expense-category': categoryColors[category] } as CSSProperties;
 }
 

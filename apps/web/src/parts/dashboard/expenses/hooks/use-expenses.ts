@@ -10,6 +10,7 @@ export function useExpenses(
     oneOffOnly: boolean,
 ) {
     const expenses = getMonthExpenses(data.expenses, month);
+    const [order, setOrder] = useState('recent');
     const [query, setQuery] = useState('');
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const selected = expenses.find(({ id }) => id === selectedId) ?? null;
@@ -20,7 +21,15 @@ export function useExpenses(
             (category === 'all' || expense.category === category) &&
             expense.description.toLowerCase().includes(query.trim().toLowerCase()),
     );
-    const visible = expanded ? filtered : filtered.slice(0, 4);
+    const visible = !expanded
+        ? filtered.slice(0, 4)
+        : order === 'oldest'
+          ? filtered.toReversed()
+          : order === 'largest'
+            ? filtered.toSorted((a, b) => b.amountMinor - a.amountMinor)
+            : order === 'smallest'
+              ? filtered.toSorted((a, b) => a.amountMinor - b.amountMinor)
+              : filtered;
 
-    return { query, visible, setQuery, selected, filtered, expenses, setSelected };
+    return { order, query, visible, setOrder, setQuery, selected, filtered, expenses, setSelected };
 }

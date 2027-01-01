@@ -133,3 +133,25 @@ it('edits and ends a paid bill prospectively while keeping its original receipt'
     await expect.element(page.getByRole('menuitem', { name: 'Details' })).toBeVisible();
     await expect.element(page.getByRole('menuitem', { name: 'Edit' })).not.toBeInTheDocument();
 });
+
+it('resolves a pending split directly from balances and returns focus to the new totals', async () => {
+    const screen = await renderDashboard();
+    const family = screen.getByRole('navigation', { name: 'Family dashboard' });
+    await screen.getByRole('button', { exact: true, name: 'Add expense' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabelText('What was it for?').fill('Lamp repair');
+    await dialog.getByLabelText('Amount (EUR)').fill('90');
+    await dialog.getByLabelText('Decide the split later').click();
+    await dialog.getByRole('button', { name: 'Add sample expense' }).click();
+
+    await family.getByRole('link', { name: 'Balances' }).click();
+    const alex = screen.getByRole('button', { name: /^Alex / });
+    await expect.element(alex).toMatchTextContent('€60');
+    await screen.getByRole('button', { name: /Lamp repair/ }).click();
+    await screen.getByRole('button', { name: 'Confirm split' }).click();
+
+    await expect.element(alex).toMatchTextContent('€120');
+    await expect.element(screen.getByRole('heading', { name: 'Family balances' })).toHaveFocus();
+    await expect.element(screen.getByText(/Waiting for a split/)).not.toBeInTheDocument();
+    await expect.element(screen.getByText('From Ana and Leo')).toBeVisible();
+});

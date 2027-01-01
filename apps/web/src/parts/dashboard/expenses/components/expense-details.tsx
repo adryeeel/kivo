@@ -83,6 +83,56 @@ function PendingSplit({
 export function ExpenseDetails({ data, expense, onClose, returnFocus, onSplitExpense }: Props) {
     const isMobile = useIsMobile();
     const isPersonal = data.workspace.kind === 'personal';
+    const handleOpenChange = (open: boolean) => {
+        if (!open) onClose();
+    };
+
+    const description = isPersonal
+        ? 'Personal expense details · Only you'
+        : 'Shared expense details';
+    const body = <Receipt data={data} expense={expense} onSplitExpense={onSplitExpense} />;
+
+    if (isMobile) {
+        return (
+            <Drawer open={expense !== null} onOpenChange={handleOpenChange} swipeDirection='down'>
+                <DrawerContent className='wrap-anywhere' finalFocus={returnFocus}>
+                    <div className='flex flex-col gap-1.5 pr-12'>
+                        <DrawerTitle className='font-heading text-base font-medium'>
+                            {expense?.description}
+                        </DrawerTitle>
+                        <DrawerDescription className='text-muted-foreground text-sm'>
+                            {description}
+                        </DrawerDescription>
+                    </div>
+                    {body}
+                </DrawerContent>
+            </Drawer>
+        );
+    }
+
+    return (
+        <Sheet open={expense !== null} onOpenChange={handleOpenChange} modal={false}>
+            <SheetContent
+                showOverlay={false}
+                finalFocus={returnFocus}
+                className='overflow-y-auto wrap-anywhere data-[side=right]:sm:max-w-md'
+            >
+                <SheetHeader className='pr-14'>
+                    <SheetTitle>{expense?.description}</SheetTitle>
+                    <SheetDescription>{description}</SheetDescription>
+                </SheetHeader>
+                <div className='px-6 pb-6'>{body}</div>
+            </SheetContent>
+        </Sheet>
+    );
+}
+
+export function Receipt({
+    data,
+    expense,
+    onSplitExpense,
+}: Pick<Props, 'data' | 'expense' | 'onSplitExpense'>) {
+    const isPersonal = data.workspace.kind === 'personal';
     const payer = data.members.find((member) => member.id === expense?.payerId);
     const shares =
         expense?.shares.map((share) => ({
@@ -93,22 +143,15 @@ export function ExpenseDetails({ data, expense, onClose, returnFocus, onSplitExp
         timeZone: 'UTC',
         dateStyle: 'medium',
     });
-    const handleOpenChange = (open: boolean) => {
-        if (!open) onClose();
-    };
-
-    const description = isPersonal
-        ? 'Personal expense details · Only you'
-        : 'Shared expense details';
-    const body = (
+    return (
         <div className='flex min-w-0 flex-col gap-4'>
             {expense && (
                 <>
-                    <div className='bg-muted/45 flex flex-col gap-3 rounded-lg p-3'>
+                    <div className='bg-primary/5 flex flex-col gap-3 rounded-xl p-4'>
                         <div className='flex flex-wrap items-start justify-between gap-2'>
                             <dl>
                                 <dt className='text-muted-foreground text-xs font-medium'>Total</dt>
-                                <dd className='font-heading text-3xl font-semibold tracking-tight tabular-nums'>
+                                <dd className='font-heading text-3xl font-bold tracking-tight tabular-nums'>
                                     {formatMoney(expense.amountMinor, data.workspace)}
                                 </dd>
                             </dl>
@@ -184,39 +227,5 @@ export function ExpenseDetails({ data, expense, onClose, returnFocus, onSplitExp
                 </>
             )}
         </div>
-    );
-
-    if (isMobile) {
-        return (
-            <Drawer open={expense !== null} onOpenChange={handleOpenChange} swipeDirection='down'>
-                <DrawerContent className='wrap-anywhere' finalFocus={returnFocus}>
-                    <div className='flex flex-col gap-1.5 pr-12'>
-                        <DrawerTitle className='font-heading text-base font-medium'>
-                            {expense?.description}
-                        </DrawerTitle>
-                        <DrawerDescription className='text-muted-foreground text-sm'>
-                            {description}
-                        </DrawerDescription>
-                    </div>
-                    {body}
-                </DrawerContent>
-            </Drawer>
-        );
-    }
-
-    return (
-        <Sheet open={expense !== null} onOpenChange={handleOpenChange} modal={false}>
-            <SheetContent
-                showOverlay={false}
-                finalFocus={returnFocus}
-                className='overflow-y-auto wrap-anywhere data-[side=right]:sm:max-w-md'
-            >
-                <SheetHeader className='pr-14'>
-                    <SheetTitle>{expense?.description}</SheetTitle>
-                    <SheetDescription>{description}</SheetDescription>
-                </SheetHeader>
-                <div className='px-6 pb-6'>{body}</div>
-            </SheetContent>
-        </Sheet>
     );
 }

@@ -55,11 +55,11 @@ export function DashboardSettings({ open, data, finalFocus, onOpenChange }: Prop
                         />
                     </div>
                     <p className='text-muted-foreground text-xs'>
-                        Language selection is a preview.
+                        Preview only. The interface stays in English.
                     </p>
                 </div>
                 <Separator />
-                <dl className='flex flex-col gap-4 text-sm'>
+                <dl className='bg-muted/55 flex flex-col gap-3 rounded-xl p-4 text-sm'>
                     <div className='flex flex-wrap justify-between gap-2'>
                         <dt className='text-muted-foreground'>Space</dt>
                         <dd>

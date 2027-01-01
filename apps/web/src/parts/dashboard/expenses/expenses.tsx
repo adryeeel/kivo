@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import type { Route } from 'next';
+import { formatMoney } from '@dashboard/utils/money';
 import { DashboardButtonLink } from '@dashboard/navigation';
 import type { Expense, Category, DashboardData } from '@dashboard/model';
 
@@ -50,13 +51,9 @@ export function Expenses({
 }: Props) {
     const isPersonal = data.workspace.kind === 'personal';
     const receiptTrigger = useRef<HTMLButtonElement>(null);
-    const { query, visible, setQuery, selected, filtered, setSelected } = useExpenses(
-        data,
-        month,
-        expanded,
-        category,
-        oneOffOnly,
-    );
+    const { order, query, visible, setOrder, setQuery, selected, filtered, setSelected } =
+        useExpenses(data, month, expanded, category, oneOffOnly);
+    const subtotal = filtered.reduce((sum, expense) => sum + expense.amountMinor, 0);
     const clearFilters = () => {
         setQuery('');
         onCategoryChange?.('all');
@@ -91,9 +88,12 @@ export function Expenses({
                         </DashboardButtonLink>
                     </CardAction>
                 )}
-                <CardDescription className='col-span-full'>
+                <CardDescription
+                    className='col-span-full'
+                    aria-live={expanded ? 'polite' : undefined}
+                >
                     {expanded
-                        ? `${filtered.length} ${isPersonal ? 'personal ' : ''}expenses in this month`
+                        ? `${filtered.length} ${isPersonal ? 'personal ' : ''}expense${filtered.length === 1 ? '' : 's'} this month · ${formatMoney(subtotal, data.workspace)} total`
                         : isPersonal
                           ? 'Only in your personal workspace.'
                           : 'Your latest shared activity.'}
@@ -101,8 +101,10 @@ export function Expenses({
             </CardHeader>
             <CardContent className='@container flex min-w-0 flex-col gap-4 px-0'>
                 {expanded && onCategoryChange && (
-                    <div className='px-4'>
+                    <div className='px-(--card-spacing)'>
                         <ExpenseFilters
+                            order={order}
+                            onOrderChange={setOrder}
                             query={query}
                             category={category}
                             onQueryChange={setQuery}
@@ -137,7 +139,7 @@ export function Expenses({
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='w-21 px-1 @min-[36rem]:w-1/5 @min-[36rem]:px-4'
+                                    className='w-21 px-1 text-center @min-[36rem]:w-28'
                                 >
                                     Category
                                 </TableHead>
@@ -149,7 +151,7 @@ export function Expenses({
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='w-17 px-1 text-center @min-[36rem]:w-[17%] @min-[36rem]:px-4'
+                                    className='w-17 px-1 text-right @min-[36rem]:w-[17%] @min-[36rem]:px-4'
                                 >
                                     Amount
                                 </TableHead>

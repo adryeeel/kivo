@@ -6,20 +6,29 @@ import { InputGroup, InputGroupInput, InputGroupAddon } from '@kivo/ui/primitive
 
 interface Props {
     query: string;
+    order: string;
+    onOrderChange: (order: string) => void;
     category: Category | 'all';
     onQueryChange: (query: string) => void;
     onCategoryChange: (category: Category | 'all') => void;
 }
 
-export function ExpenseFilters({ query, category, onQueryChange, onCategoryChange }: Props) {
+export function ExpenseFilters({
+    order,
+    query,
+    category,
+    onOrderChange,
+    onQueryChange,
+    onCategoryChange,
+}: Props) {
     const handleQueryChange = (event: React.ChangeEvent<HTMLInputElement>) =>
         onQueryChange(event.target.value);
     const handleCategoryChange = (value: string | null) =>
         onCategoryChange(value as Category | 'all');
 
     return (
-        <div className='flex flex-wrap items-center gap-3'>
-            <InputGroup className='border-border min-w-0 flex-1 basis-56'>
+        <div className='grid grid-cols-2 items-center gap-2 @min-[34rem]:grid-cols-[1fr_auto_auto]'>
+            <InputGroup className='border-border col-span-2 min-w-0 @min-[34rem]:col-span-1'>
                 <InputGroupAddon>
                     <SearchIcon aria-hidden='true' />
                 </InputGroupAddon>
@@ -38,7 +47,23 @@ export function ExpenseFilters({ query, category, onQueryChange, onCategoryChang
                     { value: 'all', label: 'All categories' },
                     ...categories.map((value) => ({ value, label: value })),
                 ]}
-                trigger={{ className: 'w-full sm:w-48', 'aria-label': 'Filter by category' }}
+                trigger={{
+                    'aria-label': 'Filter by category',
+                    className: 'w-full @min-[34rem]:w-40',
+                }}
+            />
+            <SelectMenu
+                value={order}
+                onValueChange={(value) => {
+                    if (value) onOrderChange(value);
+                }}
+                items={[
+                    { value: 'recent', label: 'Newest first' },
+                    { value: 'oldest', label: 'Oldest first' },
+                    { value: 'largest', label: 'Highest amount' },
+                    { value: 'smallest', label: 'Lowest amount' },
+                ]}
+                trigger={{ 'aria-label': 'Sort expenses', className: 'w-full @min-[34rem]:w-40' }}
             />
         </div>
     );

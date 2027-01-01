@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
 
-import { codeLength, readInviteCode, inviteCodeError } from '../helpers/invite-code';
+import { codeLength, previewCode, readInviteCode, inviteCodeError } from '../helpers/invite-code';
 
 export function useInviteForm(onAccepted: () => void) {
     const input = useRef<HTMLInputElement>(null);
@@ -16,6 +16,13 @@ export function useInviteForm(onAccepted: () => void) {
         setCode(next.code);
         setCursor(next.cursor);
         setError('');
+    };
+
+    const fillPreview = () => {
+        setCode(previewCode);
+        setError('');
+        setCursor(codeLength);
+        input.current?.focus();
     };
 
     const updateCursor = () => setCursor(input.current?.selectionStart ?? 0);
@@ -39,6 +46,7 @@ export function useInviteForm(onAccepted: () => void) {
         error,
         submit,
         updateCode,
+        fillPreview,
         updateCursor,
         activeSlot: Math.min(cursor, codeLength - 1),
     };

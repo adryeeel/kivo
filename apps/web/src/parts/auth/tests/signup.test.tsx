@@ -44,7 +44,8 @@ it('requires a valid invite before showing the account form', async () => {
 
 it('validates credentials before opening the dashboard demo', async () => {
     const screen = await render(<AuthPage mode='signup' />);
-    await screen.getByLabelText('Invite code').fill('246810');
+    await screen.getByRole('button', { name: 'Use 246810' }).click();
+    await expect.element(screen.getByLabelText('Invite code')).toHaveValue('246810');
     await screen.getByRole('button', { name: 'Verify code' }).click();
 
     const email = screen.getByLabelText('Email address');

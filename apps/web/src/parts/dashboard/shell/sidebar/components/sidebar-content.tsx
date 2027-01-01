@@ -25,7 +25,7 @@ interface Props {
 }
 
 const destinationClass =
-    'relative rounded-lg data-active:bg-transparent data-active:text-primary data-active:font-semibold data-active:before:bg-primary data-active:before:absolute data-active:before:inset-y-2.5 data-active:before:left-0 data-active:before:w-0.5 data-active:before:rounded-full';
+    'data-active:bg-transparent data-active:text-primary data-active:font-semibold data-active:hover:bg-transparent';
 
 const menuRowClass =
     'h-auto min-h-10 gap-2 border border-transparent px-2 py-0 transition-none group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:px-2! group-data-[collapsible=icon]:py-0! group-data-[collapsible=icon]:[&>span:last-child]:opacity-0 max-md:[&>span:last-child]:overflow-visible max-md:[&>span:last-child]:whitespace-normal [@media(pointer:coarse)]:min-h-11 motion-safe:[&>span:last-child]:transition-opacity';
@@ -41,12 +41,12 @@ export function SidebarContent({ hub, view, onHelp, account, onClose, onSettings
         <>
             <SidebarScroll className='flex-none overflow-visible group-data-[collapsible=icon]:overflow-y-auto md:flex-1 md:overflow-auto'>
                 <SidebarGroup className='pt-1'>
-                    <p className='text-muted-foreground mb-1 truncate px-2 text-xs font-medium group-data-[collapsible=icon]:invisible'>
+                    <p className='text-muted-foreground mt-3 mb-2 truncate px-2 text-[0.6875rem] font-semibold tracking-widest uppercase group-data-[collapsible=icon]:invisible'>
                         Dashboard
                     </p>
                     <nav
                         aria-label={`${hub === 'personal' ? 'Personal' : 'Family'} dashboard`}
-                        className='flex shrink-0 flex-col gap-3'
+                        className='flex shrink-0 flex-col gap-1'
                     >
                         {navigationGroupsByHub[hub].map((group) => (
                             <SidebarMenu key={group[0].id} className='gap-1'>
@@ -67,7 +67,10 @@ export function SidebarContent({ hub, view, onHelp, account, onClose, onSettings
                                                 tooltip={label}
                                             >
                                                 <span className='flex size-7 shrink-0 items-center justify-center'>
-                                                    <Icon className='size-4' aria-hidden='true' />
+                                                    <Icon
+                                                        className='size-[1.125rem]'
+                                                        aria-hidden='true'
+                                                    />
                                                 </span>
                                                 <span>{label}</span>
                                             </SidebarMenuButton>

@@ -191,3 +191,16 @@ it.for([false, true])(
             .toBeVisible();
     },
 );
+
+it('switches directly between the two spaces without opening a menu', async () => {
+    const screen = await renderDashboard();
+    const personal = screen.getByRole('button', { name: 'Open Personal space' });
+    personal.element().focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(screen.getByRole('heading', { name: 'Personal overview' })).toBeVisible();
+    await expect
+        .element(screen.getByRole('button', { name: 'Switch space: Personal' }))
+        .toHaveFocus();
+    await screen.getByRole('button', { name: 'Open Family space' }).click();
+    await expect.element(screen.getByRole('heading', { name: 'Family overview' })).toBeVisible();
+});

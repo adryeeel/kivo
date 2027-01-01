@@ -12,63 +12,63 @@ body {
 
 :root {
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --background: #f5f5f7;
-    --foreground: #202024;
+    --background: #f4f7f6;
+    --foreground: #172d29;
     --card: #ffffff;
-    --card-foreground: #202024;
+    --card-foreground: #172d29;
     --popover: #ffffff;
-    --popover-foreground: #202024;
+    --popover-foreground: #172d29;
     --primary: #007a55;
     --primary-foreground: #ffffff;
-    --secondary: #eaeaec;
-    --secondary-foreground: #202024;
-    --muted: #eaeaec;
-    --muted-foreground: #62626c;
-    --accent: #eaeaec;
-    --accent-foreground: #202024;
+    --secondary: #eaf0ee;
+    --secondary-foreground: #172d29;
+    --muted: #eaf0ee;
+    --muted-foreground: #586c68;
+    --accent: #eaf0ee;
+    --accent-foreground: #172d29;
     --destructive: #b42335;
-    --border: #dedee3;
-    --input: #85858f;
+    --border: #dce5e2;
+    --input: #819690;
     --ring: #007a55;
     --chart-1: #007a55;
     --chart-2: #4768a8;
     --chart-3: #936a2e;
     --chart-4: #7f6ba0;
     --chart-5: #6b7684;
-    --category-home: #315892;
-    --category-groceries: #21684d;
-    --category-utilities: #805514;
-    --category-dining: #973f58;
-    --category-transport: #5e4a91;
+    --category-home: #3267ab;
+    --category-groceries: #008057;
+    --category-utilities: #9a5c08;
+    --category-dining: #ae4362;
+    --category-transport: #6e54af;
     --category-other: #565d69;
-    --radius: 0.5rem;
-    --sidebar: #fafafb;
-    --sidebar-foreground: #202024;
+    --radius: 0.6875rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #172d29;
     --sidebar-primary: #007a55;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #eaeaec;
-    --sidebar-accent-foreground: #202024;
-    --sidebar-border: #dedee3;
+    --sidebar-accent: #eaf0ee;
+    --sidebar-accent-foreground: #172d29;
+    --sidebar-border: #dce5e2;
     --sidebar-ring: #007a55;
 }
 
 .dark {
-    --background: #141416;
+    --background: #101918;
     --foreground: #f3f3f5;
-    --card: #1c1c1f;
+    --card: #192523;
     --card-foreground: #f3f3f5;
-    --popover: #1c1c1f;
+    --popover: #192523;
     --popover-foreground: #f3f3f5;
     --primary: #66c9a3;
     --primary-foreground: #13251e;
-    --secondary: #28282d;
+    --secondary: #253532;
     --secondary-foreground: #f3f3f5;
-    --muted: #28282d;
-    --muted-foreground: #aaabb4;
-    --accent: #28282d;
+    --muted: #253532;
+    --muted-foreground: #adbfbb;
+    --accent: #253532;
     --accent-foreground: #f3f3f5;
     --destructive: #f28b98;
-    --border: #343438;
+    --border: #324541;
     --input: #777781;
     --ring: #66c9a3;
     --chart-1: #66c9a3;
@@ -82,13 +82,13 @@ body {
     --category-dining: #eda9bc;
     --category-transport: #c6b2ef;
     --category-other: #bdc3cf;
-    --sidebar: #171719;
+    --sidebar: #15211f;
     --sidebar-foreground: #f3f3f5;
     --sidebar-primary: #66c9a3;
     --sidebar-primary-foreground: #13251e;
-    --sidebar-accent: #28282d;
+    --sidebar-accent: #253532;
     --sidebar-accent-foreground: #f3f3f5;
-    --sidebar-border: #343438;
+    --sidebar-border: #324541;
     --sidebar-ring: #66c9a3;
 }
 
@@ -150,6 +150,11 @@ body {
     button,
     a {
         touch-action: manipulation;
+    }
+    button:enabled,
+    [role='option'],
+    [role^='menuitem'] {
+        cursor: pointer;
     }
     a:focus-visible {
         @apply outline-ring outline-2 outline-offset-4;

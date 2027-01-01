@@ -34,7 +34,7 @@ export function AuthPage({ mode = 'signin' }: Props) {
                         </Link>
                         <ThemeSwitch compact />
                     </header>
-                    <main className='mx-auto flex w-full max-w-[27rem] min-w-0 flex-col justify-center gap-6 px-6 py-8 sm:px-8 sm:py-12'>
+                    <main className='mx-auto flex w-full max-w-[29rem] min-w-0 flex-col justify-center gap-6 px-6 py-8 sm:px-8 sm:py-12'>
                         {isSignin ? (
                             <>
                                 <AuthHeading
@@ -59,7 +59,7 @@ export function AuthPage({ mode = 'signin' }: Props) {
                     <footer className='px-6 pb-5 sm:px-10 lg:px-11 lg:pb-7'>
                         <Link
                             href='/family'
-                            className='text-muted-foreground hover:text-foreground focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium underline-offset-4 hover:underline'
+                            className='bg-primary/10 text-primary hover:bg-primary/15 focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-medium underline-offset-4 hover:underline'
                         >
                             Explore the demo
                             <ArrowRightIcon aria-hidden='true' className='size-4 shrink-0' />

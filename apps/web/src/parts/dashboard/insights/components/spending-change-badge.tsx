@@ -5,12 +5,14 @@ import { TrendingUpIcon, TrendingDownIcon } from '@kivo/ui/icons/symbols';
 interface Props {
     current: number;
     previous: number;
+    inverse?: boolean;
     comparisonPeriod: string;
     formatDifference?: (amount: number) => string;
 }
 
 export function SpendingChangeBadge({
     current,
+    inverse,
     previous,
     comparisonPeriod,
     formatDifference,
@@ -30,7 +32,12 @@ export function SpendingChangeBadge({
     return (
         <Badge
             variant={change > 0 ? 'destructive' : 'secondary'}
-            className={cn('h-6 tabular-nums', change < 0 && 'bg-primary/10 text-primary')}
+            className={cn(
+                'h-6 tabular-nums',
+                change < 0 && 'bg-primary/10 text-primary',
+                inverse &&
+                    (change > 0 ? 'bg-rose-100 text-rose-900' : 'bg-emerald-100 text-emerald-900'),
+            )}
         >
             {Trend && <Trend aria-hidden='true' />}
             {label}

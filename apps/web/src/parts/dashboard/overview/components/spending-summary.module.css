@@ -1,0 +1,14 @@
+.banner {
+    background:
+        linear-gradient(90deg, #064c3d 5%, #064c3df5 30%, #064c3dba 58%, #064c3d18 90%),
+        url('/brand/forest.webp') center 55% / cover,
+        #064c3d;
+    color: white;
+    padding: 1.25rem 1.25rem 1.75rem;
+}
+@container (width < 34rem) {
+    .banner {
+        background-image:
+            linear-gradient(90deg, #064c3d 5%, #064c3dbd 72%, #064c3d55), url('/brand/forest.webp');
+    }
+}

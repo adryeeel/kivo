@@ -12,7 +12,7 @@ export function AuthHeading({ title, titleRef, description }: Props) {
             <h1
                 ref={titleRef}
                 tabIndex={titleRef ? -1 : undefined}
-                className='font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.045em] text-balance wrap-anywhere outline-none sm:text-[2.75rem]'
+                className='font-heading text-3xl leading-[1.12] font-bold tracking-[-0.045em] text-balance wrap-anywhere outline-none sm:text-[2.75rem]'
             >
                 {title}
             </h1>

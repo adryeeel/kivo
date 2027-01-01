@@ -17,7 +17,7 @@ export function GoalsPage({ hub, month }: DashboardPageProps) {
             <ViewHeader
                 data={data}
                 month={month}
-                description='Good things happen a little at a time.'
+                description='Plan monthly savings and track your shared goals.'
                 actions={<AddGoal currency={data.workspace.currency} onSave={saveGoal} />}
             />
             <Goals data={data} onContribute={contribute} />

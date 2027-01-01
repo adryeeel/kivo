@@ -26,7 +26,7 @@ export function DebtSummary({ planState }: Props) {
     return (
         <section
             aria-label='Debt summary'
-            className='bg-card grid min-w-0 gap-4 rounded-xl border p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-6'
+            className='bg-card from-primary/8 grid min-w-0 gap-4 rounded-xl border bg-linear-to-r to-transparent to-65% p-4 shadow-xs sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-6'
         >
             <dl className='flex min-w-0 flex-col gap-1'>
                 <dt className='text-muted-foreground text-sm'>Total outstanding</dt>

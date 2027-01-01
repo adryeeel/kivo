@@ -44,3 +44,16 @@ it('creates and funds a personal savings goal without changing family goals or p
     await personal.getByRole('link', { name: 'Savings' }).click();
     await expect.element(screen.getByText('€1,740', { exact: true })).toBeVisible();
 });
+
+it('recalculates the monthly estimate without changing the amount saved', async () => {
+    const screen = await renderDashboard();
+    const family = screen.getByRole('navigation', { name: 'Family dashboard' });
+    await family.getByRole('link', { exact: true, name: 'Goals' }).click();
+
+    const estimate = screen.getByRole('status', { name: 'Monthly savings for A summer together' });
+    await expect.element(estimate).toHaveTextContent('€138.34');
+    await screen.getByRole('combobox', { name: 'Time to save for A summer together' }).click();
+    await page.getByRole('option', { exact: true, name: '6 months' }).click();
+    await expect.element(estimate).toHaveTextContent('€276.67');
+    await expect.element(screen.getByText('€740', { exact: true })).toBeVisible();
+});
