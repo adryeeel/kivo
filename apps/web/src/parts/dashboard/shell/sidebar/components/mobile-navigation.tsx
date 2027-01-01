@@ -36,10 +36,7 @@ export function MobileNavigation({ hub, view }: Props) {
                         >
                             <span
                                 aria-hidden='true'
-                                className={cn(
-                                    'flex h-8 w-12 max-w-full shrink-0 items-center justify-center rounded-full',
-                                    active && 'bg-primary/15',
-                                )}
+                                className='flex h-7 shrink-0 items-center justify-center'
                             >
                                 <Icon className='size-5' strokeWidth={active ? 2.4 : 1.8} />
                             </span>

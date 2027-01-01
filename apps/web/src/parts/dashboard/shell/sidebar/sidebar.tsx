@@ -49,7 +49,7 @@ export function DashboardSidebar({ children, onManageSpaces, ...props }: Props) 
                 collapsible='icon'
                 className='top-8 h-[calc(100svh-2rem)] [&_[data-slot=sidebar-inner]]:px-1.5 group-data-[collapsible=icon]:[&_[data-slot=sidebar-inner]]:px-0'
             >
-                <SidebarHeader className='shrink-0 gap-5 pt-4'>
+                <SidebarHeader className='shrink-0 gap-3 pt-4'>
                     <div className='flex min-h-10 flex-wrap items-center justify-between gap-2'>
                         <Tooltip disabled={!collapsed}>
                             <TooltipTrigger
@@ -74,7 +74,7 @@ export function DashboardSidebar({ children, onManageSpaces, ...props }: Props) 
                             <XIcon aria-hidden='true' />
                         </Button>
                     </div>
-                    <div className='flex flex-col gap-2'>
+                    <div className='flex flex-col gap-1'>
                         <p className='text-muted-foreground truncate px-2 text-[0.6875rem] font-semibold tracking-widest uppercase group-data-[collapsible=icon]:invisible'>
                             Spaces
                         </p>

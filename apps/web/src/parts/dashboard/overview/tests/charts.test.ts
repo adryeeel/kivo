@@ -27,17 +27,20 @@ it('compares total spending and agreed contributions with a monthly breakdown', 
     const spending = screen.getByRole('figure', {
         name: 'Monthly spending and agreed contributions',
     });
-    const spendingChart = spending.getByRole('application', { name: 'Family expense history' });
+    const spendingChart = spending.getByRole('group', { name: 'Family expense history' });
     await expect.element(spendingChart).toBeVisible();
     await expect.element(spendingChart.getByText('Jun', { exact: true })).not.toBeInTheDocument();
     await expect.element(spendingChart.getByText('Sept', { exact: true })).toBeVisible();
     await expect.element(spendingChart.getByText('Nov', { exact: true })).toBeVisible();
     const spendingTooltip = spending.getByRole('status');
     await expect.element(spendingTooltip).toMatchTextContent('November 2026');
-    spendingChart.element().focus();
+    spendingChart.getByRole('radio', { name: 'November 2026' }).element().focus();
     await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
     await expect.element(spendingTooltip).toMatchTextContent('September 2026');
     await expect.element(spendingTooltip).toMatchTextContent('€1,260');
+    await expect
+        .element(spending.getByRole('link', { name: /View Sept/ }))
+        .toHaveAttribute('href', '/family/expenses?month=2026-09');
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');
     await expect.element(spendingTooltip).toMatchTextContent('November 2026');
     await expect.element(spendingTooltip).toMatchTextContent('€1,012');

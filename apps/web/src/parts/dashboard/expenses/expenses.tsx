@@ -139,7 +139,7 @@ export function Expenses({
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='w-21 px-1 @min-[36rem]:w-1/5 @min-[36rem]:px-4'
+                                    className='w-21 px-1 text-center @min-[36rem]:w-28'
                                 >
                                     Category
                                 </TableHead>
@@ -151,7 +151,7 @@ export function Expenses({
                                 </TableHead>
                                 <TableHead
                                     scope='col'
-                                    className='w-17 px-1 text-center @min-[36rem]:w-[17%] @min-[36rem]:px-4'
+                                    className='w-17 px-1 text-right @min-[36rem]:w-[17%] @min-[36rem]:px-4'
                                 >
                                     Amount
                                 </TableHead>

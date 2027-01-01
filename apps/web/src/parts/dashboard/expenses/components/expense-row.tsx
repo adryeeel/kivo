@@ -43,13 +43,13 @@ export function ExpenseRow({ data, expense, onSelect }: Props) {
                     </div>
                 </div>
             </TableCell>
-            <TableCell className='px-1 @min-[36rem]:px-4'>
+            <TableCell className='px-1 text-center'>
                 <ExpenseCategoryBadge category={expense.category} />
             </TableCell>
             <TableCell className='hidden px-4 @min-[36rem]:table-cell'>
                 <ExpensePeople expense={expense} members={data.members} />
             </TableCell>
-            <TableCell className='px-1 text-center font-semibold wrap-anywhere whitespace-normal tabular-nums @min-[36rem]:px-4'>
+            <TableCell className='px-1 text-right font-semibold wrap-anywhere whitespace-normal tabular-nums @min-[36rem]:px-4'>
                 {formatMoney(expense.amountMinor, data.workspace)}
             </TableCell>
             <TableCell className='px-1 text-center'>
