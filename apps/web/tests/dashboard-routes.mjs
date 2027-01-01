@@ -151,6 +151,10 @@ void test('opens the payment review from notifications on its own route', async 
         await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
         await page.goto('/personal');
 
+        // The server may render a different month before the fixed browser clock takes effect.
+        await page
+            .getByRole('button', { name: /Payment due. Review debt payments for December 2026/ })
+            .waitFor();
         const notifications = page.getByRole('button', { name: /Notifications, .* pending/ });
         await notifications.click();
         await page
